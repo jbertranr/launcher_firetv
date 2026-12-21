@@ -6,27 +6,49 @@
 <title>Cuina</title>
 <style>
 :root{
-  --fons:#101418; --fons2:#171d23; --text:#eef1f4; --suau:#8b95a1;
+  --fons:#0a1630; --fons2:rgba(255,255,255,.08); --text:#eef1f4; --suau:#a9bbd6;
   --focus:#ffffff; --radi:2.2vw;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%;background:var(--fons);color:var(--text);
+html,body{height:100%;background:#0a1630;color:var(--text);
   font-family:"Roboto","Amazon Ember","Helvetica Neue",Arial,sans-serif;overflow:hidden;
   -webkit-user-select:none;user-select:none;cursor:default}
-body{display:flex;flex-direction:column;padding:4.2vw 5vw 3vw}
+body{display:flex;flex-direction:column;padding:4.2vw 5vw 3vw;position:relative}
+
+/* Fons: degradat blau, llums que es mouen a poc a poc i ones */
+.fons{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;
+  background:linear-gradient(160deg,#0b1e46 0%,#0e2f6b 45%,#123f86 70%,#0a1a3c 100%)}
+.llum{position:absolute;border-radius:50%;will-change:transform}
+.l1{width:70vw;height:70vw;left:-20vw;top:-30vw;
+  background:radial-gradient(circle,rgba(64,156,255,.45) 0%,rgba(64,156,255,0) 65%);animation:m1 38s ease-in-out infinite alternate}
+.l2{width:60vw;height:60vw;right:-18vw;top:5vw;
+  background:radial-gradient(circle,rgba(0,212,255,.30) 0%,rgba(0,212,255,0) 65%);animation:m2 46s ease-in-out infinite alternate}
+.l3{width:55vw;height:55vw;left:25vw;bottom:-35vw;
+  background:radial-gradient(circle,rgba(124,92,255,.32) 0%,rgba(124,92,255,0) 65%);animation:m3 52s ease-in-out infinite alternate}
+@keyframes m1{to{transform:translate(18vw,10vw) scale(1.15)}}
+@keyframes m2{to{transform:translate(-16vw,12vw) scale(.9)}}
+@keyframes m3{to{transform:translate(-14vw,-8vw) scale(1.2)}}
+.ones{position:absolute;left:0;bottom:0;width:200vw;height:22vw;animation:ona 60s linear infinite}
+.ones path{fill:none;stroke:rgba(140,200,255,.16);stroke-width:2}
+.ones path+path{stroke:rgba(140,200,255,.09)}
+@keyframes ona{to{transform:translateX(-100vw)}}
+.punts{position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.14) 1px,transparent 1.4px);
+  background-size:3.2vw 3.2vw;opacity:.35}
+@media (prefers-reduced-motion:reduce){.llum,.ones{animation:none}}
 
 /* Capçalera: hora gran, data i títol */
+.cap,.graella,.peu,.nova{position:relative;z-index:1}
 .cap{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:4vw}
 .hora{font-size:7.2vw;font-weight:300;letter-spacing:-.15vw;line-height:1}
 .data{font-size:1.9vw;color:var(--suau);margin-top:.7vw}
 .titol{font-size:2.1vw;color:var(--suau);display:flex;align-items:center;gap:.9vw}
 .titol .marca{width:2.6vw;height:2.6vw;border-radius:.7vw;background:#f2a93b;display:grid;
   grid-template-columns:1fr 1fr;gap:.25vw;padding:.5vw}
-.titol .marca i{background:var(--fons);border-radius:.2vw}
+.titol .marca i{background:#0a1630;border-radius:.2vw}
 
 /* Rajoles */
 .graella{display:grid;gap:2.2vw;grid-template-columns:repeat(var(--col,5),minmax(0,1fr));align-content:center;flex:1}
-.raj{position:relative;background:var(--fons2);border-radius:var(--radi);padding:2.2vw 1.6vw 1.8vw;
+.raj{position:relative;background:var(--fons2);border-color:rgba(255,255,255,.06);border-radius:var(--radi);padding:2.2vw 1.6vw 1.8vw;
   display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;
   aspect-ratio:1/1.05;outline:none;border:.3vw solid transparent;
   transition:transform .16s ease, border-color .16s ease, background .16s ease}
@@ -35,7 +57,7 @@ body{display:flex;flex-direction:column;padding:4.2vw 5vw 3vw}
 .raj .ic svg{width:3.6vw;height:3.6vw;fill:#fff}
 .raj .nom{font-size:calc(10.5vw / var(--col,5));white-space:nowrap;font-weight:500;line-height:1.15}
 .raj .tipus{font-size:calc(6.6vw / var(--col,5));color:var(--suau);margin-top:.35vw}
-.raj:focus,.raj.focus{transform:scale(1.07);border-color:var(--focus);background:#212a33;
+.raj:focus,.raj.focus{transform:scale(1.07);border-color:var(--focus);background:rgba(255,255,255,.18);
   box-shadow:0 1.4vw 3vw rgba(0,0,0,.45)}
 .raj.falta{opacity:.45}
 
@@ -55,40 +77,48 @@ body{display:flex;flex-direction:column;padding:4.2vw 5vw 3vw}
 .peu b{color:var(--text);font-weight:500}
 
 /* Panell d'aplicacions */
-.panell{position:fixed;inset:0;background:var(--fons);padding:4vw 5vw;display:none;flex-direction:column}
+.panell{position:fixed;inset:0;z-index:3;background:linear-gradient(160deg,#0b1e46,#0e2f6b 60%,#0a1a3c);padding:4vw 5vw;display:none;flex-direction:column}
 .panell.obert{display:flex}
 .panell h2{font-size:3vw;font-weight:400;margin-bottom:2.5vw}
 .llista{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1.4vw;overflow:hidden;align-content:start;padding:1vw;margin:-1vw}
-.app{background:var(--fons2);border-radius:1.4vw;padding:1.6vw 1.4vw;font-size:1.6vw;outline:none;
+.app{background:rgba(255,255,255,.08);border-radius:1.4vw;padding:1.6vw 1.4vw;font-size:1.6vw;outline:none;
   border:.25vw solid transparent;min-height:6vw;display:flex;align-items:center;gap:1vw;
   transition:transform .14s ease,border-color .14s ease}
-.app .ini{flex:none;width:3.4vw;height:3.4vw;border-radius:.9vw;background:#2b343d;display:flex;
+.app .ini{flex:none;width:3.4vw;height:3.4vw;border-radius:.9vw;background:rgba(255,255,255,.14);display:flex;
   align-items:center;justify-content:center;font-weight:600;font-size:1.6vw}
-.app:focus,.app.focus{border-color:var(--focus);transform:scale(1.05);background:#212a33}
+.app:focus,.app.focus{border-color:var(--focus);transform:scale(1.05);background:rgba(255,255,255,.18)}
 .buit{color:var(--suau);font-size:1.8vw}
 
 /* Panell de cerca */
-.cerca-camp{width:100%;font:inherit;font-size:3vw;padding:1.6vw 2vw;border-radius:1.4vw;border:.3vw solid #2b343d;
-  background:var(--fons2);color:var(--text);outline:none;margin-bottom:2.4vw}
+.cerca-camp{width:100%;font:inherit;font-size:3vw;padding:1.6vw 2vw;border-radius:1.4vw;border:.3vw solid rgba(255,255,255,.15);
+  background:rgba(255,255,255,.08);color:var(--text);outline:none;margin-bottom:2.4vw}
 .cerca-camp.focus,.cerca-camp:focus{border-color:var(--focus)}
 .cerca-botons{display:flex;gap:1.6vw;flex-wrap:wrap}
 .cbt{display:flex;align-items:center;gap:1vw;background:var(--fons2);border-radius:1.4vw;padding:1.4vw 2.2vw;font-size:1.9vw;
   outline:none;border:.3vw solid transparent;transition:transform .14s ease,border-color .14s ease}
 .cbt .ic{width:3.4vw;height:3.4vw;border-radius:.9vw;display:flex;align-items:center;justify-content:center;background:var(--c,#555)}
 .cbt .ic svg{width:2vw;height:2vw;fill:#fff}
-.cbt.focus,.cbt:focus{border-color:var(--focus);transform:scale(1.05);background:#212a33}
+.cbt.focus,.cbt:focus{border-color:var(--focus);transform:scale(1.05);background:rgba(255,255,255,.18)}
 .recents{margin-top:2.6vw;color:var(--suau);font-size:1.5vw}
 .recents .cbt{font-size:1.6vw;padding:1vw 1.6vw}
 .recents .cerca-botons{margin-top:1vw}
 
 /* Avís (només a la vista prèvia o en errors) */
-.avis{position:fixed;left:50%;bottom:3vw;transform:translateX(-50%) translateY(2vw);opacity:0;
+.avis{position:fixed;z-index:5;left:50%;bottom:3vw;transform:translateX(-50%) translateY(2vw);opacity:0;
   background:#f2f4f6;color:#111;padding:1.1vw 2vw;border-radius:1.2vw;font-size:1.6vw;
   transition:opacity .2s ease, transform .2s ease;pointer-events:none;max-width:80vw;text-align:center}
 .avis.vist{opacity:1;transform:translateX(-50%)}
 </style>
 </head>
 <body>
+  <div class="fons" aria-hidden="true">
+    <div class="punts"></div>
+    <div class="llum l1"></div><div class="llum l2"></div><div class="llum l3"></div>
+    <svg class="ones" viewBox="0 0 2000 220" preserveAspectRatio="none">
+      <path d="M0 120 C 250 40 500 200 750 120 S 1250 40 1500 120 S 1750 200 2000 120"/>
+      <path d="M0 160 C 250 90 500 230 750 160 S 1250 90 1500 160 S 1750 230 2000 160"/>
+    </svg>
+  </div>
   <div class="cap">
     <div>
       <div class="hora" id="hora">--:--</div>
