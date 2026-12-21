@@ -151,7 +151,19 @@ class MainActivity : Activity() {
             return false
         }
 
-        /** Obre un enllaç. Primer amb Silk; si no hi és, amb qualsevol navegador. */
+        /** Obre un enllaç dins del navegador propi del launcher. */
+        @JavascriptInterface
+        fun obreWebPropi(url: String): Boolean {
+            return try {
+                startActivity(Intent(this@MainActivity, NavegadorActivity::class.java)
+                    .putExtra(NavegadorActivity.EXTRA_URL, url))
+                true
+            } catch (e: Exception) {
+                avisa("No puc obrir la pàgina"); false
+            }
+        }
+
+        /** Obre un enllaç amb Silk; si no hi és, amb qualsevol navegador. */
         @JavascriptInterface
         fun obreWeb(url: String): Boolean {
             val uri = Uri.parse(url)
@@ -248,7 +260,7 @@ class MainActivity : Activity() {
                     return true
                 } catch (e: Exception) { /* prova el següent */ }
             }
-            return Pont().obreWeb(url)
+            return Pont().obreWebPropi(url)
         }
 
         /** Número de compilació d'aquesta instal·lació (versionCode). */

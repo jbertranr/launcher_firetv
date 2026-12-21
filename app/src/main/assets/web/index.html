@@ -151,6 +151,7 @@ var L = REAL ? window.Llancador : {
   origenConfig: function(){ return JSON.stringify({ruta:"(vista prèvia)", existeix:false, versio: window.VERSIO_PREVIA || "vista prèvia"}); },
   obreApp: function(p){ avisa("A la tele s'obriria l'aplicació " + JSON.parse(p)[0]); return true; },
   obreWeb: function(u){ avisa("A la tele s'obriria amb Silk: " + u); return true; },
+  obreWebPropi: function(u){ avisa("A la tele s'obriria dins del launcher: " + u); return true; },
   obreAjustos: function(){ avisa("A la tele s'obririen els ajustos del Fire TV"); return true; },
   apps: function(){ return JSON.stringify([
     {nom:"Amazon Music",paquet:"a"},{nom:"Downloader",paquet:"b"},{nom:"FLauncher",paquet:"c"},
@@ -222,7 +223,7 @@ function obre(i){
   var r=RAJ[i]; if(!r) return;
   localStorage.setItem("ultima", i);
   if (r.tipus==="app") L.obreApp(JSON.stringify(r.paquets||[]));
-  else if (r.tipus==="web") L.obreWeb(r.url);
+  else if (r.tipus==="web") obreUrl(r.url, r.navegador);
   else if (r.tipus==="ajustos") L.obreAjustos();
   else if (r.tipus==="apps") obrePanell();
   else if (r.tipus==="cerca") obreCerca(r);
@@ -249,8 +250,14 @@ function tancaPanell(){
   posa(els[ult]||els[0]); return true;
 }
 
+/* Pàgines web: al navegador propi del launcher (per defecte) o amb Silk si la rajola diu "navegador": "silk" */
+function obreUrl(url, nav){
+  if (nav === "silk" || !L.obreWebPropi) L.obreWeb(url); else L.obreWebPropi(url);
+}
+
 /* ---------- Cerca escrita ---------- */
 var RCERCA = null;
+var CERCADOR = "https://duckduckgo.com/?kl=es-ca&kae=d&q=";
 $("cerca-yt").querySelector(".ic").innerHTML = IC.youtube;
 $("cerca-web").querySelector(".ic").innerHTML = IC.navegador;
 function recents(){ try { return JSON.parse(localStorage.getItem("cerques")||"[]"); } catch(e){ return []; } }
@@ -270,7 +277,8 @@ function teclat(){
   if (L.mostraTeclat) L.mostraTeclat();
 }
 function obreCerca(r){
-  RCERCA = r; $("cerca-text").value = ""; pintaRecents();
+  RCERCA = r; $("cerca-text").value = r.text || ""; pintaRecents();
+  $("pcerca").querySelector("h2").textContent = r.titol || "Cerca";
   $("pcerca").classList.add("obert");
   teclat();
 }
@@ -289,7 +297,7 @@ function busca(on){
   if (L.amagaTeclat) L.amagaTeclat();
   var paquets = (RCERCA && RCERCA.paquets) || ["com.amazon.firetv.youtube","com.google.android.youtube.tv"];
   if (on === "yt") L.cercaYoutube(t, JSON.stringify(paquets));
-  else L.obreWeb(((RCERCA && RCERCA.cercador) || "https://www.google.com/search?q=") + encodeURIComponent(t));
+  else obreUrl(((RCERCA && RCERCA.cercador) || CERCADOR) + encodeURIComponent(t), RCERCA && RCERCA.navegador);
   tancaCerca();
 }
 $("cerca-yt").addEventListener("click", function(){ busca("yt"); });

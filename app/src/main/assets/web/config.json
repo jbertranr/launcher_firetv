@@ -7,25 +7,37 @@
       "id": "youtube",
       "nom": "YouTube",
       "tipus": "app",
-      "paquets": ["com.amazon.firetv.youtube", "com.google.android.youtube.tv", "com.google.android.youtube"],
+      "paquets": [
+        "com.amazon.firetv.youtube",
+        "com.google.android.youtube.tv",
+        "com.google.android.youtube"
+      ],
       "icona": "youtube",
       "color": "#e5484d"
     },
     {
       "id": "receptes",
       "nom": "Receptes",
-      "tipus": "web",
-      "url": "https://www.youtube.com/results?search_query=receptes+de+cuina",
+      "tipus": "cerca",
+      "titol": "Receptes",
+      "text": "recepta de ",
+      "descripcio": "Busca una recepta",
       "icona": "receptes",
-      "color": "#f2a93b"
+      "color": "#f2a93b",
+      "paquets": [
+        "com.amazon.firetv.youtube",
+        "com.google.android.youtube.tv"
+      ],
+      "cercador": "https://duckduckgo.com/?kl=es-ca&kae=d&q="
     },
     {
       "id": "navegador",
       "nom": "Navegador",
       "tipus": "web",
-      "url": "https://www.google.com/",
+      "url": "https://duckduckgo.com/?kl=es-ca&kae=d",
       "icona": "navegador",
-      "color": "#3e9bf0"
+      "color": "#3e9bf0",
+      "descripcio": "DuckDuckGo"
     },
     {
       "id": "cerca",
@@ -33,8 +45,11 @@
       "tipus": "cerca",
       "icona": "cerca",
       "color": "#9b6cf0",
-      "paquets": ["com.amazon.firetv.youtube", "com.google.android.youtube.tv"],
-      "cercador": "https://www.google.com/search?q="
+      "paquets": [
+        "com.amazon.firetv.youtube",
+        "com.google.android.youtube.tv"
+      ],
+      "cercador": "https://duckduckgo.com/?kl=es-ca&kae=d&q="
     },
     {
       "id": "configuracio",
