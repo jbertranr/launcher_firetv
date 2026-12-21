@@ -14,6 +14,10 @@ on:
         description: "Només refés el recull de receptes (no compilis l'APK)"
         type: boolean
         default: false
+      recull_nou:
+        description: "Comença el recull de receptes de zero (no conservis l'anterior)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -26,7 +30,7 @@ concurrency:
 
 env:
   WEB: https://jbertranr.github.io/launcher_firetv
-  NOMES_RECEPTES: ${{ github.event_name == 'schedule' || inputs.nomes_receptes == true }}
+  NOMES_RECEPTES: ${{ github.event_name == 'schedule' || inputs.nomes_receptes == true || inputs.recull_nou == true }}
 
 jobs:
   apk:
@@ -58,7 +62,9 @@ jobs:
           for f in cuina.apk versio.txt versio.json; do curl -fsSL "$WEB/$f" -o "sortida/$f"; done
       - name: Recull de receptes
         run: |
-          if [ "$NOMES_RECEPTES" = "true" ] || ! curl -fsSL "$WEB/receptes.json" -o sortida/receptes.json; then
+          if [ "${{ inputs.recull_nou }}" = "true" ]; then
+            python3 eines/recull_receptes.py sortida/receptes.json --max 30 --tope 200
+          elif [ "$NOMES_RECEPTES" = "true" ] || ! curl -fsSL "$WEB/receptes.json" -o sortida/receptes.json; then
             python3 eines/recull_receptes.py sortida/receptes.json --max 30 --tope 200 --anterior "$WEB/receptes.json"
           fi
           python3 -c "import json;d=json.load(open('sortida/receptes.json'));print(len(d['receptes']),'receptes', d['actualitzat'])"

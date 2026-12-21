@@ -176,9 +176,14 @@ def llegeix_recepta(url, web):
         cat = r.get("recipeCategory")
         if isinstance(cat, list):
             cat = cat[0] if cat else ""
+        resum = r.get("description")
+        if not resum:
+            m = re.search(r'<meta[^>]+(?:name="description"|property="og:description")[^>]+content="([^"]*)"', pag, re.I) \
+                or re.search(r'<meta[^>]+content="([^"]*)"[^>]+(?:name="description"|property="og:description")', pag, re.I)
+            resum = m.group(1) if m else ""
         return {
             "nom": text_net(r.get("name"), 120),
-            "resum": text_net(r.get("description"), 220),
+            "resum": text_net(resum, 220),
             "url": url,
             "foto": imatge(r.get("image")),
             "minuts": temps,

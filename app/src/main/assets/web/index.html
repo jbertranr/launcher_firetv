@@ -506,7 +506,7 @@ function pintaReceptes(alPrimer){
       '<div class="cbt" tabindex="0" style="--c:#3e9bf0"><span class="ic">' + IC.navegador + '</span>Busca-ho al navegador</div>';
     bt.children[0].addEventListener("click", function(){ L.cercaYoutube("recepta " + q, "[]"); });
     bt.children[1].addEventListener("click", function(){ obreUrl(((RCONF && RCONF.cercador) || CERCADOR) + encodeURIComponent("recepta " + q)); });
-    if (res.length) d.appendChild(bt); else { d.appendChild(bt); return; }
+    if (!res.length) { d.appendChild(bt); return; }
   }
   var grups = !q && !RWEB, ant = null, mostra;
   if (grups) {
@@ -526,6 +526,10 @@ function pintaReceptes(alPrimer){
     m.textContent = grups ? "Aquí en tens unes quantes de cada web. Tria una web a l'esquerra per veure-les totes, o escriu què vols cuinar."
       : "N'hi ha " + (res.length - mostra.length) + " més. Escriu alguna paraula més per afinar.";
     d.appendChild(m);
+  }
+  if (q) {
+    var fi = document.createElement("div"); fi.className = "rc-mes"; fi.textContent = "No és el que buscaves? Busca-ho fora:";
+    d.appendChild(fi); d.appendChild(bt);
   }
   if (alPrimer) { var p = d.querySelector(".rr, .cbt"); if (p) posa(p); }
 }
