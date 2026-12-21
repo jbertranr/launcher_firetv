@@ -153,10 +153,15 @@ class MainActivity : Activity() {
 
         /** Obre un enllaç dins del navegador propi del launcher. */
         @JavascriptInterface
-        fun obreWebPropi(url: String): Boolean {
+        fun obreWebPropi(url: String): Boolean = obreWebMode(url, "")
+
+        /** Com obreWebPropi; amb mode "tv" fa servir la versió de YouTube per a televisors. */
+        @JavascriptInterface
+        fun obreWebMode(url: String, mode: String): Boolean {
             return try {
                 startActivity(Intent(this@MainActivity, NavegadorActivity::class.java)
-                    .putExtra(NavegadorActivity.EXTRA_URL, url))
+                    .putExtra(NavegadorActivity.EXTRA_URL, url)
+                    .putExtra(NavegadorActivity.EXTRA_MODE, mode))
                 true
             } catch (e: Exception) {
                 avisa("No puc obrir la pàgina"); false
@@ -238,30 +243,10 @@ class MainActivity : Activity() {
             }
         }
 
-        /**
-         * Cerca a YouTube: prova d'obrir la cerca dins de l'app de YouTube
-         * (paquets de la llista) i, si cap no l'accepta, l'obre amb Silk.
-         */
+        /** Cerca a YouTube, a la versió web per a televisors dins del launcher. */
         @JavascriptInterface
-        fun cercaYoutube(text: String, paquetsJson: String): Boolean {
-            val url = "https://www.youtube.com/results?search_query=" + Uri.encode(text)
-            val llista = JSONArray(paquetsJson)
-            for (i in 0 until llista.length()) {
-                val p = llista.getString(i)
-                if (!installat(p)) continue
-                try {
-                    startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)).setPackage(p)
-                        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
-                    return true
-                } catch (e: Exception) { /* prova el següent */ }
-                try {
-                    startActivity(Intent(Intent.ACTION_SEARCH).setPackage(p)
-                        .putExtra("query", text).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
-                    return true
-                } catch (e: Exception) { /* prova el següent */ }
-            }
-            return Pont().obreWebPropi(url)
-        }
+        fun cercaYoutube(text: String, paquetsJson: String): Boolean =
+            obreWebMode("https://www.youtube.com/tv#/search?q=" + Uri.encode(text), "tv")
 
         /** Número de compilació d'aquesta instal·lació (versionCode). */
         @JavascriptInterface

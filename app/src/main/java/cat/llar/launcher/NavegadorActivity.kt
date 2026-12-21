@@ -7,6 +7,7 @@ import android.os.Bundle
 import android.view.Gravity
 import android.view.KeyEvent
 import android.view.View
+import android.webkit.CookieManager
 import android.webkit.WebChromeClient
 import android.webkit.WebResourceRequest
 import android.webkit.WebView
@@ -22,11 +23,32 @@ import android.widget.TextView
  *   - OK: obre l'enllaç triat
  *   - Enrere: pàgina anterior; a la primera, torna al launcher
  */
+private const val TREU_FINESTRES = """
+(function(){
+  var sel = '[role=dialog],[aria-modal=true],.modal,.popup,[class*=cookie],[id*=cookie],[class*=consent],[id*=consent],[class*=banner--],[class*=Overlay]';
+  function neteja(){
+    document.querySelectorAll(sel).forEach(function(e){
+      var st = getComputedStyle(e);
+      if (st.position === 'fixed' || st.position === 'sticky' || e.getAttribute('aria-modal') === 'true') e.remove();
+    });
+    document.documentElement.style.overflow = 'auto'; document.body.style.overflow = 'auto';
+  }
+  neteja(); setTimeout(neteja, 1500); setTimeout(neteja, 4000);
+})();
+"""
+
 class NavegadorActivity : Activity() {
 
     companion object {
         const val EXTRA_URL = "url"
+        /** "tv": YouTube en versió per a televisors (es mou amb el comandament). */
+        const val EXTRA_MODE = "mode"
+        const val UA_TV = "Mozilla/5.0 (Linux; Tizen 2.3) AppleWebKit/538.1 (KHTML, like Gecko)Version/2.3 TV Safari/538.1"
     }
+
+    private var modeTv = false
+    private var pantallaCompleta: View? = null
+    private lateinit var clientCrom: WebChromeClient
 
     private lateinit var web: WebView
     private lateinit var barra: TextView
@@ -37,15 +59,40 @@ class NavegadorActivity : Activity() {
         val arrel = FrameLayout(this)
         arrel.setBackgroundColor(Color.parseColor("#101418"))
 
+        modeTv = intent.getStringExtra(EXTRA_MODE) == "tv"
+
+        // Rebutja les galetes no essencials de Google i YouTube perquè no surti
+        // la finestra de consentiment (que no es pot fer servir amb el comandament).
+        val galetes = CookieManager.getInstance()
+        galetes.setAcceptCookie(true)
+        for (d in listOf("https://www.youtube.com", "https://m.youtube.com", "https://www.google.com", "https://consent.youtube.com", "https://consent.google.com")) {
+            val domini = if (d.contains("youtube")) ".youtube.com" else ".google.com"
+            galetes.setCookie(d, "SOCS=CAI; Domain=$domini; Path=/; Secure")
+        }
+        galetes.flush()
+
         web = WebView(this)
         web.settings.javaScriptEnabled = true
+        web.settings.mediaPlaybackRequiresUserGesture = false
+        if (modeTv) web.settings.userAgentString = UA_TV
         web.settings.domStorageEnabled = true
         web.settings.loadWithOverviewMode = true
         web.settings.useWideViewPort = true
-        web.settings.textZoom = 125
+        if (!modeTv) web.settings.textZoom = 125
         web.isFocusable = true
         web.isFocusableInTouchMode = true
-        web.webChromeClient = WebChromeClient()
+        clientCrom = object : WebChromeClient() {
+            // Vídeo a pantalla completa
+            override fun onShowCustomView(view: View, callback: CustomViewCallback) {
+                pantallaCompleta = view
+                (web.parent as FrameLayout).addView(view, FrameLayout.LayoutParams(-1, -1))
+            }
+            override fun onHideCustomView() {
+                pantallaCompleta?.let { (web.parent as FrameLayout).removeView(it) }
+                pantallaCompleta = null
+            }
+        }
+        web.webChromeClient = clientCrom
         web.webViewClient = object : WebViewClient() {
             // Tot s'obre dins d'aquesta mateixa pantalla
             override fun shouldOverrideUrlLoading(view: WebView, req: WebResourceRequest): Boolean {
@@ -53,7 +100,10 @@ class NavegadorActivity : Activity() {
                 return !(esquema == "http" || esquema == "https")
             }
             override fun onPageFinished(view: WebView, url: String) {
-                barra.text = "Enrere: tornar   ·   Amunt i avall: desplaçar   ·   Esquerra i dreta: enllaços"
+                barra.visibility = if (modeTv) View.GONE else View.VISIBLE
+                barra.text = "Fletxes: moure's   ·   OK: obrir   ·   Enrere: tornar"
+                // Treu finestres emergents que tapen la pàgina i no es poden tancar amb el comandament
+                if (!modeTv) view.evaluateJavascript(TREU_FINESTRES, null)
             }
         }
         arrel.addView(web, FrameLayout.LayoutParams(-1, -1))
@@ -75,12 +125,10 @@ class NavegadorActivity : Activity() {
         web.requestFocus()
     }
 
+    // Avançar i retrocedir ràpid del comandament: una pàgina avall o amunt
     override fun dispatchKeyEvent(event: KeyEvent): Boolean {
-        if (event.action == KeyEvent.ACTION_DOWN) {
-            val pas = (web.height * 0.4).toInt()
+        if (event.action == KeyEvent.ACTION_DOWN && !modeTv) {
             when (event.keyCode) {
-                KeyEvent.KEYCODE_DPAD_DOWN -> { web.scrollBy(0, pas); return true }
-                KeyEvent.KEYCODE_DPAD_UP -> { web.scrollBy(0, -pas); return true }
                 KeyEvent.KEYCODE_MEDIA_FAST_FORWARD -> { web.pageDown(false); return true }
                 KeyEvent.KEYCODE_MEDIA_REWIND -> { web.pageUp(false); return true }
             }
@@ -90,7 +138,11 @@ class NavegadorActivity : Activity() {
 
     @Deprecated("Deprecated in Java")
     override fun onBackPressed() {
-        if (web.canGoBack()) web.goBack() else finish()
+        when {
+            pantallaCompleta != null -> clientCrom.onHideCustomView()
+            web.canGoBack() -> web.goBack()
+            else -> finish() // torna a Cuina
+        }
     }
 
     override fun onDestroy() {

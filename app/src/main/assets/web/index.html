@@ -149,7 +149,7 @@ body{display:flex;flex-direction:column;padding:4.2vw 5vw 3vw;position:relative}
     <h2>Cerca</h2>
     <input class="cerca-camp" id="cerca-text" type="text" placeholder="Per exemple: recepta de macarrons" autocomplete="off" enterkeyhint="search">
     <div class="cerca-botons">
-      <div class="cbt" id="cerca-yt" tabindex="0" style="--c:#e5484d"><span class="ic"></span>Busca a YouTube</div>
+      <div class="cbt" id="cerca-yt" tabindex="0" style="--c:#e5484d"><span class="ic"></span>Busca vídeos a YouTube</div>
       <div class="cbt" id="cerca-web" tabindex="0" style="--c:#3e9bf0"><span class="ic"></span>Busca al navegador</div>
     </div>
     <div class="recents" id="recents"></div>
@@ -182,6 +182,7 @@ var L = REAL ? window.Llancador : {
   obreApp: function(p){ avisa("A la tele s'obriria l'aplicació " + JSON.parse(p)[0]); return true; },
   obreWeb: function(u){ avisa("A la tele s'obriria amb Silk: " + u); return true; },
   obreWebPropi: function(u){ avisa("A la tele s'obriria dins del launcher: " + u); return true; },
+  obreWebMode: function(u){ avisa("A la tele s'obriria dins del launcher: " + u); return true; },
   obreAjustos: function(){ avisa("A la tele s'obririen els ajustos del Fire TV"); return true; },
   apps: function(){ return JSON.stringify([
     {nom:"Amazon Music",paquet:"a"},{nom:"Downloader",paquet:"b"},{nom:"FLauncher",paquet:"c"},
@@ -254,7 +255,7 @@ function obre(i){
   var r=RAJ[i]; if(!r) return;
   localStorage.setItem("ultima", i);
   if (r.tipus==="app") L.obreApp(JSON.stringify(r.paquets||[]));
-  else if (r.tipus==="web") obreUrl(r.url, r.navegador);
+  else if (r.tipus==="web") obreUrl(r.url, r.navegador, r.mode);
   else if (r.tipus==="ajustos") L.obreAjustos();
   else if (r.tipus==="apps") obrePanell();
   else if (r.tipus==="cerca") obreCerca(r);
@@ -282,13 +283,15 @@ function tancaPanell(){
 }
 
 /* Pàgines web: al navegador propi del launcher (per defecte) o amb Silk si la rajola diu "navegador": "silk" */
-function obreUrl(url, nav){
-  if (nav === "silk" || !L.obreWebPropi) L.obreWeb(url); else L.obreWebPropi(url);
+function obreUrl(url, nav, mode){
+  if (nav === "silk" || !L.obreWebPropi) L.obreWeb(url);
+  else if (mode && L.obreWebMode) L.obreWebMode(url, mode);
+  else L.obreWebPropi(url);
 }
 
 /* ---------- Cerca escrita ---------- */
 var RCERCA = null;
-var CERCADOR = "https://duckduckgo.com/?kl=es-ca&kae=d&q=";
+var CERCADOR = "https://lite.duckduckgo.com/lite/?kl=es-ca&q=";
 $("cerca-yt").querySelector(".ic").innerHTML = IC.youtube;
 $("cerca-web").querySelector(".ic").innerHTML = IC.navegador;
 function recents(){ try { return JSON.parse(localStorage.getItem("cerques")||"[]"); } catch(e){ return []; } }

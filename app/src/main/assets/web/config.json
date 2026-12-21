@@ -1,18 +1,15 @@
 {
   "titol": "Cuina",
-  "nota": "Gol del Betis",
   "columnes": 6,
   "actualitzacions": "https://jbertranr.github.io/launcher_firetv/versio.json",
   "rajoles": [
     {
       "id": "youtube",
       "nom": "YouTube",
-      "tipus": "app",
-      "paquets": [
-        "com.amazon.firetv.youtube",
-        "com.google.android.youtube.tv",
-        "com.google.android.youtube"
-      ],
+      "tipus": "web",
+      "mode": "tv",
+      "url": "https://www.youtube.com/tv",
+      "descripcio": "Versió web per a la tele",
       "icona": "youtube",
       "color": "#e5484d"
     },
@@ -29,13 +26,13 @@
         "com.amazon.firetv.youtube",
         "com.google.android.youtube.tv"
       ],
-      "cercador": "https://duckduckgo.com/?kl=es-ca&kae=d&q="
+      "cercador": "https://lite.duckduckgo.com/lite/?kl=es-ca&q="
     },
     {
       "id": "navegador",
       "nom": "Navegador",
       "tipus": "web",
-      "url": "https://duckduckgo.com/?kl=es-ca&kae=d",
+      "url": "https://lite.duckduckgo.com/lite/?kl=es-ca",
       "icona": "navegador",
       "color": "#3e9bf0",
       "descripcio": "DuckDuckGo"
@@ -50,7 +47,7 @@
         "com.amazon.firetv.youtube",
         "com.google.android.youtube.tv"
       ],
-      "cercador": "https://duckduckgo.com/?kl=es-ca&kae=d&q="
+      "cercador": "https://lite.duckduckgo.com/lite/?kl=es-ca&q="
     },
     {
       "id": "configuracio",
