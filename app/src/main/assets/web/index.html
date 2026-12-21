@@ -103,6 +103,42 @@ body{display:flex;flex-direction:column;padding:4.2vw 5vw 3vw;position:relative}
 .recents .cbt{font-size:1.6vw;padding:1vw 1.6vw}
 .recents .cerca-botons{margin-top:1vw}
 
+/* Panell de receptes */
+#prec{padding:3vw 4vw 0}
+.rc-cap{display:flex;align-items:center;gap:2vw;margin-bottom:1.8vw}
+.rc-cap h2{margin:0;white-space:nowrap}
+.rc-camp{flex:1;margin:0;font-size:2.1vw;padding:1.1vw 1.8vw}
+.rc-n{color:var(--suau);font-size:1.4vw;white-space:nowrap}
+.rc-cos{flex:1;min-height:0;display:grid;grid-template-columns:21vw minmax(0,1fr);gap:2.2vw}
+.rc-webs{display:flex;flex-direction:column;gap:.7vw;overflow:hidden;padding:.6vw;margin:-.6vw}
+.rw{display:flex;align-items:center;gap:1vw;padding:.9vw 1.2vw;border-radius:1.1vw;font-size:1.55vw;outline:none;
+  border:.25vw solid transparent;background:rgba(255,255,255,.05);transition:transform .14s ease,border-color .14s ease}
+.rw i{flex:none;width:1vw;height:1vw;border-radius:50%;background:var(--c,#888)}
+.rw span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rw em{font-style:normal;color:var(--suau);font-size:1.3vw}
+.rw.tria{background:rgba(255,255,255,.16)}
+.rw.focus,.rw:focus{border-color:var(--focus);transform:scale(1.04)}
+.rc-llista{overflow-y:auto;overflow-x:hidden;scrollbar-width:none;padding:.8vw 1vw 3vw;margin:-.8vw -1vw 0}
+.rc-llista::-webkit-scrollbar{display:none}
+.rg{display:flex;align-items:center;gap:1vw;font-size:1.5vw;color:var(--suau);margin:1.6vw 0 .9vw}
+.rg:first-child{margin-top:0}
+.rg i{width:1vw;height:1vw;border-radius:50%;background:var(--c,#888)}
+.rg b{color:var(--text);font-weight:500}
+.rr{display:grid;grid-template-columns:12.5vw minmax(0,1fr);gap:1.6vw;align-items:center;margin-bottom:1vw;padding:.8vw;
+  border-radius:1.3vw;background:rgba(255,255,255,.07);outline:none;border:.25vw solid transparent;
+  transition:transform .14s ease,border-color .14s ease,background .14s ease}
+.rr .ft{width:12.5vw;height:8vw;border-radius:.9vw;background:rgba(255,255,255,.1) center/cover no-repeat;position:relative;overflow:hidden}
+.rr .ft img{width:100%;height:100%;object-fit:cover;display:block}
+.rr .ft svg{position:absolute;left:50%;top:50%;width:3vw;height:3vw;margin:-1.5vw;fill:rgba(255,255,255,.35)}
+.rr .nm{font-size:1.85vw;line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.rr .mt{font-size:1.25vw;color:var(--suau);margin:.35vw 0 .3vw;display:flex;gap:1.2vw;align-items:center}
+.rr .mt i{display:inline-block;width:.8vw;height:.8vw;border-radius:50%;background:var(--c,#888);margin-right:.5vw}
+.rr .rs{font-size:1.35vw;color:rgba(255,255,255,.78);line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.rr.focus,.rr:focus{border-color:var(--focus);background:rgba(255,255,255,.17);transform:scale(1.015)}
+.rc-buit{color:var(--suau);font-size:1.8vw;margin:1vw 0 1.6vw}
+.rc-mes{color:var(--suau);font-size:1.4vw;margin:1vw 0}
+.rc-llista .cerca-botons{margin-bottom:1.4vw}
+
 /* Avís (només a la vista prèvia o en errors) */
 .avis{position:fixed;z-index:5;left:50%;bottom:3vw;transform:translateX(-50%) translateY(2vw);opacity:0;
   background:#f2f4f6;color:#111;padding:1.1vw 2vw;border-radius:1.2vw;font-size:1.6vw;
@@ -155,6 +191,18 @@ body{display:flex;flex-direction:column;padding:4.2vw 5vw 3vw;position:relative}
     <div class="recents" id="recents"></div>
   </div>
 
+  <div class="panell" id="prec">
+    <div class="rc-cap">
+      <h2>Receptes</h2>
+      <input class="cerca-camp rc-camp" id="rc-text" type="text" placeholder="Busca: macarrons, pollastre, postres..." autocomplete="off" enterkeyhint="search">
+      <div class="rc-n" id="rc-n"></div>
+    </div>
+    <div class="rc-cos">
+      <div class="rc-webs" id="rc-webs"></div>
+      <div class="rc-llista" id="rc-llista"></div>
+    </div>
+  </div>
+
   <div class="avis" id="avis"></div>
 
 <script>
@@ -172,7 +220,7 @@ var IC = {
   web: '<svg viewBox="0 0 24 24"><path d="M10.6 13.4a1 1 0 0 0 1.4 0l4-4a3 3 0 1 0-4.2-4.2l-1.2 1.2 1.4 1.4 1.2-1.2a1 1 0 0 1 1.4 1.4l-4 4a1 1 0 0 0 0 1.4zm2.8-2.8a1 1 0 0 0-1.4 0l-4 4a3 3 0 1 0 4.2 4.2l1.2-1.2-1.4-1.4-1.2 1.2a1 1 0 0 1-1.4-1.4l4-4a1 1 0 0 0 0-1.4z"/></svg>',
   app: '<svg viewBox="0 0 24 24"><path d="M3 5h18v11H3zm2 2v7h14V7zm3 11h8v2H8z"/></svg>'
 };
-var TIPUS = {app:"Aplicació", web:"Pàgina web", ajustos:"Ajustos del Fire TV", apps:"Totes les instal·lades", cerca:"Escriu i busca"};
+var TIPUS = {receptes:"Receptes de webs de cuina", app:"Aplicació", web:"Pàgina web", ajustos:"Ajustos del Fire TV", apps:"Totes les instal·lades", cerca:"Escriu i busca"};
 
 /* ---------- Pont amb Android (o simulació a la vista prèvia) ---------- */
 var REAL = typeof window.Llancador !== "undefined";
@@ -191,6 +239,11 @@ var L = REAL ? window.Llancador : {
   estaInstallat: function(){ return true; },
   codiVersio: function(){ return 1; },
   mostraTeclat: function(){}, amagaTeclat: function(){},
+  baixaText: function(u, clau){
+    function prova(url, seg){ fetch(url).then(function(r){ if(!r.ok) throw 0; return r.text(); })
+      .then(function(t){ window.textRemot(clau, t); }).catch(function(){ if (seg) prova(seg, null); }); }
+    prova("receptes.json", u);
+  },
   cercaYoutube: function(t){ avisa("A la tele es buscaria a YouTube: " + t); return true; },
   comprovaVersio: function(){ if (/avis=1/.test(location.search + (parent !== window ? parent.location.search : ""))) setTimeout(function(){ window.versioRemota(JSON.stringify({versio:"0.9", codi:99})); }, 300); },
   actualitza: function(){ var pc=0, t=setInterval(function(){ pc+=20; window.progresActualitzacio(pc); if(pc>=100){ clearInterval(t); avisa("A la tele s'obriria l'instal·lador"); } }, 300); }
@@ -259,6 +312,7 @@ function obre(i){
   else if (r.tipus==="ajustos") L.obreAjustos();
   else if (r.tipus==="apps") obrePanell();
   else if (r.tipus==="cerca") obreCerca(r);
+  else if (r.tipus==="receptes") obreReceptes(r);
 }
 
 /* ---------- Panell de totes les aplicacions ---------- */
@@ -337,9 +391,167 @@ function busca(on){
 $("cerca-yt").addEventListener("click", function(){ busca("yt"); });
 $("cerca-web").addEventListener("click", function(){ busca("web"); });
 
+
+/* ---------- Receptes recollides de webs de cuina ---------- */
+var URL_REC = "https://jbertranr.github.io/launcher_firetv/receptes.json";
+var REC = null, RWEB = "", RTEMPS = 0, RCONF = null, MAXREC = 120;
+var COLORS = ["#f08a3e","#3e9bf0","#5cc98a","#e5484d","#b07cf0","#f2c94c","#4fd1c5","#f06fa8","#9bbf4a","#c0a080"];
+var PARAULES_BUIDES = {de:1,del:1,la:1,el:1,els:1,les:1,amb:1,i:1,per:1,en:1,a:1,d:1,l:1,un:1,una:1,y:1,con:1,los:1,las:1,recepta:1,receptes:1,receta:1,recetas:1};
+/* Català -> castellà: moltes receptes són en castellà */
+var SINONIMS = {
+  pollastre:"pollo",porc:"cerdo",vedella:"ternera",peix:"pescado",ou:"huevo",ous:"huevos",ceba:"cebolla",all:"ajo",alls:"ajo",
+  tomaquet:"tomate",tomaquets:"tomate",formatge:"queso",llet:"leche",xocolata:"chocolate",arros:"arroz",llenties:"lentejas",
+  cigrons:"garbanzos",mongetes:"judias alubias",bacalla:"bacalao",lluc:"merluza",calamars:"calamares",gambes:"gambas",
+  pastis:"tarta pastel",galetes:"galletas",amanida:"ensalada",verdures:"verduras",carbassa:"calabaza",carbasso:"calabacin",
+  alberginia:"berenjena",pebrot:"pimiento",bolets:"setas",xampinyons:"champinones",espinacs:"espinacas",poma:"manzana",
+  platan:"platano",maduixes:"fresas",taronja:"naranja",llimona:"limon",mantega:"mantequilla",farina:"harina",sucre:"azucar",
+  pa:"pan",canelons:"canelones",croquetes:"croquetas",truita:"tortilla",mandonguilles:"albondigas",fideus:"fideos",
+  botifarra:"butifarra",conill:"conejo",xai:"cordero",indiot:"pavo",salmo:"salmon",tonyina:"atun",musclos:"mejillones",
+  nadal:"navidad",postres:"postre dulce",sopa:"sopa caldo",forn:"horno",fregit:"frito",facil:"facil rapida",rapid:"rapida facil",
+  cranc:"cangrejo",escalivada:"escalivada",coca:"coca bizcocho",pernil:"jamon",embotit:"embutido",cuixa:"muslo",pit:"pechuga"
+};
+function norm(t){ return String(t||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/l·l/g,"ll").replace(/[^a-z0-9ñ ]+/g," "); }
+function arrel(t){ return t.length > 5 ? t.slice(0, t.length - 2) : t; }
+function termes(q){
+  return norm(q).split(/\s+/).filter(function(t){ return t && !PARAULES_BUIDES[t]; }).map(function(t){
+    var alt = [t].concat((SINONIMS[t]||"").split(" ").filter(Boolean));
+    return alt.map(arrel);
+  });
+}
+function prepara(d){
+  var webs = {}; (d.webs||[]).forEach(function(w, i){ w.c = COLORS[i % COLORS.length]; webs[w.id] = w; });
+  (d.receptes||[]).forEach(function(r){
+    r._n = " " + norm(r.nom);
+    r._t = r._n + " " + norm((r.resum||"") + " " + (r.categoria||"") + " " + (r.ingredients||[]).join(" "));
+  });
+  d._webs = webs; return d;
+}
+function carregaReceptes(forca){
+  if (!REC) { try { var c = localStorage.getItem("receptes-dades"); if (c) REC = prepara(JSON.parse(c)); } catch(e){} }
+  if (!forca && Date.now() - RTEMPS < 6*60*60*1000) return;
+  RTEMPS = Date.now();
+  var url = (RCONF && RCONF.font) || (CFG && CFG.receptes) || URL_REC;
+  if (L.baixaText) try { L.baixaText(url + "?t=" + Math.floor(Date.now()/3600000), "receptes"); } catch(e){}
+}
+window.textRemot = function(clau, text){
+  if (clau !== "receptes" || !text) return;
+  try {
+    var d = prepara(JSON.parse(text)); if (!d.receptes || !d.receptes.length) return;
+    REC = d; try { localStorage.setItem("receptes-dades", text); } catch(e){}
+    if ($("prec").classList.contains("obert")) pintaReceptes(false);
+  } catch(e){}
+};
+function filtra(){
+  if (!REC) return [];
+  var q = termes($("rc-text").value);
+  var res = [];
+  REC.receptes.forEach(function(r, i){
+    var p = 0;
+    for (var k = 0; k < q.length; k++) {
+      var tn = 0;
+      for (var a = 0; a < q[k].length; a++) {
+        if (r._n.indexOf(" " + q[k][a]) >= 0) { tn = 3; break; }
+        if (r._t.indexOf(q[k][a]) >= 0) tn = 1;
+      }
+      if (!tn) return;
+      p += tn;
+    }
+    res.push({r:r, p:p, i:i});
+  });
+  if (q.length) res.sort(function(a, b){ return b.p - a.p || a.i - b.i; });
+  return res.map(function(x){ return x.r; });
+}
+var IC_PLAT = '<svg viewBox="0 0 24 24"><path d="M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16zm0 3a5 5 0 1 1 0 10 5 5 0 0 1 0-10zM2 2h1.4v5.2h1V2h1.4v5.2h1V2h1.4v6c0 1.2-.8 2.2-1.9 2.4V22H4.1V10.4C3 10.2 2 9.2 2 8z"/></svg>';
+function targeta(r){
+  var w = REC._webs[r.web] || {nom:r.web, c:"#888"};
+  var el = document.createElement("div"); el.className = "rr"; el.tabIndex = 0; el.style.setProperty("--c", w.c);
+  var mt = '<span><i></i>' + esc(w.nom) + '</span>';
+  if (r.minuts) mt += '<span>' + (r.minuts >= 60 ? Math.floor(r.minuts/60) + " h " + (r.minuts%60 ? (r.minuts%60) + " min" : "") : r.minuts + " min") + '</span>';
+  if (r.racions && r.racions.length < 18) mt += '<span>' + esc(/^\d+$/.test(r.racions) ? r.racions + (r.racions === "1" ? " ració" : " racions") : r.racions) + '</span>';
+  el.innerHTML = '<div class="ft">' + IC_PLAT + (r.foto ? '<img loading="lazy" alt="" src="' + esc(r.foto) + '">' : '') + '</div>' +
+    '<div><div class="nm">' + esc(r.nom) + '</div><div class="mt">' + mt + '</div><div class="rs">' + esc(r.resum||"") + '</div></div>';
+  var im = el.querySelector("img"); if (im) im.onerror = function(){ im.remove(); };
+  el.addEventListener("click", function(){ obreUrl(r.url); });
+  return el;
+}
+function pintaWebs(){
+  var d = $("rc-webs"); d.innerHTML = "";
+  var tot = [{id:"", nom:"Totes les webs", receptes: REC ? REC.receptes.length : 0, c:"#ffffff"}];
+  if (REC) (REC.webs||[]).forEach(function(w){ if (w.receptes) tot.push(w); });
+  tot.forEach(function(w){
+    var b = document.createElement("div"); b.className = "rw" + (w.id === RWEB ? " tria" : ""); b.tabIndex = 0;
+    b.style.setProperty("--c", w.c); b.dataset.web = w.id;
+    b.innerHTML = '<i></i><span>' + esc(w.nom) + '</span><em>' + w.receptes + '</em>';
+    b.addEventListener("click", function(){ RWEB = w.id; pintaWebs(); pintaReceptes(false); posa(d.querySelector('.rw.tria')); });
+    d.appendChild(b);
+  });
+}
+function pintaReceptes(alPrimer){
+  var d = $("rc-llista"); d.innerHTML = ""; d.scrollTop = 0;
+  var q = ($("rc-text").value||"").trim();
+  if (!REC) { d.innerHTML = '<div class="rc-buit">Encara no hi ha receptes baixades. Comprova la connexió a internet.</div>'; $("rc-n").textContent = ""; return; }
+  var totes = filtra(), compte = {};
+  totes.forEach(function(r){ compte[r.web] = (compte[r.web]||0) + 1; });
+  Array.prototype.forEach.call($("rc-webs").children, function(b){
+    b.querySelector("em").textContent = b.dataset.web ? (compte[b.dataset.web]||0) : totes.length;
+  });
+  var res = RWEB ? totes.filter(function(r){ return r.web === RWEB; }) : totes;
+  $("rc-n").textContent = res.length + (res.length === 1 ? " recepta" : " receptes");
+  if (!res.length) {
+    d.innerHTML = '<div class="rc-buit">Cap recepta recollida coincideix amb «' + esc(q) + '». Ho pots buscar fora:</div>';
+  }
+  if (q) {
+    var bt = document.createElement("div"); bt.className = "cerca-botons";
+    bt.innerHTML = '<div class="cbt" tabindex="0" style="--c:#e5484d"><span class="ic">' + IC.youtube + '</span>Vídeos de «' + esc(q) + '» a YouTube</div>' +
+      '<div class="cbt" tabindex="0" style="--c:#3e9bf0"><span class="ic">' + IC.navegador + '</span>Busca-ho al navegador</div>';
+    bt.children[0].addEventListener("click", function(){ L.cercaYoutube("recepta " + q, "[]"); });
+    bt.children[1].addEventListener("click", function(){ obreUrl(((RCONF && RCONF.cercador) || CERCADOR) + encodeURIComponent("recepta " + q)); });
+    if (res.length) d.appendChild(bt); else { d.appendChild(bt); return; }
+  }
+  var grups = !q && !RWEB, ant = null, mostra;
+  if (grups) {
+    var per = {}; mostra = res.filter(function(r){ per[r.web] = (per[r.web]||0) + 1; return per[r.web] <= 6; });
+  } else mostra = res.slice(0, MAXREC);
+  mostra.forEach(function(r){
+    if (grups && r.web !== ant) {
+      ant = r.web; var w = REC._webs[r.web] || {nom:r.web};
+      var g = document.createElement("div"); g.className = "rg"; g.style.setProperty("--c", w.c);
+      g.innerHTML = '<i></i><b>' + esc(w.nom) + '</b> ' + esc(w.domini || "");
+      d.appendChild(g);
+    }
+    d.appendChild(targeta(r));
+  });
+  if (res.length > mostra.length) {
+    var m = document.createElement("div"); m.className = "rc-mes";
+    m.textContent = grups ? "Aquí en tens unes quantes de cada web. Tria una web a l'esquerra per veure-les totes, o escriu què vols cuinar."
+      : "N'hi ha " + (res.length - mostra.length) + " més. Escriu alguna paraula més per afinar.";
+    d.appendChild(m);
+  }
+  if (alPrimer) { var p = d.querySelector(".rr, .cbt"); if (p) posa(p); }
+}
+function obreReceptes(r){
+  RCONF = r; carregaReceptes(false);
+  $("prec").classList.add("obert");
+  RWEB = ""; pintaWebs(); pintaReceptes(false);
+  posa($("rc-text"));
+}
+function tancaReceptes(){
+  if (!$("prec").classList.contains("obert")) return false;
+  if (L.amagaTeclat) L.amagaTeclat();
+  if (ACT && ACT.id === "rc-text" && $("rc-text").value) { $("rc-text").value = ""; pintaReceptes(false); }
+  $("prec").classList.remove("obert");
+  var els=$("graella").querySelectorAll(".raj"), ult=parseInt(localStorage.getItem("ultima")||"0",10);
+  posa(els[ult]||els[0]); return true;
+}
+var RTIMER = null;
+$("rc-text").addEventListener("input", function(){ clearTimeout(RTIMER); RTIMER = setTimeout(function(){
+  if (RWEB) { RWEB = ""; pintaWebs(); }
+  pintaReceptes(false); }, 180); });
+
 /* ---------- Navegació amb el comandament (fletxes) ---------- */
 function focusables(){
   var sel = $("pcerca").classList.contains("obert") ? "#pcerca .cerca-camp, #pcerca .cbt"
+          : $("prec").classList.contains("obert") ? "#rc-text, .rw, .rr, #rc-llista .cbt"
           : $("panell").classList.contains("obert") ? ".app" : ".raj, .nova:not([hidden])";
   return Array.prototype.slice.call(document.querySelectorAll(sel));
 }
@@ -360,6 +572,11 @@ function mou(dir){
 }
 document.addEventListener("keydown",function(ev){
   var k=ev.key||"", c=ev.keyCode;
+  if (ev.target && ev.target.id==="rc-text") {
+    if (k==="Enter"||c===13||c===66||k==="ArrowDown"||c===40) { ev.preventDefault(); if (L.amagaTeclat) L.amagaTeclat(); pintaReceptes(true); return; }
+    if (k==="Escape") { tancaReceptes(); return; }
+    return;
+  }
   if (ev.target && ev.target.id==="cerca-text") {
     if (k==="Enter"||c===13||c===66) { ev.preventDefault(); busca("yt"); return; }
     if (k==="ArrowDown"||c===40) { ev.preventDefault(); if (L.amagaTeclat) L.amagaTeclat(); posa($("cerca-yt")); return; }
@@ -370,8 +587,8 @@ document.addEventListener("keydown",function(ev){
   else if(k==="ArrowRight"||c===39){ mou("d"); ev.preventDefault(); }
   else if(k==="ArrowUp"||c===38){ mou("a"); ev.preventDefault(); }
   else if(k==="ArrowDown"||c===40){ mou("b"); ev.preventDefault(); }
-  else if(k==="Enter"||c===13||c===23){ if(ACT && ACT.id==="cerca-text"){ teclat(); } else if(ACT) ACT.click(); ev.preventDefault(); }
-  else if(k==="Escape"||k==="Backspace"){ tancaCerca() || tancaPanell(); }
+  else if(k==="Enter"||c===13||c===23){ if(ACT && ACT.id==="cerca-text"){ teclat(); } else if(ACT && ACT.id==="rc-text"){ ACT.focus(); if (L.mostraTeclat) L.mostraTeclat(); } else if(ACT) ACT.click(); ev.preventDefault(); }
+  else if(k==="Escape"||k==="Backspace"){ tancaCerca() || tancaReceptes() || tancaPanell(); }
 });
 
 /* ---------- Versió nova ---------- */
@@ -411,7 +628,7 @@ window.errorActualitzacio = function(t){
 };
 
 /* Cridats des d'Android */
-window.enrere=function(){ return tancaCerca() || tancaPanell(); };
+window.enrere=function(){ return tancaCerca() || tancaReceptes() || tancaPanell(); };
 window.enTornar=function(){ rellotge(); comprovaVersio(); };
 window.menu=function(){
   var o={}; try{ o=JSON.parse(L.origenConfig()); }catch(e){}
@@ -419,7 +636,7 @@ window.menu=function(){
 };
 
 rellotge(); setInterval(rellotge, 10000);
-carregaConfig(function(c){ pinta(c); rellotge(); comprovaVersio(); });
+carregaConfig(function(c){ pinta(c); rellotge(); comprovaVersio(); carregaReceptes(true); });
 setInterval(comprovaVersio, 6*60*60*1000);
 })();
 </script>

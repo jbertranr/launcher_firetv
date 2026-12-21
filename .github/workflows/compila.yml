@@ -1,9 +1,19 @@
 name: Compila l'APK i publica
 
+# - Cada pujada a main: compila l'APK, en fa una versió a Releases i ho publica tot a Pages.
+# - Cada dilluns a les 5 (hora d'aquí, aprox.): només refà el recull de receptes
+#   (receptes.json) i torna a publicar Pages amb l'APK que ja hi havia.
 on:
   push:
     branches: [main]
+  schedule:
+    - cron: "17 4 * * 1"
   workflow_dispatch:
+    inputs:
+      nomes_receptes:
+        description: "Només refés el recull de receptes (no compilis l'APK)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -14,17 +24,24 @@ concurrency:
   group: publica
   cancel-in-progress: false
 
+env:
+  WEB: https://jbertranr.github.io/launcher_firetv
+  NOMES_RECEPTES: ${{ github.event_name == 'schedule' || inputs.nomes_receptes == true }}
+
 jobs:
   apk:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
+        if: env.NOMES_RECEPTES != 'true'
         with:
           distribution: temurin
           java-version: "17"
       - uses: gradle/actions/setup-gradle@v4
+        if: env.NOMES_RECEPTES != 'true'
       - name: Compila i signa l'APK
+        if: env.NOMES_RECEPTES != 'true'
         env:
           NUM_COMPILACIO: ${{ github.run_number }}
         run: |
@@ -32,17 +49,30 @@ jobs:
           ./gradlew --no-daemon assembleRelease
           mkdir -p sortida
           cp app/build/outputs/apk/release/app-release.apk sortida/cuina.apk
-          python3 eines/vista_previa.py sortida
           echo "$(cat versio.txt) (compilació ${{ github.run_number }})" > sortida/versio.txt
-          printf '{"versio": "%s", "codi": %s, "apk": "https://jbertranr.github.io/launcher_firetv/cuina.apk"}\n' "$(cat versio.txt)" "${{ github.run_number }}" > sortida/versio.json
+          printf '{"versio": "%s", "codi": %s, "apk": "%s/cuina.apk"}\n' "$(cat versio.txt)" "${{ github.run_number }}" "$WEB" > sortida/versio.json
+      - name: Recupera l'APK publicat (només receptes)
+        if: env.NOMES_RECEPTES == 'true'
+        run: |
+          mkdir -p sortida
+          for f in cuina.apk versio.txt versio.json; do curl -fsSL "$WEB/$f" -o "sortida/$f"; done
+      - name: Recull de receptes
+        run: |
+          if [ "$NOMES_RECEPTES" = "true" ] || ! curl -fsSL "$WEB/receptes.json" -o sortida/receptes.json; then
+            python3 eines/recull_receptes.py sortida/receptes.json --max 30 --tope 200 --anterior "$WEB/receptes.json"
+          fi
+          python3 -c "import json;d=json.load(open('sortida/receptes.json'));print(len(d['receptes']),'receptes', d['actualitzat'])"
+      - name: Vista prèvia
+        run: python3 eines/vista_previa.py sortida
       - name: Versió a Releases
+        if: env.NOMES_RECEPTES != 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           ETIQUETA="v$(cat versio.txt).${{ github.run_number }}"
           gh release create "$ETIQUETA" sortida/cuina.apk \
             --title "Versió $(cat versio.txt) (compilació ${{ github.run_number }})" \
-            --notes "APK del launcher de la cuina. Adreça fixa de la darrera versió: https://jbertranr.github.io/launcher_firetv/cuina.apk" \
+            --notes "APK del launcher de la cuina. Adreça fixa de la darrera versió: $WEB/cuina.apk" \
             --target "$GITHUB_SHA" --latest
       - uses: actions/upload-pages-artifact@v3
         with:
@@ -51,7 +81,6 @@ jobs:
   pages:
     needs: apk
     runs-on: ubuntu-latest
-    # Cal activar Pages una vegada (Settings > Pages > Source: GitHub Actions).
     continue-on-error: true
     environment:
       name: github-pages

@@ -39,11 +39,34 @@ cada 6 hores. Si hi ha una compilació nova, surt un avís a la pantalla: amb OK
 la baixa i obre l'instal·lador del Fire TV (la primera vegada cal permetre que
 «Cuina» instal·li aplicacions). Funciona a partir de la versió 0.2.
 
+## Receptes
+
+La rajola Receptes obre un panell amb receptes recollides de webs de cuina
+(webs a l'esquerra, llista vertical amb foto, temps i resum; OK obre la recepta
+original dins del launcher). La cerca filtra a mesura que s'escriu i entén
+paraules en català encara que la recepta sigui en castellà (pollastre, pollo).
+
+El recull el fa `eines/recull_receptes.py` a GitHub Actions cada dilluns
+i es publica a `receptes.json`, sense haver de compilar l'APK:
+
+- llegeix el `robots.txt` de cada web i el respecta (també `Content-Signal:
+  search=no`); si una web no deixa entrar, se salta;
+- només fa servir els sitemaps de la web i les dades estructurades de la
+  recepta (schema.org/Recipe): nom, resum curt, foto, temps, racions i
+  ingredients (per poder buscar). La recepta sempre es llegeix a la web original;
+- fa una pausa de 2 segons (o la que demani la web) entre peticions;
+- cada setmana afegeix fins a 30 receptes noves per web i en guarda fins a 200.
+
+Per afegir una web: una línia a `WEBS` dins de l'script. Per refer el recull
+ara mateix: Actions > «Compila l'APK i publica» > Run workflow > «Només refés
+el recull de receptes».
+
 ## Adreces
 
 - APK, sempre la darrera versió: https://jbertranr.github.io/launcher_firetv/cuina.apk
   (també a https://github.com/jbertranr/launcher_firetv/releases/latest/download/cuina.apk)
 - Vista prèvia per al mòbil: https://jbertranr.github.io/launcher_firetv/
+- Recull de receptes: https://jbertranr.github.io/launcher_firetv/receptes.json
 
 ## Instal·lar al Fire TV
 

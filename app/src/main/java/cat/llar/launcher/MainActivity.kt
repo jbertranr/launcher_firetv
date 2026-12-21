@@ -271,6 +271,24 @@ class MainActivity : Activity() {
         }
 
         /**
+         * Baixa un text (per exemple el recull de receptes) i el torna amb
+         * window.textRemot(clau, text); text = null si no s'ha pogut baixar.
+         */
+        @JavascriptInterface
+        fun baixaText(url: String, clau: String) {
+            Thread {
+                val text = try {
+                    val c = URL(url).openConnection() as HttpURLConnection
+                    c.connectTimeout = 10000; c.readTimeout = 20000
+                    c.inputStream.bufferedReader(Charsets.UTF_8).use { it.readText() }.also { c.disconnect() }
+                } catch (e: Exception) { null }
+                val arg = if (text != null) JSONObject.quote(text) else "null"
+                val cl = JSONObject.quote(clau)
+                runOnUiThread { web.evaluateJavascript("window.textRemot && window.textRemot($cl, $arg)", null) }
+            }.start()
+        }
+
+        /**
          * Baixa l'APK i obre l'instal·lador del Fire TV. Informa del progrés amb
          * window.progresActualitzacio(percentatge) i dels errors amb
          * window.errorActualitzacio(text).

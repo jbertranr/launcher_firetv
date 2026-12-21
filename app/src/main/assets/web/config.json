@@ -16,17 +16,16 @@
     {
       "id": "receptes",
       "nom": "Receptes",
-      "tipus": "cerca",
-      "titol": "Receptes",
-      "text": "recepta de ",
-      "descripcio": "Busca una recepta",
+      "tipus": "receptes",
+      "descripcio": "Receptes de webs de cuina",
       "icona": "receptes",
       "color": "#f2a93b",
       "paquets": [
         "com.amazon.firetv.youtube",
         "com.google.android.youtube.tv"
       ],
-      "cercador": "https://lite.duckduckgo.com/lite/?kl=es-ca&q="
+      "cercador": "https://lite.duckduckgo.com/lite/?kl=es-ca&q=",
+      "font": "https://jbertranr.github.io/launcher_firetv/receptes.json"
     },
     {
       "id": "navegador",
@@ -63,5 +62,6 @@
       "icona": "apps",
       "color": "#46a758"
     }
-  ]
+  ],
+  "receptes": "https://jbertranr.github.io/launcher_firetv/receptes.json"
 }
