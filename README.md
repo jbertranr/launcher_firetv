@@ -28,6 +28,13 @@ perquè cada versió es pugui instal·lar damunt l'anterior sense esborrar res.
 És una app privada que s'instal·la a mà; si mai es vol una clau secreta,
 es posen els secrets `CLAU_FITXER`, `CLAU_CONTRASENYA` i `CLAU_ALIES`.
 
+## Actualitzacions
+
+El launcher consulta `versio.json` a l'adreça fixa en obrir-se, en tornar-hi i
+cada 6 hores. Si hi ha una compilació nova, surt un avís a la pantalla: amb OK
+la baixa i obre l'instal·lador del Fire TV (la primera vegada cal permetre que
+«Cuina» instal·li aplicacions). Funciona a partir de la versió 0.2.
+
 ## Adreces
 
 - APK, sempre la darrera versió: https://jbertranr.github.io/launcher_firetv/cuina.apk

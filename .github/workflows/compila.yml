@@ -34,6 +34,7 @@ jobs:
           cp app/build/outputs/apk/release/app-release.apk sortida/cuina.apk
           python3 eines/vista_previa.py sortida
           echo "$(cat versio.txt) (compilació ${{ github.run_number }})" > sortida/versio.txt
+          printf '{"versio": "%s", "codi": %s, "apk": "https://jbertranr.github.io/launcher_firetv/cuina.apk"}\n' "$(cat versio.txt)" "${{ github.run_number }}" > sortida/versio.json
       - name: Versió a Releases
         env:
           GH_TOKEN: ${{ github.token }}

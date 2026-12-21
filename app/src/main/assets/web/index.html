@@ -39,6 +39,17 @@ body{display:flex;flex-direction:column;padding:4.2vw 5vw 3vw}
   box-shadow:0 1.4vw 3vw rgba(0,0,0,.45)}
 .raj.falta{opacity:.45}
 
+/* Avís de versió nova */
+.nova{align-self:center;margin-top:1.5vw;display:flex;align-items:center;gap:1.4vw;background:#f2a93b;color:#101418;
+  border-radius:1.4vw;padding:1.1vw 2vw;font-size:1.7vw;font-weight:500;outline:none;border:.3vw solid transparent;
+  transition:transform .16s ease,border-color .16s ease}
+.nova[hidden]{display:none}
+.nova svg{width:2.2vw;height:2.2vw;fill:#101418;flex:none}
+.nova:focus,.nova.focus{transform:scale(1.05);border-color:var(--focus)}
+.nova .barra{width:14vw;height:.7vw;border-radius:.35vw;background:rgba(16,20,24,.25);overflow:hidden;display:none}
+.nova .barra i{display:block;height:100%;width:0;background:#101418}
+.nova.baixant .barra{display:block}
+
 /* Peu */
 .peu{display:flex;justify-content:space-between;color:var(--suau);font-size:1.4vw;margin-top:2vw}
 .peu b{color:var(--text);font-weight:500}
@@ -73,6 +84,12 @@ body{display:flex;flex-direction:column;padding:4.2vw 5vw 3vw}
   </div>
 
   <div class="graella" id="graella"></div>
+
+  <div class="nova" id="nova" tabindex="0" hidden>
+    <svg viewBox="0 0 24 24"><path d="M11 3h2v9.2l3.3-3.3 1.4 1.4L12 16l-5.7-5.7 1.4-1.4 3.3 3.3zM5 19h14v2H5z"/></svg>
+    <span id="nova-text">Hi ha una versió nova. Prem OK per actualitzar.</span>
+    <span class="barra"><i id="nova-barra"></i></span>
+  </div>
 
   <div class="peu">
     <span><b>Fletxes</b> per moure't · <b>OK</b> per obrir · <b>Enrere</b> per tancar</span>
@@ -114,7 +131,10 @@ var L = REAL ? window.Llancador : {
     {nom:"Amazon Music",paquet:"a"},{nom:"Downloader",paquet:"b"},{nom:"FLauncher",paquet:"c"},
     {nom:"Netflix",paquet:"d"},{nom:"Prime Video",paquet:"e"},{nom:"RTVE Play",paquet:"f"},
     {nom:"Silk",paquet:"g"},{nom:"Spotify",paquet:"h"},{nom:"3Cat",paquet:"i"},{nom:"YouTube",paquet:"j"}]); },
-  estaInstallat: function(){ return true; }
+  estaInstallat: function(){ return true; },
+  codiVersio: function(){ return 1; },
+  comprovaVersio: function(){ if (/avis=1/.test(location.search + (parent !== window ? parent.location.search : ""))) setTimeout(function(){ window.versioRemota(JSON.stringify({versio:"0.9", codi:99})); }, 300); },
+  actualitza: function(){ var pc=0, t=setInterval(function(){ pc+=20; window.progresActualitzacio(pc); if(pc>=100){ clearInterval(t); avisa("A la tele s'obriria l'instal·lador"); } }, 300); }
 };
 
 var $ = function(id){ return document.getElementById(id); };
@@ -203,7 +223,7 @@ function tancaPanell(){
 
 /* ---------- Navegació amb el comandament (fletxes) ---------- */
 function focusables(){
-  return Array.prototype.slice.call(document.querySelectorAll($("panell").classList.contains("obert") ? ".app" : ".raj"));
+  return Array.prototype.slice.call(document.querySelectorAll($("panell").classList.contains("obert") ? ".app" : ".raj, .nova:not([hidden])"));
 }
 function mou(dir){
   var els=focusables(); if(!els.length) return;
@@ -230,16 +250,53 @@ document.addEventListener("keydown",function(ev){
   else if(k==="Escape"||k==="Backspace"){ tancaPanell(); }
 });
 
+/* ---------- Versió nova ---------- */
+var URL_VERSIO = "https://jbertranr.github.io/launcher_firetv/versio.json";
+var REMOTA = null, BAIXANT = false;
+function comprovaVersio(){
+  if (BAIXANT || !L.comprovaVersio) return;
+  var url = (CFG && CFG.actualitzacions) || URL_VERSIO;
+  try { L.comprovaVersio(url); } catch(e) {}
+}
+window.versioRemota = function(text){
+  if (!text) return;
+  var r; try { r = JSON.parse(text); } catch(e) { return; }
+  var actual = 0; try { actual = L.codiVersio(); } catch(e) {}
+  if (!r.codi || r.codi <= actual) { $("nova").hidden = true; return; }
+  REMOTA = r;
+  $("nova-text").textContent = "Hi ha una versió nova (" + r.versio + "). Prem OK per actualitzar.";
+  $("nova").hidden = false;
+};
+$("nova").addEventListener("click", function(){
+  if (!REMOTA || BAIXANT) return;
+  posa($("nova"));
+  BAIXANT = true; $("nova").classList.add("baixant");
+  $("nova-text").textContent = "Baixant la versió " + REMOTA.versio + "...";
+  L.actualitza(REMOTA.apk || "https://jbertranr.github.io/launcher_firetv/cuina.apk");
+});
+window.progresActualitzacio = function(pc){
+  $("nova-barra").style.width = pc + "%";
+  if (pc >= 100) {
+    BAIXANT = false; $("nova").classList.remove("baixant");
+    $("nova-text").textContent = "Accepta la instal·lació a la pantalla del Fire TV.";
+  }
+};
+window.errorActualitzacio = function(t){
+  BAIXANT = false; $("nova").classList.remove("baixant");
+  $("nova-text").textContent = t + ". Prem OK per tornar-ho a provar.";
+};
+
 /* Cridats des d'Android */
 window.enrere=function(){ return tancaPanell(); };
-window.enTornar=function(){ rellotge(); };
+window.enTornar=function(){ rellotge(); comprovaVersio(); };
 window.menu=function(){
   var o={}; try{ o=JSON.parse(L.origenConfig()); }catch(e){}
   avisa("Configuració: " + (o.existeix ? o.ruta : "la de l'APK (es pot canviar a " + o.ruta + ")"));
 };
 
 rellotge(); setInterval(rellotge, 10000);
-carregaConfig(pinta);
+carregaConfig(function(c){ pinta(c); comprovaVersio(); });
+setInterval(comprovaVersio, 6*60*60*1000);
 })();
 </script>
 </body>

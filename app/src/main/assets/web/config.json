@@ -1,6 +1,7 @@
 {
   "titol": "Cuina",
   "columnes": 5,
+  "actualitzacions": "https://jbertranr.github.io/launcher_firetv/versio.json",
   "rajoles": [
     {
       "id": "youtube",

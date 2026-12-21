@@ -18,6 +18,8 @@ import android.widget.Toast
 import org.json.JSONArray
 import org.json.JSONObject
 import java.io.File
+import java.net.HttpURLConnection
+import java.net.URL
 
 /**
  * Launcher de la cuina: una sola pantalla web local (assets/web/index.html)
@@ -132,7 +134,8 @@ class MainActivity : Activity() {
             val o = JSONObject()
             o.put("ruta", f?.absolutePath ?: "")
             o.put("existeix", f?.isFile == true)
-            o.put("versio", packageManager.getPackageInfo(packageName, 0).versionName)
+            val info = packageManager.getPackageInfo(packageName, 0)
+            o.put("versio", info.versionName + " (compilació " + info.versionCode + ")")
             return o.toString()
         }
 
@@ -201,5 +204,78 @@ class MainActivity : Activity() {
 
         @JavascriptInterface
         fun estaInstallat(paquet: String): Boolean = installat(paquet)
+
+        /** Número de compilació d'aquesta instal·lació (versionCode). */
+        @JavascriptInterface
+        fun codiVersio(): Int = packageManager.getPackageInfo(packageName, 0).versionCode
+
+        /**
+         * Consulta versio.json a l'adreça fixa. Respon a la pàgina amb
+         * window.versioRemota(json) o window.versioRemota(null) si falla.
+         */
+        @JavascriptInterface
+        fun comprovaVersio(url: String) {
+            Thread {
+                val text = try {
+                    val c = URL(url + "?t=" + System.currentTimeMillis()).openConnection() as HttpURLConnection
+                    c.connectTimeout = 8000; c.readTimeout = 8000
+                    c.setRequestProperty("Cache-Control", "no-cache")
+                    c.inputStream.bufferedReader(Charsets.UTF_8).use { it.readText() }.also { c.disconnect() }
+                } catch (e: Exception) { null }
+                val arg = if (text != null) JSONObject.quote(text) else "null"
+                runOnUiThread { web.evaluateJavascript("window.versioRemota && window.versioRemota($arg)", null) }
+            }.start()
+        }
+
+        /**
+         * Baixa l'APK i obre l'instal·lador del Fire TV. Informa del progrés amb
+         * window.progresActualitzacio(percentatge) i dels errors amb
+         * window.errorActualitzacio(text).
+         */
+        @JavascriptInterface
+        fun actualitza(url: String) {
+            Thread {
+                try {
+                    val desti = File(getExternalFilesDir(null) ?: filesDir, ProveidorApk.NOM)
+                    val c = URL(url + "?t=" + System.currentTimeMillis()).openConnection() as HttpURLConnection
+                    c.connectTimeout = 10000; c.readTimeout = 20000
+                    val total = c.contentLength.toLong()
+                    var llegit = 0L; var ultim = -1
+                    c.inputStream.use { ent ->
+                        desti.outputStream().use { sort ->
+                            val buf = ByteArray(32 * 1024)
+                            while (true) {
+                                val n = ent.read(buf); if (n < 0) break
+                                sort.write(buf, 0, n); llegit += n
+                                if (total > 0) {
+                                    val pc = (llegit * 100 / total).toInt()
+                                    if (pc != ultim) {
+                                        ultim = pc
+                                        runOnUiThread { web.evaluateJavascript("window.progresActualitzacio && window.progresActualitzacio($pc)", null) }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    c.disconnect()
+                    runOnUiThread { instalaApk() }
+                } catch (e: Exception) {
+                    val msg = JSONObject.quote("No s'ha pogut baixar la versió nova")
+                    runOnUiThread { web.evaluateJavascript("window.errorActualitzacio && window.errorActualitzacio($msg)", null) }
+                }
+            }.start()
+        }
+    }
+
+    private fun instalaApk() {
+        val uri = Uri.parse("content://cat.llar.launcher.apk/" + ProveidorApk.NOM)
+        val i = Intent(Intent.ACTION_VIEW)
+            .setDataAndType(uri, "application/vnd.android.package-archive")
+            .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_ACTIVITY_NEW_TASK)
+        try {
+            startActivity(i)
+        } catch (e: Exception) {
+            avisa("No puc obrir l'instal·lador")
+        }
     }
 }
