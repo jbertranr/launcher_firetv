@@ -110,8 +110,9 @@ body{display:flex;flex-direction:column;padding:4.2vw 5vw 3vw;position:relative}
 .rc-camp{flex:1;margin:0;font-size:2.1vw;padding:1.1vw 1.8vw}
 .rc-n{color:var(--suau);font-size:1.4vw;white-space:nowrap}
 .rc-cos{flex:1;min-height:0;display:grid;grid-template-columns:21vw minmax(0,1fr);gap:2.2vw}
-.rc-webs{display:flex;flex-direction:column;gap:.7vw;overflow:hidden;padding:.6vw;margin:-.6vw}
-.rw{display:flex;align-items:center;gap:1vw;padding:.9vw 1.2vw;border-radius:1.1vw;font-size:1.55vw;outline:none;
+.rc-webs{display:flex;flex-direction:column;gap:.6vw;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;padding:.6vw;margin:-.6vw}
+.rc-webs::-webkit-scrollbar{display:none}
+.rw{flex:none;display:flex;align-items:center;gap:1vw;padding:.75vw 1.2vw;border-radius:1.1vw;font-size:1.55vw;outline:none;
   border:.25vw solid transparent;background:rgba(255,255,255,.05);transition:transform .14s ease,border-color .14s ease}
 .rw i{flex:none;width:1vw;height:1vw;border-radius:50%;background:var(--c,#888)}
 .rw span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
