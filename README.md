@@ -55,6 +55,8 @@ i es publica a `receptes.json`, sense haver de compilar l'APK:
   recepta (schema.org/Recipe): nom, resum curt, foto, temps, racions i
   ingredients (per poder buscar). La recepta sempre es llegeix a la web original;
 - fa una pausa de 2 segons (o la que demani la web) entre peticions;
+- webs en català: Cuina.cat, Cuines (TV3), Novachef, Receptari.cat, El Gourmet Català
+  (aquesta només dona títol, resum i foto) i Receptes.cat;
 - cada setmana afegeix fins a 30 receptes noves per web i en guarda fins a 200.
 
 Per afegir una web: una línia a `WEBS` dins de l'script. Per refer el recull

@@ -27,6 +27,16 @@ WEBS = [
     {"id": "cuinacat", "nom": "Cuina.cat", "domini": "www.cuina.cat",
      "patro": r"cuina\.cat/receptes/.+_117\.html$", "llengua": "ca",
      "sitemaps": ["https://www.cuina.cat/sitemap.xml"]},
+    {"id": "tv3cuines", "nom": "Cuines (TV3)", "domini": "www.3cat.cat",
+     "patro": r"3cat\.cat/tv3/cuines/recepta/", "llengua": "ca",
+     "sitemaps": ["https://www.3cat.cat/sitemap-3cat/ultimes-receptes/", "https://www.3cat.cat/sitemap-3cat/recepta/"]},
+    {"id": "novachef", "nom": "Novachef", "domini": "receptes.novachef.cat",
+     "patro": r"receptes\.novachef\.cat/receptes/[a-z0-9-]+$", "llengua": "ca"},
+    {"id": "receptari", "nom": "Receptari.cat", "domini": "receptari.cat",
+     "patro": r"receptari\.cat/[a-z0-9-]+/?$", "llengua": "ca"},
+    {"id": "gourmet", "nom": "El Gourmet Català", "domini": "www.elgourmetcatala.cat",
+     "patro": r"elgourmetcatala\.cat/recepta-[a-z0-9-]+/?$", "llengua": "ca", "meta": True,
+     "sitemaps": ["https://www.elgourmetcatala.cat/sitemap_index.xml"]},
     {"id": "receptes", "nom": "Receptes.cat", "domini": "www.receptes.cat",
      "patro": r"receptes\.(cat|org)/recepta/", "llengua": "ca",
      "sitemaps": ["https://www.receptes.cat/sitemap.xml"]},
@@ -87,7 +97,7 @@ def senyal_cerca(robots_txt):
 def adreces_receptes(web, robots, maxim):
     """Recorre sitemaps (índexs inclosos) fins a tenir prou adreces de receptes."""
     patro = re.compile(web["patro"])
-    pendents = list(robots.site_maps() or []) or web.get("sitemaps") or [
+    pendents = list(web.get("sitemaps") or []) or list(robots.site_maps() or []) or [
         f"https://{web['domini']}/sitemap_index.xml", f"https://{web['domini']}/sitemap.xml"]
     vistos, trobades = set(), []
     # Prioritza sitemaps que semblen de receptes o d'entrades
@@ -164,7 +174,7 @@ def llegeix_recepta(url, web):
         return None
     for bloc in re.findall(r'<script[^>]+application/ld\+json[^>]*>(.*?)</script>', pag, re.S | re.I):
         try:
-            dades = json.loads(bloc.strip())
+            dades = json.loads(bloc.strip(), strict=False)
         except ValueError:
             continue
         r = busca_recepta(dades)
@@ -191,6 +201,16 @@ def llegeix_recepta(url, web):
             "categoria": text_net(cat, 40) or None,
             "ingredients": ingr,
         }
+    if web.get("meta"):
+        # Web sense dades de recepta: només títol, resum i foto de la pàgina
+        def meta(nom):
+            m = re.search(r'<meta[^>]+property="og:%s"[^>]+content="([^"]*)"' % nom, pag, re.I)
+            return html.unescape(m.group(1)) if m else ""
+        nom = re.sub(r"\s*[-|]\s*El Gourmet Catal.*$", "", meta("title"))
+        if nom:
+            return {"nom": text_net(nom, 120), "resum": text_net(meta("description"), 220), "url": url,
+                    "foto": meta("image") or None, "minuts": None, "racions": None, "categoria": None,
+                    "ingredients": []}
     return None
 
 
