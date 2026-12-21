@@ -10,6 +10,7 @@ import android.os.Bundle
 import android.provider.Settings
 import android.view.KeyEvent
 import android.view.View
+import android.view.inputmethod.InputMethodManager
 import android.webkit.JavascriptInterface
 import android.webkit.WebChromeClient
 import android.webkit.WebView
@@ -204,6 +205,51 @@ class MainActivity : Activity() {
 
         @JavascriptInterface
         fun estaInstallat(paquet: String): Boolean = installat(paquet)
+
+        /** Mostra el teclat de pantalla del Fire TV (el camp ja té el focus a la pàgina). */
+        @JavascriptInterface
+        fun mostraTeclat() {
+            runOnUiThread {
+                web.requestFocus()
+                val imm = getSystemService(INPUT_METHOD_SERVICE) as InputMethodManager
+                @Suppress("DEPRECATION")
+                imm.showSoftInput(web, InputMethodManager.SHOW_FORCED)
+            }
+        }
+
+        /** Amaga el teclat de pantalla. */
+        @JavascriptInterface
+        fun amagaTeclat() {
+            runOnUiThread {
+                val imm = getSystemService(INPUT_METHOD_SERVICE) as InputMethodManager
+                imm.hideSoftInputFromWindow(web.windowToken, 0)
+            }
+        }
+
+        /**
+         * Cerca a YouTube: prova d'obrir la cerca dins de l'app de YouTube
+         * (paquets de la llista) i, si cap no l'accepta, l'obre amb Silk.
+         */
+        @JavascriptInterface
+        fun cercaYoutube(text: String, paquetsJson: String): Boolean {
+            val url = "https://www.youtube.com/results?search_query=" + Uri.encode(text)
+            val llista = JSONArray(paquetsJson)
+            for (i in 0 until llista.length()) {
+                val p = llista.getString(i)
+                if (!installat(p)) continue
+                try {
+                    startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)).setPackage(p)
+                        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+                    return true
+                } catch (e: Exception) { /* prova el següent */ }
+                try {
+                    startActivity(Intent(Intent.ACTION_SEARCH).setPackage(p)
+                        .putExtra("query", text).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+                    return true
+                } catch (e: Exception) { /* prova el següent */ }
+            }
+            return Pont().obreWeb(url)
+        }
 
         /** Número de compilació d'aquesta instal·lació (versionCode). */
         @JavascriptInterface

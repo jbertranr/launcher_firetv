@@ -1,6 +1,6 @@
 {
   "titol": "Cuina",
-  "columnes": 5,
+  "columnes": 6,
   "actualitzacions": "https://jbertranr.github.io/launcher_firetv/versio.json",
   "rajoles": [
     {
@@ -26,6 +26,15 @@
       "url": "https://www.google.com/",
       "icona": "navegador",
       "color": "#3e9bf0"
+    },
+    {
+      "id": "cerca",
+      "nom": "Cerca",
+      "tipus": "cerca",
+      "icona": "cerca",
+      "color": "#9b6cf0",
+      "paquets": ["com.amazon.firetv.youtube", "com.google.android.youtube.tv"],
+      "cercador": "https://www.google.com/search?q="
     },
     {
       "id": "configuracio",

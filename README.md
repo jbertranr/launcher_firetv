@@ -14,7 +14,9 @@ Pantalla d'inici pròpia per al Fire TV Stick 4K Max de la tele de la cuina
       adb push config.json /sdcard/Android/data/cat.llar.launcher/files/config.json
 
   Tipus de rajola: `app` (llista `paquets`, s'obre el primer instal·lat),
-  `web` (`url`), `ajustos`, `apps`. Camps opcionals: `color`, `icona`
+  `web` (`url`), `ajustos`, `apps`, `cerca` (camp amb el teclat de pantalla;
+  busca a YouTube amb `paquets` o al navegador amb `cercador`). El botó del
+  micròfon del comandament és de l'Alexa i no arriba a l'app. Camps opcionals: `color`, `icona`
   (youtube, receptes, navegador, configuracio, apps, web, app), `descripcio`.
 - **Compilació**: GitHub Actions compila i signa l'APK a cada canvi; no cal
   Android Studio. La versió és a `versio.txt`.
