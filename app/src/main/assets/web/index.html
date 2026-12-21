@@ -209,7 +209,8 @@ var MESOS=["de gener","de febrer","de març","d'abril","de maig","de juny","de j
 function rellotge(){
   var d=new Date(), h=d.getHours(), m=d.getMinutes();
   $("hora").textContent=h+":"+(m<10?"0":"")+m;
-  var dia=DIES[d.getDay()]; $("data").textContent=dia.charAt(0).toUpperCase()+dia.slice(1)+", "+d.getDate()+" "+MESOS[d.getMonth()];
+  var dia=DIES[d.getDay()]; $("data").textContent=dia.charAt(0).toUpperCase()+dia.slice(1)+", "+d.getDate()+" "+MESOS[d.getMonth()]
+    + (CFG && CFG.nota ? " · " + CFG.nota : "");
 }
 
 /* ---------- Configuració ---------- */
@@ -415,7 +416,7 @@ window.menu=function(){
 };
 
 rellotge(); setInterval(rellotge, 10000);
-carregaConfig(function(c){ pinta(c); comprovaVersio(); });
+carregaConfig(function(c){ pinta(c); rellotge(); comprovaVersio(); });
 setInterval(comprovaVersio, 6*60*60*1000);
 })();
 </script>
