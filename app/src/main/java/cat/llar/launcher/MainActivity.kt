@@ -1,0 +1,205 @@
+package cat.llar.launcher
+
+import android.annotation.SuppressLint
+import android.app.Activity
+import android.content.ActivityNotFoundException
+import android.content.Intent
+import android.graphics.Color
+import android.net.Uri
+import android.os.Bundle
+import android.provider.Settings
+import android.view.KeyEvent
+import android.view.View
+import android.webkit.JavascriptInterface
+import android.webkit.WebChromeClient
+import android.webkit.WebView
+import android.webkit.WebViewClient
+import android.widget.Toast
+import org.json.JSONArray
+import org.json.JSONObject
+import java.io.File
+
+/**
+ * Launcher de la cuina: una sola pantalla web local (assets/web/index.html)
+ * dins d'un WebView, amb un pont ("Llancador") per obrir aplicacions natives,
+ * enllaços amb Silk i els ajustos del Fire TV.
+ *
+ * Configuració: es llegeix primer de
+ *   /sdcard/Android/data/cat.llar.launcher/files/config.json
+ * (es pot canviar amb «adb push» sense recompilar) i, si no hi és o està
+ * malament, de la configuració per defecte que va dins l'APK.
+ */
+class MainActivity : Activity() {
+
+    private lateinit var web: WebView
+
+    @SuppressLint("SetJavaScriptEnabled")
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        web = WebView(this)
+        web.setBackgroundColor(Color.parseColor("#101418"))
+        web.settings.javaScriptEnabled = true
+        web.settings.domStorageEnabled = true
+        web.settings.allowFileAccess = true
+        web.isFocusable = true
+        web.isFocusableInTouchMode = true
+        web.webViewClient = WebViewClient()
+        web.webChromeClient = WebChromeClient()
+        web.addJavascriptInterface(Pont(), "Llancador")
+        setContentView(web)
+        amagaBarres()
+        web.loadUrl("file:///android_asset/web/index.html")
+        web.requestFocus()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        amagaBarres()
+        if (::web.isInitialized) {
+            web.evaluateJavascript("window.enTornar && window.enTornar()", null)
+        }
+    }
+
+    private fun amagaBarres() {
+        @Suppress("DEPRECATION")
+        window.decorView.systemUiVisibility = (View.SYSTEM_UI_FLAG_FULLSCREEN
+                or View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
+                or View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY)
+    }
+
+    // Tornar enrere: ho decideix la pàgina (tanca un panell); el launcher no es tanca.
+    @Deprecated("Deprecated in Java")
+    override fun onBackPressed() {
+        web.evaluateJavascript("window.enrere ? window.enrere() : false", null)
+    }
+
+    // Botó menú del comandament: obre l'ajuda / l'estat a la pàgina.
+    override fun onKeyDown(keyCode: Int, event: KeyEvent?): Boolean {
+        if (keyCode == KeyEvent.KEYCODE_MENU) {
+            web.evaluateJavascript("window.menu && window.menu()", null)
+            return true
+        }
+        return super.onKeyDown(keyCode, event)
+    }
+
+    private fun fitxerConfig(): File? = getExternalFilesDir(null)?.let { File(it, "config.json") }
+
+    private fun configPerDefecte(): String =
+        assets.open("web/config.json").bufferedReader(Charsets.UTF_8).use { it.readText() }
+
+    private fun avisa(text: String) = runOnUiThread {
+        Toast.makeText(this, text, Toast.LENGTH_LONG).show()
+    }
+
+    private fun installat(paquet: String): Boolean =
+        packageManager.getLaunchIntentForPackage(paquet) != null ||
+            packageManager.getLeanbackLaunchIntentForPackage(paquet) != null
+
+    private fun obrePaquet(paquet: String): Boolean {
+        val intent = packageManager.getLeanbackLaunchIntentForPackage(paquet)
+            ?: packageManager.getLaunchIntentForPackage(paquet)
+            ?: return false
+        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        return try {
+            startActivity(intent); true
+        } catch (e: Exception) {
+            false
+        }
+    }
+
+    inner class Pont {
+
+        /** Configuració en text JSON: la del dispositiu si és vàlida, si no la de l'APK. */
+        @JavascriptInterface
+        fun config(): String {
+            val f = fitxerConfig()
+            if (f != null && f.isFile) {
+                try {
+                    val text = f.readText(Charsets.UTF_8)
+                    JSONObject(text) // comprova que és JSON vàlid
+                    return text
+                } catch (e: Exception) {
+                    avisa("config.json del dispositiu no és vàlid; faig servir el de l'APK")
+                }
+            }
+            return configPerDefecte()
+        }
+
+        /** D'on ve la configuració i on cal deixar-la per canviar-la. */
+        @JavascriptInterface
+        fun origenConfig(): String {
+            val f = fitxerConfig()
+            val o = JSONObject()
+            o.put("ruta", f?.absolutePath ?: "")
+            o.put("existeix", f?.isFile == true)
+            o.put("versio", packageManager.getPackageInfo(packageName, 0).versionName)
+            return o.toString()
+        }
+
+        /** Obre la primera aplicació instal·lada de la llista (JSON array de paquets). */
+        @JavascriptInterface
+        fun obreApp(paquetsJson: String): Boolean {
+            val llista = JSONArray(paquetsJson)
+            for (i in 0 until llista.length()) {
+                if (obrePaquet(llista.getString(i))) return true
+            }
+            avisa("Aquesta aplicació no està instal·lada")
+            return false
+        }
+
+        /** Obre un enllaç. Primer amb Silk; si no hi és, amb qualsevol navegador. */
+        @JavascriptInterface
+        fun obreWeb(url: String): Boolean {
+            val uri = Uri.parse(url)
+            val silk = Intent(Intent.ACTION_VIEW, uri).setPackage("com.amazon.cloud9")
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            try {
+                startActivity(silk); return true
+            } catch (e: ActivityNotFoundException) {
+                // continua
+            }
+            return try {
+                startActivity(Intent(Intent.ACTION_VIEW, uri).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); true
+            } catch (e: Exception) {
+                avisa("No hi ha cap navegador instal·lat (cal Silk)")
+                false
+            }
+        }
+
+        /** Ajustos del Fire TV. */
+        @JavascriptInterface
+        fun obreAjustos(): Boolean {
+            for (p in listOf("com.amazon.tv.settings.v2", "com.amazon.tv.settings")) {
+                if (obrePaquet(p)) return true
+            }
+            return try {
+                startActivity(Intent(Settings.ACTION_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); true
+            } catch (e: Exception) {
+                avisa("No puc obrir els ajustos"); false
+            }
+        }
+
+        /** Llista d'aplicacions que es poden obrir: [{nom, paquet}], ordenada per nom. */
+        @JavascriptInterface
+        fun apps(): String {
+            val pm = packageManager
+            val vistos = HashSet<String>()
+            val sortida = ArrayList<Pair<String, String>>()
+            for (cat in listOf(Intent.CATEGORY_LEANBACK_LAUNCHER, Intent.CATEGORY_LAUNCHER)) {
+                val intent = Intent(Intent.ACTION_MAIN).addCategory(cat)
+                for (ri in pm.queryIntentActivities(intent, 0)) {
+                    val p = ri.activityInfo.packageName
+                    if (p == packageName || !vistos.add(p)) continue
+                    sortida.add(Pair(ri.loadLabel(pm).toString(), p))
+                }
+            }
+            sortida.sortBy { it.first.lowercase() }
+            val arr = JSONArray()
+            for ((nom, p) in sortida) arr.put(JSONObject().put("nom", nom).put("paquet", p))
+            return arr.toString()
+        }
+
+        @JavascriptInterface
+        fun estaInstallat(paquet: String): Boolean = installat(paquet)
+    }
+}

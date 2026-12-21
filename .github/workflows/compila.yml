@@ -1,0 +1,60 @@
+name: Compila l'APK i publica
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: publica
+  cancel-in-progress: false
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Compila i signa l'APK
+        env:
+          NUM_COMPILACIO: ${{ github.run_number }}
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon assembleRelease
+          mkdir -p sortida
+          cp app/build/outputs/apk/release/app-release.apk sortida/cuina.apk
+          python3 eines/vista_previa.py sortida
+          echo "$(cat versio.txt) (compilació ${{ github.run_number }})" > sortida/versio.txt
+      - name: Versió a Releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ETIQUETA="v$(cat versio.txt).${{ github.run_number }}"
+          gh release create "$ETIQUETA" sortida/cuina.apk \
+            --title "Versió $(cat versio.txt) (compilació ${{ github.run_number }})" \
+            --notes "APK del launcher de la cuina. Adreça fixa de la darrera versió: https://jbertranr.github.io/launcher_firetv/cuina.apk" \
+            --target "$GITHUB_SHA" --latest
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: sortida
+
+  pages:
+    needs: apk
+    runs-on: ubuntu-latest
+    # Cal activar Pages una vegada (Settings > Pages > Source: GitHub Actions).
+    continue-on-error: true
+    environment:
+      name: github-pages
+      url: ${{ steps.desplega.outputs.page_url }}
+    steps:
+      - id: desplega
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,41 @@
+# Launcher de la cuina (Fire TV)
+
+Pantalla d'inici pròpia per al Fire TV Stick 4K Max de la tele de la cuina
+(Fire OS 7.6.9.7, Android 9, API 28). Projecte PRJ-LAUNCHER-FIRETV de l'ecosistema.
+
+- **Un sol APK**: Kotlin + WebView. La pantalla és HTML/CSS/JavaScript local
+  (`app/src/main/assets/web/index.html`).
+- **Rajoles**: YouTube (app nativa), Receptes i Navegador (s'obren amb Silk),
+  Configuració (ajustos del Fire TV) i Aplicacions (totes les instal·lades).
+- **Configuració sense recompilar**: `config.json`. L'APK porta la de
+  `app/src/main/assets/web/config.json`; si al Fire TV hi ha
+  `/sdcard/Android/data/cat.llar.launcher/files/config.json`, mana aquesta:
+
+      adb push config.json /sdcard/Android/data/cat.llar.launcher/files/config.json
+
+  Tipus de rajola: `app` (llista `paquets`, s'obre el primer instal·lat),
+  `web` (`url`), `ajustos`, `apps`. Camps opcionals: `color`, `icona`
+  (youtube, receptes, navegador, configuracio, apps, web, app), `descripcio`.
+- **Compilació**: GitHub Actions compila i signa l'APK a cada canvi; no cal
+  Android Studio. La versió és a `versio.txt`.
+- **Vista prèvia**: `python3 eines/vista_previa.py carpeta` genera la
+  pantalla amb un comandament virtual per mirar-la al mòbil.
+
+## Signatura
+
+`signatura/launcher.jks` és la clau del projecte, al repositori a propòsit
+perquè cada versió es pugui instal·lar damunt l'anterior sense esborrar res.
+És una app privada que s'instal·la a mà; si mai es vol una clau secreta,
+es posen els secrets `CLAU_FITXER`, `CLAU_CONTRASENYA` i `CLAU_ALIES`.
+
+## Adreces
+
+- APK, sempre la darrera versió: https://jbertranr.github.io/launcher_firetv/cuina.apk
+  (també a https://github.com/jbertranr/launcher_firetv/releases/latest/download/cuina.apk)
+- Vista prèvia per al mòbil: https://jbertranr.github.io/launcher_firetv/
+
+## Instal·lar al Fire TV
+
+Amb el Downloader: escriure `jbertranr.github.io/launcher_firetv/cuina.apk`,
+baixar i prémer Instal·la. Per actualitzar, el mateix: s'instal·la damunt.
+Per ADB: `adb install -r cuina.apk`.

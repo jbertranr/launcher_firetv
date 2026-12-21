@@ -1,0 +1,44 @@
+{
+  "titol": "Cuina",
+  "columnes": 5,
+  "rajoles": [
+    {
+      "id": "youtube",
+      "nom": "YouTube",
+      "tipus": "app",
+      "paquets": ["com.amazon.firetv.youtube", "com.google.android.youtube.tv", "com.google.android.youtube"],
+      "icona": "youtube",
+      "color": "#e5484d"
+    },
+    {
+      "id": "receptes",
+      "nom": "Receptes",
+      "tipus": "web",
+      "url": "https://www.youtube.com/results?search_query=receptes+de+cuina",
+      "icona": "receptes",
+      "color": "#f2a93b"
+    },
+    {
+      "id": "navegador",
+      "nom": "Navegador",
+      "tipus": "web",
+      "url": "https://www.google.com/",
+      "icona": "navegador",
+      "color": "#3e9bf0"
+    },
+    {
+      "id": "configuracio",
+      "nom": "Configuració",
+      "tipus": "ajustos",
+      "icona": "configuracio",
+      "color": "#8b95a1"
+    },
+    {
+      "id": "apps",
+      "nom": "Aplicacions",
+      "tipus": "apps",
+      "icona": "apps",
+      "color": "#46a758"
+    }
+  ]
+}
