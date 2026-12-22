@@ -263,8 +263,10 @@ class NavegadorActivity : Activity() {
             web.evaluateJavascript(ES_CAMP) { r ->
                 if (r == "true") {
                     web.requestFocus()
+                    // Com a la pantalla de Cuina: el Fire TV només obre el teclat si es força
+                    @Suppress("DEPRECATION")
                     (getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager)
-                        .showSoftInput(web, InputMethodManager.SHOW_IMPLICIT)
+                        .showSoftInput(web, InputMethodManager.SHOW_FORCED)
                 }
             }
         }, 250)
