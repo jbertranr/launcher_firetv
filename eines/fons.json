@@ -1,0 +1,10 @@
+[
+  {"id": "vista", "nom": "Vilassar de Mar", "fitxer": "Vilassar_de_Mar.jpg", "autor": "Jorge Franganillo", "llicencia": "CC BY 4.0"},
+  {"id": "panoramica", "nom": "Vista del poble", "fitxer": "Catalonia_VilassarDeMarVista.JPG", "autor": "Friviere", "llicencia": "CC BY 3.0"},
+  {"id": "costa", "nom": "Entre Cabrera i Vilassar", "fitxer": "Cabrera_de_Mar_-_Vilassar_de_Mar_(2).jpg", "autor": "Víctor Perea Ros", "llicencia": "CC BY-SA 4.0"},
+  {"id": "montcabrer", "nom": "El Montcabrer des de Vilassar", "fitxer": "104_El_Montcabrer,_vist_des_de_Vilassar_de_Mar.jpg", "autor": "Enric", "llicencia": "CC BY-SA 4.0"},
+  {"id": "carrermar", "nom": "Carrer de la Mar", "fitxer": "Carrer_de_la_Mar_-_Vilassar_de_Mar_-_20250202_115007.jpg", "autor": "Pere López Brosa", "llicencia": "CC BY-SA 4.0"},
+  {"id": "mercat", "nom": "Mercat de la Flor", "fitxer": "Catalonia-VilassarDeMar-MercatDeFlor.jpg", "autor": "Friviere", "llicencia": "CC BY-SA 4.0"},
+  {"id": "santramon", "nom": "Carrer de Sant Ramon", "fitxer": "066_Carrer_de_Sant_Ramon_(Vilassar_de_Mar).jpg", "autor": "Enric", "llicencia": "CC BY 4.0"},
+  {"id": "contrallum", "nom": "Vilassar a contrallum (antiga)", "fitxer": "Vilassar_de_Mar_a_contrallum.jpeg", "autor": "Josep Salvany i Blanch", "llicencia": "Domini públic"}
+]
