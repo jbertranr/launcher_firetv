@@ -142,6 +142,8 @@ class NavegadorActivity : Activity() {
     private lateinit var web: WebView
     private lateinit var barra: TextView
     private lateinit var punter: Punter
+    private lateinit var arrel: FrameLayout
+    private var ambMarge = false
     private var ambPunter = false
     private var px = 0f
     private lateinit var quadre: LinearLayout
@@ -152,7 +154,7 @@ class NavegadorActivity : Activity() {
     @SuppressLint("SetJavaScriptEnabled")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        val arrel = FrameLayout(this)
+        arrel = FrameLayout(this)
         arrel.setBackgroundColor(Color.parseColor("#101418"))
 
         modeTv = intent.getStringExtra(EXTRA_MODE) == "tv"
@@ -188,11 +190,13 @@ class NavegadorActivity : Activity() {
             // Vídeo a pantalla completa
             override fun onShowCustomView(view: View, callback: CustomViewCallback) {
                 pantallaCompleta = view
+                arrel.setPadding(0, 0, 0, 0) // el vídeo a pantalla completa, sense marge
                 (web.parent as FrameLayout).addView(view, FrameLayout.LayoutParams(-1, -1))
             }
             override fun onHideCustomView() {
                 pantallaCompleta?.let { (web.parent as FrameLayout).removeView(it) }
                 pantallaCompleta = null
+                posaMarge()
             }
         }
         web.webChromeClient = clientCrom
@@ -253,6 +257,9 @@ class NavegadorActivity : Activity() {
         }
 
         setContentView(arrel)
+        // Marge a les vores: algunes teles retallen la imatge (sobreexploració). No a YouTube ni a les pàgines pròpies.
+        ambMarge = !modeTv && !propia
+        arrel.post { posaMarge() }
         @Suppress("DEPRECATION")
         window.decorView.systemUiVisibility = (View.SYSTEM_UI_FLAG_FULLSCREEN
                 or View.SYSTEM_UI_FLAG_HIDE_NAVIGATION or View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY)
@@ -381,6 +388,32 @@ class NavegadorActivity : Activity() {
         web.requestFocus()
     }
 
+    private fun marge(): Int = getSharedPreferences("ajustos", Context.MODE_PRIVATE).getInt("marge", 5)
+
+    private fun posaMarge() {
+        val pc = if (ambMarge) marge() else 0
+        val dm = resources.displayMetrics
+        val mx = dm.widthPixels * pc / 100; val my = dm.heightPixels * pc / 100
+        arrel.setPadding(mx, my, mx, my)
+        arrel.post {
+            px = px.coerceIn(4f, maxOf(4f, web.width - 4f)); py = py.coerceIn(4f, maxOf(4f, web.height - 4f))
+            colocaPunter()
+        }
+    }
+
+    private fun triaMarge() {
+        val valors = intArrayOf(0, 3, 5, 8, 10)
+        val ara = marge()
+        val noms = valors.map { (if (it == 0) "Sense marge" else "$it %") + if (it == ara) "  (ara)" else "" }.toTypedArray()
+        AlertDialog.Builder(this)
+            .setTitle("Marge a les vores de la pantalla")
+            .setItems(noms) { _, i ->
+                getSharedPreferences("ajustos", Context.MODE_PRIVATE).edit().putInt("marge", valors[i]).apply()
+                posaMarge()
+            }
+            .show()
+    }
+
     // Botó ☰ del comandament: desar la pàgina a «Les meves webs»
     override fun onKeyUp(keyCode: Int, event: KeyEvent): Boolean {
         if (keyCode == KeyEvent.KEYCODE_MENU) {
@@ -389,8 +422,8 @@ class NavegadorActivity : Activity() {
             val titol = (web.title ?: "").ifBlank { android.net.Uri.parse(url).host ?: url }
             AlertDialog.Builder(this)
                 .setTitle(titol)
-                .setItems(arrayOf("Desa a les meves webs", "Torna a Cuina")) { _, quin ->
-                    if (quin == 0) desaWeb(titol, url) else finish()
+                .setItems(arrayOf("Desa a les meves webs", "Marge a les vores (ara ${marge()} %)", "Torna a Cuina")) { _, quin ->
+                    when (quin) { 0 -> desaWeb(titol, url); 1 -> triaMarge(); else -> finish() }
                 }
                 .show()
             return true
