@@ -14,32 +14,11 @@
   "font": "https://commons.wikimedia.org/wiki/File:Catalonia_VilassarDeMarVista.JPG"
  },
  {
-  "id": "costa",
-  "nom": "Entre Cabrera i Vilassar",
-  "autor": "Víctor Perea Ros",
-  "llicencia": "CC BY-SA 4.0",
-  "font": "https://commons.wikimedia.org/wiki/File:Cabrera_de_Mar_-_Vilassar_de_Mar_%282%29.jpg"
- },
- {
   "id": "montcabrer",
   "nom": "El Montcabrer des de Vilassar",
   "autor": "Enric",
   "llicencia": "CC BY-SA 4.0",
   "font": "https://commons.wikimedia.org/wiki/File:104_El_Montcabrer%2C_vist_des_de_Vilassar_de_Mar.jpg"
- },
- {
-  "id": "carrermar",
-  "nom": "Carrer de la Mar",
-  "autor": "Pere López Brosa",
-  "llicencia": "CC BY-SA 4.0",
-  "font": "https://commons.wikimedia.org/wiki/File:Carrer_de_la_Mar_-_Vilassar_de_Mar_-_20250202_115007.jpg"
- },
- {
-  "id": "mercat",
-  "nom": "Mercat de la Flor",
-  "autor": "Friviere",
-  "llicencia": "CC BY-SA 4.0",
-  "font": "https://commons.wikimedia.org/wiki/File:Catalonia-VilassarDeMar-MercatDeFlor.jpg"
  },
  {
   "id": "santramon",
@@ -49,10 +28,66 @@
   "font": "https://commons.wikimedia.org/wiki/File:066_Carrer_de_Sant_Ramon_%28Vilassar_de_Mar%29.jpg"
  },
  {
-  "id": "contrallum",
-  "nom": "Vilassar a contrallum (antiga)",
-  "autor": "Josep Salvany i Blanch",
-  "llicencia": "Domini públic",
-  "font": "https://commons.wikimedia.org/wiki/File:Vilassar_de_Mar_a_contrallum.jpeg"
+  "id": "ajuntament",
+  "nom": "Ajuntament",
+  "autor": "Pere López Brosa",
+  "llicencia": "CC BY-SA 4.0",
+  "font": "https://commons.wikimedia.org/wiki/File:Ajuntament_i_Caixa_d%27Estalvis_-_Vilassar_de_Mar_-_20250202_115229.jpg"
+ },
+ {
+  "id": "camiral",
+  "nom": "Camí Ral",
+  "autor": "Pere López Brosa",
+  "llicencia": "CC BY-SA 4.0",
+  "font": "https://commons.wikimedia.org/wiki/File:Cam%C3%AD_Ral_35-39_-_Vilassar_de_Mar_-_20250202_115243.jpg"
+ },
+ {
+  "id": "canxetu",
+  "nom": "Can Xetu",
+  "autor": "Friviere",
+  "llicencia": "CC BY-SA 4.0",
+  "font": "https://commons.wikimedia.org/wiki/File:Can_Xetu_a_Vilassar_de_Mar_2.jpg"
+ },
+ {
+  "id": "monges",
+  "nom": "Les Monges",
+  "autor": "Herodotptlomeu",
+  "llicencia": "CC BY-SA 4.0",
+  "font": "https://commons.wikimedia.org/wiki/File:Vilassar_de_Mar_-_Les_Monges.jpg"
+ },
+ {
+  "id": "hotel",
+  "nom": "Avinguda Carles III",
+  "autor": "Enric",
+  "llicencia": "CC BY 4.0",
+  "font": "https://commons.wikimedia.org/wiki/File:110_Hotel_Vilassar%2C_av._Carles_III%2C_15-21_%28Vilassar_de_Mar%29.jpg"
+ },
+ {
+  "id": "barato",
+  "nom": "Barri del Barato",
+  "autor": "Enric",
+  "llicencia": "CC BY 4.0",
+  "font": "https://commons.wikimedia.org/wiki/File:106_Carrer_de_Llu%C3%ADs_Jover%2C_barri_del_Barato_%28Vilassar_de_Mar%29.jpg"
+ },
+ {
+  "id": "horta",
+  "nom": "Horta del camí del Mig",
+  "autor": "Enric",
+  "llicencia": "CC BY-SA 4.0",
+  "font": "https://commons.wikimedia.org/wiki/File:187_Horta_Ytchart%2C_cam%C3%AD_del_Mig_%28Vilassar_de_Mar%29.jpg"
+ },
+ {
+  "id": "mas",
+  "nom": "Mas al camí del Crist",
+  "autor": "Enric",
+  "llicencia": "CC BY-SA 4.0",
+  "font": "https://commons.wikimedia.org/wiki/File:189_Mas_al_cam%C3%AD_del_Crist_%28Vilassar_de_Mar%29.jpg"
+ },
+ {
+  "id": "vila",
+  "nom": "Vilassar de Mar",
+  "autor": "Pere López Brosa",
+  "llicencia": "CC BY-SA 4.0",
+  "font": "https://commons.wikimedia.org/wiki/File:Vilassar_de_Mar_-_P1130894.jpg"
  }
 ]
