@@ -39,20 +39,6 @@ import android.widget.TextView
  * YouTube (mode "tv") i les pàgines pròpies es mouen amb les fletxes com sempre.
  *   - Enrere: pàgina anterior; a la primera, torna al launcher
  */
-private const val TREU_FINESTRES = """
-(function(){
-  var sel = '[role=dialog],[aria-modal=true],.modal,.popup,[class*=cookie],[id*=cookie],[class*=consent],[id*=consent],[class*=banner--],[class*=Overlay]';
-  function neteja(){
-    document.querySelectorAll(sel).forEach(function(e){
-      var st = getComputedStyle(e);
-      if (st.position === 'fixed' || st.position === 'sticky' || e.getAttribute('aria-modal') === 'true') e.remove();
-    });
-    document.documentElement.style.overflow = 'auto'; document.body.style.overflow = 'auto';
-  }
-  neteja(); setTimeout(neteja, 1500); setTimeout(neteja, 4000);
-})();
-"""
-
 /** Desplaça l'element desplaçable que hi ha sota el punter (o la pàgina sencera). */
 private const val DESPLACA = """
 (function(fx, fy, dx, dy){
@@ -210,8 +196,11 @@ class NavegadorActivity : Activity() {
                 barra.visibility = if (modeTv || url.startsWith("file:")) View.GONE else View.VISIBLE
                 barra.text = if (ambPunter) "Fletxes: punter   ·   OK: clic   ·   ☰: desar   ·   Enrere: tornar"
                              else "Fletxes: moure's   ·   OK: obrir   ·   Enrere: tornar"
-                // Treu finestres emergents que tapen la pàgina i no es poden tancar amb el comandament
-                if (!modeTv && !url.startsWith("file:")) view.evaluateJavascript(TREU_FINESTRES, null)
+                // Abans s'hi treien les finestres emergents (galetes, condicions), però amb el punter ja es poden
+                // respondre, i treure-les deixava el vel gris de fons tapant la pàgina (Didomi a Cuina.cat).
+                // La barra d'ajuda s'amaga sola perquè no tapi botons de la cantonada.
+                barra.removeCallbacks(amagaBarra)
+                if (barra.visibility == View.VISIBLE) barra.postDelayed(amagaBarra, 8000)
             }
         }
         arrel.addView(web, FrameLayout.LayoutParams(-1, -1))
@@ -297,6 +286,8 @@ class NavegadorActivity : Activity() {
         }
         return super.dispatchKeyEvent(event)
     }
+
+    private val amagaBarra = Runnable { barra.visibility = View.GONE }
 
     private fun colocaPunter() {
         punter.translationX = px - punter.width * 0.08f
