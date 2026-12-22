@@ -24,8 +24,9 @@ permissions:
   pages: write
   id-token: write
 
+# El recull de receptes va per una cua pròpia perquè no faci esperar les versions.
 concurrency:
-  group: publica
+  group: ${{ (github.event_name == 'schedule' || inputs.nomes_receptes == true || inputs.recull_nou == true) && 'receptes' || 'publica' }}
   cancel-in-progress: false
 
 env:
@@ -55,19 +56,20 @@ jobs:
           cp app/build/outputs/apk/release/app-release.apk sortida/cuina.apk
           echo "$(cat versio.txt) (compilació ${{ github.run_number }})" > sortida/versio.txt
           printf '{"versio": "%s", "codi": %s, "apk": "%s/cuina.apk"}\n' "$(cat versio.txt)" "${{ github.run_number }}" "$WEB" > sortida/versio.json
-      - name: Recupera l'APK publicat (només receptes)
-        if: env.NOMES_RECEPTES == 'true'
-        run: |
-          mkdir -p sortida
-          for f in cuina.apk versio.txt versio.json; do curl -fsSL "$WEB/$f" -o "sortida/$f"; done
       - name: Recull de receptes
         run: |
+          mkdir -p sortida
           if [ "${{ inputs.recull_nou }}" = "true" ]; then
             python3 eines/recull_receptes.py sortida/receptes.json --max 30 --tope 200
           elif [ "$NOMES_RECEPTES" = "true" ] || ! curl -fsSL "$WEB/receptes.json" -o sortida/receptes.json; then
             python3 eines/recull_receptes.py sortida/receptes.json --max 30 --tope 200 --anterior "$WEB/receptes.json"
           fi
           python3 -c "import json;d=json.load(open('sortida/receptes.json'));print(len(d['receptes']),'receptes', d['actualitzat'])"
+      - name: Recupera l'APK publicat (només receptes; just abans de publicar, per agafar la darrera versió)
+        if: env.NOMES_RECEPTES == 'true'
+        run: |
+          mkdir -p sortida
+          for f in cuina.apk versio.txt versio.json; do curl -fsSL "$WEB/$f" -o "sortida/$f"; done
       - name: Canals per internet
         run: python3 eines/canals.py sortida/canals.json || curl -fsSL "$WEB/canals.json" -o sortida/canals.json || true
       - name: Vista prèvia

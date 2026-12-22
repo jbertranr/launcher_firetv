@@ -237,6 +237,9 @@ def main():
     for web in llista:
         print(f"== {web['nom']}", file=sys.stderr)
         rob = baixa(f"https://{web['domini']}/robots.txt", web["domini"])
+        if rob is None:  # de vegades la web tarda: un segon intent
+            time.sleep(10)
+            rob = baixa(f"https://{web['domini']}/robots.txt", web["domini"])
         rp = urllib.robotparser.RobotFileParser()
         rp.parse((rob or "").splitlines())
         if rob is None or not rp.can_fetch(UA, f"https://{web['domini']}/") or not senyal_cerca(rob):

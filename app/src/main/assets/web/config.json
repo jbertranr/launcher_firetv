@@ -1,6 +1,6 @@
 {
   "titol": "Cuina",
-  "columnes": 8,
+  "columnes": 5,
   "actualitzacions": "https://jbertranr.github.io/launcher_firetv/versio.json",
   "rajoles": [
     {
@@ -20,6 +20,13 @@
       "icona": "antena",
       "color": "#ea5b2a",
       "descripcio": "Canals de la TDT"
+    },
+    {
+      "id": "webs",
+      "nom": "Les meves webs",
+      "tipus": "webs",
+      "icona": "webs",
+      "color": "#4f6bd8"
     },
     {
       "id": "cerca",

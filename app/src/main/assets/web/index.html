@@ -51,7 +51,7 @@ body{display:flex;flex-direction:column;padding:4.2vw 5vw 3vw;position:relative}
 .graella{display:grid;gap:2.2vw;grid-template-columns:repeat(var(--col,5),minmax(0,1fr));align-content:center;flex:1}
 .raj{position:relative;background:var(--fons2);border-color:rgba(255,255,255,.06);border-radius:var(--radi);padding:2.2vw 1.6vw 1.8vw;
   display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;
-  height:calc(118vw / var(--col,5));outline:none;border:.3vw solid transparent;
+  height:min(calc(118vw / var(--col,5)), 15.5vw);outline:none;border:.3vw solid transparent;
   transition:transform .16s ease, border-color .16s ease, background .16s ease}
 .raj .ic{flex:none;width:6.4vw;height:6.4vw;border-radius:1.6vw;display:flex;align-items:center;justify-content:center;
   background:var(--c,#555)}
@@ -158,6 +158,25 @@ body{display:flex;flex-direction:column;padding:4.2vw 5vw 3vw;position:relative}
 #ptele.internet #tl-antena,#ptele.internet #tl-cerca{display:none}
 .can.focus,.can:focus{border-color:var(--focus);transform:scale(1.06)}
 
+/* Les meves webs */
+.mw-llista{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1.6vw;overflow-y:auto;scrollbar-width:none;padding:1vw;margin:-1vw;align-content:start;flex:1;min-height:0}
+.mw-llista::-webkit-scrollbar{display:none}
+.mw{background:rgba(255,255,255,.08);border-radius:1.4vw;height:11vw;padding:1.4vw;display:flex;flex-direction:column;justify-content:space-between;
+  outline:none;border:.3vw solid transparent;transition:transform .14s ease,border-color .14s ease;position:relative}
+.mw .ic{width:4.4vw;height:4.4vw;border-radius:1vw;background:var(--c,#3e9bf0);display:flex;align-items:center;justify-content:center;
+  font-weight:700;font-size:2.2vw;color:#fff;overflow:hidden;position:relative}
+.mw .ic img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff}
+.mw .ic svg{width:2.4vw;height:2.4vw;fill:#fff}
+.mw .nm{font-size:1.6vw;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mw .dm{font-size:1.1vw;color:var(--suau);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mw.tria::after{content:"";position:absolute;right:1vw;top:1vw;width:1.8vw;height:1.8vw;border-radius:50%;background:#46a758 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='white' d='M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z'/%3E%3C/svg%3E") center/70% no-repeat}
+.mw.mou{border-color:#f2a93b;border-style:dashed}
+.mw.focus,.mw:focus{border-color:var(--focus);transform:scale(1.04);background:rgba(255,255,255,.17)}
+.mw-ajuda{color:var(--suau);font-size:1.3vw;margin:-1.6vw 0 1.6vw}
+.mw-ajuda b{color:var(--text);font-weight:500}
+.mw-ed{display:flex;flex-direction:column;gap:1.2vw;max-width:60vw}
+.mw-ed .cbt{align-self:flex-start}
+
 /* Fotos de fons */
 body.amb-foto .raj{background:rgba(8,18,42,.62);border-color:rgba(255,255,255,.12)}
 body.amb-foto .raj:focus,body.amb-foto .raj.focus{background:rgba(20,40,80,.78)}
@@ -246,6 +265,18 @@ body.amb-foto .hora,body.amb-foto .data,body.amb-foto .titol,body.amb-foto .peu{
     </div>
   </div>
 
+  <div class="panell" id="pwebs">
+    <h2>Les meves webs</h2>
+    <div class="mw-ajuda" id="mw-ajuda">OK obre la web. Prem <b>☰</b> (el botó de les tres ratlles) per canviar-li el nom, moure-la o esborrar-la.</div>
+    <div class="mw-llista" id="mw-llista"></div>
+  </div>
+
+  <div class="panell" id="pwebs2">
+    <h2 id="mw2-titol">Afegeix webs</h2>
+    <div class="mw-ajuda" id="mw2-ajuda"></div>
+    <div id="mw2-cos" class="mw-llista"></div>
+  </div>
+
   <div class="panell" id="ptele">
     <h2>Antena</h2>
     <div class="tl-estat" id="tl-estat"></div>
@@ -281,10 +312,14 @@ var IC = {
   web: '<svg viewBox="0 0 24 24"><path d="M10.6 13.4a1 1 0 0 0 1.4 0l4-4a3 3 0 1 0-4.2-4.2l-1.2 1.2 1.4 1.4 1.2-1.2a1 1 0 0 1 1.4 1.4l-4 4a1 1 0 0 0 0 1.4zm2.8-2.8a1 1 0 0 0-1.4 0l-4 4a3 3 0 1 0 4.2 4.2l1.2-1.2-1.4-1.4-1.2 1.2a1 1 0 0 1-1.4-1.4l4-4a1 1 0 0 0 0-1.4z"/></svg>',
   app: '<svg viewBox="0 0 24 24"><path d="M3 5h18v11H3zm2 2v7h14V7zm3 11h8v2H8z"/></svg>',
   antena: '<svg viewBox="0 0 24 24"><path d="M7.5 2.5 12 7l4.5-4.5 1.4 1.4L14.8 7H20a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h5.2L6.1 3.9zM4 9v10h12V9zm14 2.5a1.25 1.25 0 1 0 0 2.5 1.25 1.25 0 0 0 0-2.5zm0 4a1.25 1.25 0 1 0 0 2.5 1.25 1.25 0 0 0 0-2.5z"/></svg>',
+  mes: '<svg viewBox="0 0 24 24"><path d="M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6z"/></svg>',
+  teclat: '<svg viewBox="0 0 24 24"><path d="M3 6h18v12H3zm2 2v8h14V8zm1 1h2v2H6zm3 0h2v2H9zm3 0h2v2h-2zm3 0h2v2h-2zM6 12h2v2H6zm3 0h6v2H9zm7 0h2v2h-2z"/></svg>',
+  llista: '<svg viewBox="0 0 24 24"><path d="M4 5h2v2H4zm4 0h12v2H8zM4 11h2v2H4zm4 0h12v2H8zM4 17h2v2H4zm4 0h12v2H8z"/></svg>',
+  webs: '<svg viewBox="0 0 24 24"><path d="M4 4h7v7H4zm9 0h7v7h-7zM4 13h7v7H4zm12.5 0 1 2.5 2.5 1-2.5 1-1 2.5-1-2.5-2.5-1 2.5-1z"/></svg>',
   fons: '<svg viewBox="0 0 24 24"><path d="M3 4h18v16H3zm2 2v9.6l4-4.1 3.5 3.5 2.5-2.5 4 4V6zm11 1.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4z"/></svg>',
   carrusel: '<svg viewBox="0 0 24 24"><path d="M12 4a8 8 0 0 1 7.7 5.9l1.8-1-.1 5-4.3-2.6 1.6-.9A6 6 0 0 0 6.3 9L4.5 8.1A8 8 0 0 1 12 4zm-7.4 7.1 4.3 2.6-1.6.9a6 6 0 0 0 11.4.4l1.8.9A8 8 0 0 1 4.3 15l-1.8 1z"/></svg>'
 };
-var TIPUS = {tele:"Canals de la TDT a la tele", fons:"Tria la imatge de fons", receptes:"Receptes de webs de cuina", app:"Aplicació", web:"Pàgina web", ajustos:"Ajustos del Fire TV", apps:"Totes les instal·lades", cerca:"Escriu i busca"};
+var TIPUS = {webs:"Les teves adreces", tele:"Canals de la TDT a la tele", fons:"Tria la imatge de fons", receptes:"Receptes de webs de cuina", app:"Aplicació", web:"Pàgina web", ajustos:"Ajustos del Fire TV", apps:"Totes les instal·lades", cerca:"Escriu i busca"};
 
 /* ---------- Pont amb Android (o simulació a la vista prèvia) ---------- */
 var REAL = typeof window.Llancador !== "undefined";
@@ -319,6 +354,7 @@ var L = REAL ? window.Llancador : {
     } else avis("A la tele: " + uri + " " + (payload||""));
   },
   teleOblida: function(){},
+  websPendents: function(){ return "[]"; },
   cercaYoutube: function(t){ avisa("A la tele es buscaria a YouTube: " + t); return true; },
   comprovaVersio: function(){ if (/avis=1/.test(location.search + (parent !== window ? parent.location.search : ""))) setTimeout(function(){ window.versioRemota(JSON.stringify({versio:"0.9", codi:99})); }, 300); },
   actualitza: function(){ var pc=0, t=setInterval(function(){ pc+=20; window.progresActualitzacio(pc); if(pc>=100){ clearInterval(t); avisa("A la tele s'obriria l'instal·lador"); } }, 300); }
@@ -390,6 +426,7 @@ function obre(i){
   else if (r.tipus==="receptes") obreReceptes(r);
   else if (r.tipus==="fons") obreFons();
   else if (r.tipus==="tele") obreTele();
+  else if (r.tipus==="webs") obreWebs();
 }
 
 /* ---------- Panell de totes les aplicacions ---------- */
@@ -795,12 +832,165 @@ function modeTele(m){
 }
 $("tl-web").addEventListener("click", function(){ modeTele(TMODE === "internet" ? "antena" : "internet"); });
 
+
+/* ---------- Les meves webs: rajoles pròpies amb adreces ---------- */
+var CATALEG = [
+  {g:"Notícies", nom:"3CatInfo", url:"https://www.3cat.cat/3catinfo/"},
+  {g:"Notícies", nom:"Ara", url:"https://www.ara.cat/"},
+  {g:"Notícies", nom:"VilaWeb", url:"https://www.vilaweb.cat/"},
+  {g:"Notícies", nom:"El Punt Avui", url:"https://www.elpuntavui.cat/"},
+  {g:"Notícies", nom:"La Vanguardia", url:"https://www.lavanguardia.com/"},
+  {g:"Notícies", nom:"El Periódico", url:"https://www.elperiodico.cat/"},
+  {g:"Temps", nom:"Meteocat", url:"https://www.meteo.cat/"},
+  {g:"Tele i ràdio", nom:"3Cat", url:"https://www.3cat.cat/3cat/"},
+  {g:"Tele i ràdio", nom:"RTVE Play", url:"https://www.rtve.es/play/"},
+  {g:"Tele i ràdio", nom:"Catalunya Ràdio", url:"https://www.3cat.cat/catradio/"},
+  {g:"Tele i ràdio", nom:"RAC1", url:"https://www.rac1.cat/"},
+  {g:"Poble", nom:"Ajuntament de Vilassar de Mar", url:"http://www.vilassardemar.cat/"},
+  {g:"Poble", nom:"Rodalies", url:"https://rodalies.gencat.cat/ca/inici/"},
+  {g:"Esports", nom:"L'Esportiu", url:"https://www.lesportiudecatalunya.cat/"},
+  {g:"Esports", nom:"Mundo Deportivo", url:"https://www.mundodeportivo.com/"},
+  {g:"Esports", nom:"Sport", url:"https://www.sport.es/"},
+  {g:"Eines", nom:"Viquipèdia", url:"https://ca.wikipedia.org/"},
+  {g:"Eines", nom:"Google Maps", url:"https://www.google.com/maps"},
+  {g:"Eines", nom:"Traductor de Google", url:"https://translate.google.com/?sl=auto&tl=ca"}
+];
+var COLS_WEB = ["#3e9bf0","#ea5b2a","#46a758","#9b6cf0","#f2a93b","#2fa3a0","#e5484d","#4f6bd8"];
+function mevesWebs(){ try { return JSON.parse(localStorage.getItem("webs") || "[]"); } catch(e){ return []; } }
+function desaWebs(w){ try { localStorage.setItem("webs", JSON.stringify(w)); } catch(e){} }
+function domini(u){ var m = /^[a-z]+:\/\/([^\/?#]+)/i.exec(u || ""); return m ? m[1].replace(/^www\./, "") : u; }
+function colorDe(t){ var h = 0; for (var i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) >>> 0; return COLS_WEB[h % COLS_WEB.length]; }
+function iconaWeb(w){
+  var lletra = esc((w.nom || domini(w.url) || "?").trim().charAt(0).toUpperCase());
+  return '<div class="ic" style="--c:' + colorDe(domini(w.url)) + '">' + lletra +
+    '<img alt="" style="display:none" src="https://www.google.com/s2/favicons?sz=128&domain_url=' + encodeURIComponent(w.url) + '" onload="if(this.naturalWidth>32){this.style.display=\'block\'}"></div>';
+}
+function rajolaWeb(w, extra){
+  var el = document.createElement("div"); el.className = "mw" + (extra || ""); el.tabIndex = 0;
+  el.innerHTML = iconaWeb(w) + '<div><div class="nm">' + esc(w.nom || domini(w.url)) + '</div><div class="dm">' + esc(domini(w.url)) + '</div></div>';
+  return el;
+}
+function rajolaAccio(nom, ic, c, fn){
+  var el = document.createElement("div"); el.className = "mw"; el.tabIndex = 0;
+  el.innerHTML = '<div class="ic" style="--c:' + c + '">' + IC[ic] + '</div><div><div class="nm">' + esc(nom) + '</div></div>';
+  el.addEventListener("click", fn); return el;
+}
+var MOU = -1;
+function pintaWebs(focusIdx){
+  var d = $("mw-llista"); d.innerHTML = ""; var w = mevesWebs();
+  w.forEach(function(x, i){
+    var el = rajolaWeb(x, MOU === i ? " mou" : ""); el.dataset.i = i;
+    el.addEventListener("click", function(){
+      if (MOU >= 0) { MOU = -1; $("mw-ajuda").innerHTML = 'OK obre la web. Prem <b>☰</b> (el botó de les tres ratlles) per canviar-li el nom, moure-la o esborrar-la.'; pintaWebs(i); return; }
+      obreUrl(x.url);
+    });
+    d.appendChild(el);
+  });
+  d.appendChild(rajolaAccio("Afegeix webs", "mes", "#46a758", obreAfegeix));
+  var els = d.querySelectorAll(".mw");
+  posa(els[Math.min(focusIdx || 0, els.length - 1)]);
+}
+function obreWebs(){ recullPendents(); MOU = -1; $("pwebs").classList.add("obert"); pintaWebs(0); }
+function tancaWebs(){
+  if ($("pwebs2").classList.contains("obert")) {
+    if (L.amagaTeclat) L.amagaTeclat();
+    $("pwebs2").classList.remove("obert"); pintaWebs(9999); return true;
+  }
+  if (MOU >= 0) { var j = MOU; MOU = -1; pintaWebs(j); return true; }
+  if (!$("pwebs").classList.contains("obert")) return false;
+  $("pwebs").classList.remove("obert");
+  var els=$("graella").querySelectorAll(".raj"), ult=parseInt(localStorage.getItem("ultima")||"0",10);
+  posa(els[ult]||els[0]); return true;
+}
+function segona(titol, ajuda){ $("mw2-titol").textContent = titol; $("mw2-ajuda").innerHTML = ajuda || ""; $("mw2-cos").innerHTML = ""; $("mw2-cos").className = "mw-llista"; $("pwebs2").classList.add("obert"); return $("mw2-cos"); }
+function obreAfegeix(){
+  var d = segona("Afegeix webs", "També pots desar la pàgina que estàs mirant al navegador: prem <b>☰</b> i tria «Desa a les meves webs».");
+  d.appendChild(rajolaAccio("Tria de la llista", "llista", "#3e9bf0", obreCataleg));
+  d.appendChild(rajolaAccio("Escriu l'adreça", "teclat", "#9b6cf0", function(){ formulari(-1); }));
+  posa(d.querySelector(".mw"));
+}
+function obreCataleg(){
+  var d = segona("Tria de la llista", "Marca o desmarca amb OK. Es desen a l'acte. Enrere per tornar.");
+  var meves = mevesWebs().map(function(x){ return x.url; });
+  CATALEG.forEach(function(c){
+    var el = rajolaWeb(c, meves.indexOf(c.url) >= 0 ? " tria" : "");
+    el.addEventListener("click", function(){
+      var w = mevesWebs(), k = -1; w.forEach(function(x, i){ if (x.url === c.url) k = i; });
+      if (k >= 0) { w.splice(k, 1); el.classList.remove("tria"); } else { w.push({nom:c.nom, url:c.url}); el.classList.add("tria"); }
+      desaWebs(w);
+    });
+    d.appendChild(el);
+  });
+  posa(d.querySelector(".mw"));
+}
+function normalitzaUrl(u){
+  u = (u || "").trim(); if (!u) return "";
+  if (!/^[a-z]+:\/\//i.test(u)) u = "https://" + u.replace(/^\/+/, "");
+  return u;
+}
+function formulari(i){
+  var w = mevesWebs(), x = i >= 0 ? w[i] : {nom:"", url:""};
+  var d = segona(i >= 0 ? "Canvia el nom" : "Escriu l'adreça", i >= 0 ? "" : "Per exemple: meteo.cat o www.vilaweb.cat. El nom és opcional.");
+  d.className = "mw-ed";
+  d.innerHTML = (i >= 0 ? '' : '<input class="cerca-camp" id="mw-url" type="text" placeholder="Adreça de la web" autocomplete="off" enterkeyhint="done">') +
+    '<input class="cerca-camp" id="mw-nom" type="text" placeholder="Nom de la rajola" autocomplete="off" enterkeyhint="done">' +
+    '<div class="cbt" id="mw-desa" tabindex="0" style="--c:#46a758"><span class="ic">' + IC.mes + '</span>Desa</div>';
+  if ($("mw-url")) $("mw-url").value = x.url;
+  $("mw-nom").value = x.nom || "";
+  $("mw-desa").addEventListener("click", function(){
+    var ww = mevesWebs();
+    if (i >= 0) { ww[i].nom = $("mw-nom").value.trim() || domini(ww[i].url); desaWebs(ww); tancaWebs(); pintaWebs(i); return; }
+    var u = normalitzaUrl($("mw-url").value);
+    if (!u || u.indexOf(".") < 0) { avisa("Escriu una adreça, per exemple meteo.cat"); posa($("mw-url")); return; }
+    ww.push({nom: $("mw-nom").value.trim() || domini(u), url: u}); desaWebs(ww);
+    avisa("Desada a les meves webs"); tancaWebs(); pintaWebs(ww.length - 1);
+  });
+  var primer = $("mw-url") || $("mw-nom"); posa(primer); primer.focus(); if (L.mostraTeclat) L.mostraTeclat();
+}
+function editaWeb(i){
+  var w = mevesWebs(); if (!w[i]) return;
+  var d = segona(w[i].nom || domini(w[i].url), domini(w[i].url));
+  d.appendChild(rajolaAccio("Canvia el nom", "teclat", "#9b6cf0", function(){ formulari(i); }));
+  d.appendChild(rajolaAccio("Mou-la", "llista", "#f2a93b", function(){
+    MOU = i; $("pwebs2").classList.remove("obert");
+    $("mw-ajuda").innerHTML = "Mou la rajola amb les fletxes esquerra i dreta. <b>OK</b> per deixar-la.";
+    pintaWebs(i);
+  }));
+  d.appendChild(rajolaAccio("Esborra-la", "mes", "#e5484d", function(){
+    var ww = mevesWebs(); ww.splice(i, 1); desaWebs(ww); avisa("Esborrada"); tancaWebs(); pintaWebs(Math.max(0, i - 1));
+  }));
+  d.lastChild.querySelector("svg").style.transform = "rotate(45deg)";
+  posa(d.querySelector(".mw"));
+}
+/* Moure una rajola: fletxes esquerra i dreta mentre MOU >= 0 */
+document.addEventListener("keydown", function(ev){
+  if (MOU < 0 || !$("pwebs").classList.contains("obert") || $("pwebs2").classList.contains("obert")) return;
+  var k = ev.key, c = ev.keyCode, dir = (k === "ArrowLeft" || c === 37) ? -1 : (k === "ArrowRight" || c === 39) ? 1 : 0;
+  if (!dir) return;
+  var w = mevesWebs(), j = MOU + dir; if (j < 0 || j >= w.length) { ev.stopImmediatePropagation(); ev.preventDefault(); return; }
+  var t = w[MOU]; w[MOU] = w[j]; w[j] = t; desaWebs(w); MOU = j; pintaWebs(j);
+  ev.stopImmediatePropagation(); ev.preventDefault();
+}, true);
+/* Webs desades des del navegador (botó ☰) */
+function recullPendents(){
+  if (!L.websPendents) return;
+  var p = []; try { p = JSON.parse(L.websPendents() || "[]"); } catch(e){}
+  if (!p.length) return;
+  var w = mevesWebs(), urls = w.map(function(x){ return x.url; });
+  p.forEach(function(x){ if (x.url && urls.indexOf(x.url) < 0) { w.push({nom: x.nom || domini(x.url), url: x.url}); urls.push(x.url); } });
+  desaWebs(w);
+  if ($("pwebs").classList.contains("obert")) pintaWebs(w.length - 1);
+}
+recullPendents();
+
 /* ---------- Navegació amb el comandament (fletxes) ---------- */
 function focusables(){
   var sel = $("pcerca").classList.contains("obert") ? "#pcerca .cerca-camp, #pcerca .cbt"
           : $("prec").classList.contains("obert") ? "#rc-text, .rw, .rr, #rc-llista .cbt"
           : $("pfons").classList.contains("obert") ? ".fo"
           : $("ptele").classList.contains("obert") ? "#ptele .cbt, .can"
+          : $("pwebs2").classList.contains("obert") ? "#pwebs2 .mw, #pwebs2 .cbt, #pwebs2 .cerca-camp"
+          : $("pwebs").classList.contains("obert") ? "#pwebs .mw"
           : $("panell").classList.contains("obert") ? ".app" : ".raj, .nova:not([hidden])";
   return Array.prototype.slice.call(document.querySelectorAll(sel));
 }
@@ -821,6 +1011,13 @@ function mou(dir){
 }
 document.addEventListener("keydown",function(ev){
   var k=ev.key||"", c=ev.keyCode;
+  if (ev.target && (ev.target.id==="mw-url" || ev.target.id==="mw-nom")) {
+    if (k==="Enter"||c===13||c===66) { ev.preventDefault(); if (L.amagaTeclat) L.amagaTeclat(); var b=$("mw-desa"); if (b) b.click(); return; }
+    if (k==="ArrowDown"||c===40) { ev.preventDefault(); if (L.amagaTeclat) L.amagaTeclat(); mou("b"); return; }
+    if (k==="ArrowUp"||c===38) { ev.preventDefault(); if (L.amagaTeclat) L.amagaTeclat(); mou("a"); return; }
+    if (k==="Escape") { tancaWebs(); return; }
+    return;
+  }
   if (ev.target && ev.target.id==="rc-text") {
     if (k==="Enter"||c===13||c===66||k==="ArrowDown"||c===40) { ev.preventDefault(); if (L.amagaTeclat) L.amagaTeclat(); pintaReceptes(true); return; }
     if (k==="Escape") { tancaReceptes(); return; }
@@ -836,8 +1033,8 @@ document.addEventListener("keydown",function(ev){
   else if(k==="ArrowRight"||c===39){ mou("d"); ev.preventDefault(); }
   else if(k==="ArrowUp"||c===38){ mou("a"); ev.preventDefault(); }
   else if(k==="ArrowDown"||c===40){ mou("b"); ev.preventDefault(); }
-  else if(k==="Enter"||c===13||c===23){ if(ACT && ACT.id==="cerca-text"){ teclat(); } else if(ACT && ACT.id==="rc-text"){ ACT.focus(); if (L.mostraTeclat) L.mostraTeclat(); } else if(ACT) ACT.click(); ev.preventDefault(); }
-  else if(k==="Escape"||k==="Backspace"){ tancaCerca() || tancaReceptes() || tancaFons() || tancaTele() || tancaPanell(); }
+  else if(k==="Enter"||c===13||c===23){ if(ACT && ACT.id==="cerca-text"){ teclat(); } else if(ACT && (ACT.id==="mw-url"||ACT.id==="mw-nom")){ ACT.focus(); if (L.mostraTeclat) L.mostraTeclat(); } else if(ACT && ACT.id==="rc-text"){ ACT.focus(); if (L.mostraTeclat) L.mostraTeclat(); } else if(ACT) ACT.click(); ev.preventDefault(); }
+  else if(k==="Escape"||k==="Backspace"){ tancaCerca() || tancaReceptes() || tancaFons() || tancaTele() || tancaWebs() || tancaPanell(); }
 });
 
 /* ---------- Versió nova ---------- */
@@ -877,9 +1074,10 @@ window.errorActualitzacio = function(t){
 };
 
 /* Cridats des d'Android */
-window.enrere=function(){ return tancaCerca() || tancaReceptes() || tancaFons() || tancaTele() || tancaPanell(); };
-window.enTornar=function(){ rellotge(); comprovaVersio(); };
+window.enrere=function(){ return tancaCerca() || tancaReceptes() || tancaFons() || tancaTele() || tancaWebs() || tancaPanell(); };
+window.enTornar=function(){ rellotge(); comprovaVersio(); recullPendents(); };
 window.menu=function(){
+  if ($("pwebs").classList.contains("obert") && ACT && ACT.dataset && ACT.dataset.i) { editaWeb(parseInt(ACT.dataset.i, 10)); return; }
   var o={}; try{ o=JSON.parse(L.origenConfig()); }catch(e){}
   avisa("Configuració: " + (o.existeix ? o.ruta : "la de l'APK (es pot canviar a " + o.ruta + ")"));
 };

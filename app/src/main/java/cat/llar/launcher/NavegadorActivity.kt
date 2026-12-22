@@ -2,6 +2,11 @@ package cat.llar.launcher
 
 import android.annotation.SuppressLint
 import android.app.Activity
+import android.app.AlertDialog
+import android.content.Context
+import android.widget.Toast
+import org.json.JSONArray
+import org.json.JSONObject
 import android.graphics.Color
 import android.os.Bundle
 import android.view.Gravity
@@ -141,6 +146,31 @@ class NavegadorActivity : Activity() {
             }
         }
         return super.dispatchKeyEvent(event)
+    }
+
+    // Botó ☰ del comandament: desar la pàgina a «Les meves webs»
+    override fun onKeyUp(keyCode: Int, event: KeyEvent): Boolean {
+        if (keyCode == KeyEvent.KEYCODE_MENU) {
+            val url = web.url ?: return true
+            if (!url.startsWith("http")) return true
+            val titol = (web.title ?: "").ifBlank { android.net.Uri.parse(url).host ?: url }
+            AlertDialog.Builder(this)
+                .setTitle(titol)
+                .setItems(arrayOf("Desa a les meves webs", "Torna a Cuina")) { _, quin ->
+                    if (quin == 0) desaWeb(titol, url) else finish()
+                }
+                .show()
+            return true
+        }
+        return super.onKeyUp(keyCode, event)
+    }
+
+    private fun desaWeb(titol: String, url: String) {
+        val prefs = getSharedPreferences("webs", Context.MODE_PRIVATE)
+        val llista = try { JSONArray(prefs.getString("pendents", "[]")) } catch (e: Exception) { JSONArray() }
+        llista.put(JSONObject().put("nom", titol.take(40)).put("url", url))
+        prefs.edit().putString("pendents", llista.toString()).apply()
+        Toast.makeText(this, "Desada a «Les meves webs»", Toast.LENGTH_SHORT).show()
     }
 
     @Deprecated("Deprecated in Java")

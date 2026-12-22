@@ -2,6 +2,7 @@ package cat.llar.launcher
 
 import android.annotation.SuppressLint
 import android.app.Activity
+import android.content.Context
 import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.graphics.Color
@@ -125,6 +126,15 @@ class MainActivity : Activity() {
         /** Tele LG: ordre ssap (sense el prefix ssap://); la resposta arriba a window.teleAvis("resposta", ...). */
         @JavascriptInterface
         fun teleOrdre(uri: String, payload: String, id: String) { tele.ordre(uri, payload, id) }
+
+        /** Webs desades des del navegador (botó ☰); les torna i les esborra de la cua. */
+        @JavascriptInterface
+        fun websPendents(): String {
+            val prefs = getSharedPreferences("webs", Context.MODE_PRIVATE)
+            val t = prefs.getString("pendents", "[]") ?: "[]"
+            prefs.edit().remove("pendents").apply()
+            return t
+        }
 
         /** Tele LG: oblida l'adreça i l'aparellament. */
         @JavascriptInterface

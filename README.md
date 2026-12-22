@@ -108,3 +108,10 @@ de TDTChannels (recull públic d'emissions oficials) amb `eines/canals.py` i es
 publica a `canals.json` a cada compilació. El reproductor (`assets/web/tele/`, amb
 hls.js, Apache-2.0) canvia de canal amb amunt i avall. Molts canals només es poden
 veure des d'Espanya.
+
+## Les meves webs (0.16)
+
+Rajola amb adreces pròpies, desades al `localStorage` ("webs"), que es conserven en actualitzar.
+Tres maneres d'afegir-ne: triar d'una llista (notícies, temps, tele i ràdio, poble, esports, eines),
+escriure l'adreça amb el teclat de la pantalla, o desar la pàgina que es mira al navegador amb el
+botó ☰ del comandament («Desa a les meves webs»). Amb ☰ sobre una rajola: canviar el nom, moure-la o esborrar-la.
