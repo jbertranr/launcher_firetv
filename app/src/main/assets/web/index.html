@@ -1033,12 +1033,12 @@ function rajolaAccio(nom, ic, c, fn){
   el.addEventListener("click", fn); return el;
 }
 var MOU = -1;
-function pintaWebs(focusIdx){
+function pintaMevesWebs(focusIdx){
   var d = $("mw-llista"); d.innerHTML = ""; var w = mevesWebs();
   w.forEach(function(x, i){
     var el = rajolaWeb(x, MOU === i ? " mou" : ""); el.dataset.i = i;
     el.addEventListener("click", function(){
-      if (MOU >= 0) { MOU = -1; $("mw-ajuda").innerHTML = 'OK obre la web. Prem <b>☰</b> (el botó de les tres ratlles) per canviar-li el nom, moure-la o esborrar-la.'; pintaWebs(i); return; }
+      if (MOU >= 0) { MOU = -1; $("mw-ajuda").innerHTML = 'OK obre la web. Prem <b>☰</b> (el botó de les tres ratlles) per canviar-li el nom, moure-la o esborrar-la.'; pintaMevesWebs(i); return; }
       obreUrl(x.url);
     });
     d.appendChild(el);
@@ -1047,13 +1047,13 @@ function pintaWebs(focusIdx){
   var els = d.querySelectorAll(".mw");
   posa(els[Math.min(focusIdx || 0, els.length - 1)]);
 }
-function obreWebs(){ recullPendents(); MOU = -1; $("pwebs").classList.add("obert"); pintaWebs(0); }
+function obreWebs(){ recullPendents(); MOU = -1; $("pwebs").classList.add("obert"); pintaMevesWebs(0); }
 function tancaWebs(){
   if ($("pwebs2").classList.contains("obert")) {
     if (L.amagaTeclat) L.amagaTeclat();
-    $("pwebs2").classList.remove("obert"); pintaWebs(9999); return true;
+    $("pwebs2").classList.remove("obert"); pintaMevesWebs(9999); return true;
   }
-  if (MOU >= 0) { var j = MOU; MOU = -1; pintaWebs(j); return true; }
+  if (MOU >= 0) { var j = MOU; MOU = -1; pintaMevesWebs(j); return true; }
   if (!$("pwebs").classList.contains("obert")) return false;
   $("pwebs").classList.remove("obert");
   var els=$("graella").querySelectorAll(".raj"), ult=parseInt(localStorage.getItem("ultima")||"0",10);
@@ -1096,11 +1096,11 @@ function formulari(i){
   $("mw-nom").value = x.nom || "";
   $("mw-desa").addEventListener("click", function(){
     var ww = mevesWebs();
-    if (i >= 0) { ww[i].nom = $("mw-nom").value.trim() || domini(ww[i].url); desaWebs(ww); tancaWebs(); pintaWebs(i); return; }
+    if (i >= 0) { ww[i].nom = $("mw-nom").value.trim() || domini(ww[i].url); desaWebs(ww); tancaWebs(); pintaMevesWebs(i); return; }
     var u = normalitzaUrl($("mw-url").value);
     if (!u || u.indexOf(".") < 0) { avisa("Escriu una adreça, per exemple meteo.cat"); posa($("mw-url")); return; }
     ww.push({nom: $("mw-nom").value.trim() || domini(u), url: u}); desaWebs(ww);
-    avisa("Desada a les meves webs"); tancaWebs(); pintaWebs(ww.length - 1);
+    avisa("Desada a les meves webs"); tancaWebs(); pintaMevesWebs(ww.length - 1);
   });
   var primer = $("mw-url") || $("mw-nom"); posa(primer); primer.focus(); if (L.mostraTeclat) L.mostraTeclat();
 }
@@ -1111,10 +1111,10 @@ function editaWeb(i){
   d.appendChild(rajolaAccio("Mou-la", "llista", "#f2a93b", function(){
     MOU = i; $("pwebs2").classList.remove("obert");
     $("mw-ajuda").innerHTML = "Mou la rajola amb les fletxes esquerra i dreta. <b>OK</b> per deixar-la.";
-    pintaWebs(i);
+    pintaMevesWebs(i);
   }));
   d.appendChild(rajolaAccio("Esborra-la", "mes", "#e5484d", function(){
-    var ww = mevesWebs(); ww.splice(i, 1); desaWebs(ww); avisa("Esborrada"); tancaWebs(); pintaWebs(Math.max(0, i - 1));
+    var ww = mevesWebs(); ww.splice(i, 1); desaWebs(ww); avisa("Esborrada"); tancaWebs(); pintaMevesWebs(Math.max(0, i - 1));
   }));
   d.lastChild.querySelector("svg").style.transform = "rotate(45deg)";
   posa(d.querySelector(".mw"));
@@ -1125,7 +1125,7 @@ document.addEventListener("keydown", function(ev){
   var k = ev.key, c = ev.keyCode, dir = (k === "ArrowLeft" || c === 37) ? -1 : (k === "ArrowRight" || c === 39) ? 1 : 0;
   if (!dir) return;
   var w = mevesWebs(), j = MOU + dir; if (j < 0 || j >= w.length) { ev.stopImmediatePropagation(); ev.preventDefault(); return; }
-  var t = w[MOU]; w[MOU] = w[j]; w[j] = t; desaWebs(w); MOU = j; pintaWebs(j);
+  var t = w[MOU]; w[MOU] = w[j]; w[j] = t; desaWebs(w); MOU = j; pintaMevesWebs(j);
   ev.stopImmediatePropagation(); ev.preventDefault();
 }, true);
 /* Webs desades des del navegador (botó ☰) */
@@ -1136,7 +1136,7 @@ function recullPendents(){
   var w = mevesWebs(), urls = w.map(function(x){ return x.url; });
   p.forEach(function(x){ if (x.url && urls.indexOf(x.url) < 0) { w.push({nom: x.nom || domini(x.url), url: x.url}); urls.push(x.url); } });
   desaWebs(w);
-  if ($("pwebs").classList.contains("obert")) pintaWebs(w.length - 1);
+  if ($("pwebs").classList.contains("obert")) pintaMevesWebs(w.length - 1);
 }
 recullPendents();
 
