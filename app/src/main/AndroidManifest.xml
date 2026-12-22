@@ -10,13 +10,17 @@
     <application
         android:allowBackup="false"
         android:banner="@drawable/banner"
-        android:icon="@drawable/icona"
+        android:icon="@mipmap/icona"
+        android:roundIcon="@mipmap/icona"
+        android:logo="@drawable/banner"
         android:label="@string/nom_app"
         android:usesCleartextTraffic="false"
         android:theme="@android:style/Theme.Black.NoTitleBar.Fullscreen">
 
         <activity
             android:name=".MainActivity"
+            android:banner="@drawable/banner"
+            android:icon="@mipmap/icona"
             android:exported="true"
             android:launchMode="singleTask"
             android:stateNotNeeded="true"

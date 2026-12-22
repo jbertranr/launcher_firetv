@@ -42,6 +42,7 @@ body{display:flex;flex-direction:column;padding:4.2vw 5vw 3vw;position:relative}
 .hora{font-size:7.2vw;font-weight:300;letter-spacing:-.15vw;line-height:1}
 .data{font-size:1.9vw;color:var(--suau);margin-top:.7vw}
 .titol{font-size:2.1vw;color:var(--suau);display:flex;align-items:center;gap:.9vw}
+.titol .logo{width:3.6vw;height:3.6vw;flex:none;filter:drop-shadow(0 .3vw .8vw rgba(0,0,0,.35))}
 .titol .marca{width:2.6vw;height:2.6vw;border-radius:.7vw;background:#f2a93b;display:grid;
   grid-template-columns:1fr 1fr;gap:.25vw;padding:.5vw}
 .titol .marca i{background:#0a1630;border-radius:.2vw}
@@ -186,7 +187,7 @@ body.amb-foto .hora,body.amb-foto .data,body.amb-foto .titol,body.amb-foto .peu{
       <div class="hora" id="hora">--:--</div>
       <div class="data" id="data"></div>
     </div>
-    <div class="titol"><span class="marca"><i></i><i></i><i></i><i></i></span><span id="titol">Cuina</span></div>
+    <div class="titol"><svg class="logo" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"> <defs> <linearGradient id="lg-bg" x1="0" y1="0" x2="1" y2="1"> <stop offset="0" stop-color="#2f6fd6"/><stop offset="1" stop-color="#0e2a66"/> </linearGradient> <radialGradient id="lg-pell" cx=".42" cy=".35" r=".75"> <stop offset="0" stop-color="#f6c06a"/><stop offset=".55" stop-color="#d98a2b"/><stop offset="1" stop-color="#9c4f14"/> </radialGradient> <radialGradient id="lg-cuixa" cx=".4" cy=".35" r=".8"> <stop offset="0" stop-color="#f3b45a"/><stop offset="1" stop-color="#a5561a"/> </radialGradient> </defs> <rect width="512" height="512" rx="112" fill="url(#lg-bg)"/> <g fill="none" stroke="#fff" stroke-width="24" stroke-linecap="round" opacity=".92"> <path d="M196 170c-22-24 22-38 0-66s18-40 4-62"/> <path d="M258 160c-24-28 24-42 0-74s20-44 6-68"/> <path d="M320 170c-22-24 22-38 0-66s18-40 4-62"/> </g> <ellipse cx="256" cy="392" rx="196" ry="50" fill="#fff"/> <ellipse cx="256" cy="386" rx="160" ry="34" fill="#f1e7dc"/> <path d="M106 352c-8-78 54-138 150-138s158 60 150 138c-4 26-40 40-150 40s-146-14-150-40z" fill="url(#lg-pell)"/> <path d="M150 300c20-40 70-62 120-60" fill="none" stroke="#ffe0a3" stroke-width="12" stroke-linecap="round" opacity=".6"/> <g> <path d="M330 300c38-14 74 6 76 40s-36 48-70 38c-26-8-34-60-6-78z" fill="url(#lg-cuixa)"/> <path d="M182 300c-38-14-74 6-76 40s36 48 70 38c26-8 34-60 6-78z" fill="url(#lg-cuixa)"/> <g fill="#fffaf2"> <rect x="392" y="282" width="40" height="16" rx="8" transform="rotate(-35 412 290)"/> <circle cx="430" cy="270" r="12"/><circle cx="440" cy="286" r="12"/> <rect x="80" y="282" width="40" height="16" rx="8" transform="rotate(35 100 290)"/> <circle cx="82" cy="270" r="12"/><circle cx="72" cy="286" r="12"/> </g> </g> </svg><span id="titol">Cuina</span></div>
   </div>
 
   <div class="graella" id="graella"></div>
