@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cuina · tele</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;background:#000;color:#fff;overflow:hidden;font-family:"Inter","Segoe UI",Roboto,Arial,sans-serif}
+video{position:fixed;inset:0;width:100%;height:100%;background:#000}
+.cartell{position:fixed;left:4vw;bottom:4vw;display:flex;align-items:center;gap:1.6vw;background:rgba(10,16,35,.82);
+  border-radius:1.4vw;padding:1.2vw 2vw;transition:opacity .5s ease}
+.cartell.amaga{opacity:0}
+.cartell img{width:5vw;height:5vw;border-radius:.8vw;object-fit:contain;background:#fff}
+.cartell img[hidden]{display:none}
+.cartell .nm{font-size:2.4vw;font-weight:700}
+.cartell .ajuda{font-size:1.3vw;color:#b9c3d6;margin-top:.3vw}
+.estat{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);font-size:2vw;color:#dfe6f2;text-align:center;max-width:70vw;line-height:1.4}
+</style>
+</head>
+<body>
+<video id="v" autoplay playsinline></video>
+<div class="estat" id="estat">Carregant...</div>
+<div class="cartell" id="cartell"><img id="logo" alt="" hidden><div><div class="nm" id="nom"></div><div class="ajuda">Amunt i avall: canvia de canal · Enrere: torna a Cuina</div></div></div>
+<script src="hls.min.js"></script>
+<script>
+(function(){
+"use strict";
+var LLISTA = [], I = 0, hls = null, intent = 0, T = null, TCART = null;
+try { LLISTA = JSON.parse(localStorage.getItem("canals-llista") || "[]"); } catch(e){}
+var m = /[?&]i=(\d+)/.exec(location.search); I = m ? parseInt(m[1], 10) : 0;
+var v = document.getElementById("v");
+function $(id){ return document.getElementById(id); }
+function estat(t){ $("estat").textContent = t || ""; }
+function cartell(){
+  var c = LLISTA[I]; if (!c) return;
+  $("nom").textContent = c.nom;
+  if (c.logo) { $("logo").src = c.logo; $("logo").hidden = false; $("logo").onerror = function(){ $("logo").hidden = true; }; }
+  else $("logo").hidden = true;
+  $("cartell").classList.remove("amaga"); clearTimeout(TCART);
+  TCART = setTimeout(function(){ $("cartell").classList.add("amaga"); }, 5000);
+}
+function falla(){
+  var c = LLISTA[I];
+  if (c && intent + 1 < c.urls.length) { intent++; posa(); return; }
+  estat("Ara no es pot veure " + (c ? c.nom : "aquest canal") + " per internet. Prova un altre canal amb amunt o avall.");
+}
+function posa(){
+  var c = LLISTA[I]; if (!c) { estat("No hi ha canals."); return; }
+  var url = c.urls[intent];
+  estat("Connectant amb " + c.nom + "..."); cartell();
+  clearTimeout(T); T = setTimeout(function(){ if (v.readyState < 2) falla(); }, 20000);
+  if (hls) { hls.destroy(); hls = null; }
+  v.removeAttribute("src");
+  if (window.Hls && Hls.isSupported()) {
+    hls = new Hls({maxBufferLength: 20});
+    hls.on(Hls.Events.ERROR, function(e, d){ if (d.fatal) falla(); });
+    hls.loadSource(url); hls.attachMedia(v);
+  } else { v.src = url; }
+  v.play && v.play().catch(function(){});
+}
+v.addEventListener("playing", function(){ estat(""); clearTimeout(T); });
+v.addEventListener("timeupdate", function(){ if (v.currentTime > 0 && $("estat").textContent) { estat(""); clearTimeout(T); } });
+v.addEventListener("error", function(){ if (!hls) falla(); });
+function canvia(d){ if (!LLISTA.length) return; I = (I + d + LLISTA.length) % LLISTA.length; intent = 0; posa(); }
+document.addEventListener("keydown", function(ev){
+  var k = ev.key, c = ev.keyCode;
+  if (k === "ArrowUp" || c === 38 || k === "ChannelUp" || c === 166) { canvia(-1); ev.preventDefault(); }
+  else if (k === "ArrowDown" || c === 40 || k === "ChannelDown" || c === 167) { canvia(1); ev.preventDefault(); }
+  else if (k === "Enter" || c === 13 || c === 23 || k === "ArrowLeft" || k === "ArrowRight") { cartell(); ev.preventDefault(); }
+});
+posa();
+})();
+</script>
+</body>
+</html>

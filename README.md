@@ -99,3 +99,12 @@ la posa a l'antena i mostra els canals que té sintonitzats; en triar-ne un, la 
 hi va directament. El primer cop cal acceptar el missatge que surt a la tele.
 El manifest d'aparellament (`assets/tele/registre.json`) és el públic de LG, tal
 com el fa servir la biblioteca aiowebostv (Apache-2.0).
+
+## Tele per internet
+
+Dins del panell Antena, el botó «Canals per internet» mostra els canals que emeten
+en obert per internet (TV3, 33, La 1, Clan, 24h, teles locals...). La llista surt
+de TDTChannels (recull públic d'emissions oficials) amb `eines/canals.py` i es
+publica a `canals.json` a cada compilació. El reproductor (`assets/web/tele/`, amb
+hls.js, Apache-2.0) canvia de canal amb amunt i avall. Molts canals només es poden
+veure des d'Espanya.

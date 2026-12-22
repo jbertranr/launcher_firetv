@@ -78,7 +78,14 @@ class NavegadorActivity : Activity() {
         web.settings.domStorageEnabled = true
         web.settings.loadWithOverviewMode = true
         web.settings.useWideViewPort = true
-        if (!modeTv) web.settings.textZoom = 125
+        // Pàgines pròpies (reproductor de canals): poden baixar vídeo d'internet i no s'apaga la pantalla
+        val propia = (intent.getStringExtra(EXTRA_URL) ?: "").startsWith("file:///android_asset/")
+        if (propia) {
+            @Suppress("DEPRECATION")
+            web.settings.allowUniversalAccessFromFileURLs = true
+            web.settings.allowFileAccess = true
+            web.keepScreenOn = true
+        } else if (!modeTv) web.settings.textZoom = 125
         web.isFocusable = true
         web.isFocusableInTouchMode = true
         clientCrom = object : WebChromeClient() {
@@ -100,10 +107,10 @@ class NavegadorActivity : Activity() {
                 return !(esquema == "http" || esquema == "https")
             }
             override fun onPageFinished(view: WebView, url: String) {
-                barra.visibility = if (modeTv) View.GONE else View.VISIBLE
+                barra.visibility = if (modeTv || url.startsWith("file:")) View.GONE else View.VISIBLE
                 barra.text = "Fletxes: moure's   ·   OK: obrir   ·   Enrere: tornar"
                 // Treu finestres emergents que tapen la pàgina i no es poden tancar amb el comandament
-                if (!modeTv) view.evaluateJavascript(TREU_FINESTRES, null)
+                if (!modeTv && !url.startsWith("file:")) view.evaluateJavascript(TREU_FINESTRES, null)
             }
         }
         arrel.addView(web, FrameLayout.LayoutParams(-1, -1))

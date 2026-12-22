@@ -68,6 +68,8 @@ jobs:
             python3 eines/recull_receptes.py sortida/receptes.json --max 30 --tope 200 --anterior "$WEB/receptes.json"
           fi
           python3 -c "import json;d=json.load(open('sortida/receptes.json'));print(len(d['receptes']),'receptes', d['actualitzat'])"
+      - name: Canals per internet
+        run: python3 eines/canals.py sortida/canals.json || curl -fsSL "$WEB/canals.json" -o sortida/canals.json || true
       - name: Vista prèvia
         run: python3 eines/vista_previa.py sortida
       - name: Versió a Releases

@@ -151,6 +151,11 @@ body{display:flex;flex-direction:column;padding:4.2vw 5vw 3vw;position:relative}
   outline:none;border:.3vw solid transparent;position:relative;transition:transform .14s ease,border-color .14s ease;padding:0 1vw;text-align:center}
 .can .nm{font-weight:800;font-size:2vw;letter-spacing:-.04em;line-height:1.05;max-width:100%;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 .can .num{position:absolute;left:.7vw;top:.5vw;font-size:1.1vw;font-weight:600;color:#8a93a6}
+.can img{max-width:80%;max-height:4.6vw;object-fit:contain;margin-bottom:.4vw}
+.can.amb-logo .nm{font-size:1.3vw;font-weight:600}
+.can-grup{grid-column:1/-1;color:var(--suau);font-size:1.6vw;margin:1vw 0 -.2vw}
+.can-grup:first-child{margin-top:0}
+#ptele.internet #tl-antena,#ptele.internet #tl-cerca{display:none}
 .can.focus,.can:focus{border-color:var(--focus);transform:scale(1.06)}
 
 /* Fotos de fons */
@@ -247,6 +252,7 @@ body.amb-foto .hora,body.amb-foto .data,body.amb-foto .titol,body.amb-foto .peu{
     <div class="tl-botons">
       <div class="cbt" id="tl-antena" tabindex="0" style="--c:#ea5b2a"><span class="ic"></span>Posa la tele a l'antena</div>
       <div class="cbt" id="tl-cerca" tabindex="0" style="--c:#555"><span class="ic"></span>Torna a buscar la tele</div>
+      <div class="cbt" id="tl-web" tabindex="0" style="--c:#3e9bf0"><span class="ic"></span><span id="tl-web-t">Canals per internet</span></div>
     </div>
     <div class="canals" id="canals"></div>
   </div>
@@ -300,7 +306,7 @@ var L = REAL ? window.Llancador : {
   baixaText: function(u, clau){
     function prova(url, seg){ fetch(url).then(function(r){ if(!r.ok) throw 0; return r.text(); })
       .then(function(t){ window.textRemot(clau, t); }).catch(function(){ if (seg) prova(seg, null); }); }
-    prova("receptes.json", u);
+    prova(clau === "canals" ? "canals.json" : "receptes.json", u);
   },
   teleConnecta: function(){
     setTimeout(function(){ window.teleAvis("aparellant", {text:"Accepta el missatge que ha sortit a la tele."}); }, 400);
@@ -503,6 +509,7 @@ function carregaReceptes(forca){
   if (L.baixaText) try { L.baixaText(url + "?t=" + Math.floor(Date.now()/3600000), "receptes"); } catch(e){}
 }
 window.textRemot = function(clau, text){
+  if (clau === "canals") { rebCanalsWeb(text); return; }
   if (clau !== "receptes" || !text) return;
   try {
     var d = prepara(JSON.parse(text)); if (!d.receptes || !d.receptes.length) return;
@@ -705,11 +712,15 @@ function obreCanal(c){
 }
 window.teleAvis = function(tipus, d){
   d = d || {};
+  if (TMODE === "internet" && tipus !== "resposta") { if (tipus === "connectada") TELE_OK = true; if (tipus === "error") TELE_OK = false; return; }
   if (tipus === "estat" || tipus === "aparellant") teleEstat(d.text);
   else if (tipus === "error") { TELE_OK = false; teleEstat(d.text, true); }
   else if (tipus === "connectada") { TELE_OK = true; teleEstat("Tele connectada" + (d.ip ? " (" + d.ip + ")" : "") + ". Tria un canal o posa l'antena."); demanaCanals(); }
   else if (tipus === "resposta") {
-    if (d.id === "canals" && d.payload && d.payload.channelList) {
+    if (d.id === "canals" && d.payload && d.payload.channelList && TMODE === "internet") {
+      CANALS = d.payload.channelList.filter(function(c){ return !c.Radio && !c.skipped; }).map(function(c){ return {id:c.channelId, n:c.channelNumber, nom:c.channelName}; });
+      try { localStorage.setItem("canals", JSON.stringify(CANALS)); } catch(e){}
+    } else if (d.id === "canals" && d.payload && d.payload.channelList) {
       CANALS = d.payload.channelList.filter(function(c){ return !c.Radio && !c.skipped; }).map(function(c){
         return {id:c.channelId, n:c.channelNumber, nom:c.channelName};
       }).sort(function(a, b){ return (parseInt(a.n,10)||9999) - (parseInt(b.n,10)||9999); });
@@ -722,6 +733,7 @@ window.teleAvis = function(tipus, d){
   }
 };
 function obreTele(){
+  TMODE = "antena"; $("ptele").classList.remove("internet"); $("tl-web-t").textContent = "Canals per internet"; $("ptele").querySelector("h2").textContent = "Antena";
   $("ptele").classList.add("obert"); pintaCanals();
   posa($("canals").children[0] || $("tl-antena"));
   if (!L.teleConnecta) { teleEstat("Aquesta versió no pot parlar amb la tele.", true); return; }
@@ -737,6 +749,51 @@ function tancaTele(){
 }
 $("tl-antena").addEventListener("click", posaAntena);
 $("tl-cerca").addEventListener("click", function(){ TELE_OK = false; if (L.teleOblida) L.teleOblida(); teleEstat("Buscant la tele a la xarxa..."); L.teleConnecta(true); });
+
+
+/* ---------- Canals per internet (emissions oficials en obert, llista de TDTChannels) ---------- */
+var URL_CANALS = "https://jbertranr.github.io/launcher_firetv/canals.json", WEB_CANALS = null, TMODE = "antena";
+try { WEB_CANALS = JSON.parse(localStorage.getItem("canals-web") || "null"); } catch(e){}
+$("tl-web").querySelector(".ic").innerHTML = IC.navegador;
+function rebCanalsWeb(text){
+  if (!text) { if (TMODE === "internet" && !WEB_CANALS) teleEstat("No s'ha pogut baixar la llista de canals. Comprova la connexió.", true); return; }
+  try { var d = JSON.parse(text); if (!d.grups) return; WEB_CANALS = d; localStorage.setItem("canals-web", text); } catch(e){ return; }
+  if (TMODE === "internet") pintaCanalsWeb(true);
+}
+function pintaCanalsWeb(focus){
+  var d = $("canals"); d.innerHTML = ""; var pla = [];
+  if (!WEB_CANALS) { teleEstat("Baixant la llista de canals..."); return; }
+  teleEstat("Canals que emeten en obert per internet. Amunt i avall per canviar de canal mentre el mires.");
+  WEB_CANALS.grups.forEach(function(g){
+    var h = document.createElement("div"); h.className = "can-grup"; h.textContent = g.nom; d.appendChild(h);
+    g.canals.forEach(function(c){
+      var idx = pla.length; pla.push(c);
+      var el = document.createElement("div"); el.className = "can" + (c.logo ? " amb-logo" : ""); el.tabIndex = 0;
+      el.innerHTML = (c.logo ? '<img alt="" loading="lazy" src="' + esc(c.logo) + '">' : '') + '<span class="nm">' + esc(c.nom) + '</span>';
+      var im = el.querySelector("img"); if (im) im.onerror = function(){ im.remove(); el.classList.remove("amb-logo"); };
+      el.addEventListener("click", function(){
+        try { localStorage.setItem("canals-llista", JSON.stringify(pla)); } catch(e){}
+        obreUrl("file:///android_asset/web/tele/tele.html?i=" + idx);
+      });
+      d.appendChild(el);
+    });
+  });
+  if (focus) posa(d.querySelector(".can"));
+}
+function modeTele(m){
+  TMODE = m; $("ptele").classList.toggle("internet", m === "internet");
+  $("tl-web-t").textContent = m === "internet" ? "Canals de l'antena" : "Canals per internet";
+  $("ptele").querySelector("h2").textContent = m === "internet" ? "Tele per internet" : "Antena";
+  if (m === "internet") {
+    pintaCanalsWeb(true);
+    if (L.baixaText) try { L.baixaText(URL_CANALS + "?t=" + Math.floor(Date.now()/3600000), "canals"); } catch(e){}
+  } else {
+    pintaCanals(); teleEstat(TELE_OK ? "Tele connectada. Tria un canal o posa l'antena." : "Connectant amb la tele...");
+    if (!TELE_OK && L.teleConnecta) L.teleConnecta(false);
+    posa($("canals").querySelector(".can") || $("tl-antena"));
+  }
+}
+$("tl-web").addEventListener("click", function(){ modeTele(TMODE === "internet" ? "antena" : "internet"); });
 
 /* ---------- Navegació amb el comandament (fletxes) ---------- */
 function focusables(){
