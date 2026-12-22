@@ -49,15 +49,16 @@ body{display:flex;flex-direction:column;padding:4.2vw 5vw 3vw;position:relative}
 
 /* Rajoles */
 .graella{display:grid;gap:2.2vw;grid-template-columns:repeat(var(--col,5),minmax(0,1fr));align-content:center;flex:1}
-.raj{position:relative;background:var(--fons2);border-color:rgba(255,255,255,.06);border-radius:var(--radi);padding:2.2vw 1.6vw 1.8vw;
-  display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;
-  height:min(calc(118vw / var(--col,5)), 15.5vw);outline:none;border:.3vw solid transparent;
+.raj{position:relative;background:var(--fons2);border-color:rgba(255,255,255,.06);border-radius:var(--radi);padding:2.1vw .8vw 1.2vw;
+  display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;gap:.9vw;
+  height:min(calc(118vw / var(--col,5)), 13.6vw);outline:none;border:.3vw solid transparent;overflow:hidden;
   transition:transform .16s ease, border-color .16s ease, background .16s ease}
-.raj .ic{flex:none;width:6.4vw;height:6.4vw;border-radius:1.6vw;display:flex;align-items:center;justify-content:center;
+.raj .ic{flex:none;width:5vw;height:5vw;border-radius:1.3vw;display:flex;align-items:center;justify-content:center;
   background:var(--c,#555)}
-.raj .ic svg{width:3.6vw;height:3.6vw;fill:#fff}
-.raj .nom{font-size:calc(10.5vw / var(--col,5));font-weight:500;line-height:1.15}
-.raj .tipus{font-size:calc(6.6vw / var(--col,5));color:var(--suau);margin-top:.35vw}
+.raj .ic svg{width:2.8vw;height:2.8vw;fill:#fff}
+.raj > div:not(.ic){width:100%;min-width:0}
+.raj .nom{font-size:1.7vw;font-weight:500;line-height:1.15;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.raj .tipus{font-size:1.15vw;color:var(--suau);margin-top:.3vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .raj:focus,.raj.focus{transform:scale(1.07);border-color:var(--focus);background:rgba(255,255,255,.18);
   box-shadow:0 1.4vw 3vw rgba(0,0,0,.45)}
 .raj.falta{opacity:.45}

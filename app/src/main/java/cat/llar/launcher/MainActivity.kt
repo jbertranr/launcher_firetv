@@ -43,6 +43,7 @@ class MainActivity : Activity() {
         web = WebView(this)
         web.setBackgroundColor(Color.parseColor("#0b1e46"))
         web.settings.javaScriptEnabled = true
+        web.settings.textZoom = 100 // la mida del text del sistema no ha de desquadrar les rajoles
         web.settings.domStorageEnabled = true
         web.settings.allowFileAccess = true
         web.isFocusable = true
