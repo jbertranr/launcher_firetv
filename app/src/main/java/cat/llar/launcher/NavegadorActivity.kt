@@ -410,6 +410,9 @@ class NavegadorActivity : Activity() {
     override fun onBackPressed() {
         when {
             pantallaCompleta != null -> clientCrom.onHideCustomView()
+            (web.url ?: "").startsWith("file:") ->
+                // Pàgina pròpia (tele): primer tanca el que tingui obert (la graella)
+                web.evaluateJavascript("window.enrere ? window.enrere() : false") { r -> if (r != "true") finish() }
             web.canGoBack() -> web.goBack()
             else -> finish() // torna a Cuina
         }

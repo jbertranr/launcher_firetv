@@ -15,11 +15,11 @@
     },
     {
       "id": "antena",
-      "nom": "Antena",
+      "nom": "Tele",
       "tipus": "tele",
       "icona": "antena",
       "color": "#ea5b2a",
-      "descripcio": "Canals de la TDT"
+      "descripcio": "Canals en directe"
     },
     {
       "id": "webs",

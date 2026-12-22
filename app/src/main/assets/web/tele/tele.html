@@ -15,13 +15,25 @@ video{position:fixed;inset:0;width:100%;height:100%;background:#000}
 .cartell img[hidden]{display:none}
 .cartell .nm{font-size:2.4vw;font-weight:700}
 .cartell .ajuda{font-size:1.3vw;color:#b9c3d6;margin-top:.3vw}
+.graella{position:fixed;z-index:5;top:0;bottom:0;left:0;width:30vw;background:rgba(8,14,32,.93);padding:2vw 1.2vw;overflow:hidden;
+  transform:translateX(-100%);transition:transform .25s ease}
+.graella.vist{transform:none}
+.graella h3{font-size:1.5vw;color:#b9c3d6;font-weight:500;margin:0 .8vw 1vw}
+.graella .ll{height:calc(100% - 3vw);overflow:hidden}
+.graella .g{font-size:1.1vw;color:#8f9bb3;text-transform:uppercase;letter-spacing:.08vw;margin:1vw .8vw .4vw}
+.graella .c{display:flex;align-items:center;gap:1vw;padding:.6vw .8vw;border-radius:.8vw;font-size:1.6vw;border:.2vw solid transparent}
+.graella .c img{width:2.8vw;height:2.8vw;border-radius:.4vw;object-fit:contain;background:#fff;flex:none}
+.graella .c .sl{width:2.8vw;height:2.8vw;flex:none}
+.graella .c.ara{color:#f2a93b}
+.graella .c.sel{background:rgba(255,255,255,.16);border-color:#fff}
 .estat{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);font-size:2vw;color:#dfe6f2;text-align:center;max-width:70vw;line-height:1.4}
 </style>
 </head>
 <body>
 <video id="v" autoplay playsinline></video>
 <div class="estat" id="estat">Carregant...</div>
-<div class="cartell" id="cartell"><img id="logo" alt="" hidden><div><div class="nm" id="nom"></div><div class="ajuda">Amunt i avall: canvia de canal · Enrere: torna a Cuina</div></div></div>
+<div class="cartell" id="cartell"><img id="logo" alt="" hidden><div><div class="nm" id="nom"></div><div class="ajuda">Amunt i avall: canvia de canal · OK: graella de canals · Enrere: torna a Cuina</div></div></div>
+<div class="graella" id="graella"><h3>Canals · OK canvia · Enrere tanca</h3><div class="ll" id="ll"></div></div>
 <script src="hls.min.js"></script>
 <script>
 (function(){
@@ -62,9 +74,38 @@ function posa(){
 v.addEventListener("playing", function(){ estat(""); clearTimeout(T); });
 v.addEventListener("timeupdate", function(){ if (v.currentTime > 0 && $("estat").textContent) { estat(""); clearTimeout(T); } });
 v.addEventListener("error", function(){ if (!hls) falla(); });
+/* Graella de canals al costat, mentre el vídeo continua */
+var SEL = -1;
+function pintaGraella(){
+  var d = $("ll"); d.innerHTML = ""; var grup = null;
+  LLISTA.forEach(function(c, i){
+    if (c.grup && c.grup !== grup) { grup = c.grup; var h = document.createElement("div"); h.className = "g"; h.textContent = grup; d.appendChild(h); }
+    var el = document.createElement("div"); el.className = "c" + (i === I ? " ara" : ""); el.dataset.i = i;
+    el.innerHTML = (c.logo ? '<img alt="" src="' + c.logo.replace(/"/g, "&quot;") + '">' : '<span class="sl"></span>') + '<span></span>';
+    el.lastChild.textContent = c.nom;
+    var im = el.querySelector("img"); if (im) im.onerror = function(){ im.style.visibility = "hidden"; };
+    d.appendChild(el);
+  });
+}
+function marca(){
+  var els = $("ll").querySelectorAll(".c");
+  els.forEach(function(e){ e.classList.toggle("sel", +e.dataset.i === SEL); e.classList.toggle("ara", +e.dataset.i === I); });
+  var e = els[SEL]; if (e) { var ll = $("ll"); ll.scrollTop = e.offsetTop - ll.offsetTop - ll.clientHeight / 2 + e.offsetHeight / 2; }
+}
+function obreGraella(){ if (!$("ll").children.length) pintaGraella(); SEL = I; $("graella").classList.add("vist"); marca(); }
+function tancaGraella(){ if (!$("graella").classList.contains("vist")) return false; $("graella").classList.remove("vist"); SEL = -1; return true; }
+window.enrere = function(){ return tancaGraella(); };
 function canvia(d){ if (!LLISTA.length) return; I = (I + d + LLISTA.length) % LLISTA.length; intent = 0; posa(); }
 document.addEventListener("keydown", function(ev){
   var k = ev.key, c = ev.keyCode;
+  if ($("graella").classList.contains("vist")) {
+    if (k === "ArrowUp" || c === 38) { SEL = (SEL - 1 + LLISTA.length) % LLISTA.length; marca(); }
+    else if (k === "ArrowDown" || c === 40) { SEL = (SEL + 1) % LLISTA.length; marca(); }
+    else if (k === "Enter" || c === 13 || c === 23) { if (SEL !== I) { I = SEL; intent = 0; posa(); } tancaGraella(); }
+    else if (k === "Escape" || k === "ArrowRight" || c === 39) tancaGraella();
+    ev.preventDefault(); return;
+  }
+  if (k === "Enter" || c === 13 || c === 23 || k === "ArrowLeft" || c === 37) { obreGraella(); ev.preventDefault(); return; }
   if (k === "ArrowUp" || c === 38 || k === "ChannelUp" || c === 166) { canvia(-1); ev.preventDefault(); }
   else if (k === "ArrowDown" || c === 40 || k === "ChannelDown" || c === 167) { canvia(1); ev.preventDefault(); }
   else if (k === "Enter" || c === 13 || c === 23 || k === "ArrowLeft" || k === "ArrowRight") { cartell(); ev.preventDefault(); }

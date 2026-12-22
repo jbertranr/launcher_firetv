@@ -159,6 +159,9 @@ body{display:flex;flex-direction:column;padding:4.2vw 5vw 3vw;position:relative}
 #ptele.internet #tl-antena,#ptele.internet #tl-cerca{display:none}
 .can.focus,.can:focus{border-color:var(--focus);transform:scale(1.06)}
 
+#ant-activa{display:none;position:fixed;inset:0;z-index:50;background:rgba(6,12,28,.92);flex-direction:column;align-items:center;justify-content:center;gap:1.4vw;font-size:2.6vw;text-align:center}
+#ant-activa.vist{display:flex}
+#ant-activa .aj{font-size:1.6vw;color:var(--suau)}
 /* Les meves webs */
 .mw-llista{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1.6vw;overflow-y:auto;scrollbar-width:none;padding:1vw;margin:-1vw;align-content:start;flex:1;min-height:0}
 .mw-llista::-webkit-scrollbar{display:none}
@@ -278,6 +281,8 @@ body.amb-foto .hora,body.amb-foto .data,body.amb-foto .titol,body.amb-foto .peu{
     <div id="mw2-cos" class="mw-llista"></div>
   </div>
 
+  <div id="ant-activa"><div>La tele està mostrant l'antena.</div><div class="aj">Amunt i avall: canvia de canal a la tele · OK o Enrere: torna a Cuina</div></div>
+
   <div class="panell" id="ptele">
     <h2>Antena</h2>
     <div class="tl-estat" id="tl-estat"></div>
@@ -352,7 +357,7 @@ var L = REAL ? window.Llancador : {
     if (uri === "tv/getChannelList") {
       var n = ["La 1","La 2","Antena 3","Cuatro","Telecinco","laSexta","TV3","33","Esport3","3CatInfo","Clan","Neox","Nova","24h","FDF","Mega","Boing","Energy","Divinity","Paramount Network","Teledeporte","DMAX","Ten","DKISS","Trece","BeMad","Atreseries","SX3","8tv","betevé"];
       setTimeout(function(){ window.teleAvis("resposta", {id:id, tipus:"response", payload:{channelList:n.map(function(x,i){ return {channelId:"c"+i, channelNumber:String(i+1), channelName:x, Radio:false}; })}}); }, 300);
-    } else avis("A la tele: " + uri + " " + (payload||""));
+    } else if (!/getForegroundAppInfo|createToast/.test(uri)) avisa("A la tele: " + uri + " " + (payload||""));
   },
   teleOblida: function(){},
   websPendents: function(){ return "[]"; },
@@ -737,17 +742,50 @@ function pintaCanals(){
   });
 }
 function demanaCanals(){ if (L.teleOrdre) L.teleOrdre("tv/getChannelList", "", "canals"); }
-function posaAntena(){
+/* Mentre la tele mostra l'antena, Cuina continua oberta al Fire TV i fa de comandament:
+   amunt i avall canvien de canal a la tele; Enrere o OK la tornen a l'HDMI del Fire TV. */
+var ANT_ACTIVA = false, HDMI = null;
+try { HDMI = localStorage.getItem("tele-hdmi"); } catch(e){}
+function entraAntena(canal){
   if (!L.teleOrdre) return;
-  L.teleOrdre("system.launcher/launch", JSON.stringify({id:"com.webos.app.livetv"}), "antena");
-  teleEstat("Canviant la tele a l'antena... Per tornar a Cuina, tria l'HDMI del Fire TV amb el botó «Entrada» del comandament de la LG.");
+  // Abans de canviar, apunta quina entrada (HDMI) és la del Fire TV, per poder-hi tornar
+  L.teleOrdre("com.webos.applicationManager/getForegroundAppInfo", "", "hdmi");
+  setTimeout(function(){
+    L.teleOrdre("system.launcher/launch", JSON.stringify({id:"com.webos.app.livetv"}), "antena");
+    if (canal) setTimeout(function(){ L.teleOrdre("tv/openChannel", JSON.stringify({channelId:canal.id}), "canal"); }, 1500);
+    setTimeout(function(){ L.teleOrdre("system.notifications/createToast", JSON.stringify({message:"Cuina: amunt i avall canvien de canal. Enrere torna a Cuina."}), "toast"); }, 2500);
+  }, 500);
+  ANT_ACTIVA = true;
+  $("ant-activa").classList.add("vist");
+  teleEstat(canal ? "Posant " + canal.nom + " a la tele..." : "Canviant la tele a l'antena...");
 }
-function obreCanal(c){
-  if (!L.teleOrdre) return;
-  L.teleOrdre("system.launcher/launch", JSON.stringify({id:"com.webos.app.livetv"}), "antena");
-  setTimeout(function(){ L.teleOrdre("tv/openChannel", JSON.stringify({channelId:c.id}), "canal"); }, 1500);
-  teleEstat("Posant " + c.nom + " a la tele...");
+function posaAntena(){ entraAntena(null); }
+function obreCanal(c){ entraAntena(c); }
+function surtAntena(){
+  if (!ANT_ACTIVA) return false;
+  ANT_ACTIVA = false; $("ant-activa").classList.remove("vist");
+  if (L.teleOrdre) {
+    if (HDMI) L.teleOrdre("system.launcher/launch", JSON.stringify({id:HDMI}), "torna");
+    else L.teleOrdre("tv/getExternalInputList", "", "entrades");
+  }
+  teleEstat("Tornant a Cuina...");
+  return true;
 }
+function triaEntrada(llista){
+  // Sense saber l'HDMI del Fire TV: la primera entrada HDMI connectada
+  var e = (llista || []).filter(function(x){ return x.connected && /hdmi/i.test(x.id || ""); })[0];
+  if (e && L.teleOrdre) L.teleOrdre("tv/switchInput", JSON.stringify({inputId:e.id}), "torna");
+  else teleEstat("No sé a quina entrada és el Fire TV: tria'l amb el botó «Entrada» del comandament de la LG.", true);
+}
+document.addEventListener("keydown", function(ev){
+  if (!ANT_ACTIVA) return;
+  var k = ev.key, c = ev.keyCode;
+  if (k === "ArrowUp" || c === 38 || k === "ArrowRight" || c === 39) L.teleOrdre("tv/channelUp", "", "amunt");
+  else if (k === "ArrowDown" || c === 40 || k === "ArrowLeft" || c === 37) L.teleOrdre("tv/channelDown", "", "avall");
+  else if (k === "Enter" || c === 13 || c === 23 || k === "Escape") surtAntena();
+  else return;
+  ev.preventDefault(); ev.stopImmediatePropagation();
+}, true);
 window.teleAvis = function(tipus, d){
   d = d || {};
   if (TMODE === "internet" && tipus !== "resposta") { if (tipus === "connectada") TELE_OK = true; if (tipus === "error") TELE_OK = false; return; }
@@ -767,10 +805,18 @@ window.teleAvis = function(tipus, d){
       pintaCanals();
       if (!$("canals").children.length) teleEstat("La tele no té canals sintonitzats. Fes-ne la cerca automàtica als ajustos de la LG.", true);
       else if (era || !ACT || !$("ptele").contains(ACT)) posa($("canals").children[0]);
+    } else if (d.id === "hdmi" && d.payload && d.payload.appId) {
+      if (/hdmi|input/i.test(d.payload.appId)) { HDMI = d.payload.appId; try { localStorage.setItem("tele-hdmi", HDMI); } catch(e){} }
+    } else if (d.id === "entrades" && d.payload) { triaEntrada(d.payload.devices);
+    } else if (d.id === "toast" || d.id === "hdmi") { /* no cal dir res */
     } else if (d.error) teleEstat("La tele ha respost amb un error: " + d.error, true);
   }
 };
 function obreTele(){
+  $("ptele").classList.add("obert"); modeTele("internet");
+  if (L.teleConnecta) L.teleConnecta(false); // prepara la tele per si es vol l'antena
+}
+function obreTeleAntena(){
   TMODE = "antena"; $("ptele").classList.remove("internet"); $("tl-web-t").textContent = "Canals per internet"; $("ptele").querySelector("h2").textContent = "Antena";
   $("ptele").classList.add("obert"); pintaCanals();
   posa($("canals").children[0] || $("tl-antena"));
@@ -801,11 +847,11 @@ function rebCanalsWeb(text){
 function pintaCanalsWeb(focus){
   var d = $("canals"); d.innerHTML = ""; var pla = [];
   if (!WEB_CANALS) { teleEstat("Baixant la llista de canals..."); return; }
-  teleEstat("Canals que emeten en obert per internet. Amunt i avall per canviar de canal mentre el mires.");
+  teleEstat("Tria un canal. Mentre el mires: amunt i avall canvien de canal, OK mostra la graella, Enrere torna aquí.");
   WEB_CANALS.grups.forEach(function(g){
     var h = document.createElement("div"); h.className = "can-grup"; h.textContent = g.nom; d.appendChild(h);
     g.canals.forEach(function(c){
-      var idx = pla.length; pla.push(c);
+      var idx = pla.length; pla.push({nom:c.nom, logo:c.logo, urls:c.urls, grup:g.nom});
       var el = document.createElement("div"); el.className = "can" + (c.logo ? " amb-logo" : ""); el.tabIndex = 0;
       el.innerHTML = (c.logo ? '<img alt="" loading="lazy" src="' + esc(c.logo) + '">' : '') + '<span class="nm">' + esc(c.nom) + '</span>';
       var im = el.querySelector("img"); if (im) im.onerror = function(){ im.remove(); el.classList.remove("amb-logo"); };
@@ -820,14 +866,15 @@ function pintaCanalsWeb(focus){
 }
 function modeTele(m){
   TMODE = m; $("ptele").classList.toggle("internet", m === "internet");
-  $("tl-web-t").textContent = m === "internet" ? "Canals de l'antena" : "Canals per internet";
-  $("ptele").querySelector("h2").textContent = m === "internet" ? "Tele per internet" : "Antena";
+  $("tl-web-t").textContent = m === "internet" ? "Canals de l'antena de la tele" : "Canals per internet";
+  $("ptele").querySelector("h2").textContent = m === "internet" ? "Tele" : "Antena de la tele";
   if (m === "internet") {
     pintaCanalsWeb(true);
     if (L.baixaText) try { L.baixaText(URL_CANALS + "?t=" + Math.floor(Date.now()/3600000), "canals"); } catch(e){}
   } else {
     pintaCanals(); teleEstat(TELE_OK ? "Tele connectada. Tria un canal o posa l'antena." : "Connectant amb la tele...");
     if (!TELE_OK && L.teleConnecta) L.teleConnecta(false);
+    if (TELE_OK) demanaCanals();
     posa($("canals").querySelector(".can") || $("tl-antena"));
   }
 }
@@ -1075,7 +1122,7 @@ window.errorActualitzacio = function(t){
 };
 
 /* Cridats des d'Android */
-window.enrere=function(){ return tancaCerca() || tancaReceptes() || tancaFons() || tancaTele() || tancaWebs() || tancaPanell(); };
+window.enrere=function(){ return surtAntena() || tancaCerca() || tancaReceptes() || tancaFons() || tancaTele() || tancaWebs() || tancaPanell(); };
 window.enTornar=function(){ rellotge(); comprovaVersio(); recullPendents(); };
 window.menu=function(){
   if ($("pwebs").classList.contains("obert") && ACT && ACT.dataset && ACT.dataset.i) { editaWeb(parseInt(ACT.dataset.i, 10)); return; }
