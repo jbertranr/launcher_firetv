@@ -1,18 +1,8 @@
 {
   "titol": "Cuina",
-  "columnes": 6,
+  "columnes": 7,
   "actualitzacions": "https://jbertranr.github.io/launcher_firetv/versio.json",
   "rajoles": [
-    {
-      "id": "youtube",
-      "nom": "YouTube",
-      "tipus": "web",
-      "mode": "tv",
-      "url": "https://www.youtube.com/tv",
-      "descripcio": "Versió web per a la tele",
-      "icona": "youtube",
-      "color": "#e5484d"
-    },
     {
       "id": "receptes",
       "nom": "Receptes",
@@ -20,33 +10,41 @@
       "descripcio": "Receptes de webs de cuina",
       "icona": "receptes",
       "color": "#f2a93b",
-      "paquets": [
-        "com.amazon.firetv.youtube",
-        "com.google.android.youtube.tv"
-      ],
-      "cercador": "https://lite.duckduckgo.com/lite/?kl=es-ca&q=",
+      "cercador": "https://www.google.com/search?hl=ca&gl=es&q=",
       "font": "https://jbertranr.github.io/launcher_firetv/receptes.json"
+    },
+    {
+      "id": "cerca",
+      "nom": "Cerca a Google",
+      "tipus": "cerca",
+      "icona": "cerca",
+      "color": "#9b6cf0",
+      "cercador": "https://www.google.com/search?hl=ca&gl=es&q=",
+      "descripcio": "Escriu i busca a Google"
     },
     {
       "id": "navegador",
       "nom": "Navegador",
       "tipus": "web",
-      "url": "https://lite.duckduckgo.com/lite/?kl=es-ca",
+      "url": "https://www.google.com/?hl=ca",
       "icona": "navegador",
       "color": "#3e9bf0",
-      "descripcio": "DuckDuckGo"
+      "descripcio": "Google"
     },
     {
-      "id": "cerca",
-      "nom": "Cerca",
-      "tipus": "cerca",
-      "icona": "cerca",
-      "color": "#9b6cf0",
-      "paquets": [
-        "com.amazon.firetv.youtube",
-        "com.google.android.youtube.tv"
-      ],
-      "cercador": "https://lite.duckduckgo.com/lite/?kl=es-ca&q="
+      "id": "apps",
+      "nom": "Aplicacions",
+      "tipus": "apps",
+      "icona": "apps",
+      "color": "#46a758"
+    },
+    {
+      "id": "fons",
+      "nom": "Fons de pantalla",
+      "tipus": "fons",
+      "icona": "fons",
+      "color": "#2fa3a0",
+      "descripcio": "Fotos de Vilassar de Mar"
     },
     {
       "id": "configuracio",
@@ -56,11 +54,14 @@
       "color": "#8b95a1"
     },
     {
-      "id": "apps",
-      "nom": "Aplicacions",
-      "tipus": "apps",
-      "icona": "apps",
-      "color": "#46a758"
+      "id": "youtube",
+      "nom": "YouTube",
+      "tipus": "web",
+      "mode": "tv",
+      "url": "https://www.youtube.com/tv",
+      "descripcio": "Té el seu propi cercador",
+      "icona": "youtube",
+      "color": "#e5484d"
     }
   ],
   "receptes": "https://jbertranr.github.io/launcher_firetv/receptes.json"

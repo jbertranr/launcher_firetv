@@ -39,6 +39,20 @@ cada 6 hores. Si hi ha una compilació nova, surt un avís a la pantalla: amb OK
 la baixa i obre l'instal·lador del Fire TV (la primera vegada cal permetre que
 «Cuina» instal·li aplicacions). Funciona a partir de la versió 0.2.
 
+## Fons de pantalla
+
+La rajola «Fons de pantalla» deixa triar el fons blau de sempre (per defecte),
+una foto de Vilassar de Mar o el carrusel (canvia cada 10 minuts). Les fotos són
+de Wikimedia Commons amb llicència lliure; a baix a la dreta surt l'autor i la
+llicència, com demanen. La llista és a `eines/fons.json`: quan canvia, el flux
+«Baixa les fotos de fons» les baixa, les redueix i les desa a `assets/web/fons/`.
+
+## Cerques
+
+Totes les cerques (rajola «Cerca a Google», navegador i receptes que no es
+troben al recull) van a Google dins del navegador del launcher. YouTube va a part,
+amb el seu propi cercador.
+
 ## Receptes
 
 La rajola Receptes obre un panell amb receptes recollides de webs de cuina
