@@ -183,7 +183,7 @@ class NavegadorActivity : Activity() {
             web.settings.allowUniversalAccessFromFileURLs = true
             web.settings.allowFileAccess = true
             web.keepScreenOn = true
-        } else if (!modeTv) web.settings.textZoom = 125
+        } else if (!modeTv) web.settings.textZoom = lletra()
         web.isFocusable = true
         web.isFocusableInTouchMode = true
         clientCrom = object : WebChromeClient() {
@@ -388,7 +388,7 @@ class NavegadorActivity : Activity() {
         web.requestFocus()
     }
 
-    private fun marge(): Int = getSharedPreferences("ajustos", Context.MODE_PRIVATE).getInt("marge", 5)
+    private fun marge(): Int = getSharedPreferences("ajustos", Context.MODE_PRIVATE).getInt("marge", 2)
 
     private fun posaMarge() {
         val pc = if (ambMarge) marge() else 0
@@ -401,8 +401,24 @@ class NavegadorActivity : Activity() {
         }
     }
 
+    private fun lletra(): Int = getSharedPreferences("ajustos", Context.MODE_PRIVATE).getInt("lletra", 125)
+
+    private fun triaLletra() {
+        val valors = intArrayOf(100, 125, 150, 175, 200, 250)
+        val noms = arrayOf("Normal", "Una mica més gran", "Gran", "Més gran", "Molt gran", "Enorme")
+        val ara = lletra()
+        val llista = valors.indices.map { noms[it] + " (${valors[it]} %)" + if (valors[it] == ara) "  (ara)" else "" }.toTypedArray()
+        AlertDialog.Builder(this)
+            .setTitle("Mida de la lletra a les webs")
+            .setItems(llista) { _, i ->
+                getSharedPreferences("ajustos", Context.MODE_PRIVATE).edit().putInt("lletra", valors[i]).apply()
+                web.settings.textZoom = valors[i]
+            }
+            .show()
+    }
+
     private fun triaMarge() {
-        val valors = intArrayOf(0, 3, 5, 8, 10)
+        val valors = intArrayOf(0, 1, 2, 3, 4, 5)
         val ara = marge()
         val noms = valors.map { (if (it == 0) "Sense marge" else "$it %") + if (it == ara) "  (ara)" else "" }.toTypedArray()
         AlertDialog.Builder(this)
@@ -422,8 +438,8 @@ class NavegadorActivity : Activity() {
             val titol = (web.title ?: "").ifBlank { android.net.Uri.parse(url).host ?: url }
             AlertDialog.Builder(this)
                 .setTitle(titol)
-                .setItems(arrayOf("Desa a les meves webs", "Marge a les vores (ara ${marge()} %)", "Torna a Cuina")) { _, quin ->
-                    when (quin) { 0 -> desaWeb(titol, url); 1 -> triaMarge(); else -> finish() }
+                .setItems(arrayOf("Desa a les meves webs", "Mida de la lletra (ara ${lletra()} %)", "Marge a les vores (ara ${marge()} %)", "Torna a Cuina")) { _, quin ->
+                    when (quin) { 0 -> desaWeb(titol, url); 1 -> triaLletra(); 2 -> triaMarge(); else -> finish() }
                 }
                 .show()
             return true
