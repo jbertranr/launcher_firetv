@@ -137,6 +137,14 @@ class MainActivity : Activity() {
             return t
         }
 
+        /** Tele LG: connecta a una adreça escrita a mà. */
+        @JavascriptInterface
+        fun teleConnectaIp(ip: String) { tele.connectaIp(ip) }
+
+        /** Tele LG: adreça desada (o buida). */
+        @JavascriptInterface
+        fun teleIp(): String = tele.ip ?: ""
+
         /** Tele LG: oblida l'adreça i l'aparellament. */
         @JavascriptInterface
         fun teleOblida() { tele.oblida() }

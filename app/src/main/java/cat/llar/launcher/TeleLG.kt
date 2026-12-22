@@ -12,6 +12,10 @@ import org.json.JSONObject
 import java.net.DatagramPacket
 import java.net.DatagramSocket
 import java.net.InetAddress
+import java.net.InetSocketAddress
+import java.net.Socket
+import java.util.concurrent.Executors
+import java.util.concurrent.atomic.AtomicReference
 import java.net.SocketTimeoutException
 import java.security.SecureRandom
 import java.security.cert.X509Certificate
@@ -69,15 +73,60 @@ class TeleLG(private val ctx: Context, private val avis: (String, String) -> Uni
             if (adreca == null) {
                 avis("estat", JSONObject().put("text", "Buscant la tele a la xarxa...").toString())
                 adreca = busca()
+                if (adreca == null) {
+                    avis("estat", JSONObject().put("text", "Repassant totes les adreces de la xarxa (${xarxa() ?: "?"}.x)...").toString())
+                    adreca = escaneja()
+                }
             }
             if (adreca == null) {
                 connectant = false
-                avis("error", JSONObject().put("text", "No trobo la tele a la xarxa. Ha de ser una tele LG amb webOS, encesa, a la mateixa wifi i amb «LG Connect Apps» activat. Mentrestant, per veure la TDT, prem «Entrada» al comandament de la tele i tria «TV» o «Antena».").toString())
+                avis("error", JSONObject().put("text", "No trobo la tele a la xarxa. El Fire TV és a l'adreça ${ipPropia() ?: "desconeguda"}: la tele ha d'estar encesa i a la mateixa wifi (una adreça que comenci igual, ${xarxa() ?: "?"}.x). A la tele, a Connexió, activa «TV mòbil activada» (o «LG Connect Apps»). Si saps l'adreça de la tele (Configuració > Connexió > Wifi > Configuració avançada), escriu-la amb el botó «Escriu l'adreça de la tele».").toString())
                 return@Thread
             }
             prefs.edit().putString("ip", adreca).apply()
             obre(adreca, true)
         }.start()
+    }
+
+    /** Connecta a una adreça escrita a mà (oblida l'anterior però conserva la clau). */
+    fun connectaIp(adreca: String) {
+        ws?.cancel(); ws = null; registrada = false; connectant = true
+        prefs.edit().putString("ip", adreca).apply()
+        Thread { obre(adreca, true) }.start()
+    }
+
+    @Suppress("DEPRECATION")
+    private fun ipPropia(): String? {
+        val wifi = ctx.applicationContext.getSystemService(Context.WIFI_SERVICE) as WifiManager
+        val n = wifi.connectionInfo?.ipAddress ?: 0
+        if (n == 0) return null
+        return "${n and 0xff}.${(n shr 8) and 0xff}.${(n shr 16) and 0xff}.${(n shr 24) and 0xff}"
+    }
+
+    private fun xarxa(): String? = ipPropia()?.substringBeforeLast('.')
+
+    /** Si la tele no respon a la cerca, prova totes les adreces de la xarxa als ports de webOS (3000 i 3001). */
+    private fun escaneja(): String? {
+        val base = xarxa() ?: return null
+        val propia = ipPropia()
+        val trobada = AtomicReference<String?>(null)
+        val pool = Executors.newFixedThreadPool(48)
+        for (i in 1..254) {
+            val ip = "$base.$i"
+            if (ip == propia) continue
+            pool.execute {
+                if (trobada.get() != null) return@execute
+                for (port in intArrayOf(3000, 3001)) {
+                    try {
+                        Socket().use { s -> s.connect(InetSocketAddress(ip, port), 400) }
+                        trobada.compareAndSet(null, ip); return@execute
+                    } catch (e: Exception) { }
+                }
+            }
+        }
+        pool.shutdown()
+        pool.awaitTermination(20, TimeUnit.SECONDS)
+        return trobada.get()
     }
 
     fun oblida() {
@@ -131,7 +180,7 @@ class TeleLG(private val ctx: Context, private val avis: (String, String) -> Uni
                 registrada = false
                 if (segur && !registradaAlgunCop) { obre(adreca, false); return }
                 connectant = false; ws = null
-                avis("error", JSONObject().put("text", "No puc parlar amb la tele ($adreca). Mira que estigui encesa i amb «LG Connect Apps» activat. Mentrestant, per veure la TDT, prem «Entrada» al comandament de la tele i tria «TV» o «Antena».").toString())
+                avis("error", JSONObject().put("text", "No puc parlar amb la tele ($adreca). Mira que estigui encesa i amb «TV mòbil activada» (o «LG Connect Apps») a Connexió. Mentrestant, per veure la TDT, prem «Entrada» al comandament de la tele i tria «TV» o «Antena».").toString())
             }
             override fun onClosed(w: WebSocket, code: Int, reason: String) { registrada = false; ws = null; connectant = false }
         })
