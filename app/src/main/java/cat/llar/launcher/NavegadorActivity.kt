@@ -23,7 +23,11 @@ import android.webkit.WebChromeClient
 import android.webkit.WebResourceRequest
 import android.webkit.WebView
 import android.webkit.WebViewClient
+import android.widget.EditText
 import android.widget.FrameLayout
+import android.widget.LinearLayout
+import android.text.InputType
+import android.view.inputmethod.EditorInfo
 import android.widget.TextView
 
 /**
@@ -68,15 +72,43 @@ private const val DESPLACA = """
 })
 """
 
-/** Diu si l'element actiu és un camp on s'escriu. */
+/** Si l'element actiu és un camp on s'escriu, el recorda, el deixa i en torna el text. */
 private const val ES_CAMP = """
 (function(){
-  var e = document.activeElement; if (!e) return false;
-  if (e.isContentEditable) return true;
-  if (e.tagName === 'TEXTAREA') return true;
-  if (e.tagName !== 'INPUT') return false;
-  return !/^(button|submit|reset|checkbox|radio|range|color|file|image|hidden)$/i.test(e.type || 'text');
+  var e = document.activeElement; if (!e) return '';
+  var camp = e.isContentEditable || e.tagName === 'TEXTAREA' ||
+    (e.tagName === 'INPUT' && !/^(button|submit|reset|checkbox|radio|range|color|file|image|hidden)$/i.test(e.type || 'text'));
+  if (!camp) return '';
+  window.__cuinaCamp = e;
+  var v = e.isContentEditable ? e.innerText : e.value;
+  try { e.blur(); } catch(x) {}
+  return JSON.stringify({v: v || '', p: e.getAttribute('placeholder') || e.getAttribute('aria-label') || e.getAttribute('title') || '', t: e.type || ''});
 })()
+"""
+
+/** Posa el text al camp recordat i, si cal, l'envia (com prémer Retorn). */
+private const val POSA_TEXT = """
+(function(t, envia){
+  var e = window.__cuinaCamp; if (!e) return;
+  if (e.isContentEditable) { e.innerText = t; }
+  else {
+    var proto = e.tagName === 'TEXTAREA' ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
+    var d = Object.getOwnPropertyDescriptor(proto, 'value');
+    if (d && d.set) d.set.call(e, t); else e.value = t;
+  }
+  e.dispatchEvent(new Event('input', {bubbles: true}));
+  e.dispatchEvent(new Event('change', {bubbles: true}));
+  if (!envia) return;
+  var on = location.href;
+  ['keydown', 'keypress', 'keyup'].forEach(function(n){
+    e.dispatchEvent(new KeyboardEvent(n, {key: 'Enter', code: 'Enter', keyCode: 13, which: 13, bubbles: true, cancelable: true}));
+  });
+  var f = e.form || (e.closest && e.closest('form'));
+  if (f) setTimeout(function(){
+    if (location.href !== on) return;
+    if (f.requestSubmit) f.requestSubmit(); else f.submit();
+  }, 300);
+})
 """
 
 /** Punter de ratolí dibuixat damunt de la pàgina. */
@@ -112,6 +144,9 @@ class NavegadorActivity : Activity() {
     private lateinit var punter: Punter
     private var ambPunter = false
     private var px = 0f
+    private lateinit var quadre: LinearLayout
+    private lateinit var escriu: EditText
+    private lateinit var etiqueta: TextView
     private var py = 0f
 
     @SuppressLint("SetJavaScriptEnabled")
@@ -191,6 +226,27 @@ class NavegadorActivity : Activity() {
         punter = Punter(this)
         punter.visibility = if (ambPunter) View.VISIBLE else View.GONE
         arrel.addView(punter, FrameLayout.LayoutParams(mida, (mida * 36) / 26))
+        // Quadre propi per escriure (el teclat dins de la pàgina es tanca sol al Fire TV)
+        val d = resources.displayMetrics.density
+        quadre = LinearLayout(this)
+        quadre.orientation = LinearLayout.VERTICAL
+        quadre.setBackgroundColor(Color.parseColor("#f0101418"))
+        quadre.setPadding((24 * d).toInt(), (16 * d).toInt(), (24 * d).toInt(), (16 * d).toInt())
+        etiqueta = TextView(this)
+        etiqueta.setTextColor(Color.parseColor("#aab4c0"))
+        etiqueta.textSize = 14f
+        quadre.addView(etiqueta)
+        escriu = EditText(this)
+        escriu.setTextColor(Color.WHITE)
+        escriu.textSize = 22f
+        escriu.setSingleLine(true)
+        escriu.inputType = InputType.TYPE_CLASS_TEXT
+        escriu.imeOptions = EditorInfo.IME_ACTION_GO
+        escriu.setOnEditorActionListener { _, _, _ -> acceptaText(); true }
+        quadre.addView(escriu, LinearLayout.LayoutParams(-1, -2))
+        quadre.visibility = View.GONE
+        arrel.addView(quadre, FrameLayout.LayoutParams((resources.displayMetrics.widthPixels * 0.7f).toInt(), -2, Gravity.TOP or Gravity.CENTER_HORIZONTAL).apply { topMargin = (40 * d).toInt() })
+
         arrel.post {
             px = arrel.width / 2f; py = arrel.height / 3f
             colocaPunter()
@@ -207,6 +263,24 @@ class NavegadorActivity : Activity() {
 
     // Avançar i retrocedir ràpid del comandament: una pàgina avall o amunt
     override fun dispatchKeyEvent(event: KeyEvent): Boolean {
+        if (quadre.visibility == View.VISIBLE) {
+            if (event.keyCode == KeyEvent.KEYCODE_BACK) {
+                if (event.action == KeyEvent.ACTION_UP) tancaQuadre()
+                return true
+            }
+            // Si aquestes tecles arriben aquí, el teclat ja s'ha tancat
+            if (event.flags and KeyEvent.FLAG_SOFT_KEYBOARD == 0) {
+                if (event.keyCode == KeyEvent.KEYCODE_DPAD_CENTER) {
+                    if (event.action == KeyEvent.ACTION_UP) acceptaText()
+                    return true
+                }
+                if (event.keyCode == KeyEvent.KEYCODE_DPAD_UP || event.keyCode == KeyEvent.KEYCODE_DPAD_DOWN) {
+                    if (event.action == KeyEvent.ACTION_UP) obreTeclat()
+                    return true
+                }
+            }
+            return super.dispatchKeyEvent(event)
+        }
         if (ambPunter && pantallaCompleta == null && tractaPunter(event)) return true
         if (event.action == KeyEvent.ACTION_DOWN && !modeTv) {
             when (event.keyCode) {
@@ -258,18 +332,53 @@ class NavegadorActivity : Activity() {
         dalt.source = android.view.InputDevice.SOURCE_TOUCHSCREEN
         web.dispatchTouchEvent(baix); web.dispatchTouchEvent(dalt)
         baix.recycle(); dalt.recycle()
-        // Si s'ha tocat un camp de text, obre el teclat de la pantalla
+        // Si s'ha tocat un camp de text, obre el quadre propi per escriure-hi
         web.postDelayed({
             web.evaluateJavascript(ES_CAMP) { r ->
-                if (r == "true") {
-                    web.requestFocus()
-                    // Com a la pantalla de Cuina: el Fire TV només obre el teclat si es força
-                    @Suppress("DEPRECATION")
-                    (getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager)
-                        .showSoftInput(web, InputMethodManager.SHOW_FORCED)
+                val txt = try { JSONArray("[$r]").optString(0, "") } catch (e: Exception) { "" }
+                if (txt.isNotEmpty()) {
+                    val o = try { JSONObject(txt) } catch (e: Exception) { null }
+                    if (o != null) obreQuadre(o.optString("v"), o.optString("p"))
                 }
             }
         }, 250)
+    }
+
+    private fun imm() = getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager
+
+    private fun obreQuadre(valor: String, pista: String) {
+        // La pàgina no pot recuperar el focus mentre s'escriu (tancaria el teclat)
+        web.isFocusable = false
+        web.isFocusableInTouchMode = false
+        web.clearFocus()
+        etiqueta.text = (if (pista.isNotBlank()) "$pista · " else "") + "Escriu i prem «Ves». Sense teclat: OK envia, amunt o avall el torna a obrir, Enrere cancel·la."
+        escriu.setText(valor)
+        escriu.setSelection(escriu.text.length)
+        quadre.visibility = View.VISIBLE
+        punter.visibility = View.GONE
+        escriu.postDelayed({ obreTeclat() }, 150)
+    }
+
+    private fun obreTeclat() {
+        escriu.requestFocus()
+        @Suppress("DEPRECATION")
+        imm().showSoftInput(escriu, InputMethodManager.SHOW_FORCED)
+    }
+
+    private fun acceptaText() {
+        val t = escriu.text.toString()
+        tancaQuadre()
+        web.evaluateJavascript("$POSA_TEXT(${JSONObject.quote(t)}, true)", null)
+    }
+
+    private fun tancaQuadre() {
+        imm().hideSoftInputFromWindow(escriu.windowToken, 0)
+        escriu.clearFocus()
+        quadre.visibility = View.GONE
+        if (ambPunter) punter.visibility = View.VISIBLE
+        web.isFocusable = true
+        web.isFocusableInTouchMode = true
+        web.requestFocus()
     }
 
     // Botó ☰ del comandament: desar la pàgina a «Les meves webs»
