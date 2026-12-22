@@ -10,6 +10,8 @@ from PIL import Image, ImageOps
 UA = "CuinaLauncherBot/0.10 (https://jbertranr.github.io/launcher_firetv/)"
 ARREL = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DESTI = os.path.join(ARREL, "app/src/main/assets/web/fons")
+import shutil
+shutil.rmtree(DESTI, ignore_errors=True)
 os.makedirs(DESTI, exist_ok=True)
 llista, fet = json.load(open(os.path.join(ARREL, "eines/fons.json"), encoding="utf-8")), []
 for f in llista:

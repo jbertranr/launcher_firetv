@@ -1,10 +1,93 @@
 [
-  {"id": "vista", "nom": "Vilassar de Mar", "fitxer": "Vilassar_de_Mar.jpg", "autor": "Jorge Franganillo", "llicencia": "CC BY 4.0"},
-  {"id": "panoramica", "nom": "Vista del poble", "fitxer": "Catalonia_VilassarDeMarVista.JPG", "autor": "Friviere", "llicencia": "CC BY 3.0"},
-  {"id": "costa", "nom": "Entre Cabrera i Vilassar", "fitxer": "Cabrera_de_Mar_-_Vilassar_de_Mar_(2).jpg", "autor": "Víctor Perea Ros", "llicencia": "CC BY-SA 4.0"},
-  {"id": "montcabrer", "nom": "El Montcabrer des de Vilassar", "fitxer": "104_El_Montcabrer,_vist_des_de_Vilassar_de_Mar.jpg", "autor": "Enric", "llicencia": "CC BY-SA 4.0"},
-  {"id": "carrermar", "nom": "Carrer de la Mar", "fitxer": "Carrer_de_la_Mar_-_Vilassar_de_Mar_-_20250202_115007.jpg", "autor": "Pere López Brosa", "llicencia": "CC BY-SA 4.0"},
-  {"id": "mercat", "nom": "Mercat de la Flor", "fitxer": "Catalonia-VilassarDeMar-MercatDeFlor.jpg", "autor": "Friviere", "llicencia": "CC BY-SA 4.0"},
-  {"id": "santramon", "nom": "Carrer de Sant Ramon", "fitxer": "066_Carrer_de_Sant_Ramon_(Vilassar_de_Mar).jpg", "autor": "Enric", "llicencia": "CC BY 4.0"},
-  {"id": "contrallum", "nom": "Vilassar a contrallum (antiga)", "fitxer": "Vilassar_de_Mar_a_contrallum.jpeg", "autor": "Josep Salvany i Blanch", "llicencia": "Domini públic"}
+  {
+    "id": "vista",
+    "nom": "Vilassar de Mar",
+    "fitxer": "Vilassar_de_Mar.jpg",
+    "autor": "Jorge Franganillo",
+    "llicencia": "CC BY 4.0"
+  },
+  {
+    "id": "panoramica",
+    "nom": "Vista del poble",
+    "fitxer": "Catalonia_VilassarDeMarVista.JPG",
+    "autor": "Friviere",
+    "llicencia": "CC BY 3.0"
+  },
+  {
+    "id": "montcabrer",
+    "nom": "El Montcabrer des de Vilassar",
+    "fitxer": "104_El_Montcabrer,_vist_des_de_Vilassar_de_Mar.jpg",
+    "autor": "Enric",
+    "llicencia": "CC BY-SA 4.0"
+  },
+  {
+    "id": "santramon",
+    "nom": "Carrer de Sant Ramon",
+    "fitxer": "066_Carrer_de_Sant_Ramon_(Vilassar_de_Mar).jpg",
+    "autor": "Enric",
+    "llicencia": "CC BY 4.0"
+  },
+  {
+    "id": "ajuntament",
+    "nom": "Ajuntament",
+    "fitxer": "Ajuntament_i_Caixa_d'Estalvis_-_Vilassar_de_Mar_-_20250202_115229.jpg",
+    "autor": "Pere López Brosa",
+    "llicencia": "CC BY-SA 4.0"
+  },
+  {
+    "id": "camiral",
+    "nom": "Camí Ral",
+    "fitxer": "Camí_Ral_35-39_-_Vilassar_de_Mar_-_20250202_115243.jpg",
+    "autor": "Pere López Brosa",
+    "llicencia": "CC BY-SA 4.0"
+  },
+  {
+    "id": "canxetu",
+    "nom": "Can Xetu",
+    "fitxer": "Can_Xetu_a_Vilassar_de_Mar_2.jpg",
+    "autor": "Friviere",
+    "llicencia": "CC BY-SA 4.0"
+  },
+  {
+    "id": "monges",
+    "nom": "Les Monges",
+    "fitxer": "Vilassar_de_Mar_-_Les_Monges.jpg",
+    "autor": "Herodotptlomeu",
+    "llicencia": "CC BY-SA 4.0"
+  },
+  {
+    "id": "hotel",
+    "nom": "Avinguda Carles III",
+    "fitxer": "110_Hotel_Vilassar,_av._Carles_III,_15-21_(Vilassar_de_Mar).jpg",
+    "autor": "Enric",
+    "llicencia": "CC BY 4.0"
+  },
+  {
+    "id": "barato",
+    "nom": "Barri del Barato",
+    "fitxer": "106_Carrer_de_Lluís_Jover,_barri_del_Barato_(Vilassar_de_Mar).jpg",
+    "autor": "Enric",
+    "llicencia": "CC BY 4.0"
+  },
+  {
+    "id": "horta",
+    "nom": "Horta del camí del Mig",
+    "fitxer": "187_Horta_Ytchart,_camí_del_Mig_(Vilassar_de_Mar).jpg",
+    "autor": "Enric",
+    "llicencia": "CC BY-SA 4.0"
+  },
+  {
+    "id": "mas",
+    "nom": "Mas al camí del Crist",
+    "fitxer": "189_Mas_al_camí_del_Crist_(Vilassar_de_Mar).jpg",
+    "autor": "Enric",
+    "llicencia": "CC BY-SA 4.0"
+  },
+  {
+    "id": "vila",
+    "nom": "Vilassar de Mar",
+    "fitxer": "Vilassar_de_Mar_-_P1130894.jpg",
+    "autor": "Pere López Brosa",
+    "llicencia": "CC BY-SA 4.0"
+  }
 ]
