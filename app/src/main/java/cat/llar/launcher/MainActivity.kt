@@ -5,7 +5,15 @@ import android.app.Activity
 import android.content.Context
 import android.content.ActivityNotFoundException
 import android.content.Intent
+import android.Manifest
+import android.content.pm.PackageManager
+import android.graphics.Bitmap
+import android.graphics.Canvas
 import android.graphics.Color
+import android.os.Build
+import android.os.Environment
+import android.util.Base64
+import java.io.ByteArrayOutputStream
 import android.net.Uri
 import android.os.Bundle
 import android.provider.Settings
@@ -38,6 +46,22 @@ class MainActivity : Activity() {
     private lateinit var web: WebView
 
     @SuppressLint("SetJavaScriptEnabled")
+    private fun fitxerPrefs() = File(Environment.getExternalStorageDirectory(), "Cuina/preferencies.json")
+    private fun potEscriure() = Build.VERSION.SDK_INT < 23 ||
+        checkSelfPermission(Manifest.permission.WRITE_EXTERNAL_STORAGE) == PackageManager.PERMISSION_GRANTED
+    private fun potLlegir() = Build.VERSION.SDK_INT < 23 ||
+        checkSelfPermission(Manifest.permission.READ_EXTERNAL_STORAGE) == PackageManager.PERMISSION_GRANTED
+    private var permisDemanat = false
+    private fun demanaPermis() {
+        if (permisDemanat || Build.VERSION.SDK_INT < 23) return
+        permisDemanat = true
+        requestPermissions(arrayOf(Manifest.permission.WRITE_EXTERNAL_STORAGE, Manifest.permission.READ_EXTERNAL_STORAGE), 7)
+    }
+    override fun onRequestPermissionsResult(codi: Int, permisos: Array<String>, resultats: IntArray) {
+        // Amb el permís concedit, la pàgina torna a desar la còpia
+        if (codi == 7) web.evaluateJavascript("window.prefsPermis && window.prefsPermis()", null)
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         web = WebView(this)
@@ -260,6 +284,53 @@ class MainActivity : Activity() {
 
         @JavascriptInterface
         fun estaInstallat(paquet: String): Boolean = installat(paquet)
+
+        /** Icona d'una aplicació instal·lada (rètol apaïsat si en té), com a imatge PNG en base64. */
+        @JavascriptInterface
+        fun iconaApp(paquet: String): String {
+            return try {
+                val pm = packageManager
+                val info = pm.getApplicationInfo(paquet, 0)
+                val d = info.loadBanner(pm) ?: info.loadIcon(pm)
+                val w = if (d.intrinsicWidth > 0) minOf(d.intrinsicWidth, 320) else 160
+                val h = if (d.intrinsicHeight > 0) (w * d.intrinsicHeight / maxOf(d.intrinsicWidth, 1)) else 160
+                val bmp = Bitmap.createBitmap(w, maxOf(h, 1), Bitmap.Config.ARGB_8888)
+                val c = Canvas(bmp); d.setBounds(0, 0, c.width, c.height); d.draw(c)
+                val out = ByteArrayOutputStream(); bmp.compress(Bitmap.CompressFormat.PNG, 100, out)
+                "data:image/png;base64," + Base64.encodeToString(out.toByteArray(), Base64.NO_WRAP)
+            } catch (e: Exception) { "" }
+        }
+
+        /** Còpia de les preferències fora de l'aplicació, perquè no es perdin si es desinstal·la Cuina. */
+        @JavascriptInterface
+        fun desaPrefs(json: String) {
+            runOnUiThread {
+                if (!potEscriure()) { demanaPermis(); return@runOnUiThread }
+                try {
+                    val tele = getSharedPreferences("tele", Context.MODE_PRIVATE)
+                    val tot = JSONObject().put("web", JSONObject(json))
+                        .put("tele", JSONObject().put("ip", tele.getString("ip", null) ?: "").put("clau", tele.getString("clau", null) ?: ""))
+                    fitxerPrefs().apply { parentFile?.mkdirs() }.writeText(tot.toString())
+                } catch (e: Exception) { }
+            }
+        }
+
+        /** Torna la còpia desada (les preferències de la pàgina) i recupera les de la tele; buit si no n'hi ha. */
+        @JavascriptInterface
+        fun llegeixPrefs(): String {
+            return try {
+                val f = fitxerPrefs()
+                if (!potLlegir() || !f.exists()) return ""
+                val tot = JSONObject(f.readText())
+                val tele = getSharedPreferences("tele", Context.MODE_PRIVATE)
+                tot.optJSONObject("tele")?.let { t ->
+                    if (tele.getString("ip", null) == null && t.optString("ip").isNotEmpty()) {
+                        tele.edit().putString("ip", t.optString("ip")).putString("clau", t.optString("clau").ifEmpty { null }).apply()
+                    }
+                }
+                tot.optJSONObject("web")?.toString() ?: ""
+            } catch (e: Exception) { "" }
+        }
 
         /** Mostra el teclat de pantalla del Fire TV (el camp ja té el focus a la pàgina). */
         @JavascriptInterface
