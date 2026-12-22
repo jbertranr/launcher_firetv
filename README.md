@@ -71,7 +71,9 @@ i es publica a `receptes.json`, sense haver de compilar l'APK:
 - fa una pausa de 2 segons (o la que demani la web) entre peticions;
 - webs en català: Cuina.cat, Cuines (TV3), Novachef, Receptari.cat, El Gourmet Català
   (aquesta només dona títol, resum i foto) i Receptes.cat;
-- cada setmana afegeix fins a 30 receptes noves per web i en guarda fins a 200.
+- webs en castellà: cada setmana fins a 30 receptes noves i se'n guarden fins a 200;
+- webs en català: se'n guarden unes 200 per web (cada setmana n'entren de noves i
+  surten les més antigues).
 
 Per afegir una web: una línia a `WEBS` dins de l'script. Per refer el recull
 ara mateix: Actions > «Compila l'APK i publica» > Run workflow > «Només refés
@@ -89,3 +91,11 @@ el recull de receptes».
 Amb el Downloader: escriure `jbertranr.github.io/launcher_firetv/cuina.apk`,
 baixar i prémer Instal·la. Per actualitzar, el mateix: s'instal·la damunt.
 Per ADB: `adb install -r cuina.apk`.
+
+## Antena (tele LG)
+
+La rajola Antena parla amb la tele LG per la xarxa (webOS, «LG Connect Apps»):
+la posa a l'antena i mostra els canals que té sintonitzats; en triar-ne un, la tele
+hi va directament. El primer cop cal acceptar el missatge que surt a la tele.
+El manifest d'aparellament (`assets/tele/registre.json`) és el públic de LG, tal
+com el fa servir la biblioteca aiowebostv (Apache-2.0).

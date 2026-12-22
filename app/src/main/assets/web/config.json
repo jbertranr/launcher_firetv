@@ -1,17 +1,25 @@
 {
   "titol": "Cuina",
-  "columnes": 7,
+  "columnes": 8,
   "actualitzacions": "https://jbertranr.github.io/launcher_firetv/versio.json",
   "rajoles": [
     {
       "id": "receptes",
       "nom": "Receptes",
       "tipus": "receptes",
-      "descripcio": "Receptes de webs de cuina",
+      "descripcio": "De webs de cuina",
       "icona": "receptes",
       "color": "#f2a93b",
       "cercador": "https://www.google.com/search?hl=ca&gl=es&q=",
       "font": "https://jbertranr.github.io/launcher_firetv/receptes.json"
+    },
+    {
+      "id": "antena",
+      "nom": "Antena",
+      "tipus": "tele",
+      "icona": "antena",
+      "color": "#ea5b2a",
+      "descripcio": "Canals de la TDT"
     },
     {
       "id": "cerca",
@@ -20,7 +28,7 @@
       "icona": "cerca",
       "color": "#9b6cf0",
       "cercador": "https://www.google.com/search?hl=ca&gl=es&q=",
-      "descripcio": "Escriu i busca a Google"
+      "descripcio": "Escriu i busca"
     },
     {
       "id": "navegador",
@@ -44,7 +52,7 @@
       "tipus": "fons",
       "icona": "fons",
       "color": "#2fa3a0",
-      "descripcio": "Fotos de Vilassar de Mar"
+      "descripcio": "Fotos de Vilassar"
     },
     {
       "id": "configuracio",
@@ -59,7 +67,7 @@
       "tipus": "web",
       "mode": "tv",
       "url": "https://www.youtube.com/tv",
-      "descripcio": "Té el seu propi cercador",
+      "descripcio": "Amb el seu cercador",
       "icona": "youtube",
       "color": "#e5484d"
     }

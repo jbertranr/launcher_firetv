@@ -56,6 +56,8 @@ WEBS = [
      "patro": r"javirecetas\.com/[a-z0-9-]+/?$", "llengua": "es"},
 ]
 
+CATALA = 200       # receptes per web en català (les de castellà van amb --max i --tope)
+
 _ultima = {}
 
 
@@ -249,11 +251,15 @@ def main():
         PAUSA, desa = pausa_web, PAUSA
         urls = adreces_receptes(web, rp, maxim)
         print(f"   {len(urls)} adreces candidates", file=sys.stderr)
+        # Webs en català: se'n guarden més (en aquest cas, fins a CATALA receptes)
+        max_web = max(maxim, CATALA) if web["llengua"] == "ca" else maxim
+        tope_web = max(tope, CATALA) if web["llengua"] == "ca" else tope
         velles = anterior.get(web["id"], [])
         ja = {r["url"] for r in velles}
+        max_web = max(maxim, tope_web - len(velles)) if web["llengua"] == "ca" else max_web
         noves, intents = [], 0
         for u in urls:
-            if len(noves) >= maxim or intents >= maxim * 2 + 5:
+            if len(noves) >= max_web or intents >= max_web * 2 + 5:
                 break
             if u in ja:
                 continue
@@ -263,7 +269,7 @@ def main():
                 r["web"] = web["id"]
                 noves.append(r)
         PAUSA = desa
-        totes = (noves + velles)[:tope]
+        totes = (noves + velles)[:tope_web]
         receptes.extend(totes)
         print(f"   {len(noves)} receptes noves, {len(totes)} en total", file=sys.stderr)
         webs.append({**{k: web[k] for k in ("id", "nom", "domini", "llengua")}, "estat": "ok", "receptes": len(totes)})

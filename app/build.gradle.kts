@@ -53,3 +53,8 @@ android {
         jvmTarget = "17"
     }
 }
+
+dependencies {
+    // WebSocket per parlar amb la tele LG (rajola Antena)
+    implementation("com.squareup.okhttp3:okhttp:4.12.0")
+}

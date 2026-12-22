@@ -110,7 +110,26 @@ class MainActivity : Activity() {
         }
     }
 
+    private val tele: TeleLG by lazy {
+        TeleLG(this) { tipus, json ->
+            val t = JSONObject.quote(tipus)
+            runOnUiThread { web.evaluateJavascript("window.teleAvis && window.teleAvis($t, $json)", null) }
+        }
+    }
+
     inner class Pont {
+        /** Tele LG: connecta (i busca-la si cal). */
+        @JavascriptInterface
+        fun teleConnecta(cerca: Boolean) { tele.connecta(cerca) }
+
+        /** Tele LG: ordre ssap (sense el prefix ssap://); la resposta arriba a window.teleAvis("resposta", ...). */
+        @JavascriptInterface
+        fun teleOrdre(uri: String, payload: String, id: String) { tele.ordre(uri, payload, id) }
+
+        /** Tele LG: oblida l'adreça i l'aparellament. */
+        @JavascriptInterface
+        fun teleOblida() { tele.oblida() }
+
 
         /** Configuració en text JSON: la del dispositiu si és vàlida, si no la de l'APK. */
         @JavascriptInterface
