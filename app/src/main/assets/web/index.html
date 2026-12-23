@@ -901,6 +901,57 @@ function filtra(text){
   if (q.length) res.sort(function(a, b){ return b.p - a.p || a.i - b.i; });
   return res.map(function(x){ return x.r; });
 }
+
+/* Proves: cerca de receptes per paraules senceres. «sopa all» només dona receptes amb totes dues paraules
+   («all» o «alls», però no «ball» ni «allioli»), i primer les que les tenen al nom i juntes («sopa d'all»). */
+function paraulesDe(t){ return norm(t).split(/\s+/).filter(Boolean); }
+/* Singular i plural de la mateixa paraula: sopa/sopes, all/alls, pollastre/pollastres, ajo/ajos, peix/peixos */
+function encaixa(par, t){
+  if (par === t || par === t + "s" || par === t + "es" || par === t + "os") return true;
+  if (/a$/.test(t) && par === t.slice(0, -1) + "es") return true;
+  if (/es$/.test(t) && (par === t.slice(0, -2) || par === t.slice(0, -2) + "a")) return true;
+  if (/s$/.test(t) && t.length > 3 && par === t.slice(0, -1)) return true;
+  return false;
+}
+function termesParaules(q){
+  return paraulesDe(q).filter(function(t){ return !PARAULES_BUIDES[t]; }).map(function(t){
+    return [t].concat((SINONIMS[t]||"").split(" ").filter(Boolean));
+  });
+}
+function posicions(pars, alts){
+  var p = []; for (var i = 0; i < pars.length; i++) for (var a = 0; a < alts.length; a++) if (encaixa(pars[i], alts[a])) { p.push(i); break; }
+  return p;
+}
+function filtraParaules(text){
+  if (!REC) return [];
+  var q = termesParaules(text), res = [];
+  REC.receptes.forEach(function(r, i){
+    if (!r._pn) { r._pn = paraulesDe(r.nom); r._pt = paraulesDe((r.resum||"") + " " + (r.categoria||"") + " " + (r.ingredients||[]).join(" ")); }
+    var p = 0, primeres = [], totNom = true;
+    for (var k = 0; k < q.length; k++) {
+      var pn = posicions(r._pn, q[k]);
+      if (pn.length) { p += 3; primeres.push(pn); continue; }
+      if (posicions(r._pt, q[k]).length) { p += 1; totNom = false; continue; }
+      return; // li falta una de les paraules: fora
+    }
+    // Totes al nom i juntes (com a molt una paraula entremig per terme, «sopa d'all», «sopa de ajo»): al davant
+    if (totNom && q.length > 1) {
+      var junt = false;
+      primeres[0].forEach(function(ini){
+        var ok = true, ara = ini;
+        for (var k = 1; k < primeres.length && ok; k++) {
+          var seg = primeres[k].filter(function(x){ return x > ara && x - ara <= 3; });
+          if (seg.length) ara = seg[0]; else ok = false;
+        }
+        if (ok) junt = true;
+      });
+      if (junt) p += 5;
+    }
+    res.push({r:r, p:p, i:i});
+  });
+  if (q.length) res.sort(function(a, b){ return b.p - a.p || a.i - b.i; });
+  return res.map(function(x){ return x.r; });
+}
 var IC_PLAT = '<svg viewBox="0 0 24 24"><path d="M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16zm0 3a5 5 0 1 1 0 10 5 5 0 0 1 0-10zM2 2h1.4v5.2h1V2h1.4v5.2h1V2h1.4v6c0 1.2-.8 2.2-1.9 2.4V22H4.1V10.4C3 10.2 2 9.2 2 8z"/></svg>';
 function targeta(r){
   var w = REC._webs[r.web] || {nom:r.web, c:"#888"};
@@ -2071,7 +2122,7 @@ function filesReceptes(tots, fav, darreres){
   tots.forEach(function(x){ per[x.clau] = x; });
   if (!REC) return [{id:"carrega", ic:"receptes", c:"#ea5b2a", tit:"Receptes", el:[], buit:"Baixant les receptes... Si triga, comprova la connexió a internet."}];
   if (q) {
-    var res = filtra(q).slice(0, 40).map(function(r){ return per[r.url]; }).filter(Boolean);
+    var res = (PROVES ? filtraParaules(q) : filtra(q)).slice(0, 40).map(function(r){ return per[r.url]; }).filter(Boolean);
     var gg = targetaRecepta({clau:"acc:google", nom:"Busca «recepta " + q + "» a Google", acc:true}, "res");
     f.push({id:"res", ic:"cerca", c:"#3e9bf0", tit:"Receptes amb «" + q + "»", sub: res.length >= 40 ? "les 40 primeres" : res.length + "", el:res, extra:gg,
       buit:"Cap recepta recollida ho té. Ho pots buscar a Google."});
