@@ -121,6 +121,35 @@ body.proves::after{content:"";position:fixed;left:0;right:0;top:0;height:.45vw;z
 #pcar.webs .ct.pista .tx{padding:.9vw 1.3vw}
 #pcar.webs .ct.pista .nm{font-size:1.2vw}
 
+/* Les meves webs a Proves: llista immersiva (vista gran de la web triada a dalt) */
+#pcar{overflow:hidden}
+#pcar .car-cos{position:relative}
+.car-llum,.car-heroi{display:none}
+#pcar.webs > h2,#pcar.webs > .mw-ajuda{display:none}
+#pcar.webs .car-llum{display:block;position:absolute;inset:0;pointer-events:none;color:var(--lc,#3e9bf0);opacity:.55;
+  background:radial-gradient(55% 75% at 18% 10%,currentColor,transparent 70%);transition:color .6s ease}
+#pcar.webs .car-heroi{display:flex;align-items:center;gap:2.4vw;position:relative;height:12vw;flex:none;margin-bottom:.6vw}
+.hr-ic{flex:none;width:10vw;height:10vw;border-radius:2vw;background:var(--c,#3e9bf0);position:relative;overflow:hidden;
+  display:grid;place-items:center;box-shadow:0 1.2vw 3vw rgba(0,0,0,.4)}
+.hr-ic span{font-size:4.6vw;font-weight:600;color:#fff}
+.hr-ic img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff;padding:1.4vw;display:none}
+.hr-tx{min-width:0;flex:1}
+.hr-nm{font-size:3.6vw;font-weight:600;letter-spacing:-.03em;line-height:1.05;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hr-dm{font-size:1.5vw;color:var(--suau);margin:.4vw 0 1vw}
+.hr-xips{display:flex;gap:.9vw;flex-wrap:wrap}
+.hr-xips span{display:flex;align-items:center;gap:.6vw;font-size:1.25vw;padding:.45vw 1.1vw;border-radius:5vw;background:rgba(255,255,255,.12)}
+.hr-xips svg{width:1.3vw;height:1.3vw;fill:currentColor}
+.hr-xips .pref{background:#f2a93b;color:#101418}
+.hr-aj{position:absolute;right:0;top:0;font-size:1.2vw;color:var(--suau)}
+.hr-aj b{color:var(--text);font-weight:500}
+.hr-anim{animation:hrEntra .35s ease both}
+@keyframes hrEntra{from{opacity:0;transform:translateY(1vw)}to{opacity:1;transform:none}}
+.car-tit .ti{width:2.4vw;height:2.4vw;border-radius:.7vw;display:grid;place-items:center;background:var(--t);align-self:center;margin-right:-.3vw}
+.car-tit .ti svg{width:1.4vw;height:1.4vw;fill:#fff}
+.ct.entra{animation:ctEntra .45s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d,0s)}
+@keyframes ctEntra{from{opacity:0;transform:translateX(4vw)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.ct.entra,.hr-anim{animation:none}#pcar.webs .car-llum{transition:none}}
+
 /* Peu */
 .peu{display:flex;justify-content:space-between;color:var(--suau);font-size:1.4vw;margin-top:2vw}
 .peu b{color:var(--text);font-weight:500}
@@ -327,6 +356,8 @@ body.amb-foto .hora,body.amb-foto .data,body.amb-foto .titol,body.amb-foto .peu{
   <div class="panell" id="pcar">
     <h2 id="car-titol">Aplicacions</h2>
     <div class="mw-ajuda" id="car-ajuda"></div>
+    <div class="car-llum" id="car-llum"></div>
+    <div class="car-heroi" id="car-heroi"></div>
     <div class="car-cos" id="car-cos"></div>
   </div>
 
@@ -382,6 +413,8 @@ var IC = {
   app: '<svg viewBox="0 0 24 24"><path d="M3 5h18v11H3zm2 2v7h14V7zm3 11h8v2H8z"/></svg>',
   antena: '<svg viewBox="0 0 24 24"><path d="M7.5 2.5 12 7l4.5-4.5 1.4 1.4L14.8 7H20a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h5.2L6.1 3.9zM4 9v10h12V9zm14 2.5a1.25 1.25 0 1 0 0 2.5 1.25 1.25 0 0 0 0-2.5zm0 4a1.25 1.25 0 1 0 0 2.5 1.25 1.25 0 0 0 0-2.5z"/></svg>',
   proves: '<svg viewBox="0 0 24 24"><path d="M9 2h6v2h-1v5.2l5.6 9.4A2.2 2.2 0 0 1 17.7 22H6.3a2.2 2.2 0 0 1-1.9-3.4L10 9.2V4H9zm3 9.6L8.7 17h6.6z"/></svg>',
+  rellotge: '<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 2a8 8 0 1 1 0 16 8 8 0 0 1 0-16zm-1 3h2v5.6l3.7 2.2-1 1.7L11 13.7z"/></svg>',
+  grafic: '<svg viewBox="0 0 24 24"><path d="M4 20V10h3v10zm6.5 0V4h3v16zM17 20v-7h3v7z"/></svg>',
   estrella: '<svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.2 6.6.7-5 4.5 1.4 6.6L12 17.2l-5.9 3.3 1.4-6.6-5-4.5 6.6-.7z"/></svg>',
   mes: '<svg viewBox="0 0 24 24"><path d="M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6z"/></svg>',
   teclat: '<svg viewBox="0 0 24 24"><path d="M3 6h18v12H3zm2 2v8h14V8zm1 1h2v2H6zm3 0h2v2H9zm3 0h2v2h-2zm3 0h2v2h-2zM6 12h2v2H6zm3 0h6v2H9zm7 0h2v2h-2z"/></svg>',
@@ -468,7 +501,7 @@ var L = REAL ? window.Llancador : {
 
 var $ = function(id){ return document.getElementById(id); };
 var ACT = null;
-function posa(el){ if(!el) return; if(ACT) ACT.classList.remove("focus"); ACT=el; el.classList.add("focus"); el.focus(); }
+function posa(el){ if(!el) return; if(ACT) ACT.classList.remove("focus"); ACT=el; el.classList.add("focus"); el.focus(); alFocus(el); }
 var tAvis;
 function avisa(t){ var a=$("avis"); a.textContent=t; a.classList.add("vist");
   clearTimeout(tAvis); tAvis=setTimeout(function(){ a.classList.remove("vist"); }, 2600); }
@@ -1218,7 +1251,35 @@ function canviaPreferida(tipus, clau){
   try { localStorage.setItem("fav-" + tipus, JSON.stringify(f)); } catch(e){}
   return posada;
 }
-var CAR = null, CAR_ACT = null, ICONES = {};
+var CAR = null, CAR_ACT = null, ICONES = {}, ENTRADA = false, HEROI = null;
+function quanFa(t){
+  if (!t) return "";
+  var m = Math.round((Date.now() - t) / 60000);
+  if (m < 2) return "fa un moment"; if (m < 60) return "fa " + m + " minuts";
+  var h = Math.round(m / 60); if (h < 24) return h === 1 ? "fa una hora" : "fa " + h + " hores";
+  var d = Math.round(h / 24); return d === 1 ? "ahir" : "fa " + d + " dies";
+}
+/* Vista gran de la web triada (Les meves webs a Proves) */
+function alFocus(el){
+  if (!el || !el.classList.contains("ct") || CAR !== "webs" || !$("pcar").classList.contains("obert")) return;
+  var clau = el.dataset.clau || ""; if (clau === HEROI) return; HEROI = clau;
+  var h = $("car-heroi"), aj = '<div class="hr-aj"><b>OK</b> obre · <b>☰</b> preferides i opcions</div>';
+  if (!clau) { h.innerHTML = aj; return; }
+  if (clau === "+afegeix") {
+    $("car-llum").style.setProperty("--lc", "#46a758");
+    h.innerHTML = '<div class="hr-ic hr-anim" style="--c:#46a758">' + IC.mes + '</div><div class="hr-tx hr-anim"><div class="hr-nm">Afegeix webs</div><div class="hr-dm">Tria-les de la llista o escriu l\'adreça</div></div>' + aj;
+    h.querySelector(".hr-ic svg").style.cssText = "width:4.4vw;height:4.4vw;fill:#fff"; return;
+  }
+  var w = null; mevesWebs().forEach(function(x){ if (x.url === clau) w = x; }); if (!w) return;
+  var d = domini(w.url), col = colorDe(d), u = llegeix("us-webs", {})[clau] || {}, fav = preferides("webs").indexOf(clau) >= 0;
+  $("car-llum").style.setProperty("--lc", col);
+  var xips = (u.t ? '<span>' + IC.rellotge + 'Oberta ' + esc(quanFa(u.t)) + '</span>' : '<span>' + IC.rellotge + 'Encara no l\'has oberta des de Cuina</span>') +
+    (u.n ? '<span>' + IC.grafic + u.n + (u.n === 1 ? ' vegada' : ' vegades') + '</span>' : '') +
+    (fav ? '<span class="pref">' + IC.estrella + 'Preferida</span>' : '');
+  h.innerHTML = '<div class="hr-ic hr-anim" style="--c:' + col + '"><span>' + esc((w.nom || d || "?").trim().charAt(0).toUpperCase()) + '</span>' +
+    '<img alt="" src="https://www.google.com/s2/favicons?sz=256&domain_url=' + encodeURIComponent(w.url) + '" onload="if(this.naturalWidth>32){this.style.display=\'block\'}"></div>' +
+    '<div class="hr-tx hr-anim"><div class="hr-nm">' + esc(w.nom || d) + '</div><div class="hr-dm">' + esc(d) + '</div><div class="hr-xips">' + xips + '</div></div>' + aj;
+}
 function elementsCar(){
   if (CAR === "apps") {
     var a = []; try { a = JSON.parse(L.apps()); } catch(e){}
@@ -1249,6 +1310,7 @@ function targetaCar(x, fila){
   return el;
 }
 function pintaCar(){
+  HEROI = null;
   var cos = $("car-cos"), ae = (ACT && ACT.classList && ACT.classList.contains("ct")) ? ACT : CAR_ACT, focus = ae ? {clau: ae.dataset.clau, fila: ae.dataset.fila} : null;
   cos.innerHTML = "";
   var tots = elementsCar(), per = {}; tots.forEach(function(x){ per[x.clau] = x; });
@@ -1257,16 +1319,18 @@ function pintaCar(){
   var darreres = amb.slice().sort(function(a, b){ return (us[b].t||0) - (us[a].t||0); }).slice(0, 12).map(function(k){ return per[k]; });
   var mes = amb.slice().sort(function(a, b){ return (us[b].n||0) - (us[a].n||0) || (us[b].t||0) - (us[a].t||0); }).slice(0, 12).map(function(k){ return per[k]; });
   var files = [
-    {id:"fav", tit:"Preferides", sub: fav.length ? "les que tries tu" : "", el: fav,
+    {id:"fav", ic:"estrella", c:"#f2a93b", tit:"Preferides", sub: fav.length ? "les que tries tu" : "", el: fav,
      buit: "Encara no n'hi ha. Ves a qualsevol " + (CAR === "apps" ? "aplicació" : "web") + " d'aquí sota i prem ☰ (el botó de les tres ratlles) per posar-la aquí."},
-    {id:"dar", tit:"Fetes servir darrerament", el: darreres, buit: "Quan n'obris alguna des de Cuina, sortirà aquí."},
-    {id:"mes", tit:"Les més utilitzades", el: mes, buit: "Cuina va comptant les vegades que obres cada una."},
-    {id:"tot", tit: CAR === "apps" ? "Totes les aplicacions" : "Totes les meves webs", sub: tots.length + "", el: tots}
+    {id:"dar", ic:"rellotge", c:"#3e9bf0", tit:"Fetes servir darrerament", el: darreres, buit: "Quan n'obris alguna des de Cuina, sortirà aquí."},
+    {id:"mes", ic:"grafic", c:"#46a758", tit:"Les més utilitzades", el: mes, buit: "Cuina va comptant les vegades que obres cada una."},
+    {id:"tot", ic:"apps", c:"#9b6cf0", tit: CAR === "apps" ? "Totes les aplicacions" : "Totes les meves webs", sub: tots.length + "", el: tots}
   ];
+  var fila = 0;
   files.forEach(function(f){
-    var t = document.createElement("div"); t.className = "car-tit"; t.innerHTML = esc(f.tit) + (f.sub ? '<span>' + esc(f.sub) + '</span>' : ""); cos.appendChild(t);
+    var t = document.createElement("div"); t.className = "car-tit"; t.innerHTML = '<span class="ti" style="--t:' + f.c + '">' + IC[f.ic] + '</span>' + esc(f.tit) + (f.sub ? '<span>' + esc(f.sub) + '</span>' : ""); cos.appendChild(t);
     var r = document.createElement("div"); r.className = "car-fila"; cos.appendChild(r);
-    f.el.forEach(function(x){ r.appendChild(targetaCar(x, f.id)); });
+    f.el.forEach(function(x, n){ var e = targetaCar(x, f.id); if (ENTRADA && n < 8) { e.classList.add("entra"); e.style.setProperty("--d", (fila * 0.08 + n * 0.05) + "s"); } r.appendChild(e); });
+    fila++;
     if (!f.el.length && f.buit) {
       var p = document.createElement("div"); p.className = "ct pista"; p.tabIndex = 0; p.dataset.fila = f.id;
       p.innerHTML = '<div class="tx"><div class="nm">' + esc(f.buit) + '</div></div>'; r.appendChild(p);
@@ -1283,10 +1347,11 @@ function pintaCar(){
     dest = dest || cos.querySelector('.ct[data-fila="' + focus.fila + '"]');
   }
   dest = dest || cos.querySelector(".ct");
+  ENTRADA = false;
   posa(dest); if (dest) dest.scrollIntoView({block:"nearest", inline:"nearest"});
 }
 function obreCar(tipus){
-  CAR = tipus; ACT = null; CAR_ACT = null;
+  CAR = tipus; ACT = null; CAR_ACT = null; HEROI = null; ENTRADA = true;
   $("car-titol").textContent = tipus === "apps" ? "Aplicacions" : "Les meves webs";
   $("car-ajuda").innerHTML = 'OK obre. Prem <b>☰</b> (el botó de les tres ratlles) per posar-la o treure-la de les preferides' + (tipus === "webs" ? ", o per canviar-li el nom o esborrar-la." : ".");
   $("pcar").classList.toggle("webs", tipus === "webs");
