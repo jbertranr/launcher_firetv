@@ -82,6 +82,7 @@ class MainActivity : Activity() {
         amagaBarres()
         web.loadUrl("file:///android_asset/web/index.html")
         web.requestFocus()
+        ServeiEncesa.engega(this)
     }
 
     override fun onResume() {
@@ -267,6 +268,17 @@ class MainActivity : Activity() {
                 avisa("No hi ha cap navegador instal·lat (cal Silk)")
                 false
             }
+        }
+
+        /** Obrir Cuina sola en encendre la tele: si està activat. */
+        @JavascriptInterface
+        fun obreEnEncendre(): Boolean = ServeiEncesa.actiu(this@MainActivity)
+
+        /** Activa o apaga que Cuina s'obri sola en encendre la tele. */
+        @JavascriptInterface
+        fun posaObreEnEncendre(actiu: Boolean) {
+            getSharedPreferences(ServeiEncesa.PREFS, Context.MODE_PRIVATE).edit().putBoolean(ServeiEncesa.CLAU, actiu).apply()
+            if (actiu) ServeiEncesa.engega(this@MainActivity) else ServeiEncesa.atura(this@MainActivity)
         }
 
         /** Ajustos del Fire TV. */

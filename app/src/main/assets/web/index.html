@@ -2186,6 +2186,9 @@ function elementsConfig(){
     {clau:"cf:versio", fila:"cuina", nom: REMOTA ? "Hi ha la versió " + REMOTA.versio : "Cuina està al dia", ic:"app", c: REMOTA ? "#ea5b2a" : "#46a758", gr:"Versió de Cuina",
       desc: REMOTA ? "Prem OK per baixar-la i instal·lar-la." : "Cuina ho mira sola cada vegada que hi tornes. Prem OK per mirar-ho ara.",
       xips:[codi ? "Compilació " + codi : "Compilació desconeguda"]},
+    (function(){ var on = !L.obreEnEncendre || L.obreEnEncendre(); return {clau:"cf:encesa", fila:"cuina", nom: on ? "Surt en encendre" : "No surt en encendre", ic:"app", c: on ? "#46a758" : "#8b95a1", gr:"Cuina",
+      desc: on ? "Quan el Fire TV es desperta o arrenca, Cuina surt sola. Prem OK per apagar-ho." : "En encendre la tele surt la pantalla d'Amazon. Prem OK perquè Cuina s'obri sola.",
+      xips:[on ? "Activat" : "Apagat"]}; })(),
     {clau:"cf:copia", fila:"cuina", nom:"Còpia de seguretat", ic:"llista", c:"#12a594", gr:"Cuina",
       desc:"Webs, preferits, fons i historial es desen a la carpeta Cuina del Fire TV i es recuperen si es reinstal·la.",
       xips:["OK la torna a desar ara"]},
@@ -2219,6 +2222,7 @@ function targetaConfig(x, fila){
       if (REMOTA && !BAIXANT) { BAIXANT = true; avisa("Baixant la versió " + REMOTA.versio + "..."); L.actualitza(REMOTA.apk || "https://jbertranr.github.io/launcher_firetv/cuina.apk"); }
       else { comprovaVersio(); avisa("Mirant si hi ha versió nova..."); setTimeout(function(){ if (CAR === "config") { HEROI = null; pintaCar(); } }, 3000); }
     }
+    else if (x.clau === "cf:encesa") { var on = !L.obreEnEncendre || L.obreEnEncendre(); if (L.posaObreEnEncendre) L.posaObreEnEncendre(!on); avisa(on ? "Cuina ja no s'obrirà sola en encendre" : "Cuina s'obrirà sola en encendre la tele"); HEROI = null; pintaCar(); posa(document.querySelector('#pcar .ct[data-clau="cf:encesa"]')); }
     else if (x.clau === "cf:copia") { if (window.desaPrefs) window.desaPrefs(); avisa("Preferències desades a la memòria del Fire TV"); }
     else if (x.clau === "cf:fons") obreCar("fons");
     else if (x.clau === "cf:tele") { if (L.teleConnecta) { L.teleConnecta(true); avisa("Buscant la tele..."); } setTimeout(function(){ if (CAR === "config") { HEROI = null; pintaCar(); } }, 5000); }
