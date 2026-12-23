@@ -168,6 +168,13 @@ body.proves .pc-marca{display:block;position:absolute;right:-1.5vw;bottom:-5.2vw
 body.proves .pc-marca i{font-style:normal;color:rgba(242,169,59,.12)}
 body.proves #prec{padding:2.6vw 5vw 1.6vw}
 body.proves #prec .rc-cap h2,body.proves #car-ajuda{display:none}
+.pc-foto{display:none}
+body.proves .pc-foto{display:block;position:absolute;inset:0;z-index:-2;pointer-events:none;overflow:hidden;
+  -webkit-mask-image:linear-gradient(105deg,transparent 18%,rgba(0,0,0,.55) 55%,#000 90%);mask-image:linear-gradient(105deg,transparent 18%,rgba(0,0,0,.55) 55%,#000 90%)}
+.pc-foto i{position:absolute;inset:-4%;background:center/cover no-repeat;filter:grayscale(1) contrast(1.1);opacity:0;transition:opacity 1.2s ease;mix-blend-mode:luminosity}
+.pc-foto i.vist{opacity:.22;animation:pcLent 40s ease-in-out infinite alternate}
+@keyframes pcLent{from{transform:scale(1.02) translate(0,0)}to{transform:scale(1.14) translate(-2.5%,-1.5%)}}
+@media (prefers-reduced-motion:reduce){.pc-foto i.vist{animation:none}}
 /* Títols de fila sense requadre: icona de línia i una ratlla fina que acaba en el no res */
 body.proves .car-tit{align-items:center;gap:.9vw;font-size:1.65vw}
 body.proves .car-tit .ti{background:none;width:auto;height:auto;margin:0}
@@ -1419,10 +1426,22 @@ function vesteixPanells(){
     var peu = document.createElement("div"); peu.className = "pc-peu";
     peu.innerHTML = '<span><b>Fletxes</b> per moure\'t · <b>OK</b> per obrir · <b>☰</b> opcions · <b>Enrere</b> per tornar</span><span>Proves</span>';
     p.appendChild(peu);
+    var ft = document.createElement("div"); ft.className = "pc-foto"; ft.innerHTML = "<i></i>"; p.insertBefore(ft, p.firstChild);
+    new MutationObserver(function(){ if (p.classList.contains("obert")) fotoPanell(ft); }).observe(p, {attributes:true, attributeFilter:["class"]});
     var m = document.createElement("div"); m.className = "pc-marca"; m.innerHTML = 'cuina<i>.</i>'; p.insertBefore(m, p.firstChild);
     if (h) new MutationObserver(function(){ cap.querySelector(".pc-tit").textContent = h.textContent; }).observe(h, {childList:true, characterData:true, subtree:true});
   });
   horaPanells();
+}
+/* Foto de Vilassar en blanc i negre al fons de cada pantalla interior, una de diferent cada vegada */
+var FOTO_N = Math.floor(Math.random() * 100);
+function fotoPanell(ft){
+  if (!FONS.length || ft.dataset.obert === "1") return;
+  ft.dataset.obert = "1"; setTimeout(function(){ ft.dataset.obert = ""; }, 400);
+  var f = FONS[(FOTO_N++) % FONS.length], i = ft.firstChild, im = new Image();
+  i.classList.remove("vist");
+  im.onload = function(){ i.style.backgroundImage = 'url("fons/' + f.id + '_m.jpg")'; void i.offsetWidth; i.classList.add("vist"); };
+  im.src = "fons/" + f.id + "_m.jpg";
 }
 function horaPanells(){ var t = ($("hora") || {}).textContent || ""; Array.prototype.forEach.call(document.querySelectorAll(".pc-hora"), function(e){ e.textContent = t; }); }
 
