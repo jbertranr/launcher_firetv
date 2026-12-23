@@ -429,13 +429,31 @@ class NavegadorActivity : Activity() {
             val titol = (web.title ?: "").ifBlank { android.net.Uri.parse(url).host ?: url }
             AlertDialog.Builder(this)
                 .setTitle(titol)
-                .setItems(arrayOf("Desa a les meves webs", "Mida de la lletra (ara ${lletra()} %)", "Marge a les vores (ara ${marge()} %)", "Torna a Cuina")) { _, quin ->
-                    when (quin) { 0 -> desaWeb(titol, url); 1 -> triaLletra(); 2 -> triaMarge(); else -> finish() }
+                .setItems(arrayOf("Desa com a recepta", "Desa a les meves webs", "Mida de la lletra (ara ${lletra()} %)", "Marge a les vores (ara ${marge()} %)", "Torna a Cuina")) { _, quin ->
+                    when (quin) { 0 -> desaRecepta(titol, url); 1 -> desaWeb(titol, url); 2 -> triaLletra(); 3 -> triaMarge(); else -> finish() }
                 }
                 .show()
             return true
         }
         return super.onKeyUp(keyCode, event)
+    }
+
+    // Desa la pàgina com a recepta: Cuina la mostrarà a Receptes, amb la foto de la pàgina si en té (og:image)
+    private fun desaRecepta(titol: String, url: String) {
+        val js = "(function(){var m=document.querySelector('meta[property=\\'og:image\\'],meta[name=\\'og:image\\'],meta[name=\\'twitter:image\\']');" +
+            "var t=document.querySelector('meta[property=\\'og:title\\']');return JSON.stringify({foto:m?m.content:'',nom:t?t.content:''});})()"
+        web.evaluateJavascript(js) { res ->
+            var foto = ""; var nom = titol
+            try {
+                val o = JSONObject(JSONArray("[$res]").getString(0))
+                foto = o.optString("foto", ""); if (o.optString("nom", "").isNotBlank()) nom = o.optString("nom")
+            } catch (e: Exception) {}
+            val prefs = getSharedPreferences("webs", Context.MODE_PRIVATE)
+            val llista = try { JSONArray(prefs.getString("pendents", "[]")) } catch (e: Exception) { JSONArray() }
+            llista.put(JSONObject().put("nom", nom.take(90)).put("url", url).put("foto", foto).put("tipus", "recepta"))
+            prefs.edit().putString("pendents", llista.toString()).apply()
+            Toast.makeText(this, "Desada a «Receptes desades»", Toast.LENGTH_SHORT).show()
+        }
     }
 
     private fun desaWeb(titol: String, url: String) {

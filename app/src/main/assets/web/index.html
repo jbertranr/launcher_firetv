@@ -956,7 +956,7 @@ function filtraParaules(text){
 }
 var IC_PLAT = '<svg viewBox="0 0 24 24"><path d="M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16zm0 3a5 5 0 1 1 0 10 5 5 0 0 1 0-10zM2 2h1.4v5.2h1V2h1.4v5.2h1V2h1.4v6c0 1.2-.8 2.2-1.9 2.4V22H4.1V10.4C3 10.2 2 9.2 2 8z"/></svg>';
 function targeta(r){
-  var w = REC._webs[r.web] || {nom:r.web, c:"#888"};
+  var w = REC._webs[r.web] || {nom:r.web || domini(r.url || ""), c:"#46a758"};
   var el = document.createElement("div"); el.className = "rr"; el.tabIndex = 0; el.style.setProperty("--c", w.c);
   var mt = '<span><i></i>' + esc(w.nom) + '</span>';
   if (r.minuts) mt += '<span>' + (r.minuts >= 60 ? Math.floor(r.minuts/60) + " h " + (r.minuts%60 ? (r.minuts%60) + " min" : "") : r.minuts + " min") + '</span>';
@@ -1384,6 +1384,7 @@ function pintaMevesWebs(focusIdx){
 }
 function obreWebs(){ recullPendents(); MOU = -1; $("pwebs").classList.add("obert"); pintaMevesWebs(0); }
 function tancaWebs(){
+  if ($("pwebs2").classList.contains("obert") && CAR === "receptes") { $("pwebs2").classList.remove("obert"); HEROI = null; pintaCar(); return true; }
   if ($("pwebs2").classList.contains("obert")) {
     if (L.amagaTeclat) L.amagaTeclat();
     $("pwebs2").classList.remove("obert"); pintaMevesWebs(9999); return true;
@@ -1467,6 +1468,15 @@ document.addEventListener("keydown", function(ev){
 function recullPendents(){
   if (!L.websPendents) return;
   var p = []; try { p = JSON.parse(L.websPendents() || "[]"); } catch(e){}
+  if (!p.length) return;
+  // Les desades «com a recepta» van a Receptes; la resta, a Les meves webs
+  var rec = p.filter(function(x){ return x.tipus === "recepta" && x.url; }); p = p.filter(function(x){ return x.tipus !== "recepta"; });
+  if (rec.length) {
+    var ex = llegeix("rec-extres", {});
+    rec.forEach(function(x){ var a = ex[x.url] || {}; ex[x.url] = {nom: x.nom || a.nom || domini(x.url), foto: x.foto || a.foto || "", web: a.web || "", ca: !!a.ca, desada: true, t: Date.now()}; });
+    try { localStorage.setItem("rec-extres", JSON.stringify(ex)); } catch(e){}
+    if (CAR === "receptes" && $("pcar").classList.contains("obert")) { HEROI = null; pintaCar(); }
+  }
   if (!p.length) return;
   var w = mevesWebs(), urls = w.map(function(x){ return x.url; });
   p.forEach(function(x){ if (x.url && urls.indexOf(x.url) < 0) { w.push({nom: x.nom || domini(x.url), url: x.url}); urls.push(x.url); } });
@@ -1626,6 +1636,7 @@ function menuCar(el){
   CAR_ACT = el;
   var clau = el.dataset.clau; if (!clau || clau === "+afegeix") return;
   if (CAR === "fons" || CAR === "config") return;
+  if (CAR === "receptes" && PROVES && (llegeix("rec-extres", {})[clau] || {}).desada) { menuDesada(clau); return; }
   if (CAR === "receptes") { if (clau.indexOf("acc:") === 0) return; if (INTERNET.per[clau]) desaExtra(INTERNET.per[clau]); avisa(canviaPreferida("receptes", clau) ? "Posada a les preferides" : "Treta de les preferides"); HEROI = null; pintaCar(); return; }
   if (CAR === "canals") { if (clau.indexOf("acc:") === 0) return; avisa(canviaPreferida("canals", clau) ? "Posat als preferits" : "Tret dels preferits"); HEROI = null; pintaCar(); return; }
   if (CAR === "apps") { avisa(canviaPreferida("apps", clau) ? "Posada a les preferides" : "Treta de les preferides"); pintaCar(); return; }
@@ -2212,11 +2223,33 @@ function elementsReceptes(){
   Object.keys(ex).forEach(function(u){ if (!hi[u]) { var r = ex[u]; r.url = u; e.push({clau:u, nom:r.nom, r:r, extra:true}); } });
   return e;
 }
+function menuDesada(clau){
+  var ex = llegeix("rec-extres", {}), r = ex[clau], fav = preferides("receptes").indexOf(clau) >= 0;
+  function tanca(t){ avisa(t); $("pwebs2").classList.remove("obert"); HEROI = null; pintaCar(); }
+  var d = segona(r.nom, domini(clau) + " · Preferida la posa també a Preferides; Esborra-la la treu de Receptes desades");
+  d.appendChild(rajolaAccio(fav ? "No preferida" : "Preferida", "estrella", "#f2a93b", function(){
+    tanca(canviaPreferida("receptes", clau) ? "Posada a les preferides" : "Treta de les preferides"); }));
+  d.appendChild(rajolaAccio("Esborra-la", "mes", "#e5484d", function(){
+    var e2 = llegeix("rec-extres", {}); if (e2[clau]) { e2[clau].desada = false; try { localStorage.setItem("rec-extres", JSON.stringify(e2)); } catch(e){} }
+    tanca("Treta de les receptes desades"); }));
+  d.lastChild.querySelector("svg").style.transform = "rotate(45deg)";
+  posa(d.querySelector(".mw"));
+}
+/* Receptes desades des del navegador amb ☰ > «Desa com a recepta» (les més noves primer) */
+function filaDesades(tots, q){
+  var ex = llegeix("rec-extres", {}), qq = q ? termesParaules(q) : null;
+  var el = tots.filter(function(x){ return x.extra && ex[x.clau] && ex[x.clau].desada; })
+    .filter(function(x){ var pars = paraulesDe(x.nom); return !qq || qq.every(function(a){ return posicions(pars, a).length; }); })
+    .sort(function(a, b){ return (ex[b.clau].t || 0) - (ex[a.clau].t || 0); });
+  return {id:"des", ic:"estrella", c:"#46a758", tit:"Receptes desades", sub: el.length ? el.length + "" : "", el: el,
+    buit: q ? "Cap de les receptes que has desat té aquestes paraules." : "Quan miris una recepta al navegador, prem ☰ i tria «Desa com a recepta»: sortirà aquí."};
+}
 /* Desa una recepta d'internet (adreça, nom, foto i web) perquè es pugui tornar a trobar */
 function desaExtra(r){
   if (!r || !r.url) return;
   var ex = llegeix("rec-extres", {});
-  ex[r.url] = {nom:r.nom, foto:r.foto || "", web:r.web || "", ca: !!r.ca};
+  var a = ex[r.url] || {};
+  ex[r.url] = {nom:r.nom, foto:r.foto || a.foto || "", web:r.web || a.web || "", ca: !!r.ca, desada: !!a.desada, t: a.t};
   try { localStorage.setItem("rec-extres", JSON.stringify(ex)); } catch(e){}
 }
 function idDia(){ var d = new Date(); return d.getFullYear() * 400 + d.getMonth() * 32 + d.getDate(); }
@@ -2231,6 +2264,7 @@ function filesReceptes(tots, fav, darreres){
     f.push({id:"res", ic:"cerca", c:"#3e9bf0", tit: PROVES ? "Al receptari de Cuina" : "Receptes amb «" + q + "»", sub: res.length >= 40 ? "les 40 primeres" : res.length + "", el:res, extra: PROVES ? null : gg,
       buit: PROVES ? "Cap de les receptes recollides té totes aquestes paraules." : "Cap recepta recollida ho té. Ho pots buscar a Google."});
   }
+  if (PROVES) f.push(filaDesades(tots, q));
   f.push({id:"dar", ic:"rellotge", c:"#3e9bf0", tit:"Mirades darrerament", el: darreres, buit:"Quan obris alguna recepta des de Cuina, sortirà aquí."});
   f.push({id:"fav", ic:"estrella", c:"#f2a93b", tit:"Preferides", sub: fav.length ? "les que tries tu" : "", el: fav,
     buit:"Encara no n'hi ha. Ves a qualsevol recepta i prem ☰ (el botó de les tres ratlles) per guardar-la aquí."});
@@ -2260,7 +2294,7 @@ function targetaRecepta(x, fila){
     el.addEventListener("click", function(){ obreUrl(((RCONF && RCONF.cercador) || CERCADOR) + encodeURIComponent("recepta " + textReceptes())); });
     return el;
   }
-  var r = x.r, w = REC._webs[r.web] || {nom:r.web, c:"#888"};
+  var r = x.r, w = REC._webs[r.web] || {nom:r.web || domini(r.url || ""), c:"#46a758"};
   if (preferides("receptes").indexOf(x.clau) >= 0) el.classList.add("fav");
   el.style.setProperty("--c", w.c);
   el.innerHTML = '<div class="im amb"><span class="ac">' + IC_PLAT + '</span>' + (r.foto ? '<img class="rf" alt="" loading="lazy" src="' + esc(r.foto) + '" onerror="this.remove()">' : '') +
@@ -2287,7 +2321,7 @@ function alFocusRecepta(el){
   var r = INTERNET.per[clau] || null;
   if (!r) { var ex = llegeix("rec-extres", {})[clau]; if (ex) { r = ex; r.url = clau; } }
   if (!r) REC.receptes.forEach(function(x){ if (x.url === clau) r = x; }); if (!r) return;
-  var w = REC._webs[r.web] || {nom:r.web, c:"#888"}, u = llegeix("us-receptes", {})[clau] || {}, fav = preferides("receptes").indexOf(clau) >= 0;
+  var w = REC._webs[r.web] || {nom:r.web || domini(r.url || ""), c:"#46a758"}, u = llegeix("us-receptes", {})[clau] || {}, fav = preferides("receptes").indexOf(clau) >= 0;
   $("car-llum").style.setProperty("--lc", w.c);
   var xips = (r.minuts ? '<span>' + IC.rellotge + tempsRecepta(r.minuts) + '</span>' : '') +
     (r.racions && r.racions.length < 18 ? '<span>' + esc(/^\d+$/.test(r.racions) ? r.racions + (r.racions === "1" ? " ració" : " racions") : r.racions) + '</span>' : '') +
@@ -2469,6 +2503,7 @@ document.addEventListener("keydown",function(ev){
   }
   if (ev.target && ev.target.id==="car-text") {
     if (c===66 && k.length===1) return; // la «b» del teclat té el mateix codi que l'Enter d'Android
+    if ((k==="ArrowDown"||c===40) && !ev.target.value.trim()) { ev.preventDefault(); if (L.amagaTeclat) L.amagaTeclat(); mou("b"); return; }
     if ((k==="Enter"||c===13||c===66||c===23) && !ev.target.value.trim()) { ev.preventDefault(); ev.target.focus(); if (L.mostraTeclat) L.mostraTeclat(); return; }
     if (k==="Enter"||c===13||c===66||c===23||k==="ArrowDown"||c===40) { ev.preventDefault(); if (L.amagaTeclat) L.amagaTeclat(); ev.target.blur(); PRIMER_RESULTAT = !!ev.target.value.trim(); CAR_ACT = null; ACT = null; pintaCar(); return; }
     if (k==="Escape") { tancaCar(); return; }
