@@ -150,6 +150,55 @@ body.proves::after{content:"";position:fixed;left:0;right:0;top:0;height:.45vw;z
 @keyframes ctEntra{from{opacity:0;transform:translateX(4vw)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.ct.entra,.hr-anim{animation:none}#pcar.webs .car-llum{transition:none}}
 
+
+/* Tele a Proves: llista immersiva com Google TV (directe en petit a la vista gran, targetes 16:9) */
+#pcar.canals > h2,#pcar.canals > .mw-ajuda{display:none}
+#pcar.canals .car-llum{display:block;position:absolute;inset:0;pointer-events:none;color:var(--lc,#3e9bf0);opacity:.5;
+  background:radial-gradient(50% 70% at 78% 18%,currentColor,transparent 70%);transition:color .6s ease}
+#pcar.canals .car-heroi{display:block;position:relative;height:17vw;flex:none;margin-bottom:.4vw}
+.tv-hr{display:flex;align-items:center;gap:3vw;height:100%}
+.tv-hr .hr-tx{flex:1;min-width:0}
+.tv-gr{font-size:1.2vw;letter-spacing:.14em;text-transform:uppercase;color:var(--suau);margin-bottom:.6vw}
+.tv-hr .hr-nm{font-size:4.2vw}
+.tv-hr .hr-dm{font-size:1.45vw;line-height:1.35;max-width:40vw;margin:.6vw 0 1.1vw}
+.hr-xips .dir{background:#e5484d;color:#fff;font-weight:600}
+.hr-xips .dir i{width:.7vw;height:.7vw;border-radius:50%;background:#fff;animation:batec 1.4s ease-in-out infinite}
+@keyframes batec{50%{opacity:.25}}
+.tv-pant{flex:none;width:28vw;height:15.75vw;border-radius:1.4vw;overflow:hidden;position:relative;background:#0b0f14;
+  box-shadow:0 1.6vw 4vw rgba(0,0,0,.55),0 0 0 .1vw rgba(255,255,255,.12)}
+.tv-pant video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s ease}
+.tv-pant.viu video{opacity:1}
+.tv-lg{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(80% 90% at 50% 40%,rgba(11,15,20,.35),#0b0f14 85%),var(--c)}
+.tv-lg > *{grid-area:1/1}
+.tv-lg .lt{font-size:2.6vw;font-weight:600;color:#fff;text-align:center;padding:0 2vw}
+.tv-lg img{max-width:55%;max-height:50%;object-fit:contain;position:relative;filter:drop-shadow(0 .4vw 1vw rgba(0,0,0,.4))}
+.tv-lg img.ap{max-width:70%;max-height:70%;border-radius:1vw}
+.tv-lg.amb .lt{visibility:hidden}
+.tv-lg .ac svg{width:5vw;height:5vw;fill:#fff}
+.tv-et{position:absolute;left:1vw;bottom:.8vw;font-size:1.05vw;color:rgba(255,255,255,.7);text-shadow:0 .1vw .4vw #000}
+.tv-pant.viu .tv-lg{opacity:0;transition:opacity .8s ease}
+#pcar.canals .car-tit{margin:.4vw 0 0;font-size:1.6vw}
+#pcar.canals .car-fila{padding:.8vw 1vw 2.6vw;gap:1.2vw}
+.ct.tv{width:13.6vw;background:none;border:0;overflow:visible;border-radius:0}
+.ct.tv .im{height:7.65vw;border-radius:1vw;background:linear-gradient(160deg,rgba(27,33,41,.62),#141920 75%),var(--c);
+  box-shadow:inset 0 0 0 .1vw rgba(255,255,255,.08);transition:transform .16s ease,box-shadow .16s ease}
+.ct.tv .im > *{position:absolute}
+.ct.tv .im .lt{font-size:1.5vw;font-weight:600;padding:0 1vw;text-align:center;line-height:1.15;color:#fff}
+.ct.tv .im img.lg{max-width:62%;max-height:56%;object-fit:contain;filter:drop-shadow(0 .2vw .6vw rgba(0,0,0,.35))}
+.ct.tv .im img.ap{inset:0;width:100%;height:100%;max-width:none;max-height:none;object-fit:cover}
+.ct.tv .im.amb .lt{visibility:hidden}
+.ct.tv .im .ac svg{width:3vw;height:3vw;fill:#fff}
+.ct.tv .im .nu{left:.6vw;top:.4vw;font-size:1vw;color:rgba(255,255,255,.6)}
+.ct.tv .tx{position:absolute;left:0;right:0;top:100%;padding:.5vw .2vw 0;opacity:0;transition:opacity .16s ease}
+.ct.tv .nm{font-size:1.15vw}
+.ct.tv .es{right:.5vw;top:.5vw;width:1.6vw;height:1.6vw}
+.ct.tv .es svg{width:1vw;height:1vw}
+.ct.tv.focus,.ct.tv:focus{transform:none;background:none;box-shadow:none}
+.ct.tv.focus .im,.ct.tv:focus .im{transform:scale(1.1);box-shadow:0 0 0 .3vw #fff,0 1.2vw 2.6vw rgba(0,0,0,.5)}
+.ct.tv.focus .tx,.ct.tv:focus .tx{opacity:1}
+#pcar.canals .ct.pista{height:7.65vw}
+#pcar.canals .car-cos{padding-bottom:22vw}
+
 /* Proves: capçalera, peu i marca d'aigua comuns a totes les pantalles */
 .pc-cap,.pc-peu,.pc-marca{display:none}
 body.proves .panell{padding-top:2.6vw;padding-bottom:1.6vw}
@@ -437,6 +486,7 @@ body.amb-foto .hora,body.amb-foto .data,body.amb-foto .titol,body.amb-foto .peu{
   <div class="avis" id="avis"></div>
 
 <script src="fons/fons.js"></script>
+<script src="tele/hls.min.js"></script>
 <script>
 (function(){
 "use strict";
@@ -510,7 +560,7 @@ var L = REAL ? window.Llancador : {
 
 /* ---------- Preferències: còpia a la memòria del Fire TV (no es perden si es desinstal·la Cuina) ---------- */
 (function(){
-  var CLAUS = ["fons", "webs", "ultima", "tele-hdmi", "canals", "us-apps", "us-webs", "fav-apps", "fav-webs"], tDesa = null, desant = false;
+  var CLAUS = ["fons", "webs", "ultima", "tele-hdmi", "canals", "us-apps", "us-webs", "fav-apps", "fav-webs", "us-canals", "fav-canals"], tDesa = null, desant = false;
   function recupera(){
     if (!L.llegeixPrefs) return false;
     var o = null; try { var t = L.llegeixPrefs(); if (t) o = JSON.parse(t); } catch(e){}
@@ -601,6 +651,7 @@ function obre(i){
   localStorage.setItem(PROVES ? "ultima-proves" : "ultima", i);
   if (r.tipus==="proves") { location.href = location.pathname + (PROVES ? "" : "?proves=1"); return; }
   if (PROVES && r.tipus==="apps") { obreCar("apps"); return; }
+  if (PROVES && r.tipus==="tele") { obreCar("canals"); return; }
   if (PROVES && r.tipus==="webs") { recullPendents(); obreCar("webs"); return; }
   if (r.tipus==="app") { if (r.paquets && r.paquets[0]) anota("apps", r.paquets[0], r.nom); L.obreApp(JSON.stringify(r.paquets||[])); }
   else if (r.tipus==="web") obreUrl(r.url, r.navegador, r.mode);
@@ -1015,6 +1066,7 @@ window.teleAvis = function(tipus, d){
         return {id:c.channelId, n:c.channelNumber, nom:c.channelName};
       }).sort(function(a, b){ return (parseInt(a.n,10)||9999) - (parseInt(b.n,10)||9999); });
       try { localStorage.setItem("canals", JSON.stringify(CANALS)); } catch(e){}
+      if (CAR === "canals") { pintaCar(); return; }
       var era = ACT && ACT.classList && ACT.classList.contains("can");
       pintaCanals();
       if (!$("canals").children.length) teleEstat("La tele no té canals sintonitzats. Fes-ne la cerca automàtica als ajustos de la LG.", true);
@@ -1056,6 +1108,7 @@ $("tl-web").querySelector(".ic").innerHTML = IC.navegador;
 function rebCanalsWeb(text){
   if (!text) { if (TMODE === "internet" && !WEB_CANALS) teleEstat("No s'ha pogut baixar la llista de canals. Comprova la connexió.", true); return; }
   try { var d = JSON.parse(text); if (!d.grups) return; WEB_CANALS = d; INDEX_LOGOS = null; localStorage.setItem("canals-web", text); } catch(e){ return; }
+  if (CAR === "canals") { pintaCar(); return; }
   if (TMODE === "internet") pintaCanalsWeb(true); else if ($("ptele").classList.contains("obert")) pintaCanals();
 }
 function pintaCanalsWeb(focus){
@@ -1301,6 +1354,7 @@ function quanFa(t){
 }
 /* Vista gran de la web triada (Les meves webs a Proves) */
 function alFocus(el){
+  if (el && CAR === "canals" && $("pcar").classList.contains("obert")) { alFocusCanal(el); return; }
   if (!el || !el.classList.contains("ct") || CAR !== "webs" || !$("pcar").classList.contains("obert")) return;
   var clau = el.dataset.clau || ""; if (clau === HEROI) return; HEROI = clau;
   var h = $("car-heroi"), aj = '<div class="hr-aj"><b>OK</b> obre · <b>☰</b> preferides i opcions</div>';
@@ -1321,6 +1375,7 @@ function alFocus(el){
     '<div class="hr-tx hr-anim"><div class="hr-nm">' + esc(w.nom || d) + '</div><div class="hr-dm">' + esc(d) + '</div><div class="hr-xips">' + xips + '</div></div>' + aj;
 }
 function elementsCar(){
+  if (CAR === "canals") return elementsCanals();
   if (CAR === "apps") {
     var a = []; try { a = JSON.parse(L.apps()); } catch(e){}
     return a.map(function(x){ return {clau:x.paquet, nom:x.nom}; });
@@ -1328,6 +1383,7 @@ function elementsCar(){
   return mevesWebs().map(function(w){ return {clau:w.url, nom:w.nom || domini(w.url)}; });
 }
 function targetaCar(x, fila){
+  if (CAR === "canals") return targetaCanal(x, fila);
   var el = document.createElement("div"); el.className = "ct"; el.tabIndex = 0; el.dataset.clau = x.clau; el.dataset.fila = fila;
   if (preferides(CAR).indexOf(x.clau) >= 0) el.classList.add("fav");
   if (CAR === "apps") {
@@ -1358,7 +1414,7 @@ function pintaCar(){
   var fav = preferides(CAR).filter(function(k){ return per[k]; }).map(function(k){ return per[k]; });
   var darreres = amb.slice().sort(function(a, b){ return (us[b].t||0) - (us[a].t||0); }).slice(0, 12).map(function(k){ return per[k]; });
   var mes = amb.slice().sort(function(a, b){ return (us[b].n||0) - (us[a].n||0) || (us[b].t||0) - (us[a].t||0); }).slice(0, 12).map(function(k){ return per[k]; });
-  var files = [
+  var files = CAR === "canals" ? filesCanals(tots, fav, darreres, mes) : [
     {id:"fav", ic:"estrella", c:"#f2a93b", tit:"Preferides", sub: fav.length ? "les que tries tu" : "", el: fav,
      buit: "Encara no n'hi ha. Ves a qualsevol " + (CAR === "apps" ? "aplicació" : "web") + " d'aquí sota i prem ☰ (el botó de les tres ratlles) per posar-la aquí."},
     {id:"dar", ic:"rellotge", c:"#3e9bf0", tit:"Fetes servir darrerament", el: darreres, buit: "Quan n'obris alguna des de Cuina, sortirà aquí."},
@@ -1367,6 +1423,7 @@ function pintaCar(){
   ];
   var fila = 0;
   files.forEach(function(f){
+    if (f.amaga) return;
     var t = document.createElement("div"); t.className = "car-tit"; t.innerHTML = '<span class="ti" style="--t:' + f.c + '">' + IC[f.ic] + '</span>' + esc(f.tit) + (f.sub ? '<span>' + esc(f.sub) + '</span>' : ""); cos.appendChild(t);
     var r = document.createElement("div"); r.className = "car-fila"; cos.appendChild(r);
     f.el.forEach(function(x, n){ var e = targetaCar(x, f.id); if (ENTRADA && n < 8) { e.classList.add("entra"); e.style.setProperty("--d", (fila * 0.08 + n * 0.05) + "s"); } r.appendChild(e); });
@@ -1380,6 +1437,7 @@ function pintaCar(){
       a.innerHTML = '<div class="im" style="--c:#46a758">' + IC.mes + '</div><div class="tx"><div class="nm">Afegeix webs</div><div class="dm">De la llista o escrivint l\'adreça</div></div>';
       a.addEventListener("click", obreAfegeix); r.appendChild(a);
     }
+    if (f.extra) r.appendChild(f.extra);
   });
   var dest = null;
   if (focus && focus.fila) {
@@ -1392,19 +1450,22 @@ function pintaCar(){
 }
 function obreCar(tipus){
   CAR = tipus; ACT = null; CAR_ACT = null; HEROI = null; ENTRADA = true;
-  $("car-titol").textContent = tipus === "apps" ? "Aplicacions" : "Les meves webs";
+  $("car-titol").textContent = tipus === "apps" ? "Aplicacions" : tipus === "canals" ? "Tele" : "Les meves webs";
+  if (tipus === "canals") obreCanalsProves();
   $("car-ajuda").innerHTML = 'OK obre. Prem <b>☰</b> (el botó de les tres ratlles) per posar-la o treure-la de les preferides' + (tipus === "webs" ? ", o per canviar-li el nom o esborrar-la." : ".");
   $("pcar").classList.toggle("webs", tipus === "webs");
+  $("pcar").classList.toggle("canals", tipus === "canals");
   $("pcar").classList.add("obert"); $("car-cos").scrollTop = 0; pintaCar();
 }
 function tancaCar(){
   if (!$("pcar").classList.contains("obert")) return false;
-  $("pcar").classList.remove("obert"); CAR = null;
+  $("pcar").classList.remove("obert", "canals"); CAR = null; aturaPrevia();
   var els=$("graella").querySelectorAll(".raj"); posa(els[ultima()]||els[0]); return true;
 }
 function menuCar(el){
   CAR_ACT = el;
   var clau = el.dataset.clau; if (!clau || clau === "+afegeix") return;
+  if (CAR === "canals") { if (clau.indexOf("acc:") === 0) return; avisa(canviaPreferida("canals", clau) ? "Posat als preferits" : "Tret dels preferits"); HEROI = null; pintaCar(); return; }
   if (CAR === "apps") { avisa(canviaPreferida("apps", clau) ? "Posada a les preferides" : "Treta de les preferides"); pintaCar(); return; }
   var w = mevesWebs(), i = -1; w.forEach(function(x, j){ if (x.url === clau) i = j; }); if (i < 0) return;
   var fav = preferides("webs").indexOf(clau) >= 0;
@@ -1421,6 +1482,146 @@ function menuCar(el){
   d.lastChild.querySelector("svg").style.transform = "rotate(45deg)";
   posa(d.querySelector(".mw"));
 }
+
+
+/* ---------- Proves: la tele com a Google TV (vista gran amb el canal en directe i files de canals) ---------- */
+var PREVIA = {hls:null, t:null, clau:null};
+function obreCanalsProves(){
+  TMODE = "internet";
+  if (L.baixaText) try { L.baixaText(URL_CANALS + "?t=" + Math.floor(Date.now()/3600000), "canals"); } catch(e){}
+  if (L.teleConnecta) { L.teleConnecta(false); if (TELE_OK) demanaCanals(); }
+}
+function llistaWeb(){
+  var pla = [];
+  ((WEB_CANALS || {}).grups || []).forEach(function(g){ g.canals.forEach(function(c){ pla.push({nom:c.nom, logo:c.logo, urls:c.urls, grup:g.nom}); }); });
+  return pla;
+}
+function appsTeleTrobades(){
+  if (!L.apps) return [];
+  var totes = []; try { totes = JSON.parse(L.apps()); } catch(e){}
+  var tr = [];
+  APPS_TELE.forEach(function(a){
+    var x = totes.filter(function(t){ return a.re.test(t.nom); })[0];
+    if (x && !tr.some(function(t){ return t.paquet === x.paquet; })) tr.push({paquet:x.paquet, nom:a.nom});
+  });
+  return tr;
+}
+function elementsCanals(){
+  var e = [];
+  llistaWeb().forEach(function(c, i){ e.push({clau:c.nom, nom:c.nom, tipus:"web", logo:c.logo, grup:c.grup, i:i, urls:c.urls}); });
+  appsTeleTrobades().forEach(function(a){ e.push({clau:"app:" + a.paquet, nom:a.nom, tipus:"app", paquet:a.paquet, grup:"Aplicacions de tele"}); });
+  (CANALS || []).forEach(function(c){ e.push({clau:"ant:" + c.nom, nom:c.nom, tipus:"ant", n:c.n, id:c.id, logo:logoDe(c.nom), grup:"Antena de la tele"}); });
+  return e;
+}
+function filesCanals(tots, fav, darrers, mes){
+  var colors = ["#3e9bf0","#e5484d","#46a758","#9b6cf0","#f2a93b","#12a594","#d6409f","#5b5bd6","#e54d2e","#0090ff"];
+  var f = [
+    {id:"fav", ic:"estrella", c:"#f2a93b", tit:"Preferits", sub: fav.length ? "els que tries tu" : "", el: fav,
+     buit:"Encara no n'hi ha. Ves a qualsevol canal d'aquí sota i prem ☰ (el botó de les tres ratlles) per posar-lo aquí."},
+    {id:"dar", ic:"rellotge", c:"#3e9bf0", tit:"Vistos darrerament", el: darrers, buit:"Quan miris algun canal des de Cuina, sortirà aquí."},
+    {id:"mes", ic:"grafic", c:"#46a758", tit:"Els més vistos", el: mes, buit:"Cuina va comptant les vegades que mires cada canal."}
+  ];
+  var grups = [], per = {};
+  tots.forEach(function(x){ if (!per[x.grup]) { per[x.grup] = []; grups.push(x.grup); } per[x.grup].push(x); });
+  if (!WEB_CANALS) f.push({id:"carrega", ic:"app", c:"#3e9bf0", tit:"Canals per internet", el:[], buit:"Baixant la llista de canals..."});
+  grups.forEach(function(g, n){
+    var antena = g === "Antena de la tele";
+    f.push({id:"g" + n, ic: antena ? "antena" : g === "Aplicacions de tele" ? "apps" : "app", c: antena ? "#ea5b2a" : colors[n % colors.length],
+      tit:g, sub: per[g].length + "", el: per[g]});
+  });
+  // Fila de l'antena: sempre hi ha la targeta per posar la tele a l'antena
+  var acc = targetaCanal({clau:"acc:antena", nom:"Posa la tele a l'antena", tipus:"acc"}, "ant");
+  var fant = null; f.forEach(function(x){ if (x.tit === "Antena de la tele") fant = x; });
+  if (fant) fant.extra = acc;
+  else f.push({id:"ant", ic:"antena", c:"#ea5b2a", tit:"Antena de la tele", el:[], extra:acc,
+    sub: TELE_OK ? "la tele no té canals sintonitzats" : "connectant amb la tele"});
+  return f;
+}
+function marcaCanal(x){
+  if (x.logo) return '<img class="lg" alt="" loading="lazy" src="' + esc(x.logo) + '" onload="this.parentNode.classList.add(\'amb\')" onerror="this.remove()">';
+  return "";
+}
+function targetaCanal(x, fila){
+  var el = document.createElement("div"); el.className = "ct tv"; el.tabIndex = 0; el.dataset.clau = x.clau; el.dataset.fila = fila;
+  if (preferides("canals").indexOf(x.clau) >= 0) el.classList.add("fav");
+  var col = x.tipus === "acc" ? "#ea5b2a" : colorDe(x.nom), cos = "";
+  if (x.tipus === "app") {
+    if (!(x.paquet in ICONES)) { try { ICONES[x.paquet] = L.iconaApp ? L.iconaApp(x.paquet) : ""; } catch(e){ ICONES[x.paquet] = ""; } }
+    cos = ICONES[x.paquet] ? '<img class="ap" alt="" src="' + ICONES[x.paquet] + '" onload="this.parentNode.classList.add(\'amb\')">' : "";
+  } else if (x.tipus === "acc") cos = '<span class="ac">' + IC.antena + '</span>';
+  else cos = marcaCanal(x);
+  el.style.setProperty("--c", col);
+  el.innerHTML = '<div class="im' + (x.tipus === "acc" ? ' amb' : '') + '"><span class="lt">' + esc(x.nom) + '</span>' + cos +
+    (x.tipus === "ant" ? '<span class="nu">' + esc(x.n) + '</span>' : '') + '</div>' +
+    '<div class="tx"><div class="nm">' + esc(x.nom) + '</div></div><span class="es">' + IC.estrella + '</span>';
+  el.addEventListener("click", function(){
+    posa(el); aturaPrevia();
+    if (x.tipus === "acc") { posaAntena(); return; }
+    anota("canals", x.clau, x.nom);
+    if (x.tipus === "web") {
+      try { localStorage.setItem("canals-llista", JSON.stringify(llistaWeb())); } catch(e){}
+      obreUrl("file:///android_asset/web/tele/tele.html?i=" + x.i);
+    } else if (x.tipus === "app") L.obreApp(JSON.stringify([x.paquet]));
+    else if (x.tipus === "ant") obreCanal({id:x.id, nom:x.nom, n:x.n});
+    setTimeout(function(){ if (CAR === "canals") pintaCar(); }, 800);
+  });
+  return el;
+}
+/* Vista gran: el canal triat, amb el directe en petit (sense so) quan t'hi quedes una estona */
+function alFocusCanal(el){
+  // La fila triada puja just sota la vista gran, amb el seu títol, com a Google TV
+  setTimeout(function(){
+    var fila = el.parentNode, tit = fila && fila.previousElementSibling, cos = $("car-cos");
+    if (tit && tit.classList.contains("car-tit") && cos.contains(tit)) cos.scrollTo({top: Math.max(0, tit.offsetTop - 4), behavior: "smooth"});
+  }, 0);
+  var clau = el.dataset ? el.dataset.clau || "" : ""; if (clau === HEROI) return; HEROI = clau;
+  aturaPrevia();
+  var h = $("car-heroi"), aj = '<div class="hr-aj"><b>OK</b> mira-ho · <b>☰</b> preferit</div>';
+  var x = null; elementsCanals().forEach(function(e){ if (e.clau === clau) x = e; });
+  if (clau === "acc:antena") x = {clau:clau, nom:"Antena de la tele", tipus:"acc"};
+  if (!x) { h.innerHTML = '<div class="tv-hr"><div class="hr-tx"><div class="tv-gr">Tele</div><div class="hr-nm">Canals en directe</div></div></div>' + aj; return; }
+  var col = x.tipus === "acc" ? "#ea5b2a" : colorDe(x.nom), u = llegeix("us-canals", {})[clau] || {}, fav = preferides("canals").indexOf(clau) >= 0;
+  $("car-llum").style.setProperty("--lc", col);
+  var on = x.tipus === "web" ? "En directe per internet" : x.tipus === "app" ? "Aplicació de tele" : x.tipus === "ant" ? "Antena de la tele · canal " + esc(x.n) : "La tele LG";
+  var xips = (x.tipus === "web" ? '<span class="dir"><i></i>En directe</span>' : '') +
+    (x.tipus !== "acc" ? (u.t ? '<span>' + IC.rellotge + 'Vist ' + esc(quanFa(u.t)) + '</span>' : '<span>' + IC.rellotge + 'Encara no l\'has mirat des de Cuina</span>') : '') +
+    (u.n ? '<span>' + IC.grafic + u.n + (u.n === 1 ? ' vegada' : ' vegades') + '</span>' : '') +
+    (fav ? '<span class="pref">' + IC.estrella + 'Preferit</span>' : '');
+  var desc = x.tipus === "acc" ? "Canvia la tele LG a l'antena. Amunt i avall canvien de canal i Enrere torna a Cuina." :
+    x.tipus === "app" ? "S'obre l'aplicació al Fire TV." : x.tipus === "ant" ? "Es veu per l'antena de la LG; Cuina fa de comandament." : esc(x.grup || "");
+  var pant = x.tipus === "app" && ICONES[x.paquet] ? '<img class="ap" alt="" src="' + ICONES[x.paquet] + '" onload="this.parentNode.classList.add(\'amb\')">' :
+    x.tipus === "acc" ? '<span class="ac">' + IC.antena + '</span>' : marcaCanal(x);
+  h.innerHTML = '<div class="tv-hr hr-anim">' +
+    '<div class="hr-tx"><div class="tv-gr">' + on + '</div><div class="hr-nm">' + esc(x.nom) + '</div><div class="hr-dm">' + desc + '</div><div class="hr-xips">' + xips + '</div></div>' +
+    '<div class="tv-pant" style="--c:' + col + '"><div class="tv-lg' + (x.tipus === "acc" ? ' amb' : '') + '"><span class="lt">' + esc(x.nom) + '</span>' + pant + '</div><video muted playsinline></video><div class="tv-et"></div></div>' +
+    '</div>' + aj;
+  if (x.tipus === "web" && x.urls && x.urls.length) {
+    var et = h.querySelector(".tv-et"); et.textContent = "Queda't aquí i es veurà el directe";
+    PREVIA.clau = clau;
+    PREVIA.t = setTimeout(function(){ comencaPrevia(h, x); }, 1400);
+  }
+}
+function comencaPrevia(h, x){
+  if (PREVIA.clau !== x.clau || CAR !== "canals") return;
+  var v = h.querySelector("video"), et = h.querySelector(".tv-et"); if (!v) return;
+  et.textContent = "Connectant...";
+  v.muted = true;
+  v.addEventListener("playing", function(){ if (PREVIA.clau === x.clau) { h.querySelector(".tv-pant").classList.add("viu"); et.textContent = ""; } });
+  var url = x.urls[0];
+  if (window.Hls && Hls.isSupported()) {
+    var hl = new Hls({maxBufferLength: 8, capLevelToPlayerSize: true, startLevel: 0});
+    hl.on(Hls.Events.ERROR, function(e, d){ if (d.fatal && PREVIA.clau === x.clau) { et.textContent = "Ara no es pot veure el directe aquí"; aturaPrevia(true); } });
+    hl.loadSource(url); hl.attachMedia(v); PREVIA.hls = hl;
+  } else v.src = url;
+  var p = v.play && v.play(); if (p && p.catch) p.catch(function(){});
+}
+function aturaPrevia(deixaClau){
+  clearTimeout(PREVIA.t); PREVIA.t = null;
+  if (PREVIA.hls) { try { PREVIA.hls.destroy(); } catch(e){} PREVIA.hls = null; }
+  Array.prototype.forEach.call(document.querySelectorAll("#car-heroi video"), function(v){ try { v.pause(); v.removeAttribute("src"); v.load(); } catch(e){} });
+  if (!deixaClau) PREVIA.clau = null;
+}
+document.addEventListener("visibilitychange", function(){ if (document.hidden) { aturaPrevia(); HEROI = null; } else if (CAR === "canals" && ACT) { HEROI = null; alFocusCanal(ACT); } });
 
 /* ---------- Proves: capçalera i peu comuns a totes les pantalles ---------- */
 /* Logotip nou (proves): la paraula «cuina» d'un sol traç gruixut, amb la c i el punt de la i en taronja */

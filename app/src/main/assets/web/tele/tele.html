@@ -57,8 +57,16 @@ function falla(){
   if (c && intent + 1 < c.urls.length) { intent++; posa(); return; }
   estat("Ara no es pot veure " + (c ? c.nom : "aquest canal") + " per internet. Prova un altre canal amb amunt o avall.");
 }
+/* Compta el canal que es mira (per a Vistos darrerament i Els més vistos de Cuina) */
+var PRIMER = true;
+function anota(c){
+  if (PRIMER) { PRIMER = false; return; } // el primer ja l'ha comptat Cuina en obrir-lo
+  try { var u = JSON.parse(localStorage.getItem("us-canals") || "{}"), x = u[c.nom] || {n:0};
+    x.n = (x.n || 0) + 1; x.t = Date.now(); x.nom = c.nom; u[c.nom] = x; localStorage.setItem("us-canals", JSON.stringify(u)); } catch(e){}
+}
 function posa(){
   var c = LLISTA[I]; if (!c) { estat("No hi ha canals."); return; }
+  if (intent === 0) anota(c);
   var url = c.urls[intent];
   estat("Connectant amb " + c.nom + "..."); cartell();
   clearTimeout(T); T = setTimeout(function(){ if (v.readyState < 2) falla(); }, 20000);
