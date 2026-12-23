@@ -236,8 +236,8 @@ body.nou{padding-top:2.6vw;padding-bottom:1.6vw}
 body.nou .cap{display:none}
 body.nou .cap-inici{margin-bottom:2.6vw}
 body.nou .cap-inici .etiq-proves{align-self:flex-end;margin-left:.4vw;margin-bottom:.05vw}
-body.proves .cap-inici .pc-tit{white-space:nowrap;font-size:2.4vw;margin-bottom:-.25vw}
-body.proves .cap-inici .pc-temps{flex:none}
+body.nou .cap-inici .pc-tit{white-space:nowrap;font-size:2.4vw;margin-bottom:-.25vw}
+body.nou .cap-inici .pc-temps{flex:none}
 body.nou .peu{border-top:.1vw solid rgba(255,255,255,.12);padding-top:1vw;margin-top:1vw;font-size:1.2vw}
 body.nou .marca-inici{position:fixed;right:-2vw;bottom:-3vw;z-index:0}
 /* Configuració amb el disseny de la Tele */
@@ -391,7 +391,7 @@ body.nou .pc-cap{display:flex;align-items:flex-end;gap:1.2vw;flex:none;margin-bo
 .pc-cap .pc-sep2{flex:none;width:.12vw;height:2.2vw;background:rgba(255,255,255,.25);margin:0 .6vw}
 .pc-cap .pc-hora{font-size:2.3vw;font-weight:300;color:var(--text);font-variant-numeric:tabular-nums;margin-bottom:-.42vw}
 /* Proves: l'hora, de la mateixa mida i gruix que el títol */
-body.proves .pc-cap .pc-hora{font-size:3.2vw;font-weight:400;letter-spacing:-.02em;margin-bottom:-.36vw}
+body.nou .pc-cap .pc-hora{font-size:3.2vw;font-weight:400;letter-spacing:-.02em;margin-bottom:-.36vw}
 body.nou .pc-peu{display:flex;justify-content:space-between;align-items:center;flex:none;margin-top:1vw;padding-top:1vw;
   border-top:.1vw solid rgba(255,255,255,.12);font-size:1.2vw;color:var(--suau);position:relative;z-index:1}
 .pc-peu b{color:var(--text);font-weight:500}
@@ -402,8 +402,8 @@ body.nou .pc-marca .lc{stroke:rgba(242,169,59,.14);fill:none}body.nou .pc-marca 
 .pc-logo svg{height:100%;width:auto;display:block}
 body.nou .pc-marca .lt{stroke:rgba(242,169,59,.14)}
 /* El dibuix té 2 unitats de marge per baix (les puntes arrodonides no es tallen); la mida i la línia de base no canvien */
-body.proves .pc-cap .pc-logo{height:2.89vw;margin-bottom:-.14vw;flex:none}
-body.proves .pc-cap .pc-sep,body.proves .pc-cap .pc-hora,body.proves .pc-cap .pc-temps{flex:none}
+body.nou .pc-cap .pc-logo{height:2.89vw;margin-bottom:-.14vw;flex:none}
+body.nou .pc-cap .pc-sep,body.nou .pc-cap .pc-hora,body.nou .pc-cap .pc-temps{flex:none}
 body.nou #prec{padding:2.6vw 5vw 1.6vw}
 body.nou #prec .rc-cap h2,body.nou #car-ajuda{display:none}
 .pc-foto{display:none}
@@ -705,7 +705,7 @@ var TIPUS = {proves:"En desenvolupament", webs:"Les teves adreces", tele:"Canals
 var REAL = typeof window.Llancador !== "undefined";
 var PROVES = /[?&]proves=1/.test(location.search);
 /* NOU: el disseny nou (el que va començar a Proves) ja és el de la pantalla principal. Per provar canvis
-   només a Proves, cal posar-los darrere de PROVES i no de NOU. La principal antiga és a la branca claude/arxiu-principal-antiga-0.46. */
+   només a Proves, cal posar-los darrere de PROVES i no de NOU. Les principals antigues són a les branques claude/arxiu-principal-antiga-0.46 i -0.65. */
 var NOU = true;
 if (PROVES) document.body.classList.add("proves");
 if (NOU) document.body.classList.add("nou");
@@ -1585,7 +1585,7 @@ function recullPendents(){
     });
     try { localStorage.setItem("rec-extres", JSON.stringify(ex)); localStorage.setItem("fav-receptes", JSON.stringify(fav)); } catch(e){}
     enviaAgradades();
-    if (PROVES) setTimeout(completaFotos, 500);
+    if (NOU) setTimeout(completaFotos, 500);
     if (CAR === "receptes" && $("pcar").classList.contains("obert")) { HEROI = null; pintaCar(); }
   }
   if (!p.length) return;
@@ -1699,7 +1699,7 @@ function pintaCar(){
     {id:"mes", ic:"grafic", c:"#46a758", tit:"Les més utilitzades", el: mes, buit: "Cuina va comptant les vegades que obres cada una."},
     {id:"tot", ic:"apps", c:"#9b6cf0", tit: CAR === "apps" ? "Totes les aplicacions" : "Totes les meves webs", sub: tots.length + "", el: tots}
   ];
-  if (CAR === "receptes" && PROVES) {
+  if (CAR === "receptes" && NOU) {
     // Proves: el cercador puja al costat de la vista gran (a l'esquerra), i les xifres van a la capçalera
     var lloc = $("car-cerca-lloc");
     if (!lloc) { lloc = document.createElement("div"); lloc.id = "car-cerca-lloc"; $("car-heroi").parentNode.insertBefore(lloc, $("car-cos")); }
@@ -1740,15 +1740,15 @@ function obreCar(tipus){
   CAR = tipus; ACT = null; CAR_ACT = null; HEROI = null; ENTRADA = true;
   $("car-titol").textContent = tipus === "apps" ? "Aplicacions" : tipus === "canals" ? "TeleMaite" : tipus === "fons" ? "Fons de pantalla" : tipus === "receptes" ? "Receptes" : tipus === "config" ? "Configuració" : "Les meves webs";
   if (tipus === "canals") obreCanalsProves();
-  if (tipus === "receptes" && PROVES) setTimeout(completaFotos, 1500);
+  if (tipus === "receptes" && NOU) setTimeout(completaFotos, 1500);
   var pp = $("pcar").querySelector(".pc-peu span");
-  if (pp) pp.innerHTML = '<b>Fletxes</b> per moure\'t · <b>OK</b> per obrir · <b>☰</b> ' + (tipus === "receptes" && PROVES ? "m'agrada" : "opcions") + ' · <b>Enrere</b> per tornar';
+  if (pp) pp.innerHTML = '<b>Fletxes</b> per moure\'t · <b>OK</b> per obrir · <b>☰</b> ' + (tipus === "receptes" && NOU ? "m'agrada" : "opcions") + ' · <b>Enrere</b> per tornar';
   $("car-ajuda").innerHTML = 'OK obre. Prem <b>☰</b> (el botó de les tres ratlles) per posar-la o treure-la de les preferides' + (tipus === "webs" ? ", o per canviar-li el nom o esborrar-la." : ".");
-  if (tipus === "receptes" && PROVES) $("car-ajuda").innerHTML = 'OK obre la recepta. Prem <b>☰</b> (el botó de les tres ratlles) per omplir o buidar-ne el cor.';
+  if (tipus === "receptes" && NOU) $("car-ajuda").innerHTML = 'OK obre la recepta. Prem <b>☰</b> (el botó de les tres ratlles) per omplir o buidar-ne el cor.';
   // Totes les pantalles de carrusels fan servir el disseny de la Tele (vista gran a dalt i targetes 16:9)
   $("pcar").classList.remove("webs");
   $("pcar").classList.add("tele");
-  $("pcar").classList.toggle("recp", tipus === "receptes" && PROVES); xipsReceptes();
+  $("pcar").classList.toggle("recp", tipus === "receptes" && NOU); xipsReceptes();
   $("pcar").classList.add("obert"); $("car-cos").scrollTop = 0; pintaCar();
 }
 function tancaCar(){
@@ -1760,7 +1760,7 @@ function menuCar(el){
   CAR_ACT = el;
   var clau = el.dataset.clau; if (!clau || clau === "+afegeix") return;
   if (CAR === "fons" || CAR === "config") return;
-  if (CAR === "receptes" && PROVES) {
+  if (CAR === "receptes" && NOU) {
     if (clau.indexOf("acc:") === 0) return;
     var si = canviaAgrada(clau); avisa(si ? "T'agrada: és a «Receptes que m'agraden»" : "Ja no és a «Receptes que m'agraden»");
     el.classList.toggle("fav", si); el.querySelector(".es") && (el.querySelector(".es").innerHTML = si ? IC.cor : IC.corbuit);
@@ -2340,12 +2340,12 @@ var CAMP_REC = null, PRIMER_RESULTAT = false, SENSE_CANVI = false;
 function campReceptes(){
   if (!CAMP_REC) {
     // Proves: dins del requadre, «Cerca al receptari»; fora, a la dreta, «Busca a internet». Tots dos sempre actius.
-    var etq = PROVES ? "form" : "div";
-    var caixa = '<' + etq + ' class="car-cerca" action="#"><span class="ic">' + IC.cerca + '</span><input id="car-text" type="text" placeholder="' + (PROVES ? "Plat o ingredient..." : "Busca una recepta: macarrons, pollastre, postres...") + '" autocomplete="off" enterkeyhint="search">' +
-      (PROVES ? '<span class="ct car-int car-rec" id="car-rec" tabindex="0" data-clau="acc:rec">' + IC.receptes + 'Cerca al receptari</span>' : '') + '</' + etq + '>';
-    CAMP_REC = document.createElement("div"); CAMP_REC.className = PROVES ? "car-cerca-fila" : "car-cerca-sol";
-    CAMP_REC.innerHTML = caixa + (PROVES ? '<span class="ct car-int car-web" id="car-int" tabindex="0" data-clau="acc:internet">' + IC.globus + 'Busca a internet</span>' : '');
-    if (!PROVES) CAMP_REC = CAMP_REC.firstChild;
+    var etq = NOU ? "form" : "div";
+    var caixa = '<' + etq + ' class="car-cerca" action="#"><span class="ic">' + IC.cerca + '</span><input id="car-text" type="text" placeholder="' + (NOU ? "Plat o ingredient..." : "Busca una recepta: macarrons, pollastre, postres...") + '" autocomplete="off" enterkeyhint="search">' +
+      (NOU ? '<span class="ct car-int car-rec" id="car-rec" tabindex="0" data-clau="acc:rec">' + IC.receptes + 'Cerca al receptari</span>' : '') + '</' + etq + '>';
+    CAMP_REC = document.createElement("div"); CAMP_REC.className = NOU ? "car-cerca-fila" : "car-cerca-sol";
+    CAMP_REC.innerHTML = caixa + (NOU ? '<span class="ct car-int car-web" id="car-int" tabindex="0" data-clau="acc:internet">' + IC.globus + 'Busca a internet</span>' : '');
+    if (!NOU) CAMP_REC = CAMP_REC.firstChild;
     var inp = CAMP_REC.querySelector("input");
     inp.dataset.clau = "";
     function demanaText(){ avisa("Escriu primer què vols buscar"); posa(inp); inp.focus(); if (L.mostraTeclat) L.mostraTeclat(); }
@@ -2357,7 +2357,7 @@ function campReceptes(){
     var br = CAMP_REC.querySelector("#car-rec");
     if (br) br.addEventListener("click", function(){ if (!textReceptes()) { demanaText(); return; } cercaAlReceptari(); });
     inp.addEventListener("focus", function(){ HEROI = null; alFocusRecepta(inp); });
-    if (PROVES) {
+    if (NOU) {
       // El teclat del Fire TV no sempre envia l'Enter a la pàgina: també cerquem quan l'envia com a formulari
       // o quan el tanca amb text nou escrit.
       var fm = CAMP_REC.querySelector("form");
@@ -2374,7 +2374,7 @@ function xipsReceptes(){
     x = document.createElement("span"); x.className = "pc-xips"; cap.insertBefore(x, cap.querySelector(".pc-temps"));
     var sp = document.createElement("span"); sp.className = "pc-sep2 pc-sepx"; cap.insertBefore(sp, cap.querySelector(".pc-temps"));
   }
-  if (!(CAR === "receptes" && PROVES && REC)) { x.innerHTML = ""; return; }
+  if (!(CAR === "receptes" && NOU && REC)) { x.innerHTML = ""; return; }
   var n = REC.receptes.length, nw = (REC.webs || []).filter(function(w){ return w.receptes; }).length;
   x.innerHTML = '<span>' + IC.receptes + '<b>' + n + '</b> receptes</span><i></i><span>' + IC.globus + '<b>' + nw + '</b> webs</span>';
 }
@@ -2469,7 +2469,7 @@ function tancaFinestra(){
 }
 function cercaAlReceptari(){
   if (L.amagaTeclat) L.amagaTeclat(); var inp = $("car-text"); if (inp) { SENSE_CANVI = true; inp.blur(); setTimeout(function(){ SENSE_CANVI = false; }, 0); }
-  if (PROVES && REC) { obreFinestra(textReceptes()); return; }
+  if (NOU && REC) { obreFinestra(textReceptes()); return; }
   if (ACT) ACT.classList.remove("focus"); PRIMER_RESULTAT = !!textReceptes(); CAR_ACT = null; ACT = null; pintaCar();
 }
 function textReceptes(){ return CAMP_REC ? (CAMP_REC.querySelector("input").value || "").trim() : ""; }
@@ -2515,7 +2515,7 @@ function idDia(){ var d = new Date(); return d.getFullYear() * 400 + d.getMonth(
 /* ---------- Proves: «Receptes que m'agraden» (el cor) ----------
    Una sola llista: la de fav-receptes. Les antigues preferides ja hi són, i les desades des del navegador s'hi afegeixen. */
 (function(){
-  if (!PROVES) return;
+  if (!NOU) return;
   try {
     var ex = JSON.parse(localStorage.getItem("rec-extres") || "{}"), fav = JSON.parse(localStorage.getItem("fav-receptes") || "[]"), canvi = false;
     Object.keys(ex).forEach(function(u){ if (ex[u].desada && fav.indexOf(u) < 0) { fav.push(u); canvi = true; } });
@@ -2533,7 +2533,7 @@ function canviaAgrada(clau){
 }
 /* El navegador també ha de saber quines receptes t'agraden, per omplir o buidar el cor amb ☰ */
 function enviaAgradades(){ if (L.desaAgradades) try { L.desaAgradades(JSON.stringify(preferides("receptes"))); } catch(e){} }
-if (PROVES) setTimeout(enviaAgradades, 2000);
+if (NOU) setTimeout(enviaAgradades, 2000);
 /* Proposta: dos blocs. A dalt, la cerca (les meves receptes i el receptari); a sota, tot el receptari.
    «Les meves receptes» = preferides + desades des del navegador, en una sola llista. */
 function mevesReceptes(tots){
@@ -2575,7 +2575,7 @@ function rebFoto(clau, text){
 }
 function filesReceptesNou(tots, darreres, q, per){
   var f = [], meves = mevesReceptes(tots);
-  if (q && !PROVES) {
+  if (q && !NOU) {
     var qq = termesParaules(q);
     var mq = meves.filter(function(x){ var pars = paraulesDe(x.nom); return qq.every(function(a){ return posicions(pars, a).length; }); });
     var hi = {}; mq.forEach(function(x){ hi[x.clau] = 1; });
@@ -2610,14 +2610,14 @@ function filesReceptes(tots, fav, darreres){
   var f = [], q = textReceptes(), per = {};
   tots.forEach(function(x){ per[x.clau] = x; });
   if (!REC) return [{id:"carrega", ic:"receptes", c:"#ea5b2a", tit:"Receptes", el:[], buit:"Baixant les receptes... Si triga, comprova la connexió a internet."}];
-  if (PROVES) return filesReceptesNou(tots, darreres, q, per);
+  if (NOU) return filesReceptesNou(tots, darreres, q, per);
   if (q) {
-    var res = (PROVES ? filtraParaules(q) : filtra(q)).slice(0, 40).map(function(r){ return per[r.url]; }).filter(Boolean);
+    var res = (NOU ? filtraParaules(q) : filtra(q)).slice(0, 40).map(function(r){ return per[r.url]; }).filter(Boolean);
     var gg = targetaRecepta({clau:"acc:google", nom:"Busca «recepta " + q + "» a Google", acc:true}, "res");
-    f.push({id:"res", ic:"cerca", c:"#3e9bf0", tit: PROVES ? "Al receptari de Cuina" : "Receptes amb «" + q + "»", sub: res.length >= 40 ? "les 40 primeres" : res.length + "", el:res, extra: PROVES ? null : gg,
-      buit: PROVES ? "Cap de les receptes recollides té totes aquestes paraules." : "Cap recepta recollida ho té. Ho pots buscar a Google."});
+    f.push({id:"res", ic:"cerca", c:"#3e9bf0", tit: NOU ? "Al receptari de Cuina" : "Receptes amb «" + q + "»", sub: res.length >= 40 ? "les 40 primeres" : res.length + "", el:res, extra: NOU ? null : gg,
+      buit: NOU ? "Cap de les receptes recollides té totes aquestes paraules." : "Cap recepta recollida ho té. Ho pots buscar a Google."});
   }
-  if (PROVES) f.push(filaDesades(tots, q));
+  if (NOU) f.push(filaDesades(tots, q));
   f.push({id:"dar", ic:"rellotge", c:"#3e9bf0", tit:"Mirades darrerament", el: darreres, buit:"Quan obris alguna recepta des de Cuina, sortirà aquí."});
   f.push({id:"fav", ic:"estrella", c:"#f2a93b", tit:"Preferides", sub: fav.length ? "les que tries tu" : "", el: fav,
     buit:"Encara no n'hi ha. Ves a qualsevol recepta i prem ☰ (el botó de les tres ratlles) per guardar-la aquí."});
@@ -2656,10 +2656,10 @@ function targetaRecepta(x, fila){
   var r = x.r, w = REC._webs[r.web] || {nom:r.web || domini(r.url || ""), c:"#46a758"};
   var fv = preferides("receptes").indexOf(x.clau) >= 0;
   if (fv) el.classList.add("fav");
-  if (PROVES) el.classList.add("amb-cor");
+  if (NOU) el.classList.add("amb-cor");
   el.style.setProperty("--c", w.c);
   el.innerHTML = '<div class="im amb"><span class="ac">' + IC_PLAT + '</span>' + (r.foto ? '<img class="rf" alt="" loading="lazy" src="' + esc(r.foto) + '" onerror="this.remove()">' : '') +
-    '<span class="rn"><b>' + esc(r.nom) + '</b></span></div><div class="tx"><div class="nm">' + esc(r.nom) + '</div></div><span class="es">' + (PROVES ? (fv ? IC.cor : IC.corbuit) : IC.estrella) + '</span>';
+    '<span class="rn"><b>' + esc(r.nom) + '</b></span></div><div class="tx"><div class="nm">' + esc(r.nom) + '</div></div><span class="es">' + (NOU ? (fv ? IC.cor : IC.corbuit) : IC.estrella) + '</span>';
   el.addEventListener("click", function(){ posa(el); if (INTERNET.per[x.clau]) desaExtra(INTERNET.per[x.clau]); anota("receptes", x.clau, r.nom); obreUrl(r.url); });
   return el;
 }
@@ -2686,7 +2686,7 @@ function alFocusRecepta(el){
     $("car-llum").style.setProperty("--lc", "#ea5b2a");
     h.innerHTML = '<div class="tv-hr hr-anim"><div class="hr-tx"><div class="tv-gr">Receptes</div><div class="hr-nm">' + (clau === "acc:google" ? "Busca a internet" : "Què vols cuinar?") + '</div>' +
       '<div class="hr-dm">' + (clau === "acc:google" ? "S'obre la cerca de Google amb el que has escrit." : "Escriu un plat o un ingredient i prem OK. També hi pots arribar en castellà.") + '</div>' +
-      (PROVES ? '' : '<div class="hr-xips">' + (n ? '<span>' + IC.receptes + n + ' receptes</span><span>' + IC.web + nw + ' webs de cuina</span>' : '<span>Baixant les receptes...</span>') + '</div>') + '</div>' +
+      (NOU ? '' : '<div class="hr-xips">' + (n ? '<span>' + IC.receptes + n + ' receptes</span><span>' + IC.web + nw + ' webs de cuina</span>' : '<span>Baixant les receptes...</span>') + '</div>') + '</div>' +
       '<div class="tv-pant rec-pant"><span class="ac">' + (clau === "acc:google" ? IC.cerca : IC_PLAT) + '</span></div></div>';
     return;
   }
@@ -2698,9 +2698,9 @@ function alFocusRecepta(el){
   var xips = (r.minuts ? '<span>' + IC.rellotge + tempsRecepta(r.minuts) + '</span>' : '') +
     (r.racions && r.racions.length < 18 ? '<span>' + esc(/^\d+$/.test(r.racions) ? r.racions + (r.racions === "1" ? " ració" : " racions") : r.racions) + '</span>' : '') +
     (u.t ? '<span>' + IC.grafic + 'Mirada ' + esc(quanFa(u.t)) + '</span>' : '') +
-    (PROVES ? '' : (fav ? '<span class="pref">' + IC.estrella + 'Preferida</span>' : ''));
+    (NOU ? '' : (fav ? '<span class="pref">' + IC.estrella + 'Preferida</span>' : ''));
   // Proves: el cor va al costat del nom de la recepta
-  var cor = PROVES ? (fav ? '<span class="nm-cor cor-si">' + IC.cor + 'T\'agrada</span>' : '<span class="nm-cor">' + IC.corbuit + '☰ si t\'agrada</span>') : '';
+  var cor = NOU ? (fav ? '<span class="nm-cor cor-si">' + IC.cor + 'T\'agrada</span>' : '<span class="nm-cor">' + IC.corbuit + '☰ si t\'agrada</span>') : '';
   var resum = netejaText(r.resum);
   h.innerHTML = '<div class="tv-hr hr-anim hr-rec"><div class="hr-tx"><div class="tv-gr">' + esc(w.nom) + (r.categoria ? ' · ' + esc(netejaText(r.categoria)) : '') + '</div>' +
     '<div class="hr-nmf"><div class="hr-nm">' + esc(r.nom) + '</div>' + cor + '</div><div class="hr-dm">' + esc(resum) + '</div><div class="hr-xips">' + xips + '</div></div>' +
@@ -2774,7 +2774,7 @@ function logoTv(plural){
   lletres += '<path class="lt" d="M' + x + ',2 H' + (x + 18) + ' M' + (x + 9) + ',2 V30 M' + (x + 25) + ',2 L' + (x + 34) + ',30 L' + (x + 43) + ',2" ' + t + '/>';
   return '<svg class="logo-tv" viewBox="-3 -6 ' + (x + 49) + ' 41" fill="none" stroke-linecap="round" stroke-linejoin="round">' + lletres + '</svg>';
 }
-if (PROVES) LOGO_NOU = logoTv(LOGO_TV_PLURAL);
+if (NOU) LOGO_NOU = logoTv(LOGO_TV_PLURAL);
 function vesteixPanells(){
   if (!NOU) return;
   var logo = (document.querySelector(".titol .logo") || {}).src || "";
@@ -2864,7 +2864,7 @@ function mou(dir){
   var els=focusables(); if(!els.length) return;
   var act=ACT; if(els.indexOf(act)<0){ posa(els[0]); return; }
   // Proves: dins d'una fila, a dreta i esquerra no se'n surt (al final s'hi queda, no salta a la fila de sota)
-  if (PROVES && (dir==="e"||dir==="d") && act.parentNode && act.parentNode.classList && act.parentNode.classList.contains("car-fila"))
+  if (NOU && (dir==="e"||dir==="d") && act.parentNode && act.parentNode.classList && act.parentNode.classList.contains("car-fila"))
     els = els.filter(function(e){ return e.parentNode === act.parentNode; });
   var a=act.getBoundingClientRect(), ax=a.left+a.width/2, ay=a.top+a.height/2, millor=null, md=1e9;
   els.forEach(function(e){
@@ -2905,10 +2905,10 @@ document.addEventListener("keydown",function(ev){
     if (c===66 && k.length===1) return; // la «b» del teclat té el mateix codi que l'Enter d'Android
     if ((k==="ArrowDown"||c===40) && !ev.target.value.trim()) { ev.preventDefault(); if (L.amagaTeclat) L.amagaTeclat(); mou("b"); return; }
     if ((k==="Enter"||c===13||c===66||c===23) && !ev.target.value.trim()) { ev.preventDefault(); ev.target.focus(); if (L.mostraTeclat) L.mostraTeclat(); return; }
-    if (PROVES && (k==="ArrowDown"||c===40)) { ev.preventDefault(); if (L.amagaTeclat) L.amagaTeclat(); SENSE_CANVI = true; ev.target.blur(); setTimeout(function(){ SENSE_CANVI = false; }, 0); ACT = ev.target; mou("b"); return; }
+    if (NOU && (k==="ArrowDown"||c===40)) { ev.preventDefault(); if (L.amagaTeclat) L.amagaTeclat(); SENSE_CANVI = true; ev.target.blur(); setTimeout(function(){ SENSE_CANVI = false; }, 0); ACT = ev.target; mou("b"); return; }
     if (k==="Enter"||c===13||c===66||c===23||k==="ArrowDown"||c===40) { ev.preventDefault(); cercaAlReceptari(); return; }
     // Al final del text, la fletxa dreta passa als botons del costat
-    if (PROVES && (k==="ArrowRight"||c===39) && ev.target.selectionStart >= ev.target.value.length) { ev.preventDefault(); if (L.amagaTeclat) L.amagaTeclat(); SENSE_CANVI = true; ev.target.blur(); setTimeout(function(){ SENSE_CANVI = false; }, 0); ACT = ev.target; mou("d"); return; }
+    if (NOU && (k==="ArrowRight"||c===39) && ev.target.selectionStart >= ev.target.value.length) { ev.preventDefault(); if (L.amagaTeclat) L.amagaTeclat(); SENSE_CANVI = true; ev.target.blur(); setTimeout(function(){ SENSE_CANVI = false; }, 0); ACT = ev.target; mou("d"); return; }
     if (k==="Escape") { tancaCar(); return; }
     return;
   }
