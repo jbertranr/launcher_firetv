@@ -303,7 +303,7 @@ body.nou .marca-inici{position:fixed;right:-2vw;bottom:-3vw;z-index:0}
 #fin.obert{display:block}
 #fin .fin-caixa{position:absolute;inset:2.6vw 4vw;border-radius:1.6vw;background:linear-gradient(160deg,#16244a,#0f1a36);box-shadow:0 2vw 5vw rgba(0,0,0,.6);border:.1vw solid rgba(255,255,255,.12);display:flex;flex-direction:column;padding:1.8vw 2.4vw 0;overflow:hidden}
 #fin .fin-cap{display:flex;align-items:center;gap:1.4vw;margin-bottom:1.4vw;flex:none}
-#fin .fin-cerca{flex:0 0 34vw;display:flex;align-items:center;gap:1vw;height:3.8vw;border-radius:1.9vw;background:rgba(255,255,255,.1);padding:0 1.4vw;border:.2vw solid transparent}
+#fin .fin-cerca{margin:0;flex:0 0 34vw;display:flex;align-items:center;gap:1vw;height:3.8vw;border-radius:1.9vw;background:rgba(255,255,255,.1);padding:0 1.4vw;border:.2vw solid transparent}
 #fin .fin-cerca:has(input.focus),#fin .fin-cerca:focus-within{border-color:#fff}
 #fin .fin-cerca .ic svg{width:1.7vw;height:1.7vw;fill:var(--suau);display:block}
 #fin .fin-cerca input{flex:1;min-width:0;background:none;border:0;outline:0;color:#fff;font:inherit;font-size:1.6vw}
@@ -2325,12 +2325,13 @@ function refaFilaInternet(){
 }
 
 /* ---------- Proves: Receptes amb el disseny de la Tele (la foto de la recepta en gran) ---------- */
-var CAMP_REC = null, PRIMER_RESULTAT = false;
+var CAMP_REC = null, PRIMER_RESULTAT = false, SENSE_CANVI = false;
 function campReceptes(){
   if (!CAMP_REC) {
     // Proves: dins del requadre, «Cerca al receptari»; fora, a la dreta, «Busca a internet». Tots dos sempre actius.
-    var caixa = '<div class="car-cerca"><span class="ic">' + IC.cerca + '</span><input id="car-text" type="text" placeholder="' + (PROVES ? "Plat o ingredient..." : "Busca una recepta: macarrons, pollastre, postres...") + '" autocomplete="off" enterkeyhint="search">' +
-      (PROVES ? '<span class="ct car-int car-rec" id="car-rec" tabindex="0" data-clau="acc:rec">' + IC.receptes + 'Cerca al receptari</span>' : '') + '</div>';
+    var etq = PROVES ? "form" : "div";
+    var caixa = '<' + etq + ' class="car-cerca" action="#"><span class="ic">' + IC.cerca + '</span><input id="car-text" type="text" placeholder="' + (PROVES ? "Plat o ingredient..." : "Busca una recepta: macarrons, pollastre, postres...") + '" autocomplete="off" enterkeyhint="search">' +
+      (PROVES ? '<span class="ct car-int car-rec" id="car-rec" tabindex="0" data-clau="acc:rec">' + IC.receptes + 'Cerca al receptari</span>' : '') + '</' + etq + '>';
     CAMP_REC = document.createElement("div"); CAMP_REC.className = PROVES ? "car-cerca-fila" : "car-cerca-sol";
     CAMP_REC.innerHTML = caixa + (PROVES ? '<span class="ct car-int car-web" id="car-int" tabindex="0" data-clau="acc:internet">' + IC.globus + 'Busca a internet</span>' : '');
     if (!PROVES) CAMP_REC = CAMP_REC.firstChild;
@@ -2345,6 +2346,13 @@ function campReceptes(){
     var br = CAMP_REC.querySelector("#car-rec");
     if (br) br.addEventListener("click", function(){ if (!textReceptes()) { demanaText(); return; } cercaAlReceptari(); });
     inp.addEventListener("focus", function(){ HEROI = null; alFocusRecepta(inp); });
+    if (PROVES) {
+      // El teclat del Fire TV no sempre envia l'Enter a la pàgina: també cerquem quan l'envia com a formulari
+      // o quan el tanca amb text nou escrit.
+      var fm = CAMP_REC.querySelector("form");
+      if (fm) fm.addEventListener("submit", function(ev){ ev.preventDefault(); if (textReceptes()) cercaAlReceptari(); });
+      inp.addEventListener("change", function(){ if (SENSE_CANVI) { SENSE_CANVI = false; return; } if (textReceptes() && !FIN.obert) cercaAlReceptari(); });
+    }
   }
   return CAMP_REC;
 }
@@ -2375,7 +2383,7 @@ function obreFinestra(q){
   var o = $("fin");
   if (!o) {
     o = document.createElement("div"); o.id = "fin";
-    o.innerHTML = '<div class="fin-caixa"><div class="fin-cap"><div class="fin-cerca"><span class="ic">' + IC.cerca + '</span><input id="fin-text" type="text" autocomplete="off" enterkeyhint="search"></div>' +
+    o.innerHTML = '<div class="fin-caixa"><div class="fin-cap"><form class="fin-cerca" action="#"><span class="ic">' + IC.cerca + '</span><input id="fin-text" type="text" autocomplete="off" enterkeyhint="search"></form>' +
       '<div class="fin-n" id="fin-n"></div><span class="ct car-int car-web" id="fin-int" tabindex="0" data-clau="acc:internet">' + IC.globus + 'Busca a internet</span><div class="fin-tanca"><b>Enrere</b> tanca</div></div>' +
       '<div class="fin-det" id="fin-det"></div><div class="fin-gr" id="fin-gr"></div></div>';
     document.body.appendChild(o);
@@ -2383,6 +2391,9 @@ function obreFinestra(q){
       var t = ($("fin-text").value || "").trim(); if (!t) { posa($("fin-text")); return; }
       obreUrl(((RCONF && RCONF.cercador) || CERCADOR) + encodeURIComponent("recepta " + t));
     });
+    function cercaFin(){ var t = ($("fin-text").value || "").trim(); if (!t || t === FIN.q) return; if (L.amagaTeclat) L.amagaTeclat(); $("car-text").value = t; pintaFinestra(t); }
+    o.querySelector("form").addEventListener("submit", function(ev){ ev.preventDefault(); cercaFin(); });
+    $("fin-text").addEventListener("change", function(){ if (FIN.obert) cercaFin(); });
   }
   FIN.torna = ACT; FIN.obert = true; o.classList.add("obert");
   pintaFinestra(q);
@@ -2442,7 +2453,7 @@ function tancaFinestra(){
   pintaCar(); posa($("car-text")); return true;
 }
 function cercaAlReceptari(){
-  if (L.amagaTeclat) L.amagaTeclat(); var inp = $("car-text"); if (inp) inp.blur();
+  if (L.amagaTeclat) L.amagaTeclat(); var inp = $("car-text"); if (inp) { SENSE_CANVI = true; inp.blur(); setTimeout(function(){ SENSE_CANVI = false; }, 0); }
   if (PROVES && REC) { obreFinestra(textReceptes()); return; }
   if (ACT) ACT.classList.remove("focus"); PRIMER_RESULTAT = !!textReceptes(); CAR_ACT = null; ACT = null; pintaCar();
 }
@@ -2880,7 +2891,7 @@ document.addEventListener("keydown",function(ev){
     if ((k==="Enter"||c===13||c===66||c===23) && !ev.target.value.trim()) { ev.preventDefault(); ev.target.focus(); if (L.mostraTeclat) L.mostraTeclat(); return; }
     if (k==="Enter"||c===13||c===66||c===23||k==="ArrowDown"||c===40) { ev.preventDefault(); cercaAlReceptari(); return; }
     // Al final del text, la fletxa dreta passa als botons del costat
-    if (PROVES && (k==="ArrowRight"||c===39) && ev.target.selectionStart >= ev.target.value.length) { ev.preventDefault(); if (L.amagaTeclat) L.amagaTeclat(); ev.target.blur(); ACT = ev.target; mou("d"); return; }
+    if (PROVES && (k==="ArrowRight"||c===39) && ev.target.selectionStart >= ev.target.value.length) { ev.preventDefault(); if (L.amagaTeclat) L.amagaTeclat(); SENSE_CANVI = true; ev.target.blur(); setTimeout(function(){ SENSE_CANVI = false; }, 0); ACT = ev.target; mou("d"); return; }
     if (k==="Escape") { tancaCar(); return; }
     return;
   }
