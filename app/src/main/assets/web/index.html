@@ -152,10 +152,10 @@ body.proves::after{content:"";position:fixed;left:0;right:0;top:0;height:.45vw;z
 
 
 /* Tele a Proves: llista immersiva com Google TV (directe en petit a la vista gran, targetes 16:9) */
-#pcar.canals > h2,#pcar.canals > .mw-ajuda{display:none}
-#pcar.canals .car-llum{display:block;position:absolute;inset:0;pointer-events:none;color:var(--lc,#3e9bf0);opacity:.5;
+#pcar.tele > h2,#pcar.tele > .mw-ajuda{display:none}
+#pcar.tele .car-llum{display:block;position:absolute;inset:0;pointer-events:none;color:var(--lc,#3e9bf0);opacity:.5;
   background:radial-gradient(50% 70% at 78% 18%,currentColor,transparent 70%);transition:color .6s ease}
-#pcar.canals .car-heroi{display:block;position:relative;height:17vw;flex:none;margin-bottom:.4vw}
+#pcar.tele .car-heroi{display:block;position:relative;height:17vw;flex:none;margin-bottom:.4vw}
 .tv-hr{display:flex;align-items:center;gap:3vw;height:100%}
 .tv-hr .hr-tx{flex:1;min-width:0}
 .tv-gr{font-size:1.2vw;letter-spacing:.14em;text-transform:uppercase;color:var(--suau);margin-bottom:.6vw}
@@ -177,8 +177,8 @@ body.proves::after{content:"";position:fixed;left:0;right:0;top:0;height:.45vw;z
 .tv-lg .ac svg{width:5vw;height:5vw;fill:#fff}
 .tv-et{position:absolute;left:1vw;bottom:.8vw;font-size:1.05vw;color:rgba(255,255,255,.7);text-shadow:0 .1vw .4vw #000}
 .tv-pant.viu .tv-lg{opacity:0;transition:opacity .8s ease}
-#pcar.canals .car-tit{margin:.4vw 0 0;font-size:1.6vw}
-#pcar.canals .car-fila{padding:.8vw 1vw 2.6vw;gap:1.2vw}
+#pcar.tele .car-tit{margin:.4vw 0 0;font-size:1.6vw}
+#pcar.tele .car-fila{padding:.8vw 1vw 2.6vw;gap:1.2vw}
 .ct.tv{width:13.6vw;background:none;border:0;overflow:visible;border-radius:0}
 .ct.tv .im{height:7.65vw;border-radius:1vw;background:linear-gradient(160deg,rgba(27,33,41,.62),#141920 75%),var(--c);
   box-shadow:inset 0 0 0 .1vw rgba(255,255,255,.08);transition:transform .16s ease,box-shadow .16s ease}
@@ -196,8 +196,21 @@ body.proves::after{content:"";position:fixed;left:0;right:0;top:0;height:.45vw;z
 .ct.tv.focus,.ct.tv:focus{transform:none;background:none;box-shadow:none}
 .ct.tv.focus .im,.ct.tv:focus .im{transform:scale(1.1);box-shadow:0 0 0 .3vw #fff,0 1.2vw 2.6vw rgba(0,0,0,.5)}
 .ct.tv.focus .tx,.ct.tv:focus .tx{opacity:1}
-#pcar.canals .ct.pista{height:7.65vw}
-#pcar.canals .car-cos{padding-bottom:22vw}
+#pcar.tele .ct.pista{height:7.65vw}
+.ct.tv .im img.fr{inset:0;width:100%;height:100%;object-fit:cover;border-radius:1vw}
+.ct.tv .im.tv-fot::after{content:"";position:absolute;inset:0;border-radius:1vw;background:linear-gradient(to top,rgba(0,0,0,.65),transparent 55%)}
+.ct.tv .im.tv-fot .lt{visibility:hidden}
+.ct.tv .im.tv-fot img.lg{max-width:34%;max-height:30%;left:.6vw;bottom:.5vw;z-index:1}
+.ct.tv .im.tv-fot .nm2{position:absolute;left:.7vw;bottom:.45vw;z-index:1;font-size:1.1vw;font-weight:600;color:#fff;text-shadow:0 .1vw .4vw #000}
+.ct.tv .im.tv-fot img.lg ~ .nm2,.ct.tv.focus .im .nm2,.ct.tv:focus .im .nm2{display:none}
+.tv-pant img.fr{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tv-pant canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .8s ease}
+.tv-pant.viu canvas.va{opacity:1}
+.tv-pant .tv-lg.fr{background:linear-gradient(to top,rgba(0,0,0,.55),transparent 50%)}
+.tv-pant .tv-lg.fr .lt{visibility:hidden}
+.tv-pant .tv-lg.fr img.lg{max-width:22%;max-height:22%;position:absolute;left:1vw;top:.9vw}
+.tv-pant .tv-et{z-index:2}
+#pcar.tele .car-cos{padding-bottom:22vw}
 
 /* Proves: capçalera, peu i marca d'aigua comuns a totes les pantalles */
 .pc-cap,.pc-peu,.pc-marca{display:none}
@@ -1454,12 +1467,12 @@ function obreCar(tipus){
   if (tipus === "canals") obreCanalsProves();
   $("car-ajuda").innerHTML = 'OK obre. Prem <b>☰</b> (el botó de les tres ratlles) per posar-la o treure-la de les preferides' + (tipus === "webs" ? ", o per canviar-li el nom o esborrar-la." : ".");
   $("pcar").classList.toggle("webs", tipus === "webs");
-  $("pcar").classList.toggle("canals", tipus === "canals");
+  $("pcar").classList.toggle("tele", tipus === "canals");
   $("pcar").classList.add("obert"); $("car-cos").scrollTop = 0; pintaCar();
 }
 function tancaCar(){
   if (!$("pcar").classList.contains("obert")) return false;
-  $("pcar").classList.remove("obert", "canals"); CAR = null; aturaPrevia();
+  $("pcar").classList.remove("obert", "tele"); CAR = null; aturaPrevia(); aturaMiniatura();
   var els=$("graella").querySelectorAll(".raj"); posa(els[ultima()]||els[0]); return true;
 }
 function menuCar(el){
@@ -1485,7 +1498,36 @@ function menuCar(el){
 
 
 /* ---------- Proves: la tele com a Google TV (vista gran amb el canal en directe i files de canals) ---------- */
-var PREVIA = {hls:null, t:null, clau:null};
+var PREVIA = {hls:null, t:null, clau:null, raf:null, tc:null};
+/* Fotogrames dels canals: la miniatura i la vista gran ensenyen el que s'hi veia, no només el logotip */
+var CAPS = null;
+function caps(){ if (!CAPS) { try { CAPS = JSON.parse(localStorage.getItem("caps-canals") || "{}"); } catch(e){ CAPS = {}; } } return CAPS; }
+function desaCap(clau, d){
+  var c = caps(); c[clau] = {d:d, t:Date.now()};
+  var k = Object.keys(c).sort(function(a, b){ return c[b].t - c[a].t; });
+  k.slice(40).forEach(function(x){ delete c[x]; });
+  try { localStorage.setItem("caps-canals", JSON.stringify(c)); } catch(e){ k.slice(20).forEach(function(x){ delete c[x]; }); try { localStorage.setItem("caps-canals", JSON.stringify(c)); } catch(e2){} }
+  Array.prototype.forEach.call(document.querySelectorAll("#car-cos .ct.tv"), function(el){ if (el.dataset.clau === clau) posaCap(el.querySelector(".im"), d); });
+}
+function posaCap(im, d){
+  if (!im) return;
+  var f = im.querySelector("img.fr");
+  if (!f) { f = document.createElement("img"); f.className = "fr"; f.alt = ""; im.insertBefore(f, im.firstChild); }
+  f.src = d; im.classList.add("tv-fot");
+  if (!im.querySelector(".nm2")) { var nm = im.parentNode.querySelector(".tx .nm"), sp = document.createElement("span"); sp.className = "nm2"; sp.textContent = nm ? nm.textContent : ""; im.appendChild(sp); }
+}
+/* Copia el fotograma del vídeo; null si no es pot (origen tancat) o si surt negre */
+function fotograma(v, w, h){
+  if (!v || v.readyState < 2 || !v.videoWidth) return null;
+  try {
+    var c = document.createElement("canvas"); c.width = w || 320; c.height = h || 180;
+    var x = c.getContext("2d"); x.drawImage(v, 0, 0, c.width, c.height);
+    var px = x.getImageData(0, 0, c.width, c.height).data, sum = 0, n = 0;
+    for (var i = 0; i < px.length; i += 4 * 97) { sum += px[i] + px[i+1] + px[i+2]; n++; }
+    if (sum / (n * 3) < 10) return null;
+    return c.toDataURL("image/jpeg", 0.62);
+  } catch(e){ return null; }
+}
 function obreCanalsProves(){
   TMODE = "internet";
   if (L.baixaText) try { L.baixaText(URL_CANALS + "?t=" + Math.floor(Date.now()/3600000), "canals"); } catch(e){}
@@ -1551,7 +1593,9 @@ function targetaCanal(x, fila){
   } else if (x.tipus === "acc") cos = '<span class="ac">' + IC.antena + '</span>';
   else cos = marcaCanal(x);
   el.style.setProperty("--c", col);
-  el.innerHTML = '<div class="im' + (x.tipus === "acc" ? ' amb' : '') + '"><span class="lt">' + esc(x.nom) + '</span>' + cos +
+  var cp = x.tipus === "web" ? caps()[x.clau] : null;
+  el.innerHTML = '<div class="im' + (x.tipus === "acc" ? ' amb' : '') + (cp ? ' tv-fot' : '') + '">' + (cp ? '<img class="fr" alt="" src="' + cp.d + '">' : '') +
+    '<span class="lt">' + esc(x.nom) + '</span>' + cos + (cp ? '<span class="nm2">' + esc(x.nom) + '</span>' : '') +
     (x.tipus === "ant" ? '<span class="nu">' + esc(x.n) + '</span>' : '') + '</div>' +
     '<div class="tx"><div class="nm">' + esc(x.nom) + '</div></div><span class="es">' + IC.estrella + '</span>';
   el.addEventListener("click", function(){
@@ -1591,22 +1635,44 @@ function alFocusCanal(el){
     x.tipus === "app" ? "S'obre l'aplicació al Fire TV." : x.tipus === "ant" ? "Es veu per l'antena de la LG; Cuina fa de comandament." : esc(x.grup || "");
   var pant = x.tipus === "app" && ICONES[x.paquet] ? '<img class="ap" alt="" src="' + ICONES[x.paquet] + '" onload="this.parentNode.classList.add(\'amb\')">' :
     x.tipus === "acc" ? '<span class="ac">' + IC.antena + '</span>' : marcaCanal(x);
+  var cph = x.tipus === "web" ? caps()[clau] : null;
   h.innerHTML = '<div class="tv-hr hr-anim">' +
     '<div class="hr-tx"><div class="tv-gr">' + on + '</div><div class="hr-nm">' + esc(x.nom) + '</div><div class="hr-dm">' + desc + '</div><div class="hr-xips">' + xips + '</div></div>' +
-    '<div class="tv-pant" style="--c:' + col + '"><div class="tv-lg' + (x.tipus === "acc" ? ' amb' : '') + '"><span class="lt">' + esc(x.nom) + '</span>' + pant + '</div><video muted playsinline></video><div class="tv-et"></div></div>' +
+    '<div class="tv-pant" style="--c:' + col + '">' + (cph ? '<img class="fr" alt="" src="' + cph.d + '">' : '') +
+    '<div class="tv-lg' + (x.tipus === "acc" ? ' amb' : '') + (cph ? ' fr' : '') + '"><span class="lt">' + esc(x.nom) + '</span>' + pant + '</div><video muted playsinline></video><canvas></canvas><div class="tv-et"></div></div>' +
     '</div>' + aj;
   if (x.tipus === "web" && x.urls && x.urls.length) {
     var et = h.querySelector(".tv-et"); et.textContent = "Queda't aquí i es veurà el directe";
     PREVIA.clau = clau;
-    PREVIA.t = setTimeout(function(){ comencaPrevia(h, x); }, 1400);
+    PREVIA.t = setTimeout(function(){ comencaPrevia(h, x); }, 900);
   }
 }
 function comencaPrevia(h, x){
   if (PREVIA.clau !== x.clau || CAR !== "canals") return;
   var v = h.querySelector("video"), et = h.querySelector(".tv-et"); if (!v) return;
+  aturaMiniatura();
   et.textContent = "Connectant...";
   v.muted = true;
-  v.addEventListener("playing", function(){ if (PREVIA.clau === x.clau) { h.querySelector(".tv-pant").classList.add("viu"); et.textContent = ""; } });
+  var cv = h.querySelector("canvas"), pant = h.querySelector(".tv-pant"), ultim = 0, prova = 0;
+  v.addEventListener("playing", function(){
+    if (PREVIA.clau !== x.clau) return;
+    pant.classList.add("viu"); et.textContent = "";
+    if (PREVIA.raf) return;
+    function pinta(){
+      if (PREVIA.clau !== x.clau) return;
+      if (cv && v.readyState >= 2 && v.videoWidth) {
+        try {
+          if (cv.width !== 640) { cv.width = 640; cv.height = 360; }
+          cv.getContext("2d").drawImage(v, 0, 0, 640, 360);
+          if (!cv.classList.contains("va") && ++prova > 6) { if (fotograma(v, 32, 18)) cv.classList.add("va"); else if (prova > 60) { cv.remove(); cv = null; } }
+        } catch(e){ cv.remove(); cv = null; }
+        var ara = Date.now();
+        if (ara - ultim > 5000) { var d = fotograma(v); if (d) { ultim = ara; desaCap(x.clau, d); } }
+      }
+      PREVIA.raf = setTimeout(pinta, 66);
+    }
+    pinta();
+  });
   var url = x.urls[0];
   if (window.Hls && Hls.isSupported()) {
     var hl = new Hls({maxBufferLength: 8, capLevelToPlayerSize: true, startLevel: 0});
@@ -1616,10 +1682,53 @@ function comencaPrevia(h, x){
   var p = v.play && v.play(); if (p && p.catch) p.catch(function(){});
 }
 function aturaPrevia(deixaClau){
-  clearTimeout(PREVIA.t); PREVIA.t = null;
+  clearTimeout(PREVIA.t); PREVIA.t = null; clearTimeout(PREVIA.raf); PREVIA.raf = null;
   if (PREVIA.hls) { try { PREVIA.hls.destroy(); } catch(e){} PREVIA.hls = null; }
   Array.prototype.forEach.call(document.querySelectorAll("#car-heroi video"), function(v){ try { v.pause(); v.removeAttribute("src"); v.load(); } catch(e){} });
   if (!deixaClau) PREVIA.clau = null;
+  programaMiniatures(2500);
+}
+/* Miniatures: quan no mires cap directe, Cuina obre d'un en un (sense so) els canals que no tenen imatge
+   o la tenen vella i en desa un fotograma. Mai dos vídeos alhora, perquè el Fire TV no s'encalli. */
+var MINI = {t:null, hls:null, v:null, clau:null, fet:{}, tt:null};
+function programaMiniatures(ms){
+  clearTimeout(MINI.t);
+  MINI.t = setTimeout(seguentMiniatura, ms || 2500);
+}
+function aturaMiniatura(){
+  clearTimeout(MINI.t); clearTimeout(MINI.tt); MINI.t = MINI.tt = null;
+  if (MINI.hls) { try { MINI.hls.destroy(); } catch(e){} MINI.hls = null; }
+  if (MINI.v) { try { MINI.v.pause(); MINI.v.removeAttribute("src"); MINI.v.load(); } catch(e){} MINI.v.remove(); MINI.v = null; }
+  if (MINI.clau) { delete MINI.fet[MINI.clau]; MINI.clau = null; }
+}
+function seguentMiniatura(){
+  if (MINI.clau || CAR !== "canals" || document.hidden || PREVIA.clau || !window.Hls || !Hls.isSupported()) return;
+  var per = {}; elementsCanals().forEach(function(e){ if (e.tipus === "web" && e.urls && e.urls.length) per[e.clau] = e; });
+  var c = caps(), ara = Date.now(), x = null;
+  Array.prototype.some.call(document.querySelectorAll("#car-cos .ct.tv"), function(el){
+    var k = el.dataset.clau, e = per[k];
+    if (!e || MINI.fet[k] || (c[k] && ara - c[k].t < 30 * 60000)) return false;
+    x = e; return true;
+  });
+  if (!x) return;
+  MINI.clau = x.clau; MINI.fet[x.clau] = 1;
+  var v = document.createElement("video"); v.muted = true; v.setAttribute("playsinline", "");
+  v.style.cssText = "position:fixed;left:0;top:0;width:320px;height:180px;opacity:0;pointer-events:none;z-index:-5";
+  document.body.appendChild(v); MINI.v = v;
+  var acaba = function(){ var k = MINI.clau; aturaMiniatura(); if (k) MINI.fet[k] = 1; programaMiniatures(400); };
+  var intents = 0;
+  var prova = function(){
+    var d = fotograma(v);
+    if (d) { desaCap(x.clau, d); acaba(); }
+    else if (++intents < 4) MINI.tt = setTimeout(prova, 1500);
+    else acaba();
+  };
+  v.addEventListener("playing", function(){ clearTimeout(MINI.tt); MINI.tt = setTimeout(prova, 1500); });
+  var hl = new Hls({maxBufferLength: 4, capLevelToPlayerSize: true, startLevel: 0});
+  hl.on(Hls.Events.ERROR, function(e, d){ if (d.fatal) acaba(); });
+  hl.loadSource(x.urls[0]); hl.attachMedia(v); MINI.hls = hl;
+  var p = v.play && v.play(); if (p && p.catch) p.catch(function(){});
+  MINI.tt = setTimeout(acaba, 15000);
 }
 document.addEventListener("visibilitychange", function(){ if (document.hidden) { aturaPrevia(); HEROI = null; } else if (CAR === "canals" && ACT) { HEROI = null; alFocusCanal(ACT); } });
 
