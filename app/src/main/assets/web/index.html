@@ -215,6 +215,18 @@ body.proves::after{content:"";position:fixed;left:0;right:0;top:0;height:.45vw;z
 #previa-v{position:fixed;left:-3000px;top:0;width:320px;height:180px;z-index:40;background:#000;object-fit:contain;pointer-events:none}
 #previa-v.amplia{z-index:60;transition:left .45s cubic-bezier(.2,.8,.2,1),top .45s cubic-bezier(.2,.8,.2,1),width .45s cubic-bezier(.2,.8,.2,1),height .45s cubic-bezier(.2,.8,.2,1)}
 #pcar.tele .car-cos{padding-bottom:22vw}
+
+/* Aplicacions i webs amb el disseny de la Tele */
+.ct.tv .im img.ai{max-width:52%;max-height:62%;border-radius:.8vw}
+.ct.tv .im.ban img.ai{inset:0;width:100%;height:100%;max-width:none;max-height:none;object-fit:cover;border-radius:1vw}
+.ct.tv .im img.fv{max-width:40%;max-height:52%;object-fit:contain}
+.ct.tv .im.plena.blanc{background:#fff}
+.tv-pant .tv-gen img.ai{max-width:40%;max-height:52%;border-radius:1.4vw}
+.tv-pant .tv-gen.ban img.ai{position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;object-fit:cover;border-radius:0}
+.tv-pant .tv-gen img.fv{max-width:30%;max-height:40%}
+.tv-pant .tv-gen.plena.blanc{background:#fff}
+.tv-pant .tv-gen.amb .lt{visibility:hidden}
+.tv-pant .tv-gen img{filter:none}
 /* Targeta del color de fons del logotip: el logotip hi queda integrat, sense quadradet */
 .ct.tv .im.plena{background:var(--f);box-shadow:inset 0 0 0 .1vw rgba(255,255,255,.1)}
 .ct.tv .im.plena img.lg{max-width:80%;max-height:74%;filter:none}
@@ -1384,6 +1396,7 @@ function quanFa(t){
 /* Vista gran de la web triada (Les meves webs a Proves) */
 function alFocus(el){
   if (el && CAR === "canals" && $("pcar").classList.contains("obert")) { alFocusCanal(el); return; }
+  if (el && (CAR === "apps" || CAR === "webs") && $("pcar").classList.contains("obert")) { alFocusTv(el); return; }
   if (!el || !el.classList.contains("ct") || CAR !== "webs" || !$("pcar").classList.contains("obert")) return;
   var clau = el.dataset.clau || ""; if (clau === HEROI) return; HEROI = clau;
   var h = $("car-heroi"), aj = '<div class="hr-aj"><b>OK</b> obre · <b>☰</b> preferides i opcions</div>';
@@ -1413,6 +1426,7 @@ function elementsCar(){
 }
 function targetaCar(x, fila){
   if (CAR === "canals") return targetaCanal(x, fila);
+  if (CAR === "apps" || CAR === "webs") return targetaTv(x, fila);
   var el = document.createElement("div"); el.className = "ct"; el.tabIndex = 0; el.dataset.clau = x.clau; el.dataset.fila = fila;
   if (preferides(CAR).indexOf(x.clau) >= 0) el.classList.add("fav");
   if (CAR === "apps") {
@@ -1462,8 +1476,7 @@ function pintaCar(){
       p.innerHTML = '<div class="tx"><div class="nm">' + esc(f.buit) + '</div></div>'; r.appendChild(p);
     }
     if (f.id === "tot" && CAR === "webs") {
-      var a = document.createElement("div"); a.className = "ct"; a.tabIndex = 0; a.dataset.fila = "tot"; a.dataset.clau = "+afegeix";
-      a.innerHTML = '<div class="im" style="--c:#46a758">' + IC.mes + '</div><div class="tx"><div class="nm">Afegeix webs</div><div class="dm">De la llista o escrivint l\'adreça</div></div>';
+      var a = targetaTv({clau:"+afegeix", nom:"Afegeix webs"}, "tot");
       a.addEventListener("click", obreAfegeix); r.appendChild(a);
     }
     if (f.extra) { if (f.primer) r.insertBefore(f.extra, r.firstChild); else r.appendChild(f.extra); }
@@ -1482,8 +1495,9 @@ function obreCar(tipus){
   $("car-titol").textContent = tipus === "apps" ? "Aplicacions" : tipus === "canals" ? "TeleMaite" : "Les meves webs";
   if (tipus === "canals") obreCanalsProves();
   $("car-ajuda").innerHTML = 'OK obre. Prem <b>☰</b> (el botó de les tres ratlles) per posar-la o treure-la de les preferides' + (tipus === "webs" ? ", o per canviar-li el nom o esborrar-la." : ".");
-  $("pcar").classList.toggle("webs", tipus === "webs");
-  $("pcar").classList.toggle("tele", tipus === "canals");
+  // Totes les pantalles de carrusels fan servir el disseny de la Tele (vista gran a dalt i targetes 16:9)
+  $("pcar").classList.remove("webs");
+  $("pcar").classList.add("tele");
   $("pcar").classList.add("obert"); $("car-cos").scrollTop = 0; pintaCar();
 }
 function tancaCar(){
@@ -1818,6 +1832,89 @@ function seguentMiniatura(){
   MINI.tt = setTimeout(acaba, 15000);
 }
 document.addEventListener("visibilitychange", function(){ if (document.hidden) { aturaPrevia(); HEROI = null; } else if (CAR === "canals" && ACT) { HEROI = null; alFocusCanal(ACT); } });
+
+
+/* ---------- Proves: Aplicacions i Les meves webs amb el disseny de la Tele ---------- */
+function dadesTv(x){
+  // Com es dibuixa una aplicació o una web: fons, imatge i lletra de recanvi
+  if (x.clau === "+afegeix") return {fons:"#46a758", cos:'<span class="ac">' + IC.mes + '</span>', amb:true};
+  if (CAR === "apps") {
+    if (!(x.clau in ICONES)) { try { ICONES[x.clau] = L.iconaApp ? L.iconaApp(x.clau) : ""; } catch(e){ ICONES[x.clau] = ""; } }
+    var src = ICONES[x.clau];
+    return {fons: colorDe(x.clau), cos: src ? '<img class="ai" alt="" src="' + src + '" onload="iconaCarregada(this)">' : "", amb: !!src};
+  }
+  var d = domini(x.clau);
+  return {fons: colorDe(d), cos: '<img class="fv" alt="" src="https://www.google.com/s2/favicons?sz=256&domain_url=' + encodeURIComponent(x.clau) + '" onload="faviconCarregat(this)" onerror="this.remove()">', amb:false};
+}
+/* Una icona d'aplicació apaïsada (bàner) omple tota la targeta; una de quadrada va al mig */
+function iconaCarregada(im){
+  if (im.naturalWidth > im.naturalHeight * 1.3) im.parentNode.classList.add("ban");
+  im.parentNode.classList.add("amb");
+}
+window.iconaCarregada = iconaCarregada;
+/* El favicon de la web: si és prou gran, la targeta es torna blanca i el favicon hi va al mig */
+function faviconCarregat(im){
+  if (im.naturalWidth < 48) { im.remove(); return; }
+  var p = im.parentNode; p.classList.add("amb");
+  var f = fonsImatge(im);
+  if (f) p.style.setProperty("--f", f); else p.classList.add("blanc");
+}
+/* Color de la vora d'una imatge (el fons del logotip); null si és transparent o no es pot llegir */
+function fonsImatge(im){
+  try {
+    var c = document.createElement("canvas"); c.width = c.height = 32;
+    var x = c.getContext("2d"); x.drawImage(im, 0, 0, 32, 32);
+    var d = x.getImageData(0, 0, 32, 32).data, r = 0, g = 0, b = 0, n = 0, transp = 0;
+    for (var i = 0; i < 32; i++) for (var j = 0; j < 32; j++) {
+      if (i > 1 && i < 30 && j > 1 && j < 30) continue;
+      var k = (j * 32 + i) * 4;
+      if (d[k+3] < 128) { transp++; continue; }
+      r += d[k]; g += d[k+1]; b += d[k+2]; n++;
+    }
+    if (!n || transp > n) return null;
+    r = Math.round(r / n); g = Math.round(g / n); b = Math.round(b / n);
+    return "rgb(" + r + "," + g + "," + b + ")";
+  } catch(e){ return null; }
+}
+window.faviconCarregat = faviconCarregat;
+function targetaTv(x, fila){
+  var el = document.createElement("div"); el.className = "ct tv"; el.tabIndex = 0; el.dataset.clau = x.clau; el.dataset.fila = fila;
+  if (x.clau !== "+afegeix" && preferides(CAR).indexOf(x.clau) >= 0) el.classList.add("fav");
+  var g = dadesTv(x);
+  el.style.setProperty("--f", g.fons);
+  el.innerHTML = '<div class="im plena' + (g.amb ? ' amb' : '') + '"><span class="lt">' + esc(x.nom) + '</span>' + g.cos + '</div>' +
+    '<div class="tx"><div class="nm">' + esc(x.nom) + '</div></div><span class="es">' + IC.estrella + '</span>';
+  if (x.clau === "+afegeix") return el;
+  el.addEventListener("click", function(){
+    posa(el); anota(CAR, x.clau, x.nom);
+    if (CAR === "apps") L.obreApp(JSON.stringify([x.clau])); else obreUrl(x.clau);
+    if ($("pcar").classList.contains("obert")) setTimeout(pintaCar, 800);
+  });
+  return el;
+}
+function alFocusTv(el){
+  setTimeout(function(){
+    var fila = el.parentNode, tit = fila && fila.previousElementSibling, cos = $("car-cos");
+    if (tit && tit.classList.contains("car-tit") && cos.contains(tit)) cos.scrollTo({top: Math.max(0, tit.offsetTop - 4), behavior: "smooth"});
+  }, 0);
+  var clau = el.dataset ? el.dataset.clau || "" : ""; if (clau === HEROI) return; HEROI = clau;
+  var h = $("car-heroi"), x = null;
+  elementsCar().forEach(function(e){ if (e.clau === clau) x = e; });
+  if (clau === "+afegeix") x = {clau:clau, nom:"Afegeix webs"};
+  if (!x) { h.innerHTML = ""; return; }
+  var g = dadesTv(x), u = llegeix("us-" + CAR, {})[clau] || {}, fav = preferides(CAR).indexOf(clau) >= 0;
+  $("car-llum").style.setProperty("--lc", g.fons);
+  var app = CAR === "apps", af = clau === "+afegeix";
+  var gr = af ? "Les meves webs" : app ? "Aplicació" : esc(domini(x.clau));
+  var desc = af ? "Tria-les de la llista o escriu l'adreça." : app ? "S'obre al Fire TV." : "S'obre dins de Cuina, amb el punter i el teclat propi.";
+  var xips = af ? "" : (u.t ? '<span>' + IC.rellotge + (app ? 'Oberta ' : 'Oberta ') + esc(quanFa(u.t)) + '</span>' : '<span>' + IC.rellotge + 'Encara no l\'has oberta des de Cuina</span>') +
+    (u.n ? '<span>' + IC.grafic + u.n + (u.n === 1 ? ' vegada' : ' vegades') + '</span>' : '') +
+    (fav ? '<span class="pref">' + IC.estrella + 'Preferida</span>' : '');
+  h.innerHTML = '<div class="tv-hr hr-anim">' +
+    '<div class="hr-tx"><div class="tv-gr">' + gr + '</div><div class="hr-nm">' + esc(x.nom) + '</div><div class="hr-dm">' + desc + '</div><div class="hr-xips">' + xips + '</div></div>' +
+    '<div class="tv-pant"><div class="tv-lg tv-gen plena' + (g.amb ? ' amb' : '') + '" style="--f:' + g.fons + '"><span class="lt">' + esc(x.nom) + '</span>' + g.cos + '</div></div>' +
+    '</div>';
+}
 
 /* ---------- Proves: capçalera i peu comuns a totes les pantalles ---------- */
 /* Logotip nou (proves): la paraula «cuina» d'un sol traç gruixut, amb la c i el punt de la i en taronja */
