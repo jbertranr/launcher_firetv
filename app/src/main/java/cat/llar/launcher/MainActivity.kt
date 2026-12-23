@@ -70,6 +70,9 @@ class MainActivity : Activity() {
         web.settings.textZoom = 100 // la mida del text del sistema no ha de desquadrar les rajoles
         web.settings.domStorageEnabled = true
         web.settings.allowFileAccess = true
+        web.settings.mediaPlaybackRequiresUserGesture = false // el directe en petit de la Tele (Proves) es posa sol, sense so
+        @Suppress("DEPRECATION")
+        web.settings.allowUniversalAccessFromFileURLs = true // hls.js baixa els canals des de la pàgina local
         web.isFocusable = true
         web.isFocusableInTouchMode = true
         web.webViewClient = WebViewClient()

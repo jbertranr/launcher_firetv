@@ -71,7 +71,9 @@ jobs:
           mkdir -p sortida
           for f in cuina.apk versio.txt versio.json; do curl -fsSL "$WEB/$f" -o "sortida/$f"; done
       - name: Canals per internet
-        run: python3 eines/canals.py sortida/canals.json || curl -fsSL "$WEB/canals.json" -o sortida/canals.json || true
+        run: |
+          pip install --quiet pillow || true
+          python3 eines/canals.py sortida/canals.json || curl -fsSL "$WEB/canals.json" -o sortida/canals.json || true
       - name: Vista prèvia
         run: python3 eines/vista_previa.py sortida
       - name: Versió a Releases

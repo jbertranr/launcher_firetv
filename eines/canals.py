@@ -65,5 +65,44 @@ for c in dades["countries"]:
     for a in c["ambits"]:
         for ch in a["channels"]:
             if ch.get("logo"): logos.setdefault(ch["name"], ch["logo"])
-json.dump({"font": "TDTChannels i canals oficials", "grups": sortida, "logos": logos}, open(sys.argv[1], "w", encoding="utf-8"), ensure_ascii=False)
+# Color de fons de cada logotip (la vora de la imatge), perquè la targeta de Cuina sigui del mateix color
+def color_de(url):
+    try:
+        import io
+        from PIL import Image
+        dades = urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": UA}), timeout=12).read(3_000_000)
+        im = Image.open(io.BytesIO(dades)).convert("RGBA").resize((64, 64))
+        px = im.load(); vora = []
+        for i in range(64):
+            for j in range(64):
+                if i < 3 or j < 3 or i > 60 or j > 60: vora.append(px[i, j])
+        opacs = [p for p in vora if p[3] >= 128]
+        if len(opacs) < len(vora) * 0.6:  # logotip transparent: fons blanc si el dibuix és fosc, fosc si és clar
+            tinta = [px[i, j] for i in range(64) for j in range(64) if px[i, j][3] >= 128]
+            if not tinta: return None
+            llum = sum(0.3 * p[0] + 0.59 * p[1] + 0.11 * p[2] for p in tinta) / len(tinta)
+            return "#ffffff" if llum < 150 else "#1b2129"
+        grups = {}
+        for p in opacs: grups.setdefault((p[0] // 24, p[1] // 24, p[2] // 24), []).append(p)
+        g = max(grups.values(), key=len)
+        if len(g) < len(opacs) * 0.45:  # fons en degradat: els colors de dues cantonades oposades
+            def mitja(x0, y0):
+                q = [px[i, j] for i in range(x0, x0 + 6) for j in range(y0, y0 + 6)]
+                return "#%02x%02x%02x" % tuple(sum(p[k] for p in q) // len(q) for k in range(3))
+            return mitja(0, 0) + "," + mitja(58, 58)
+        r, v, b = (sum(p[k] for p in g) // len(g) for k in range(3))
+        return "#%02x%02x%02x" % (r, v, b)
+    except Exception:
+        return None
+colors = {}
+try:
+    from concurrent.futures import ThreadPoolExecutor
+    tots = sorted({c["logo"] for g in sortida for c in g["canals"] if c.get("logo")} | set(logos.values()))
+    with ThreadPoolExecutor(16) as ex:
+        for u, col in zip(tots, ex.map(color_de, tots)):
+            if col: colors[u] = col
+    print(len(colors), "colors de fons de", len(tots), "logotips")
+except Exception as e:  # sense Pillow o sense xarxa: les targetes es pinten com abans
+    print("sense colors de fons:", e)
+json.dump({"font": "TDTChannels i canals oficials", "grups": sortida, "logos": logos, "colors": colors}, open(sys.argv[1], "w", encoding="utf-8"), ensure_ascii=False)
 print(sum(len(g["canals"]) for g in sortida), "canals en", len(sortida), "grups")

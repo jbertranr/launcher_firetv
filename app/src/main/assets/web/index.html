@@ -211,6 +211,16 @@ body.proves::after{content:"";position:fixed;left:0;right:0;top:0;height:.45vw;z
 .tv-pant .tv-lg.fr img.lg{max-width:22%;max-height:22%;position:absolute;left:1vw;top:.9vw}
 .tv-pant .tv-et{z-index:2}
 #pcar.tele .car-cos{padding-bottom:22vw}
+/* Targeta del color de fons del logotip: el logotip hi queda integrat, sense quadradet */
+.ct.tv .im.plena{background:var(--f);box-shadow:inset 0 0 0 .1vw rgba(255,255,255,.1)}
+.ct.tv .im.plena img.lg{max-width:80%;max-height:74%;filter:none}
+.ct.tv .im.plena.tv-fot img.lg{max-width:34%;max-height:30%}
+.tv-pant .tv-lg.plena{background:var(--f)}
+.ct.tv .im.plena.degr img.lg,.tv-pant .tv-lg.plena.degr img.lg{max-width:100%;max-height:100%;height:100%;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent);mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent)}
+.tv-pant .tv-lg.plena img.lg{max-width:62%;max-height:62%;filter:none}
+.tv-pant .tv-lg.plena.fr{background:linear-gradient(to top,rgba(0,0,0,.55),transparent 50%)}
+.ct.tv .tx{padding-top:1.3vw}
 
 /* Proves: capçalera, peu i marca d'aigua comuns a totes les pantalles */
 .pc-cap,.pc-peu,.pc-marca{display:none}
@@ -1579,6 +1589,11 @@ function filesCanals(tots, fav, darrers, mes){
     sub: TELE_OK ? "la tele no té canals sintonitzats" : "connectant amb la tele"});
   return f;
 }
+/* Color de fons del logotip (calculat en compilar): "#rrggbb", o "#a,#b" si és un degradat */
+function fonsLogo(logo){
+  var c = logo && WEB_CANALS && WEB_CANALS.colors ? WEB_CANALS.colors[logo] || "" : "";
+  return c.indexOf(",") > 0 ? "linear-gradient(135deg," + c + ")" : c;
+}
 function marcaCanal(x){
   if (x.logo) return '<img class="lg" alt="" loading="lazy" src="' + esc(x.logo) + '" onload="this.parentNode.classList.add(\'amb\')" onerror="this.remove()">';
   return "";
@@ -1593,8 +1608,9 @@ function targetaCanal(x, fila){
   } else if (x.tipus === "acc") cos = '<span class="ac">' + IC.antena + '</span>';
   else cos = marcaCanal(x);
   el.style.setProperty("--c", col);
-  var cp = x.tipus === "web" ? caps()[x.clau] : null;
-  el.innerHTML = '<div class="im' + (x.tipus === "acc" ? ' amb' : '') + (cp ? ' tv-fot' : '') + '">' + (cp ? '<img class="fr" alt="" src="' + cp.d + '">' : '') +
+  var cp = x.tipus === "web" ? caps()[x.clau] : null, fl = fonsLogo(x.logo);
+  if (fl) el.style.setProperty("--f", fl);
+  el.innerHTML = '<div class="im' + (x.tipus === "acc" ? ' amb' : '') + (cp ? ' tv-fot' : '') + (fl ? ' plena' + (fl.indexOf("gradient") >= 0 ? ' degr' : '') : '') + '">' + (cp ? '<img class="fr" alt="" src="' + cp.d + '">' : '') +
     '<span class="lt">' + esc(x.nom) + '</span>' + cos + (cp ? '<span class="nm2">' + esc(x.nom) + '</span>' : '') +
     (x.tipus === "ant" ? '<span class="nu">' + esc(x.n) + '</span>' : '') + '</div>' +
     '<div class="tx"><div class="nm">' + esc(x.nom) + '</div></div><span class="es">' + IC.estrella + '</span>';
@@ -1639,7 +1655,7 @@ function alFocusCanal(el){
   h.innerHTML = '<div class="tv-hr hr-anim">' +
     '<div class="hr-tx"><div class="tv-gr">' + on + '</div><div class="hr-nm">' + esc(x.nom) + '</div><div class="hr-dm">' + desc + '</div><div class="hr-xips">' + xips + '</div></div>' +
     '<div class="tv-pant" style="--c:' + col + '">' + (cph ? '<img class="fr" alt="" src="' + cph.d + '">' : '') +
-    '<div class="tv-lg' + (x.tipus === "acc" ? ' amb' : '') + (cph ? ' fr' : '') + '"><span class="lt">' + esc(x.nom) + '</span>' + pant + '</div><video muted playsinline></video><canvas></canvas><div class="tv-et"></div></div>' +
+    '<div class="tv-lg' + (x.tipus === "acc" ? ' amb' : '') + (cph ? ' fr' : '') + (fonsLogo(x.logo) ? ' plena' + (fonsLogo(x.logo).indexOf("gradient") >= 0 ? ' degr' : '') : '') + '" style="--f:' + (fonsLogo(x.logo) || 'transparent') + '"><span class="lt">' + esc(x.nom) + '</span>' + pant + '</div><video muted playsinline></video><canvas></canvas><div class="tv-et"></div></div>' +
     '</div>' + aj;
   if (x.tipus === "web" && x.urls && x.urls.length) {
     var et = h.querySelector(".tv-et"); et.textContent = "Queda't aquí i es veurà el directe";
