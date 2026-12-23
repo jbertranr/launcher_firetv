@@ -280,13 +280,21 @@ body.nou .marca-inici{position:fixed;right:-2vw;bottom:-3vw;z-index:0}
 #pcar.recp .hr-rec .hr-dm{-webkit-line-clamp:1;margin:.3vw 0 .7vw}
 #pcar.recp .hr-rec .hr-nm{font-size:2.5vw}
 #pcar.recp .tv-hr .tv-gr{margin-bottom:.2vw}
-.pc-cap .pc-xips{margin-left:auto;display:flex;align-items:flex-end;gap:1vw;font-size:1.25vw;color:var(--suau);margin-bottom:-.07vw}
+.pc-cap .pc-xips{margin-left:1.4vw;display:flex;align-items:flex-end;gap:.8vw;white-space:nowrap;flex:none;font-size:1.25vw;color:var(--suau);margin-bottom:-.07vw}
 .pc-xips span{display:flex;align-items:flex-end;gap:.45vw}
 .pc-xips b{font-weight:500;color:var(--text)}
 .pc-xips svg{width:1.35vw;height:1.35vw;fill:currentColor;align-self:center}
 .pc-xips i{width:.3vw;height:.3vw;border-radius:50%;background:var(--suau);align-self:center}
 .pc-xips:empty,.pc-xips:empty + .pc-sepx{display:none}
+.pc-cap .pc-xips:not(:empty) + .pc-sepx{margin-left:auto}
 .pc-cap .pc-xips:not(:empty) ~ .pc-temps{margin-left:0}
+.hr-nmf{display:flex;align-items:flex-end;gap:1vw;min-width:0}
+.hr-nmf .hr-nm{min-width:0}
+.nm-cor{flex:none;display:flex;align-items:center;gap:.5vw;font-size:1.2vw;padding:.3vw .9vw;border-radius:5vw;background:rgba(255,255,255,.12);margin-bottom:.35vw;white-space:nowrap}
+.nm-cor svg{width:1.3vw;height:1.3vw;fill:currentColor}
+.nm-cor.cor-si{background:#e5484d;color:#fff}
+.pc-cap .pc-sepx:has(+ .pc-temps:empty){display:none}
+#car-cerca-lloc::before{content:"";position:absolute;left:0;right:0;top:-1.3vw;height:.1vw;background:rgba(255,255,255,.22)}
 .car-cerca-fila{display:flex;align-items:center;gap:1.2vw;margin:.9vw 0 1.4vw}
 .car-cerca-fila .car-cerca{margin:0;flex:1;max-width:58vw}
 .car-cerca-fila .car-web{height:4.2vw;box-sizing:border-box;border-radius:2.1vw;padding:0 1.3vw;font-size:1.3vw;background:rgba(255,255,255,.1);border-color:transparent}
@@ -346,9 +354,11 @@ body.nou .pc-cap{display:flex;align-items:flex-end;gap:1.2vw;flex:none;margin-bo
 .pc-cap .pc-tit{font-size:3.2vw;font-weight:400;letter-spacing:-.02em;color:var(--text);margin-bottom:-.36vw}
 .pc-cap .pc-temps{margin-left:auto;display:flex;align-items:flex-end;gap:.7vw;font-size:2.3vw;font-weight:300;color:var(--text);margin-bottom:-.42vw}
 .pc-temps svg{width:2.6vw;height:2.6vw;align-self:center;margin-top:-.6vw}
-.pc-temps small{font-size:1.25vw;color:var(--suau);margin-bottom:.35vw}
-.pc-cap .pc-sep2{width:.12vw;height:2.2vw;background:rgba(255,255,255,.25);margin:0 .6vw}
+.pc-temps small{font-size:1.25vw;color:var(--suau);margin-bottom:.35vw;white-space:nowrap}
+.pc-cap .pc-sep2{flex:none;width:.12vw;height:2.2vw;background:rgba(255,255,255,.25);margin:0 .6vw}
 .pc-cap .pc-hora{font-size:2.3vw;font-weight:300;color:var(--text);font-variant-numeric:tabular-nums;margin-bottom:-.42vw}
+/* Proves: l'hora, de la mateixa mida i gruix que el títol */
+body.proves .pc-cap .pc-hora{font-size:3.2vw;font-weight:400;letter-spacing:-.02em;margin-bottom:-.36vw}
 body.nou .pc-peu{display:flex;justify-content:space-between;align-items:center;flex:none;margin-top:1vw;padding-top:1vw;
   border-top:.1vw solid rgba(255,255,255,.12);font-size:1.2vw;color:var(--suau);position:relative;z-index:1}
 .pc-peu b{color:var(--text);font-weight:500}
@@ -2316,7 +2326,7 @@ function xipsReceptes(){
   }
   if (!(CAR === "receptes" && PROVES && REC)) { x.innerHTML = ""; return; }
   var n = REC.receptes.length, nw = (REC.webs || []).filter(function(w){ return w.receptes; }).length;
-  x.innerHTML = '<span>' + IC.receptes + '<b>' + n + '</b> receptes</span><i></i><span>' + IC.globus + '<b>' + nw + '</b> webs de cuina</span>';
+  x.innerHTML = '<span>' + IC.receptes + '<b>' + n + '</b> receptes</span><i></i><span>' + IC.globus + '<b>' + nw + '</b> webs</span>';
 }
 function cercaAlReceptari(){
   if (L.amagaTeclat) L.amagaTeclat(); var inp = $("car-text"); if (inp) inp.blur();
@@ -2547,10 +2557,12 @@ function alFocusRecepta(el){
   var xips = (r.minuts ? '<span>' + IC.rellotge + tempsRecepta(r.minuts) + '</span>' : '') +
     (r.racions && r.racions.length < 18 ? '<span>' + esc(/^\d+$/.test(r.racions) ? r.racions + (r.racions === "1" ? " ració" : " racions") : r.racions) + '</span>' : '') +
     (u.t ? '<span>' + IC.grafic + 'Mirada ' + esc(quanFa(u.t)) + '</span>' : '') +
-    (PROVES ? (fav ? '<span class="cor-si">' + IC.cor + 'T\'agrada</span>' : '<span>' + IC.corbuit + '☰ si t\'agrada</span>') : (fav ? '<span class="pref">' + IC.estrella + 'Preferida</span>' : ''));
+    (PROVES ? '' : (fav ? '<span class="pref">' + IC.estrella + 'Preferida</span>' : ''));
+  // Proves: el cor va al costat del nom de la recepta
+  var cor = PROVES ? (fav ? '<span class="nm-cor cor-si">' + IC.cor + 'T\'agrada</span>' : '<span class="nm-cor">' + IC.corbuit + '☰ si t\'agrada</span>') : '';
   var resum = netejaText(r.resum);
   h.innerHTML = '<div class="tv-hr hr-anim hr-rec"><div class="hr-tx"><div class="tv-gr">' + esc(w.nom) + (r.categoria ? ' · ' + esc(netejaText(r.categoria)) : '') + '</div>' +
-    '<div class="hr-nm">' + esc(r.nom) + '</div><div class="hr-dm">' + esc(resum) + '</div><div class="hr-xips">' + xips + '</div></div>' +
+    '<div class="hr-nmf"><div class="hr-nm">' + esc(r.nom) + '</div>' + cor + '</div><div class="hr-dm">' + esc(resum) + '</div><div class="hr-xips">' + xips + '</div></div>' +
     '<div class="tv-pant rec-pant" style="--c:' + w.c + '"><span class="ac">' + IC_PLAT + '</span>' + (r.foto ? '<img class="rf" alt="" src="' + esc(r.foto) + '" onerror="this.remove()">' : '') + '</div></div>';
 }
 
