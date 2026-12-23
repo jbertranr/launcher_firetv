@@ -1466,7 +1466,7 @@ function pintaCar(){
       a.innerHTML = '<div class="im" style="--c:#46a758">' + IC.mes + '</div><div class="tx"><div class="nm">Afegeix webs</div><div class="dm">De la llista o escrivint l\'adreça</div></div>';
       a.addEventListener("click", obreAfegeix); r.appendChild(a);
     }
-    if (f.extra) r.appendChild(f.extra);
+    if (f.extra) { if (f.primer) r.insertBefore(f.extra, r.firstChild); else r.appendChild(f.extra); }
   });
   var dest = null;
   if (focus && focus.fila) {
@@ -1574,26 +1574,33 @@ function elementsCanals(){
 }
 function filesCanals(tots, fav, darrers, mes){
   var colors = ["#3e9bf0","#e5484d","#46a758","#9b6cf0","#f2a93b","#12a594","#d6409f","#5b5bd6","#e54d2e","#0090ff"];
-  var f = [
-    {id:"fav", ic:"polze", c:"#f2a93b", tit:"Preferits", sub: fav.length ? "els que tries tu" : "", el: fav,
-     buit:"Encara no n'hi ha. Ves a qualsevol canal d'aquí sota i prem ☰ (el botó de les tres ratlles) per posar-lo aquí."},
-    {id:"dar", ic:"rellotge", c:"#3e9bf0", tit:"Vistos darrerament", el: darrers, buit:"Quan miris algun canal des de Cuina, sortirà aquí."},
-    {id:"mes", ic:"grafic", c:"#46a758", tit:"Els més vistos", el: mes, buit:"Cuina va comptant les vegades que mires cada canal."}
-  ];
+  // Dins de cada fila, primer els canals mirats més recentment; els que no s'han mirat mai, després i en l'ordre de sempre
+  var us = llegeix("us-canals", {});
+  function perRecents(llista){
+    return llista.map(function(x, n){ return {x:x, n:n, t:(us[x.clau] || {}).t || 0}; })
+      .sort(function(a, b){ return (b.t - a.t) || (a.n - b.n); }).map(function(o){ return o.x; });
+  }
   var grups = [], per = {};
   tots.forEach(function(x){ if (!per[x.grup]) { per[x.grup] = []; grups.push(x.grup); } per[x.grup].push(x); });
+  // 1. L'antena de la tele, a dalt de tot, amb la targeta per posar la tele a l'antena al davant
+  var acc = targetaCanal({clau:"acc:antena", nom:"Posa la tele a l'antena", tipus:"acc"}, "ant");
+  var f = [];
+  if (per["Antena de la tele"]) f.push({id:"ant", ic:"antena", c:"#ea5b2a", tit:"Antena de la tele", sub: per["Antena de la tele"].length + "",
+    el: perRecents(per["Antena de la tele"]), extra:acc, primer:true});
+  else f.push({id:"ant", ic:"antena", c:"#ea5b2a", tit:"Antena de la tele", el:[], extra:acc, primer:true,
+    sub: TELE_OK ? "la tele no té canals sintonitzats" : "connectant amb la tele"});
+  // 2. Els darrers que has mirat (l'últim, al davant), els preferits i els més vistos
+  f.push({id:"dar", ic:"rellotge", c:"#3e9bf0", tit:"Vistos darrerament", el: darrers, buit:"Quan miris algun canal des de Cuina, sortirà aquí."});
+  f.push({id:"fav", ic:"polze", c:"#f2a93b", tit:"Preferits", sub: fav.length ? "els que tries tu" : "", el: perRecents(fav),
+     buit:"Encara no n'hi ha. Ves a qualsevol canal d'aquí sota i prem ☰ (el botó de les tres ratlles) per posar-lo aquí."});
+  f.push({id:"mes", ic:"grafic", c:"#46a758", tit:"Els més vistos", el: mes, buit:"Cuina va comptant les vegades que mires cada canal."});
+  // 3. Els grups de canals
   if (!WEB_CANALS) f.push({id:"carrega", ic:"app", c:"#3e9bf0", tit:"Canals per internet", el:[], buit:"Baixant la llista de canals..."});
   grups.forEach(function(g, n){
-    var antena = g === "Antena de la tele";
-    f.push({id:"g" + n, ic: antena ? "antena" : g === "Aplicacions de tele" ? "apps" : "app", c: antena ? "#ea5b2a" : colors[n % colors.length],
-      tit:g, sub: per[g].length + "", el: per[g]});
+    if (g === "Antena de la tele") return;
+    f.push({id:"g" + n, ic: g === "Aplicacions de tele" ? "apps" : "app", c: colors[n % colors.length],
+      tit:g, sub: per[g].length + "", el: perRecents(per[g])});
   });
-  // Fila de l'antena: sempre hi ha la targeta per posar la tele a l'antena
-  var acc = targetaCanal({clau:"acc:antena", nom:"Posa la tele a l'antena", tipus:"acc"}, "ant");
-  var fant = null; f.forEach(function(x){ if (x.tit === "Antena de la tele") fant = x; });
-  if (fant) fant.extra = acc;
-  else f.push({id:"ant", ic:"antena", c:"#ea5b2a", tit:"Antena de la tele", el:[], extra:acc,
-    sub: TELE_OK ? "la tele no té canals sintonitzats" : "connectant amb la tele"});
   return f;
 }
 /* Color de fons del logotip (calculat en compilar): "#rrggbb", o "#a,#b" si és un degradat */
