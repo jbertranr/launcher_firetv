@@ -1513,6 +1513,7 @@ function menuCar(el){
 
 /* ---------- Proves: la tele com a Google TV (vista gran amb el canal en directe i files de canals) ---------- */
 var PREVIA = {hls:null, t:null, clau:null, raf:null, tc:null};
+var FORA = false; // Cuina és darrere d'una altra pantalla: cap vídeo ni cap directe petit
 /* Fotogrames dels canals: la miniatura i la vista gran ensenyen el que s'hi veia, no només el logotip */
 var CAPS = null;
 function caps(){ if (!CAPS) { try { CAPS = JSON.parse(localStorage.getItem("caps-canals") || "{}"); } catch(e){ CAPS = {}; } } return CAPS; }
@@ -1629,7 +1630,8 @@ function targetaCanal(x, fila){
       obreUrl("file:///android_asset/web/tele/tele.html?i=" + x.i);
     } else if (x.tipus === "app") L.obreApp(JSON.stringify([x.paquet]));
     else if (x.tipus === "ant") obreCanal({id:x.id, nom:x.nom, n:x.n});
-    setTimeout(function(){ if (CAR === "canals") pintaCar(); }, 800);
+    if (x.tipus === "app") FORA = true;
+    setTimeout(function(){ if (CAR === "canals" && !FORA) pintaCar(); }, 800);
   });
   return el;
 }
@@ -1638,8 +1640,8 @@ function obreCanalWeb(x){
   var pa = document.querySelector(".tv-pant.amplia"); if (pa) pa.classList.remove("viu"); // mentre s'obre, el logotip en gran i no una pantalla negra
   anota("canals", x.clau, x.nom);
   try { localStorage.setItem("canals-llista", JSON.stringify(llistaWeb())); } catch(e){}
+  FORA = true; aturaPrevia();
   obreUrl("file:///android_asset/web/tele/tele.html?i=" + x.i);
-  setTimeout(function(){ aturaPrevia(); var p = document.querySelector(".tv-pant.amplia"); if (p) p.remove(); HEROI = null; if (CAR === "canals") pintaCar(); }, 900);
 }
 function ampliaPantalla(fet){
   var p = document.querySelector("#car-heroi .tv-pant"); if (!p || p.classList.contains("amplia")) return false;
@@ -1686,7 +1688,7 @@ function alFocusCanal(el){
   if (x.tipus === "web" && x.urls && x.urls.length) {
     var et = h.querySelector(".tv-et"); et.textContent = "Queda't aquí i es veurà el directe";
     PREVIA.clau = clau;
-    PREVIA.t = setTimeout(function(){ comencaPrevia(h, x); }, 900);
+    if (!FORA) PREVIA.t = setTimeout(function(){ comencaPrevia(h, x); }, 900);
   }
 }
 /* El vídeo del directe petit és un sol element fix a la pàgina, posat damunt del requadre de dalt a la dreta.
@@ -1702,7 +1704,7 @@ function colocaVideo(v, pant){
   v.classList.add("vist");
 }
 function comencaPrevia(h, x){
-  if (PREVIA.clau !== x.clau || CAR !== "canals") return;
+  if (PREVIA.clau !== x.clau || CAR !== "canals" || FORA) return;
   var hv = h.querySelector("video"); if (hv) hv.remove();
   var v = videoPrevia(), et = h.querySelector(".tv-et"), pant = h.querySelector(".tv-pant"); if (!pant) return;
   aturaMiniatura();
@@ -1753,7 +1755,8 @@ function aturaPrevia(deixaClau){
   clearTimeout(PREVIA.t); PREVIA.t = null; clearTimeout(PREVIA.raf); PREVIA.raf = null;
   if (PREVIA.hls) { try { PREVIA.hls.destroy(); } catch(e){} PREVIA.hls = null; }
   var pv = $("previa-v");
-  if (pv) { pv.classList.remove("vist", "amplia"); pv.style.left = "-3000px"; try { pv.pause(); pv.muted = true; pv.removeAttribute("src"); pv.load(); } catch(e){} }
+  // L'element de vídeo es treu del tot, perquè el Fire TV alliberi el descodificador (es torna a crear quan cal)
+  if (pv) { try { pv.onplaying = null; pv.pause(); pv.muted = true; pv.removeAttribute("src"); pv.load(); } catch(e){} pv.remove(); }
   if (!deixaClau) PREVIA.clau = null;
 }
 /* Miniatures: quan no mires cap directe, Cuina obre d'un en un (sense so) els canals que no tenen imatge
@@ -1969,7 +1972,11 @@ window.errorActualitzacio = function(t){
 /* Cridats des d'Android */
 function surtProves(){ if (!PROVES) return false; location.href = location.pathname; return true; }
 window.enrere=function(){ return surtAntena() || tancaCerca() || tancaReceptes() || tancaFons() || tancaTele() || tancaWebs() || tancaCar() || tancaPanell() || surtProves(); };
-window.enTornar=function(){ rellotge(); comprovaVersio(); recullPendents(); };
+window.enTornar=function(){
+  rellotge(); comprovaVersio(); recullPendents();
+  if (FORA) { FORA = false; if (CAR === "canals") { HEROI = null; aturaPrevia(); var pa = document.querySelector(".tv-pant.amplia"); if (pa) pa.remove(); pintaCar(); } }
+};
+window.enMarxar=function(){ FORA = true; aturaPrevia(); };
 window.menu=function(){
   if ($("pcar").classList.contains("obert") && !$("pwebs2").classList.contains("obert") && ACT && ACT.classList.contains("ct")) { menuCar(ACT); return; }
   if ($("pwebs").classList.contains("obert") && ACT && ACT.dataset && ACT.dataset.i) { editaWeb(parseInt(ACT.dataset.i, 10)); return; }

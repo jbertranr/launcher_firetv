@@ -88,8 +88,19 @@ class MainActivity : Activity() {
         super.onResume()
         amagaBarres()
         if (::web.isInitialized) {
+            web.onResume()
             web.evaluateJavascript("window.enTornar && window.enTornar()", null)
         }
+    }
+
+    // Quan s'obre una altra pantalla (el canal a pantalla completa, una aplicació...), Cuina para el seu vídeo:
+    // si no, el directe petit continuava sonant al darrere i es disputava el descodificador amb el canal obert.
+    override fun onPause() {
+        if (::web.isInitialized) {
+            web.evaluateJavascript("window.enMarxar && window.enMarxar()", null)
+            web.onPause()
+        }
+        super.onPause()
     }
 
     private fun amagaBarres() {
