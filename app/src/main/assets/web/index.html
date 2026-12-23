@@ -150,6 +150,31 @@ body.proves::after{content:"";position:fixed;left:0;right:0;top:0;height:.45vw;z
 @keyframes ctEntra{from{opacity:0;transform:translateX(4vw)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.ct.entra,.hr-anim{animation:none}#pcar.webs .car-llum{transition:none}}
 
+/* Proves: capçalera, peu i marca d'aigua comuns a totes les pantalles */
+.pc-cap,.pc-peu,.pc-marca{display:none}
+body.proves .panell{padding-top:2.6vw;padding-bottom:1.6vw}
+body.proves .panell > h2{display:none}
+body.proves .pc-cap{display:flex;align-items:center;gap:1.1vw;flex:none;margin-bottom:2vw;position:relative;z-index:1}
+.pc-cap img{width:2.6vw;height:2.6vw;border-radius:.7vw}
+.pc-cap .pc-marc{font-size:1.45vw;font-weight:600;letter-spacing:.02em}
+.pc-cap .pc-sep{width:.12vw;height:1.8vw;background:rgba(255,255,255,.25);margin:0 .4vw}
+.pc-cap .pc-tit{font-size:1.9vw;font-weight:400;color:var(--text)}
+.pc-cap .pc-hora{margin-left:auto;font-size:1.9vw;font-weight:300;color:var(--suau);font-variant-numeric:tabular-nums}
+body.proves .pc-peu{display:flex;justify-content:space-between;align-items:center;flex:none;margin-top:1vw;padding-top:1vw;
+  border-top:.1vw solid rgba(255,255,255,.12);font-size:1.2vw;color:var(--suau);position:relative;z-index:1}
+.pc-peu b{color:var(--text);font-weight:500}
+body.proves .pc-marca{display:block;position:absolute;right:-1.5vw;bottom:-5.2vw;font-size:19vw;font-weight:800;letter-spacing:-.06em;line-height:1;
+  color:rgba(255,255,255,.035);pointer-events:none;user-select:none;z-index:-1}
+body.proves .pc-marca i{font-style:normal;color:rgba(242,169,59,.12)}
+body.proves #prec{padding:2.6vw 5vw 1.6vw}
+body.proves #prec .rc-cap h2,body.proves #car-ajuda{display:none}
+/* Títols de fila sense requadre: icona de línia i una ratlla fina que acaba en el no res */
+body.proves .car-tit{align-items:center;gap:.9vw;font-size:1.65vw}
+body.proves .car-tit .ti{background:none;width:auto;height:auto;margin:0}
+body.proves .car-tit .ti svg{width:1.6vw;height:1.6vw;fill:var(--t)}
+body.proves .car-tit::after{content:"";flex:1;height:.1vw;margin-left:1vw;background:linear-gradient(90deg,rgba(255,255,255,.18),transparent)}
+body.proves .hr-aj{display:none}
+
 /* Peu */
 .peu{display:flex;justify-content:space-between;color:var(--suau);font-size:1.4vw;margin-top:2vw}
 .peu b{color:var(--text);font-weight:500}
@@ -1382,6 +1407,25 @@ function menuCar(el){
   posa(d.querySelector(".mw"));
 }
 
+/* ---------- Proves: capçalera i peu comuns a totes les pantalles ---------- */
+function vesteixPanells(){
+  if (!PROVES) return;
+  var logo = (document.querySelector(".titol .logo") || {}).src || "";
+  Array.prototype.forEach.call(document.querySelectorAll(".panell"), function(p){
+    var h = p.querySelector("h2"), tit = h ? h.textContent : "";
+    var cap = document.createElement("div"); cap.className = "pc-cap";
+    cap.innerHTML = '<img alt="" src="' + logo + '"><span class="pc-marc">Cuina</span><span class="pc-sep"></span><span class="pc-tit">' + esc(tit) + '</span><span class="pc-hora"></span>';
+    p.insertBefore(cap, p.firstChild);
+    var peu = document.createElement("div"); peu.className = "pc-peu";
+    peu.innerHTML = '<span><b>Fletxes</b> per moure\'t · <b>OK</b> per obrir · <b>☰</b> opcions · <b>Enrere</b> per tornar</span><span>Proves</span>';
+    p.appendChild(peu);
+    var m = document.createElement("div"); m.className = "pc-marca"; m.innerHTML = 'cuina<i>.</i>'; p.insertBefore(m, p.firstChild);
+    if (h) new MutationObserver(function(){ cap.querySelector(".pc-tit").textContent = h.textContent; }).observe(h, {childList:true, characterData:true, subtree:true});
+  });
+  horaPanells();
+}
+function horaPanells(){ var t = ($("hora") || {}).textContent || ""; Array.prototype.forEach.call(document.querySelectorAll(".pc-hora"), function(e){ e.textContent = t; }); }
+
 /* ---------- Navegació amb el comandament (fletxes) ---------- */
 function focusables(){
   var sel = $("pcerca").classList.contains("obert") ? "#pcerca .cerca-camp, #pcerca .cbt"
@@ -1490,7 +1534,7 @@ window.menu=function(){
   avisa("Configuració: " + (o.existeix ? o.ruta : "la de l'APK (es pot canviar a " + o.ruta + ")"));
 };
 
-rellotge(); setInterval(rellotge, 10000);
+rellotge(); vesteixPanells(); setInterval(function(){ rellotge(); horaPanells(); }, 10000);
 carregaConfig(function(c){ pinta(c); rellotge(); comprovaVersio(); carregaReceptes(true); });
 setInterval(comprovaVersio, 6*60*60*1000);
 })();
