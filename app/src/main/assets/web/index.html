@@ -212,7 +212,7 @@ body.proves::after{content:"";position:fixed;left:0;right:0;top:0;height:.45vw;z
 .tv-pant .tv-et{z-index:2}
 .tv-pant.amplia{transition:left .45s cubic-bezier(.2,.8,.2,1),top .45s cubic-bezier(.2,.8,.2,1),width .45s cubic-bezier(.2,.8,.2,1),height .45s cubic-bezier(.2,.8,.2,1),border-radius .45s ease;border-radius:0;box-shadow:none}
 .tv-pant.amplia .tv-et{display:none}
-#previa-v{position:fixed;left:-3000px;top:0;width:320px;height:180px;z-index:40;background:#000;object-fit:cover;pointer-events:none}
+#previa-v{position:fixed;left:-3000px;top:0;width:320px;height:180px;z-index:40;background:#000;object-fit:contain;pointer-events:none}
 #previa-v.amplia{z-index:60;transition:left .45s cubic-bezier(.2,.8,.2,1),top .45s cubic-bezier(.2,.8,.2,1),width .45s cubic-bezier(.2,.8,.2,1),height .45s cubic-bezier(.2,.8,.2,1)}
 #pcar.tele .car-cos{padding-bottom:22vw}
 /* Targeta del color de fons del logotip: el logotip hi queda integrat, sense quadradet */
@@ -1724,12 +1724,19 @@ function comencaPrevia(h, x){
     missatge("Connectant...");
     var u = x.urls[url];
     if (window.Hls && Hls.isSupported()) {
-      var hl = new Hls({maxBufferLength: 20, capLevelToPlayerSize: true, startLevel: 0, liveSyncDurationCount: 3});
+      var hl = new Hls({maxBufferLength: 20, capLevelToPlayerSize: false, startLevel: -1, liveSyncDurationCount: 3});
       hl.on(Hls.Events.ERROR, function(e, d){
         if (!d.fatal || PREVIA.clau !== x.clau) return;
         if (d.type === Hls.ErrorTypes.MEDIA_ERROR && rec++ < 2) { hl.recoverMediaError(); return; }
         if (d.type === Hls.ErrorTypes.NETWORK_ERROR && rec++ < 2) { hl.startLoad(); return; }
         seguent();
+      });
+      // Una sola qualitat durant tot el directe petit: quan canviava de resolució a mig vídeo,
+      // el Fire TV deixava d'ajustar la imatge al requadre i se'n veia només una zona ampliada.
+      hl.on(Hls.Events.MANIFEST_PARSED, function(e, d){
+        var lv = hl.levels || [], tria = -1, millor = 1e9;
+        lv.forEach(function(l, i){ var dif = Math.abs((l.height || 0) - 360); if (l.height && dif < millor) { millor = dif; tria = i; } });
+        if (tria >= 0) { hl.autoLevelCapping = tria; hl.currentLevel = tria; hl.nextLevel = tria; hl.loadLevel = tria; }
       });
       hl.loadSource(u); hl.attachMedia(v); PREVIA.hls = hl;
     } else v.src = u;
