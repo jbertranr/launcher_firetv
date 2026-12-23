@@ -24,9 +24,10 @@ TEMPS_MAX = 25       # segons per petició
 
 # nom visible, domini, patró d'adreça de recepta, sitemaps (si robots no en diu)
 WEBS = [
-    {"id": "cuinacat", "nom": "Cuina.cat", "domini": "www.cuina.cat",
-     "patro": r"cuina\.cat/receptes/.+_117\.html$", "llengua": "ca",
-     "sitemaps": ["https://www.cuina.cat/sitemap.xml"]},
+    # Cuina.cat, de baixa el 23/12/2026: les receptes demanen subscripció i a la tele no es poden llegir.
+    # {"id": "cuinacat", "nom": "Cuina.cat", "domini": "www.cuina.cat",
+    #  "patro": r"cuina\.cat/receptes/.+_117\.html$", "llengua": "ca",
+    #  "sitemaps": ["https://www.cuina.cat/sitemap.xml"]},
     {"id": "tv3cuines", "nom": "Cuines (TV3)", "domini": "www.3cat.cat",
      "patro": r"3cat\.cat/tv3/cuines/recepta/", "llengua": "ca",
      "sitemaps": ["https://www.3cat.cat/sitemap-3cat/ultimes-receptes/", "https://www.3cat.cat/sitemap-3cat/recepta/"]},
@@ -56,7 +57,7 @@ WEBS = [
      "patro": r"javirecetas\.com/[a-z0-9-]+/?$", "llengua": "es"},
 ]
 
-CATALA = 200       # receptes per web en català (les de castellà van amb --max i --tope)
+CATALA = 400       # receptes per web en català (les de castellà van amb --max i --tope)
 
 _ultima = {}
 
