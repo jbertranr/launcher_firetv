@@ -421,40 +421,77 @@ class NavegadorActivity : Activity() {
             .show()
     }
 
-    // Botó ☰ del comandament: desar la pàgina a «Les meves webs»
+    // Botó ☰ del comandament. A la pàgina d'una recepta, omple o buida el cor («Receptes que m'agraden»);
+    // si es torna a prémer de seguida (3 s), o la pàgina no és una recepta, obre el menú de sempre.
+    private var darrerCor = 0L
     override fun onKeyUp(keyCode: Int, event: KeyEvent): Boolean {
         if (keyCode == KeyEvent.KEYCODE_MENU) {
             val url = web.url ?: return true
             if (!url.startsWith("http")) return true
             val titol = (web.title ?: "").ifBlank { android.net.Uri.parse(url).host ?: url }
-            AlertDialog.Builder(this)
-                .setTitle(titol)
-                .setItems(arrayOf("Desa com a recepta", "Desa a les meves webs", "Mida de la lletra (ara ${lletra()} %)", "Marge a les vores (ara ${marge()} %)", "Torna a Cuina")) { _, quin ->
-                    when (quin) { 0 -> desaRecepta(titol, url); 1 -> desaWeb(titol, url); 2 -> triaLletra(); 3 -> triaMarge(); else -> finish() }
-                }
-                .show()
+            if (SystemClock.uptimeMillis() - darrerCor < 3000) { darrerCor = 0L; obreMenu(titol, url); return true }
+            web.evaluateJavascript(JS_RECEPTA) { res ->
+                var o = JSONObject()
+                try { o = JSONObject(JSONArray("[$res]").getString(0)) } catch (e: Exception) {}
+                if (o.optBoolean("recepta", false)) {
+                    darrerCor = SystemClock.uptimeMillis()
+                    canviaCor(titol, url, o)
+                } else obreMenu(titol, url)
+            }
             return true
         }
         return super.onKeyUp(keyCode, event)
     }
 
-    // Desa la pàgina com a recepta: Cuina la mostrarà a Receptes, amb la foto de la pàgina si en té (og:image)
-    private fun desaRecepta(titol: String, url: String) {
-        val js = "(function(){var m=document.querySelector('meta[property=\\'og:image\\'],meta[name=\\'og:image\\'],meta[name=\\'twitter:image\\']');" +
-            "var t=document.querySelector('meta[property=\\'og:title\\']');return JSON.stringify({foto:m?m.content:'',nom:t?t.content:''});})()"
-        web.evaluateJavascript(js) { res ->
-            var foto = ""; var nom = titol
-            try {
-                val o = JSONObject(JSONArray("[$res]").getString(0))
-                foto = o.optString("foto", ""); if (o.optString("nom", "").isNotBlank()) nom = o.optString("nom")
-            } catch (e: Exception) {}
-            val prefs = getSharedPreferences("webs", Context.MODE_PRIVATE)
-            val llista = try { JSONArray(prefs.getString("pendents", "[]")) } catch (e: Exception) { JSONArray() }
-            llista.put(JSONObject().put("nom", nom.take(90)).put("url", url).put("foto", foto).put("tipus", "recepta"))
-            prefs.edit().putString("pendents", llista.toString()).apply()
-            Toast.makeText(this, "Desada a «Receptes desades»", Toast.LENGTH_SHORT).show()
-        }
+    private fun obreMenu(titol: String, url: String) {
+        val cor = if (agrada(url)) "Ja no m'agrada aquesta recepta" else "M'agrada aquesta recepta"
+        AlertDialog.Builder(this)
+            .setTitle(titol)
+            .setItems(arrayOf(cor, "Desa a les meves webs", "Mida de la lletra (ara ${lletra()} %)", "Marge a les vores (ara ${marge()} %)", "Torna a Cuina")) { _, quin ->
+                when (quin) {
+                    0 -> web.evaluateJavascript(JS_RECEPTA) { res ->
+                        var o = JSONObject()
+                        try { o = JSONObject(JSONArray("[$res]").getString(0)) } catch (e: Exception) {}
+                        canviaCor(titol, url, o)
+                    }
+                    1 -> desaWeb(titol, url); 2 -> triaLletra(); 3 -> triaMarge(); else -> finish()
+                }
+            }
+            .show()
     }
+
+    private fun netaUrl(u: String) = u.replace(Regex("^https?://(www\\.)?"), "").replace(Regex("[?#].*$"), "").trimEnd('/')
+    private fun agradades(): JSONArray = try { JSONArray(getSharedPreferences("webs", Context.MODE_PRIVATE).getString("agradades", "[]")) } catch (e: Exception) { JSONArray() }
+    private fun agrada(url: String): Boolean {
+        val a = agradades(); val n = netaUrl(url)
+        for (i in 0 until a.length()) if (netaUrl(a.optString(i)) == n) return true
+        return false
+    }
+
+    // Omple o buida el cor de la pàgina; Cuina ho recull en tornar (cua «pendents»)
+    private fun canviaCor(titol: String, url: String, o: JSONObject) {
+        val prefs = getSharedPreferences("webs", Context.MODE_PRIVATE)
+        val treu = agrada(url)
+        val a = agradades(); val n = netaUrl(url); val nova = JSONArray()
+        for (i in 0 until a.length()) if (netaUrl(a.optString(i)) != n) nova.put(a.optString(i))
+        if (!treu) nova.put(url)
+        val nom = o.optString("nom", "").ifBlank { titol }
+        val llista = try { JSONArray(prefs.getString("pendents", "[]")) } catch (e: Exception) { JSONArray() }
+        llista.put(JSONObject().put("nom", nom.take(90)).put("url", url).put("foto", o.optString("foto", ""))
+            .put("tipus", "recepta").put("accio", if (treu) "treu" else "posa"))
+        prefs.edit().putString("pendents", llista.toString()).putString("agradades", nova.toString()).apply()
+        Toast.makeText(this, if (treu) "Ja no t'agrada. Torna a prémer ☰ per a més opcions." else "T'agrada: és a «Receptes que m'agraden». Torna a prémer ☰ per a més opcions.", Toast.LENGTH_LONG).show()
+    }
+
+    // Mira si la pàgina és una recepta (dades schema.org Recipe) i en treu el nom i la foto
+    private val JS_RECEPTA = "(function(){var r=false;try{document.querySelectorAll('script[type=\"application/ld+json\"]').forEach(function(s){if(/\"@type\"\\s*:\\s*(\\[[^\\]]*)?\"Recipe\"/.test(s.textContent))r=true;});}catch(e){}" +
+            "if(document.querySelector('[itemtype*=\"schema.org/Recipe\"]'))r=true;" +
+            "var m=document.querySelector('meta[property=\"og:image\"],meta[name=\"og:image\"],meta[name=\"twitter:image\"]');var f=m&&!/logo|icon/i.test(m.content)?m.content:'';" +
+            // Sense foto declarada: la de les dades de la recepta, o la imatge més gran de la pàgina
+            "if(!f){try{document.querySelectorAll('script[type=\"application/ld+json\"]').forEach(function(s){var x=s.textContent.match(/\"image\"\\s*:\\s*(?:\\[\\s*)?(?:\\{[^}]*?\"url\"\\s*:\\s*)?\"([^\"]+)\"/);if(!f&&x&&!/logo|icon/i.test(x[1]))f=x[1];});}catch(e){}}" +
+            "if(!f){var g=0;document.querySelectorAll('img').forEach(function(i){var a=(i.naturalWidth||0)*(i.naturalHeight||0);if(i.naturalWidth>=300&&a>g&&!/logo|icon|avatar/i.test(i.src)){g=a;f=i.currentSrc||i.src;}});}" +
+            "var t=document.querySelector('meta[property=\"og:title\"]');" +
+            "return JSON.stringify({recepta:r,foto:f,nom:t?t.content:''});})()"
 
     private fun desaWeb(titol: String, url: String) {
         val prefs = getSharedPreferences("webs", Context.MODE_PRIVATE)

@@ -166,6 +166,12 @@ class MainActivity : Activity() {
         @JavascriptInterface
         fun teleOrdre(uri: String, payload: String, id: String) { tele.ordre(uri, payload, id) }
 
+        /** Receptes que m'agraden (adreces), perquè el navegador sàpiga si el cor és ple o buit. */
+        @JavascriptInterface
+        fun desaAgradades(json: String) {
+            getSharedPreferences("webs", Context.MODE_PRIVATE).edit().putString("agradades", json).apply()
+        }
+
         /** Webs desades des del navegador (botó ☰); les torna i les esborra de la cua. */
         @JavascriptInterface
         fun websPendents(): String {
