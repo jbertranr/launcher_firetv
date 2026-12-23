@@ -264,9 +264,13 @@ body.nou .marca-inici{position:fixed;right:-2vw;bottom:-3vw;z-index:0}
 .car-bloc::before,.car-bloc::after{content:"";height:.12vw;background:rgba(255,255,255,.22);flex:none;width:1.2vw}
 .car-bloc::after{flex:1}
 .car-cerca{max-width:none}
-.car-cerca .car-int{flex:none;display:flex;align-items:center;gap:.6vw;font-size:1.2vw;color:var(--suau);padding:.5vw 1.1vw;border-radius:2vw;border:.12vw solid rgba(255,255,255,.25);height:auto;width:auto;background:none;aspect-ratio:auto}
-.car-cerca .car-int svg{width:1.3vw;height:1.3vw;fill:currentColor}
-.car-cerca .car-int.focus{color:#101418;background:#fff;border-color:#fff;transform:none}
+.car-cerca-fila{display:flex;align-items:center;gap:1.2vw;margin:.9vw 0 1.4vw}
+.car-cerca-fila .car-cerca{margin:0;flex:1;max-width:58vw}
+.car-cerca-fila .car-web{height:4.2vw;box-sizing:border-box;border-radius:2.1vw;padding:0 1.6vw;font-size:1.3vw;background:rgba(255,255,255,.1);border-color:transparent}
+.car-cerca .car-rec{color:#fff;border-color:rgba(255,255,255,.4)}
+.car-int{flex:none;display:flex;align-items:center;gap:.6vw;font-size:1.2vw;color:var(--suau);padding:.5vw 1.1vw;border-radius:2vw;border:.12vw solid rgba(255,255,255,.25);height:auto;width:auto;background:none;aspect-ratio:auto}
+.car-int svg{width:1.3vw;height:1.3vw;fill:currentColor}
+.car-int.focus,.car-cerca-fila .car-web.focus{color:#101418;background:#fff;border-color:#fff;transform:none}
 
 /* Receptes amb el disseny de la Tele */
 .car-cerca{display:flex;align-items:center;gap:1vw;margin:.2vw 0 1.4vw;padding:0 1.4vw;height:4.2vw;border-radius:2.1vw;background:rgba(255,255,255,.1);border:.2vw solid transparent;max-width:52vw}
@@ -2252,19 +2256,29 @@ function refaFilaInternet(){
 var CAMP_REC = null, PRIMER_RESULTAT = false;
 function campReceptes(){
   if (!CAMP_REC) {
-    CAMP_REC = document.createElement("div"); CAMP_REC.className = "car-cerca";
-    CAMP_REC.innerHTML = '<span class="ic">' + IC.cerca + '</span><input id="car-text" type="text" placeholder="Busca una recepta: macarrons, pollastre, postres..." autocomplete="off" enterkeyhint="search">' +
-      (PROVES ? '<span class="ct car-int" id="car-int" tabindex="0" data-clau="acc:internet">' + IC.web + 'Busca a internet</span>' : '');
+    // Proves: dins del requadre, «Cerca al receptari»; fora, a la dreta, «Busca a internet». Tots dos sempre actius.
+    var caixa = '<div class="car-cerca"><span class="ic">' + IC.cerca + '</span><input id="car-text" type="text" placeholder="Busca una recepta: macarrons, pollastre, postres..." autocomplete="off" enterkeyhint="search">' +
+      (PROVES ? '<span class="ct car-int car-rec" id="car-rec" tabindex="0" data-clau="acc:rec">' + IC.receptes + 'Cerca al receptari</span>' : '') + '</div>';
+    CAMP_REC = document.createElement("div"); CAMP_REC.className = PROVES ? "car-cerca-fila" : "car-cerca-sol";
+    CAMP_REC.innerHTML = caixa + (PROVES ? '<span class="ct car-int car-web" id="car-int" tabindex="0" data-clau="acc:internet">' + IC.web + 'Busca a internet</span>' : '');
+    if (!PROVES) CAMP_REC = CAMP_REC.firstChild;
     var inp = CAMP_REC.querySelector("input");
     inp.dataset.clau = "";
+    function demanaText(){ avisa("Escriu primer què vols buscar"); posa(inp); inp.focus(); if (L.mostraTeclat) L.mostraTeclat(); }
     var bi = CAMP_REC.querySelector("#car-int");
     if (bi) bi.addEventListener("click", function(){
-      var q = textReceptes(); if (!q) { avisa("Escriu primer què vols buscar"); posa(inp); return; }
+      var q = textReceptes(); if (!q) { demanaText(); return; }
       obreUrl(((RCONF && RCONF.cercador) || CERCADOR) + encodeURIComponent("recepta " + q));
     });
+    var br = CAMP_REC.querySelector("#car-rec");
+    if (br) br.addEventListener("click", function(){ if (!textReceptes()) { demanaText(); return; } cercaAlReceptari(); });
     inp.addEventListener("focus", function(){ HEROI = null; alFocusRecepta(inp); });
   }
   return CAMP_REC;
+}
+function cercaAlReceptari(){
+  if (L.amagaTeclat) L.amagaTeclat(); var inp = $("car-text"); if (inp) inp.blur();
+  if (ACT) ACT.classList.remove("focus"); PRIMER_RESULTAT = !!textReceptes(); CAR_ACT = null; ACT = null; pintaCar();
 }
 function textReceptes(){ return CAMP_REC ? (CAMP_REC.querySelector("input").value || "").trim() : ""; }
 function elementsReceptes(){
@@ -2458,7 +2472,7 @@ function targetaRecepta(x, fila){
   return el;
 }
 function alFocusRecepta(el){
-  if (el.id !== "car-text" && el.id !== "car-int") setTimeout(function(){
+  if (el.id !== "car-text" && el.id !== "car-int" && el.id !== "car-rec") setTimeout(function(){
     var fila = el.parentNode, tit = fila && fila.previousElementSibling, cos = $("car-cos");
     if (tit && tit.previousElementSibling && tit.previousElementSibling.classList.contains("car-bloc")) tit = tit.previousElementSibling;
     if (tit && (tit.classList.contains("car-tit") || tit.classList.contains("car-bloc")) && cos.contains(tit)) cos.scrollTo({top: Math.max(0, tit.offsetTop - 4), behavior: "smooth"});
@@ -2466,6 +2480,7 @@ function alFocusRecepta(el){
   var clau = el.id === "car-text" ? "#cerca" : el.dataset ? el.dataset.clau || "" : ""; if (clau === HEROI) return; HEROI = clau;
   var h = $("car-heroi");
   if (clau === "acc:internet") clau = "acc:google";
+  if (clau === "acc:rec") clau = "#cerca";
   if (clau === "acc:mes") {
     $("car-llum").style.setProperty("--lc", "#3e9bf0");
     h.innerHTML = '<div class="tv-hr hr-anim"><div class="hr-tx"><div class="tv-gr">Cerca</div><div class="hr-nm">Més resultats</div>' +
@@ -2476,7 +2491,7 @@ function alFocusRecepta(el){
   if (clau === "#cerca" || clau === "acc:google" || !REC) {
     var n = REC ? REC.receptes.length : 0, nw = REC ? (REC.webs || []).filter(function(w){ return w.receptes; }).length : 0;
     $("car-llum").style.setProperty("--lc", "#ea5b2a");
-    h.innerHTML = '<div class="tv-hr hr-anim"><div class="hr-tx"><div class="tv-gr">Receptes</div><div class="hr-nm">' + (clau === "acc:google" ? "Busca-ho a Google" : "Què vols cuinar?") + '</div>' +
+    h.innerHTML = '<div class="tv-hr hr-anim"><div class="hr-tx"><div class="tv-gr">Receptes</div><div class="hr-nm">' + (clau === "acc:google" ? "Busca a internet" : "Què vols cuinar?") + '</div>' +
       '<div class="hr-dm">' + (clau === "acc:google" ? "S'obre la cerca de Google amb el que has escrit." : "Escriu un plat o un ingredient i prem OK. També hi pots arribar en castellà.") + '</div>' +
       '<div class="hr-xips">' + (n ? '<span>' + IC.receptes + n + ' receptes</span><span>' + IC.web + nw + ' webs de cuina</span>' : '<span>Baixant les receptes...</span>') + '</div></div>' +
       '<div class="tv-pant rec-pant"><span class="ac">' + (clau === "acc:google" ? IC.cerca : IC_PLAT) + '</span></div></div>';
@@ -2669,7 +2684,9 @@ document.addEventListener("keydown",function(ev){
     if (c===66 && k.length===1) return; // la «b» del teclat té el mateix codi que l'Enter d'Android
     if ((k==="ArrowDown"||c===40) && !ev.target.value.trim()) { ev.preventDefault(); if (L.amagaTeclat) L.amagaTeclat(); mou("b"); return; }
     if ((k==="Enter"||c===13||c===66||c===23) && !ev.target.value.trim()) { ev.preventDefault(); ev.target.focus(); if (L.mostraTeclat) L.mostraTeclat(); return; }
-    if (k==="Enter"||c===13||c===66||c===23||k==="ArrowDown"||c===40) { ev.preventDefault(); if (L.amagaTeclat) L.amagaTeclat(); ev.target.blur(); PRIMER_RESULTAT = !!ev.target.value.trim(); CAR_ACT = null; ACT = null; pintaCar(); return; }
+    if (k==="Enter"||c===13||c===66||c===23||k==="ArrowDown"||c===40) { ev.preventDefault(); cercaAlReceptari(); return; }
+    // Al final del text, la fletxa dreta passa als botons del costat
+    if (PROVES && (k==="ArrowRight"||c===39) && ev.target.selectionStart >= ev.target.value.length) { ev.preventDefault(); if (L.amagaTeclat) L.amagaTeclat(); ev.target.blur(); ACT = ev.target; mou("d"); return; }
     if (k==="Escape") { tancaCar(); return; }
     return;
   }
