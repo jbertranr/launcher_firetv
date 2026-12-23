@@ -164,7 +164,7 @@ body.proves::after{content:"";position:fixed;left:0;right:0;top:0;height:.45vw;z
 .hr-xips .dir{background:#e5484d;color:#fff;font-weight:600}
 .hr-xips .dir i{width:.7vw;height:.7vw;border-radius:50%;background:#fff;animation:batec 1.4s ease-in-out infinite}
 @keyframes batec{50%{opacity:.25}}
-.tv-pant{flex:none;width:31.8vw;height:17.9vw;align-self:flex-start;margin-top:-1.05vw;border-radius:1.4vw;overflow:hidden;position:relative;background:#0b0f14;
+.tv-pant{flex:none;width:33.47vw;height:18.83vw;align-self:flex-start;margin-top:-1.05vw;border-radius:1.4vw;overflow:hidden;position:relative;background:#0b0f14;
   box-shadow:0 1.6vw 4vw rgba(0,0,0,.55),0 0 0 .1vw rgba(255,255,255,.12)}
 .tv-pant video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s ease}
 .tv-pant.viu video{opacity:1}
@@ -237,7 +237,7 @@ body.proves .pc-cap{display:flex;align-items:flex-end;gap:1.2vw;flex:none;margin
 .pc-cap img{width:2.6vw;height:2.6vw;border-radius:.7vw}
 .pc-cap .pc-marc{font-size:1.45vw;font-weight:600;letter-spacing:.02em}
 .pc-cap .pc-sep{width:.12vw;height:2.2vw;background:rgba(255,255,255,.25);margin:0 .4vw;align-self:flex-end}
-.pc-cap .pc-tit{font-size:2.3vw;font-weight:400;color:var(--text);margin-bottom:-.42vw}
+.pc-cap .pc-tit{font-size:3.2vw;font-weight:400;letter-spacing:-.02em;color:var(--text);margin-bottom:-.36vw}
 .pc-cap .pc-temps{margin-left:auto;display:flex;align-items:flex-end;gap:.7vw;font-size:2.3vw;font-weight:300;color:var(--text);margin-bottom:-.42vw}
 .pc-temps svg{width:2.6vw;height:2.6vw;align-self:center;margin-top:-.6vw}
 .pc-temps small{font-size:1.25vw;color:var(--suau);margin-bottom:.35vw}
@@ -1478,7 +1478,7 @@ function pintaCar(){
 }
 function obreCar(tipus){
   CAR = tipus; ACT = null; CAR_ACT = null; HEROI = null; ENTRADA = true;
-  $("car-titol").textContent = tipus === "apps" ? "Aplicacions" : tipus === "canals" ? "Tele" : "Les meves webs";
+  $("car-titol").textContent = tipus === "apps" ? "Aplicacions" : tipus === "canals" ? "TeleMaite" : "Les meves webs";
   if (tipus === "canals") obreCanalsProves();
   $("car-ajuda").innerHTML = 'OK obre. Prem <b>☰</b> (el botó de les tres ratlles) per posar-la o treure-la de les preferides' + (tipus === "webs" ? ", o per canviar-li el nom o esborrar-la." : ".");
   $("pcar").classList.toggle("webs", tipus === "webs");
