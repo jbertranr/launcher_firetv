@@ -245,6 +245,15 @@ body.nou .marca-inici{position:fixed;right:-2vw;bottom:-3vw;z-index:0}
 .ct.tv.cf2 .tx{visibility:hidden}
 .rec-pant .ac svg{fill:rgba(255,255,255,.85)}
 
+/* Proposta Receptes: dos blocs */
+.car-bloc{display:flex;align-items:center;gap:1vw;margin:1.6vw 0 .6vw;font-size:1.05vw;letter-spacing:.16em;text-transform:uppercase;color:var(--suau)}
+.car-bloc::before,.car-bloc::after{content:"";height:.12vw;background:rgba(255,255,255,.22);flex:none;width:1.2vw}
+.car-bloc::after{flex:1}
+.car-cerca{max-width:none}
+.car-cerca .car-int{flex:none;display:flex;align-items:center;gap:.6vw;font-size:1.2vw;color:var(--suau);padding:.5vw 1.1vw;border-radius:2vw;border:.12vw solid rgba(255,255,255,.25);height:auto;width:auto;background:none;aspect-ratio:auto}
+.car-cerca .car-int svg{width:1.3vw;height:1.3vw;fill:currentColor}
+.car-cerca .car-int.focus{color:#101418;background:#fff;border-color:#fff;transform:none}
+
 /* Receptes amb el disseny de la Tele */
 .car-cerca{display:flex;align-items:center;gap:1vw;margin:.2vw 0 1.4vw;padding:0 1.4vw;height:4.2vw;border-radius:2.1vw;background:rgba(255,255,255,.1);border:.2vw solid transparent;max-width:52vw}
 .car-cerca .ic svg{width:1.8vw;height:1.8vw;fill:var(--suau);display:block}
@@ -1592,6 +1601,7 @@ function pintaCar(){
   var fila = 0;
   files.forEach(function(f){
     if (f.amaga) return;
+    if (f.bloc) { var bl = document.createElement("div"); bl.className = "car-bloc"; bl.innerHTML = '<span>' + esc(f.bloc) + '</span>'; cos.appendChild(bl); }
     var t = document.createElement("div"); t.className = "car-tit"; t.innerHTML = '<span class="ti" style="--t:' + f.c + '">' + IC[f.ic] + '</span>' + esc(f.tit) + (f.sub ? '<span>' + esc(f.sub) + '</span>' : ""); cos.appendChild(t);
     var r = document.createElement("div"); r.className = "car-fila"; r.dataset.id = f.id; cos.appendChild(r);
     f.el.forEach(function(x, n){ var e = targetaCar(x, f.id); if (ENTRADA && n < 8) { e.classList.add("entra"); e.style.setProperty("--d", (fila * 0.08 + n * 0.05) + "s"); } r.appendChild(e); });
@@ -1613,7 +1623,7 @@ function pintaCar(){
   }
   dest = dest || cos.querySelector(".ct");
   if (CAR === "receptes" && (!focus || !focus.clau) && !PRIMER_RESULTAT) dest = $("car-text");
-  if (PRIMER_RESULTAT) { dest = cos.querySelector('.ct[data-fila="res"]') || dest; PRIMER_RESULTAT = false; }
+  if (PRIMER_RESULTAT) { dest = cos.querySelector('.car-fila[data-id="mq"] .ct:not(.pista)') || cos.querySelector('.ct[data-fila="res"]') || dest; PRIMER_RESULTAT = false; }
   ENTRADA = false;
   posa(dest); if (dest) dest.scrollIntoView({block:"nearest", inline:"nearest"});
 }
@@ -2207,9 +2217,15 @@ var CAMP_REC = null, PRIMER_RESULTAT = false;
 function campReceptes(){
   if (!CAMP_REC) {
     CAMP_REC = document.createElement("div"); CAMP_REC.className = "car-cerca";
-    CAMP_REC.innerHTML = '<span class="ic">' + IC.cerca + '</span><input id="car-text" type="text" placeholder="Busca una recepta: macarrons, pollastre, postres..." autocomplete="off" enterkeyhint="search">';
+    CAMP_REC.innerHTML = '<span class="ic">' + IC.cerca + '</span><input id="car-text" type="text" placeholder="Busca una recepta: macarrons, pollastre, postres..." autocomplete="off" enterkeyhint="search">' +
+      (PROVES ? '<span class="ct car-int" id="car-int" tabindex="0" data-clau="acc:internet">' + IC.web + 'Busca a internet</span>' : '');
     var inp = CAMP_REC.querySelector("input");
     inp.dataset.clau = "";
+    var bi = CAMP_REC.querySelector("#car-int");
+    if (bi) bi.addEventListener("click", function(){
+      var q = textReceptes(); if (!q) { avisa("Escriu primer què vols buscar"); posa(inp); return; }
+      obreUrl(((RCONF && RCONF.cercador) || CERCADOR) + encodeURIComponent("recepta " + q));
+    });
     inp.addEventListener("focus", function(){ HEROI = null; alFocusRecepta(inp); });
   }
   return CAMP_REC;
@@ -2253,11 +2269,47 @@ function desaExtra(r){
   try { localStorage.setItem("rec-extres", JSON.stringify(ex)); } catch(e){}
 }
 function idDia(){ var d = new Date(); return d.getFullYear() * 400 + d.getMonth() * 32 + d.getDate(); }
+/* Proposta: dos blocs. A dalt, la cerca (les meves receptes i el receptari); a sota, tot el receptari.
+   «Les meves receptes» = preferides + desades des del navegador, en una sola llista. */
+function mevesReceptes(tots){
+  var ex = llegeix("rec-extres", {}), fav = preferides("receptes"), per = {};
+  tots.forEach(function(x){ per[x.clau] = x; });
+  var claus = fav.slice(); Object.keys(ex).forEach(function(u){ if (ex[u].desada && claus.indexOf(u) < 0) claus.push(u); });
+  function quan(u){ return (ex[u] && ex[u].t) || (llegeix("us-receptes", {})[u] || {}).t || 0; }
+  return claus.filter(function(u){ return per[u]; }).sort(function(a, b){ return quan(b) - quan(a); }).map(function(u){ return per[u]; });
+}
+function filesReceptesNou(tots, darreres, q, per){
+  var f = [], meves = mevesReceptes(tots);
+  if (q) {
+    var qq = termesParaules(q);
+    var mq = meves.filter(function(x){ var pars = paraulesDe(x.nom); return qq.every(function(a){ return posicions(pars, a).length; }); });
+    var hi = {}; mq.forEach(function(x){ hi[x.clau] = 1; });
+    var res = filtraParaules(q).map(function(r){ return per[r.url]; }).filter(function(x){ return x && !hi[x.clau]; }).slice(0, 40);
+    f.push({id:"mq", bloc:"Resultats de la cerca «" + q + "»", ic:"estrella", c:"#f2a93b", tit:"A les meves receptes", sub: mq.length ? mq.length + "" : "", el: mq, buit:"Cap de les teves receptes té aquestes paraules."});
+    f.push({id:"res", ic:"receptes", c:"#ea5b2a", tit:"Al receptari de Cuina", sub: res.length >= 40 ? "les 40 primeres" : res.length + "", el: res,
+      buit:"Cap recepta del receptari té totes aquestes paraules. Prova «Busca a internet», al costat del cercador."});
+  }
+  f.push({id:"mev", bloc:"Tot el receptari", ic:"estrella", c:"#f2a93b", tit:"Les meves receptes", sub: meves.length ? meves.length + "" : "", el: meves,
+    buit:"Prem ☰ sobre qualsevol recepta, o «Desa com a recepta» al navegador, i sortirà aquí."});
+  f.push({id:"dar", ic:"rellotge", c:"#3e9bf0", tit:"Mirades darrerament", el: darreres, buit:"Quan obris alguna recepta des de Cuina, sortirà aquí."});
+  var llav = idDia(), idees = [], vistes = {};
+  for (var i = 0; idees.length < 14 && i < 400; i++) {
+    llav = (llav * 1103515245 + 12345) % 2147483648;
+    var x = tots[llav % tots.length]; if (x && !x.extra && x.r.foto && !vistes[x.clau]) { vistes[x.clau] = 1; idees.push(x); }
+  }
+  f.push({id:"ide", ic:"receptes", c:"#ea5b2a", tit:"Idees per avui", sub:"cada dia en surten d'altres", el: idees});
+  (REC.webs || []).forEach(function(w, n){
+    if (!w.receptes) return;
+    var el = tots.filter(function(x){ return !x.extra && x.r.web === w.id; });
+    if (el.length) f.push({id:"w" + n, ic:"web", c: w.c, tit:w.nom, sub: el.length + (el.length === 1 ? " recepta" : " receptes"), el: el.slice(0, 24)});
+  });
+  return f;
+}
 function filesReceptes(tots, fav, darreres){
   var f = [], q = textReceptes(), per = {};
   tots.forEach(function(x){ per[x.clau] = x; });
   if (!REC) return [{id:"carrega", ic:"receptes", c:"#ea5b2a", tit:"Receptes", el:[], buit:"Baixant les receptes... Si triga, comprova la connexió a internet."}];
-  if (q && PROVES) f.push(filaInternet(q));
+  if (PROVES) return filesReceptesNou(tots, darreres, q, per);
   if (q) {
     var res = (PROVES ? filtraParaules(q) : filtra(q)).slice(0, 40).map(function(r){ return per[r.url]; }).filter(Boolean);
     var gg = targetaRecepta({clau:"acc:google", nom:"Busca «recepta " + q + "» a Google", acc:true}, "res");
@@ -2309,6 +2361,7 @@ function alFocusRecepta(el){
   }, 0); else $("car-cos").scrollTo({top: 0, behavior: "smooth"});
   var clau = el.id === "car-text" ? "#cerca" : el.dataset ? el.dataset.clau || "" : ""; if (clau === HEROI) return; HEROI = clau;
   var h = $("car-heroi");
+  if (clau === "acc:internet") clau = "acc:google";
   if (clau === "#cerca" || clau === "acc:google" || !REC) {
     var n = REC ? REC.receptes.length : 0, nw = REC ? (REC.webs || []).filter(function(w){ return w.receptes; }).length : 0;
     $("car-llum").style.setProperty("--lc", "#ea5b2a");
