@@ -87,6 +87,8 @@ body.proves::after{content:"";position:fixed;left:0;right:0;top:0;height:.45vw;z
 .car-tit span{font-size:1.2vw;color:var(--suau);font-weight:400}
 .car-fila{display:flex;gap:1.4vw;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;padding:1vw 1vw 1.2vw;margin:0 -1vw}
 .car-fila::-webkit-scrollbar{display:none}
+/* En créixer amb el focus, la primera i l'última targeta no han de quedar tallades */
+.car-fila{scroll-padding-inline:1.8vw}
 .ct{flex:none;width:16vw;outline:none;border-radius:1.2vw;border:.3vw solid transparent;background:rgba(255,255,255,.07);
   overflow:hidden;position:relative;transition:transform .14s ease,border-color .14s ease,background .14s ease}
 .ct .im{height:9vw;display:flex;align-items:center;justify-content:center;background:var(--c,#3e9bf0);position:relative;overflow:hidden}
@@ -1682,7 +1684,7 @@ function pintaCar(){
   if (CAR === "receptes" && (!focus || !focus.clau) && !PRIMER_RESULTAT) dest = $("car-text");
   if (PRIMER_RESULTAT) { dest = cos.querySelector('.ct[data-fila="res"]') || dest; PRIMER_RESULTAT = false; }
   ENTRADA = false;
-  posa(dest); if (dest) dest.scrollIntoView({block:"nearest", inline:"nearest"});
+  posa(dest); if (dest) { dest.scrollIntoView({block:"nearest", inline:"nearest"}); if (dest.parentNode && dest.parentNode.firstElementChild === dest) dest.parentNode.scrollLeft = 0; }
 }
 function obreCar(tipus){
   CAR = tipus; ACT = null; CAR_ACT = null; HEROI = null; ENTRADA = true;
@@ -2698,7 +2700,8 @@ function mou(dir){
     var pri = (dir==="e"||dir==="d") ? Math.abs(dx)+Math.abs(dy)*3 : Math.abs(dy)+Math.abs(dx)*3;
     if(pri<md){ md=pri; millor=e; }
   });
-  if(millor){ posa(millor); millor.scrollIntoView({block:"nearest", inline:"nearest"}); }
+  if(millor){ posa(millor); millor.scrollIntoView({block:"nearest", inline:"nearest"});
+    var fi = millor.parentNode; if (fi && fi.classList && fi.classList.contains("car-fila") && fi.firstElementChild === millor) fi.scrollLeft = 0; }
 }
 document.addEventListener("keydown",function(ev){
   var k=ev.key||"", c=ev.keyCode;
