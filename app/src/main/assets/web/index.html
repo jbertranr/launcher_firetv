@@ -2146,21 +2146,35 @@ function rebInternet(clau, text){
     if (!q.every(function(alts){ return posicions(pars, alts).length; })) return;
     if (INTERNET.per[x.link] && INTERNET.llista.indexOf(INTERNET.per[x.link]) >= 0) return;
     var og = x.yoast_head_json && x.yoast_head_json.og_image && x.yoast_head_json.og_image[0];
-    var r = {nom:nom, url:x.link, web:web, foto: x.jetpack_featured_media_url || (og && og.url) || "", _mid:x.featured_media};
-    REC && REC.receptes.forEach(function(l){ if (l.url === r.url) { r.foto = r.foto || l.foto; r.minuts = l.minuts; r.racions = l.racions; r.resum = l.resum; r.categoria = l.categoria; } });
+    // Les que ja són al receptari de Cuina no es tornen a posar
+    if (urlsReceptari()[urlNeta(x.link)]) return;
+    var r = {nom:nom, url:x.link, web:web, ca: !!(w && w.ca), foto: x.jetpack_featured_media_url || (og && og.url) || "", _mid:x.featured_media};
     INTERNET.llista.push(r); INTERNET.per[r.url] = r;
     if (!r.foto && r._mid) sense.push(r._mid);
   });
   if (sense.length && w) try { L.baixaText("https://" + w.domini + "/wp-json/wp/v2/media?per_page=20&include=" + sense.join(",") + "&_fields=id,source_url,media_details.sizes", "rmed:" + n + ":" + web); } catch(e){}
   refaFilaInternet();
 }
+function urlNeta(u){ return String(u || "").replace(/^https?:\/\/(www\.)?/, "").replace(/[?#].*$/, "").replace(/\/+$/, ""); }
+var URLS_REC = null, URLS_REC_DE = null;
+function urlsReceptari(){
+  if (!REC) return {};
+  if (URLS_REC_DE !== REC) { URLS_REC = {}; REC.receptes.forEach(function(r){ URLS_REC[urlNeta(r.url)] = 1; }); URLS_REC_DE = REC; }
+  return URLS_REC;
+}
 function filaInternet(q){
   demanaInternet(q);
+  // La lupa de Google, al davant: a un sol clic si la fila queda buida o no hi ha el que busques
   var g = targetaRecepta({clau:"acc:google", nom:"Busca «recepta " + q + "» a Google", acc:true}, "int");
   return {id:"int", ic:"web", c:"#3e9bf0", tit:"Receptes trobades a internet", sub: subInternet(),
-    el: elementsInternet(), extra: g, buit: textBuitInternet()};
+    el: elementsInternet(), extra: g, primer: true, buit: textBuitInternet()};
 }
-function elementsInternet(){ return INTERNET.llista.map(function(r){ return {clau:r.url, nom:r.nom, r:r}; }); }
+/* Primer les de webs en català, i dins de cada llengua en l'ordre que han arribat */
+function elementsInternet(){
+  return INTERNET.llista.map(function(r, i){ return {r:r, i:i}; })
+    .sort(function(a, b){ return (b.r.ca ? 1 : 0) - (a.r.ca ? 1 : 0) || a.i - b.i; })
+    .map(function(o){ return {clau:o.r.url, nom:o.r.nom, r:o.r}; });
+}
 function subInternet(){ return INTERNET.pendents > 0 ? "buscant a " + WEBS_INTERNET.length + " webs..." : INTERNET.llista.length + (INTERNET.llista.length === 1 ? " recepta" : " receptes") + " a " + WEBS_INTERNET.length + " webs de cuina"; }
 function textBuitInternet(){ return INTERNET.pendents > 0 ? "Buscant a les webs de receptes..." : "No n'he trobat cap a les webs on puc buscar. Ho pots buscar a Google."; }
 function refaFilaInternet(){
@@ -2173,7 +2187,7 @@ function refaFilaInternet(){
   var els = elementsInternet();
   els.forEach(function(x){ r.appendChild(targetaRecepta(x, "int")); });
   if (!els.length) { var pp = document.createElement("div"); pp.className = "ct pista"; pp.tabIndex = 0; pp.dataset.fila = "int"; pp.innerHTML = '<div class="tx"><div class="nm">' + esc(textBuitInternet()) + '</div></div>'; r.appendChild(pp); }
-  if (g) r.appendChild(g);
+  if (g) r.insertBefore(g, r.firstChild);
   if (tenia) { var d = null; Array.prototype.forEach.call(r.children, function(c){ if (!d && c.dataset.clau === clauAct) d = c; }); posa(d || r.firstChild); }
 }
 
@@ -2438,6 +2452,7 @@ document.addEventListener("keydown",function(ev){
     return;
   }
   if (ev.target && ev.target.id==="car-text") {
+    if (c===66 && k.length===1) return; // la «b» del teclat té el mateix codi que l'Enter d'Android
     if ((k==="Enter"||c===13||c===66||c===23) && !ev.target.value.trim()) { ev.preventDefault(); ev.target.focus(); if (L.mostraTeclat) L.mostraTeclat(); return; }
     if (k==="Enter"||c===13||c===66||c===23||k==="ArrowDown"||c===40) { ev.preventDefault(); if (L.amagaTeclat) L.amagaTeclat(); ev.target.blur(); PRIMER_RESULTAT = !!ev.target.value.trim(); CAR_ACT = null; ACT = null; pintaCar(); return; }
     if (k==="Escape") { tancaCar(); return; }
