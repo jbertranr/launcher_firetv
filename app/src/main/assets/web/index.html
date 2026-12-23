@@ -163,9 +163,11 @@ body.proves .pc-cap{display:flex;align-items:center;gap:1.1vw;flex:none;margin-b
 body.proves .pc-peu{display:flex;justify-content:space-between;align-items:center;flex:none;margin-top:1vw;padding-top:1vw;
   border-top:.1vw solid rgba(255,255,255,.12);font-size:1.2vw;color:var(--suau);position:relative;z-index:1}
 .pc-peu b{color:var(--text);font-weight:500}
-body.proves .pc-marca{display:block;position:absolute;right:-1.5vw;bottom:-5.2vw;font-size:19vw;font-weight:800;letter-spacing:-.06em;line-height:1;
-  color:rgba(255,255,255,.035);pointer-events:none;user-select:none;z-index:-1}
-body.proves .pc-marca i{font-style:normal;color:rgba(242,169,59,.12)}
+body.proves .pc-marca{display:block;position:absolute;right:-2vw;bottom:-3vw;width:44vw;color:rgba(255,255,255,.045);pointer-events:none;z-index:-1}
+body.proves .pc-marca svg{width:100%;height:auto;display:block}
+body.proves .pc-marca svg path + path{stroke:rgba(242,169,59,.14)}
+.pc-logo{display:block;color:#fff;height:3.2vw}
+.pc-logo svg{height:100%;width:auto;display:block}
 body.proves #prec{padding:2.6vw 5vw 1.6vw}
 body.proves #prec .rc-cap h2,body.proves #car-ajuda{display:none}
 .pc-foto{display:none}
@@ -1415,20 +1417,22 @@ function menuCar(el){
 }
 
 /* ---------- Proves: capçalera i peu comuns a totes les pantalles ---------- */
+/* Logotip nou (proves): la paraula «cuina» d'un sol traç, amb vapor taronja sobre la i */
+var LOGO_NOU = '<svg viewBox="0 -12 110 44" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M17.07,12.93 A10,10 0 1 0 17.07,27.07 M26,10 V21 A9,9 0 0 0 44,21 M44,10 V30 M53,12 V30 M61,30 V10 M61,19 A9,9 0 0 1 79,19 V30 M95,10 A10,10 0 1 0 95.01,10 M105,10 V30" stroke="currentColor" stroke-width="4.2"/><path d="M49.5,4 q-2,-3 0,-6 t0,-6 M53,5 q-2,-3.5 0,-7 t0,-7 M56.5,4 q-2,-3 0,-6 t0,-6" stroke="#f2a93b" stroke-width="2.2"/></svg>';
 function vesteixPanells(){
   if (!PROVES) return;
   var logo = (document.querySelector(".titol .logo") || {}).src || "";
   Array.prototype.forEach.call(document.querySelectorAll(".panell"), function(p){
     var h = p.querySelector("h2"), tit = h ? h.textContent : "";
     var cap = document.createElement("div"); cap.className = "pc-cap";
-    cap.innerHTML = '<img alt="" src="' + logo + '"><span class="pc-marc">Cuina</span><span class="pc-sep"></span><span class="pc-tit">' + esc(tit) + '</span><span class="pc-hora"></span>';
+    cap.innerHTML = '<span class="pc-logo">' + LOGO_NOU + '</span><span class="pc-sep"></span><span class="pc-tit">' + esc(tit) + '</span><span class="pc-hora"></span>';
     p.insertBefore(cap, p.firstChild);
     var peu = document.createElement("div"); peu.className = "pc-peu";
     peu.innerHTML = '<span><b>Fletxes</b> per moure\'t · <b>OK</b> per obrir · <b>☰</b> opcions · <b>Enrere</b> per tornar</span><span>Proves</span>';
     p.appendChild(peu);
     var ft = document.createElement("div"); ft.className = "pc-foto"; ft.innerHTML = "<i></i>"; p.insertBefore(ft, p.firstChild);
     new MutationObserver(function(){ if (p.classList.contains("obert")) fotoPanell(ft); }).observe(p, {attributes:true, attributeFilter:["class"]});
-    var m = document.createElement("div"); m.className = "pc-marca"; m.innerHTML = 'cuina<i>.</i>'; p.insertBefore(m, p.firstChild);
+    var m = document.createElement("div"); m.className = "pc-marca"; m.innerHTML = LOGO_NOU; p.insertBefore(m, p.firstChild);
     if (h) new MutationObserver(function(){ cap.querySelector(".pc-tit").textContent = h.textContent; }).observe(h, {childList:true, characterData:true, subtree:true});
   });
   horaPanells();
