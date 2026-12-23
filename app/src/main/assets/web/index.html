@@ -533,6 +533,7 @@ var IC = {
   proves: '<svg viewBox="0 0 24 24"><path d="M9 2h6v2h-1v5.2l5.6 9.4A2.2 2.2 0 0 1 17.7 22H6.3a2.2 2.2 0 0 1-1.9-3.4L10 9.2V4H9zm3 9.6L8.7 17h6.6z"/></svg>',
   rellotge: '<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 2a8 8 0 1 1 0 16 8 8 0 0 1 0-16zm-1 3h2v5.6l3.7 2.2-1 1.7L11 13.7z"/></svg>',
   grafic: '<svg viewBox="0 0 24 24"><path d="M4 20V10h3v10zm6.5 0V4h3v16zM17 20v-7h3v7z"/></svg>',
+  polze: '<svg viewBox="0 0 24 24"><path d="M1 21h4V9H1v12zm22-11c0-1.1-.9-2-2-2h-6.31l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L14.17 1 7.59 7.59C7.22 7.95 7 8.45 7 9v10c0 1.1.9 2 2 2h9c.83 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73v-2z"/></svg>',
   estrella: '<svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.2 6.6.7-5 4.5 1.4 6.6L12 17.2l-5.9 3.3 1.4-6.6-5-4.5 6.6-.7z"/></svg>',
   mes: '<svg viewBox="0 0 24 24"><path d="M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6z"/></svg>',
   teclat: '<svg viewBox="0 0 24 24"><path d="M3 6h18v12H3zm2 2v8h14V8zm1 1h2v2H6zm3 0h2v2H9zm3 0h2v2h-2zm3 0h2v2h-2zM6 12h2v2H6zm3 0h6v2H9zm7 0h2v2h-2z"/></svg>',
@@ -1574,7 +1575,7 @@ function elementsCanals(){
 function filesCanals(tots, fav, darrers, mes){
   var colors = ["#3e9bf0","#e5484d","#46a758","#9b6cf0","#f2a93b","#12a594","#d6409f","#5b5bd6","#e54d2e","#0090ff"];
   var f = [
-    {id:"fav", ic:"estrella", c:"#f2a93b", tit:"Preferits", sub: fav.length ? "els que tries tu" : "", el: fav,
+    {id:"fav", ic:"polze", c:"#f2a93b", tit:"Preferits", sub: fav.length ? "els que tries tu" : "", el: fav,
      buit:"Encara no n'hi ha. Ves a qualsevol canal d'aquí sota i prem ☰ (el botó de les tres ratlles) per posar-lo aquí."},
     {id:"dar", ic:"rellotge", c:"#3e9bf0", tit:"Vistos darrerament", el: darrers, buit:"Quan miris algun canal des de Cuina, sortirà aquí."},
     {id:"mes", ic:"grafic", c:"#46a758", tit:"Els més vistos", el: mes, buit:"Cuina va comptant les vegades que mires cada canal."}
@@ -1619,7 +1620,7 @@ function targetaCanal(x, fila){
   el.innerHTML = '<div class="im' + (x.tipus === "acc" ? ' amb' : '') + (cp ? ' tv-fot' : '') + (fl ? ' plena' + (fl.indexOf("gradient") >= 0 ? ' degr' : '') : '') + '">' + (cp ? '<img class="fr" alt="" src="' + cp.d + '">' : '') +
     '<span class="lt">' + esc(x.nom) + '</span>' + cos + (cp ? '<span class="nm2">' + esc(x.nom) + '</span>' : '') +
     (x.tipus === "ant" ? '<span class="nu">' + esc(x.n) + '</span>' : '') + '</div>' +
-    '<div class="tx"><div class="nm">' + esc(x.nom) + '</div></div><span class="es">' + IC.estrella + '</span>';
+    '<div class="tx"><div class="nm">' + esc(x.nom) + '</div></div><span class="es">' + IC.polze + '</span>';
   el.addEventListener("click", function(){
     posa(el);
     if (x.tipus === "web" && ampliaPantalla(function(){ obreCanalWeb(x); })) return;
@@ -1675,7 +1676,7 @@ function alFocusCanal(el){
   var xips = (x.tipus === "web" ? '<span class="dir"><i></i>En directe</span>' : '') +
     (x.tipus !== "acc" ? (u.t ? '<span>' + IC.rellotge + 'Vist ' + esc(quanFa(u.t)) + '</span>' : '<span>' + IC.rellotge + 'Encara no l\'has mirat des de Cuina</span>') : '') +
     (u.n ? '<span>' + IC.grafic + u.n + (u.n === 1 ? ' vegada' : ' vegades') + '</span>' : '') +
-    (fav ? '<span class="pref">' + IC.estrella + 'Preferit</span>' : '');
+    (fav ? '<span class="pref">' + IC.polze + 'Preferit</span>' : '');
   var desc = x.tipus === "acc" ? "Canvia la tele LG a l'antena. Amunt i avall canvien de canal i Enrere torna a Cuina." :
     x.tipus === "app" ? "S'obre l'aplicació al Fire TV." : x.tipus === "ant" ? "Es veu per l'antena de la LG; Cuina fa de comandament." : esc(x.grup || "");
   var pant = x.tipus === "app" && ICONES[x.paquet] ? '<img class="ap" alt="" src="' + ICONES[x.paquet] + '" onload="this.parentNode.classList.add(\'amb\')">' :
