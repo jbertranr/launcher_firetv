@@ -626,8 +626,9 @@ var L = REAL ? window.Llancador : {
   mostraTeclat: function(){}, amagaTeclat: function(){},
   baixaText: function(u, clau){
     function prova(url, seg){ fetch(url).then(function(r){ if(!r.ok) throw 0; return r.text(); })
-      .then(function(t){ window.textRemot(clau, t); }).catch(function(){ if (seg) prova(seg, null); }); }
-    prova(clau === "canals" ? "canals.json" : "receptes.json", u);
+      .then(function(t){ window.textRemot(clau, t); }).catch(function(){ if (seg) prova(seg, null); else window.textRemot(clau, null); }); }
+    var local = clau === "canals" || clau === "receptes";
+    prova(clau === "canals" ? "canals.json" : clau === "receptes" ? "receptes.json" : u, local ? u : null);
   },
   teleConnecta: function(){
     setTimeout(function(){ window.teleAvis("aparellant", {text:"Accepta el missatge que ha sortit a la tele."}); }, 400);
@@ -873,6 +874,7 @@ function carregaReceptes(forca){
 }
 window.textRemot = function(clau, text){
   if (clau === "canals") { rebCanalsWeb(text); return; }
+  if (clau.indexOf("rint:") === 0 || clau.indexOf("rmed:") === 0) { rebInternet(clau, text); return; }
   if (clau !== "receptes" || !text) return;
   try {
     var d = prepara(JSON.parse(text)); if (!d.receptes || !d.receptes.length) return;
@@ -1581,7 +1583,7 @@ function pintaCar(){
   files.forEach(function(f){
     if (f.amaga) return;
     var t = document.createElement("div"); t.className = "car-tit"; t.innerHTML = '<span class="ti" style="--t:' + f.c + '">' + IC[f.ic] + '</span>' + esc(f.tit) + (f.sub ? '<span>' + esc(f.sub) + '</span>' : ""); cos.appendChild(t);
-    var r = document.createElement("div"); r.className = "car-fila"; cos.appendChild(r);
+    var r = document.createElement("div"); r.className = "car-fila"; r.dataset.id = f.id; cos.appendChild(r);
     f.el.forEach(function(x, n){ var e = targetaCar(x, f.id); if (ENTRADA && n < 8) { e.classList.add("entra"); e.style.setProperty("--d", (fila * 0.08 + n * 0.05) + "s"); } r.appendChild(e); });
     fila++;
     if (!f.el.length && f.buit) {
@@ -2099,6 +2101,82 @@ function alFocusConfig(el){
     '<div class="tv-pant rec-pant" style="--c:' + x.c + '"><span class="ac">' + IC[x.ic] + '</span></div></div>';
 }
 
+/* ---------- Proves: receptes trobades a internet ----------
+   Cuina pregunta en directe al cercador propi (WordPress) de les webs de receptes que ho permeten
+   (robots.txt i Content-Signal comprovats el 23/12). Les castellanes reben les paraules traduïdes. */
+var WEBS_INTERNET = [
+  {id:"gourmet", domini:"www.elgourmetcatala.cat", ca:true},
+  {id:"receptari", domini:"receptari.cat", ca:true},
+  {id:"sbieta", domini:"www.recetasdesbieta.com"},
+  {id:"javi", domini:"javirecetas.com"},
+  {id:"peque", domini:"www.pequerecetas.com"}
+];
+var INTERNET = {q:"", n:0, pendents:0, llista:[], per:{}};
+function textEntitats(t){ var d = document.createElement("textarea"); d.innerHTML = String(t || ""); return d.value; }
+function demanaInternet(q){
+  if (INTERNET.q === q) return;
+  INTERNET = {q:q, n:INTERNET.n + 1, pendents:WEBS_INTERNET.length, llista:[], per:INTERNET.per};
+  var pars = paraulesDe(q).filter(function(t){ return !PARAULES_BUIDES[t]; });
+  var es = pars.map(function(t){ return (SINONIMS[t] || t).split(" ")[0]; }).join(" ");
+  WEBS_INTERNET.forEach(function(w){
+    var u = "https://" + w.domini + "/wp-json/wp/v2/posts?per_page=20&search=" + encodeURIComponent(w.ca ? pars.join(" ") : es) +
+      "&_fields=id,title,link,featured_media,jetpack_featured_media_url,yoast_head_json.og_image";
+    try { L.baixaText(u, "rint:" + INTERNET.n + ":" + w.id); } catch(e){ INTERNET.pendents--; }
+  });
+}
+function rebInternet(clau, text){
+  var p = clau.split(":"), n = parseInt(p[1], 10), web = p[2];
+  if (n !== INTERNET.n) return;
+  var w = null; WEBS_INTERNET.forEach(function(x){ if (x.id === web) w = x; });
+  if (p[0] === "rmed") {
+    var m = []; try { m = JSON.parse(text || "[]"); } catch(e){}
+    m.forEach(function(x){
+      var s = x.media_details && x.media_details.sizes, u = (s && (s.medium_large || s.large || s.medium) || {}).source_url || x.source_url;
+      INTERNET.llista.forEach(function(r){ if (r._mid === x.id && !r.foto) r.foto = u; });
+    });
+    refaFilaInternet(); return;
+  }
+  INTERNET.pendents--;
+  var posts = []; try { posts = JSON.parse(text || "[]"); } catch(e){}
+  if (!Array.isArray(posts)) posts = [];
+  var q = termesParaules(INTERNET.q), sense = [];
+  posts.forEach(function(x){
+    var nom = textEntitats(x.title && x.title.rendered), pars = paraulesDe(nom);
+    // Només les que tenen totes les paraules al títol (el cercador de WordPress també mira dins del text)
+    if (!q.every(function(alts){ return posicions(pars, alts).length; })) return;
+    if (INTERNET.per[x.link] && INTERNET.llista.indexOf(INTERNET.per[x.link]) >= 0) return;
+    var og = x.yoast_head_json && x.yoast_head_json.og_image && x.yoast_head_json.og_image[0];
+    var r = {nom:nom, url:x.link, web:web, foto: x.jetpack_featured_media_url || (og && og.url) || "", _mid:x.featured_media};
+    REC && REC.receptes.forEach(function(l){ if (l.url === r.url) { r.foto = r.foto || l.foto; r.minuts = l.minuts; r.racions = l.racions; r.resum = l.resum; r.categoria = l.categoria; } });
+    INTERNET.llista.push(r); INTERNET.per[r.url] = r;
+    if (!r.foto && r._mid) sense.push(r._mid);
+  });
+  if (sense.length && w) try { L.baixaText("https://" + w.domini + "/wp-json/wp/v2/media?per_page=20&include=" + sense.join(",") + "&_fields=id,source_url,media_details.sizes", "rmed:" + n + ":" + web); } catch(e){}
+  refaFilaInternet();
+}
+function filaInternet(q){
+  demanaInternet(q);
+  var g = targetaRecepta({clau:"acc:google", nom:"Busca «recepta " + q + "» a Google", acc:true}, "int");
+  return {id:"int", ic:"web", c:"#3e9bf0", tit:"Receptes trobades a internet", sub: subInternet(),
+    el: elementsInternet(), extra: g, buit: textBuitInternet()};
+}
+function elementsInternet(){ return INTERNET.llista.map(function(r){ return {clau:r.url, nom:r.nom, r:r}; }); }
+function subInternet(){ return INTERNET.pendents > 0 ? "buscant a " + WEBS_INTERNET.length + " webs..." : INTERNET.llista.length + (INTERNET.llista.length === 1 ? " recepta" : " receptes") + " a " + WEBS_INTERNET.length + " webs de cuina"; }
+function textBuitInternet(){ return INTERNET.pendents > 0 ? "Buscant a les webs de receptes..." : "No n'he trobat cap a les webs on puc buscar. Ho pots buscar a Google."; }
+function refaFilaInternet(){
+  if (CAR !== "receptes" || !$("pcar").classList.contains("obert")) return;
+  var r = document.querySelector('#car-cos .car-fila[data-id="int"]'); if (!r) return;
+  var tenia = ACT && r.contains(ACT), clauAct = tenia ? ACT.dataset.clau : null;
+  var tit = r.previousElementSibling; if (tit) { var sp = tit.querySelector("span:not(.ti)"); if (sp) sp.textContent = subInternet(); }
+  var g = r.querySelector('[data-clau="acc:google"]');
+  r.innerHTML = "";
+  var els = elementsInternet();
+  els.forEach(function(x){ r.appendChild(targetaRecepta(x, "int")); });
+  if (!els.length) { var pp = document.createElement("div"); pp.className = "ct pista"; pp.tabIndex = 0; pp.dataset.fila = "int"; pp.innerHTML = '<div class="tx"><div class="nm">' + esc(textBuitInternet()) + '</div></div>'; r.appendChild(pp); }
+  if (g) r.appendChild(g);
+  if (tenia) { var d = null; Array.prototype.forEach.call(r.children, function(c){ if (!d && c.dataset.clau === clauAct) d = c; }); posa(d || r.firstChild); }
+}
+
 /* ---------- Proves: Receptes amb el disseny de la Tele (la foto de la recepta en gran) ---------- */
 var CAMP_REC = null, PRIMER_RESULTAT = false;
 function campReceptes(){
@@ -2121,11 +2199,12 @@ function filesReceptes(tots, fav, darreres){
   var f = [], q = textReceptes(), per = {};
   tots.forEach(function(x){ per[x.clau] = x; });
   if (!REC) return [{id:"carrega", ic:"receptes", c:"#ea5b2a", tit:"Receptes", el:[], buit:"Baixant les receptes... Si triga, comprova la connexió a internet."}];
+  if (q && PROVES) f.push(filaInternet(q));
   if (q) {
     var res = (PROVES ? filtraParaules(q) : filtra(q)).slice(0, 40).map(function(r){ return per[r.url]; }).filter(Boolean);
     var gg = targetaRecepta({clau:"acc:google", nom:"Busca «recepta " + q + "» a Google", acc:true}, "res");
-    f.push({id:"res", ic:"cerca", c:"#3e9bf0", tit:"Receptes amb «" + q + "»", sub: res.length >= 40 ? "les 40 primeres" : res.length + "", el:res, extra:gg,
-      buit:"Cap recepta recollida ho té. Ho pots buscar a Google."});
+    f.push({id:"res", ic:"cerca", c:"#3e9bf0", tit: PROVES ? "Al receptari de Cuina" : "Receptes amb «" + q + "»", sub: res.length >= 40 ? "les 40 primeres" : res.length + "", el:res, extra: PROVES ? null : gg,
+      buit: PROVES ? "Cap de les receptes recollides té totes aquestes paraules." : "Cap recepta recollida ho té. Ho pots buscar a Google."});
   }
   f.push({id:"dar", ic:"rellotge", c:"#3e9bf0", tit:"Mirades darrerament", el: darreres, buit:"Quan obris alguna recepta des de Cuina, sortirà aquí."});
   f.push({id:"fav", ic:"estrella", c:"#f2a93b", tit:"Preferides", sub: fav.length ? "les que tries tu" : "", el: fav,
@@ -2151,7 +2230,8 @@ function tempsRecepta(m){ return m >= 60 ? Math.floor(m/60) + " h" + (m%60 ? " "
 function targetaRecepta(x, fila){
   var el = document.createElement("div"); el.className = "ct tv rec2"; el.tabIndex = 0; el.dataset.clau = x.clau; el.dataset.fila = fila;
   if (x.acc) {
-    el.innerHTML = '<div class="im amb" style="--f:#3e9bf0"><span class="ac">' + IC.cerca + '</span></div><div class="tx"><div class="nm">' + esc(x.nom) + '</div></div>';
+    el.style.setProperty("--c", "#3e9bf0");
+    el.innerHTML = '<div class="im amb"><span class="ac">' + IC.cerca + '</span><span class="rn"><b>Busca-ho a Google</b></span></div><div class="tx"><div class="nm">' + esc(x.nom) + '</div></div>';
     el.addEventListener("click", function(){ obreUrl(((RCONF && RCONF.cercador) || CERCADOR) + encodeURIComponent("recepta " + textReceptes())); });
     return el;
   }
@@ -2179,7 +2259,7 @@ function alFocusRecepta(el){
       '<div class="tv-pant rec-pant"><span class="ac">' + (clau === "acc:google" ? IC.cerca : IC_PLAT) + '</span></div></div>';
     return;
   }
-  var r = null; REC.receptes.forEach(function(x){ if (x.url === clau) r = x; }); if (!r) return;
+  var r = INTERNET.per[clau] || null; if (!r) REC.receptes.forEach(function(x){ if (x.url === clau) r = x; }); if (!r) return;
   var w = REC._webs[r.web] || {nom:r.web, c:"#888"}, u = llegeix("us-receptes", {})[clau] || {}, fav = preferides("receptes").indexOf(clau) >= 0;
   $("car-llum").style.setProperty("--lc", w.c);
   var xips = (r.minuts ? '<span>' + IC.rellotge + tempsRecepta(r.minuts) + '</span>' : '') +
