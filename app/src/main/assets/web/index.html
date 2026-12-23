@@ -100,10 +100,10 @@ body.proves::after{content:"";position:fixed;left:0;right:0;top:0;height:.45vw;z
 .ct .es svg{width:1.3vw;height:1.3vw;fill:#101418}
 .ct.fav .es{display:flex}
 .ct.focus,.ct:focus{border-color:var(--focus);transform:scale(1.06);background:rgba(255,255,255,.17);box-shadow:0 1vw 2.4vw rgba(0,0,0,.45);z-index:1}
-.ct.pista{width:34vw;background:rgba(255,255,255,.04);border:.3vw dashed rgba(255,255,255,.18)}
+.ct.pista{flex:1 1 auto;width:auto;background:rgba(255,255,255,.04);border:.3vw dashed rgba(255,255,255,.18)}
 .ct.pista .tx{padding:1.4vw 1.6vw;height:100%;display:flex;align-items:center}
 .ct.pista .nm{white-space:normal;font-weight:400;font-size:1.4vw;color:var(--suau);line-height:1.35}
-.ct.pista.focus,.ct.pista:focus{border-style:solid}
+.ct.pista.focus,.ct.pista:focus{border-style:solid;transform:none;box-shadow:none}
 
 /* Les meves webs a Proves: targeta baixa amb la icona enganxada a l'esquerra (disseny A3) */
 #pcar.webs .car-tit{margin:.5vw 0 0}
@@ -117,7 +117,7 @@ body.proves::after{content:"";position:fixed;left:0;right:0;top:0;height:.45vw;z
 #pcar.webs .ct .nm{font-size:1.35vw}
 #pcar.webs .ct .es{top:.4vw;right:.4vw;width:1.5vw;height:1.5vw}
 #pcar.webs .ct .es svg{width:1vw;height:1vw}
-#pcar.webs .ct.pista{width:34vw;height:auto}
+#pcar.webs .ct.pista{flex:1 1 auto;width:auto;height:auto}
 #pcar.webs .ct.pista .tx{padding:.9vw 1.3vw}
 #pcar.webs .ct.pista .nm{font-size:1.2vw}
 
@@ -154,19 +154,25 @@ body.proves::after{content:"";position:fixed;left:0;right:0;top:0;height:.45vw;z
 .pc-cap,.pc-peu,.pc-marca{display:none}
 body.proves .panell{padding-top:2.6vw;padding-bottom:1.6vw}
 body.proves .panell > h2{display:none}
-body.proves .pc-cap{display:flex;align-items:center;gap:1.1vw;flex:none;margin-bottom:2vw;position:relative;z-index:1}
+body.proves .pc-cap{display:flex;align-items:flex-end;gap:1.2vw;flex:none;margin-bottom:1.8vw;padding-bottom:1.2vw;position:relative;z-index:1;
+  border-bottom:.1vw solid rgba(255,255,255,.14);line-height:1}
+.pc-cap > span{line-height:1}
 .pc-cap img{width:2.6vw;height:2.6vw;border-radius:.7vw}
 .pc-cap .pc-marc{font-size:1.45vw;font-weight:600;letter-spacing:.02em}
-.pc-cap .pc-sep{width:.12vw;height:1.8vw;background:rgba(255,255,255,.25);margin:0 .4vw}
-.pc-cap .pc-tit{font-size:1.9vw;font-weight:400;color:var(--text)}
-.pc-cap .pc-hora{margin-left:auto;font-size:1.9vw;font-weight:300;color:var(--suau);font-variant-numeric:tabular-nums}
+.pc-cap .pc-sep{width:.12vw;height:2.2vw;background:rgba(255,255,255,.25);margin:0 .4vw;align-self:flex-end}
+.pc-cap .pc-tit{font-size:2.3vw;font-weight:400;color:var(--text);margin-bottom:-.42vw}
+.pc-cap .pc-temps{margin-left:auto;display:flex;align-items:flex-end;gap:.7vw;font-size:2.3vw;font-weight:300;color:var(--text);margin-bottom:-.42vw}
+.pc-temps svg{width:2.6vw;height:2.6vw;align-self:center;margin-top:-.6vw}
+.pc-temps small{font-size:1.25vw;color:var(--suau);margin-bottom:.35vw}
+.pc-cap .pc-sep2{width:.12vw;height:2.2vw;background:rgba(255,255,255,.25);margin:0 .6vw}
+.pc-cap .pc-hora{font-size:2.3vw;font-weight:300;color:var(--text);font-variant-numeric:tabular-nums;margin-bottom:-.42vw}
 body.proves .pc-peu{display:flex;justify-content:space-between;align-items:center;flex:none;margin-top:1vw;padding-top:1vw;
   border-top:.1vw solid rgba(255,255,255,.12);font-size:1.2vw;color:var(--suau);position:relative;z-index:1}
 .pc-peu b{color:var(--text);font-weight:500}
 body.proves .pc-marca{display:block;position:absolute;right:-2vw;bottom:-3vw;width:44vw;color:rgba(255,255,255,.045);pointer-events:none;z-index:-1}
 body.proves .pc-marca svg{width:100%;height:auto;display:block}
-body.proves .pc-marca svg path + path{stroke:rgba(242,169,59,.14)}
-.pc-logo{display:block;color:#fff;height:3.2vw}
+body.proves .pc-marca .lc{stroke:rgba(242,169,59,.14);fill:none}body.proves .pc-marca circle.lc{fill:rgba(242,169,59,.14);stroke:none}
+.pc-logo{display:block;color:#fff;height:3.1vw}
 .pc-logo svg{height:100%;width:auto;display:block}
 body.proves #prec{padding:2.6vw 5vw 1.6vw}
 body.proves #prec .rc-cap h2,body.proves #car-ajuda{display:none}
@@ -1417,15 +1423,15 @@ function menuCar(el){
 }
 
 /* ---------- Proves: capçalera i peu comuns a totes les pantalles ---------- */
-/* Logotip nou (proves): la paraula «cuina» d'un sol traç, amb vapor taronja sobre la i */
-var LOGO_NOU = '<svg viewBox="0 -12 110 44" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M17.07,12.93 A10,10 0 1 0 17.07,27.07 M26,10 V21 A9,9 0 0 0 44,21 M44,10 V30 M53,12 V30 M61,30 V10 M61,19 A9,9 0 0 1 79,19 V30 M95,10 A10,10 0 1 0 95.01,10 M105,10 V30" stroke="currentColor" stroke-width="4.2"/><path d="M49.5,4 q-2,-3 0,-6 t0,-6 M53,5 q-2,-3.5 0,-7 t0,-7 M56.5,4 q-2,-3 0,-6 t0,-6" stroke="#f2a93b" stroke-width="2.2"/></svg>';
+/* Logotip nou (proves): la paraula «cuina» d'un sol traç gruixut, amb la c i el punt de la i en taronja */
+var LOGO_NOU = '<svg viewBox="-3 -6 111 39" fill="none" stroke-linecap="round" stroke-linejoin="round"><path class="lc" d="M17.07,12.93 A10,10 0 1 0 17.07,27.07" stroke="#f2a93b" stroke-width="6"/><path d="M26,10 V21 A9,9 0 0 0 44,21 M44,10 V30 M53,12 V30 M61,30 V10 M61,19 A9,9 0 0 1 79,19 V30 M95,10 A10,10 0 1 0 95.01,10 M105,10 V30" stroke="currentColor" stroke-width="6"/><circle class="lc" cx="53" cy="2" r="3.6" fill="#f2a93b"/></svg>';
 function vesteixPanells(){
   if (!PROVES) return;
   var logo = (document.querySelector(".titol .logo") || {}).src || "";
   Array.prototype.forEach.call(document.querySelectorAll(".panell"), function(p){
     var h = p.querySelector("h2"), tit = h ? h.textContent : "";
     var cap = document.createElement("div"); cap.className = "pc-cap";
-    cap.innerHTML = '<span class="pc-logo">' + LOGO_NOU + '</span><span class="pc-sep"></span><span class="pc-tit">' + esc(tit) + '</span><span class="pc-hora"></span>';
+    cap.innerHTML = '<span class="pc-logo">' + LOGO_NOU + '</span><span class="pc-sep"></span><span class="pc-tit">' + esc(tit) + '</span><span class="pc-temps"></span><span class="pc-sep2"></span><span class="pc-hora"></span>';
     p.insertBefore(cap, p.firstChild);
     var peu = document.createElement("div"); peu.className = "pc-peu";
     peu.innerHTML = '<span><b>Fletxes</b> per moure\'t · <b>OK</b> per obrir · <b>☰</b> opcions · <b>Enrere</b> per tornar</span><span>Proves</span>';
@@ -1446,6 +1452,42 @@ function fotoPanell(ft){
   i.classList.remove("vist");
   im.onload = function(){ i.style.backgroundImage = 'url("fons/' + f.id + '_m.jpg")'; void i.offsetWidth; i.classList.add("vist"); };
   im.src = "fons/" + f.id + "_m.jpg";
+}
+/* El temps a Vilassar de Mar (Open-Meteo, sense clau), a la capçalera de Proves. Es renova cada 30 minuts. */
+var TEMPS = null;
+var CEL = {
+  sol:'<svg viewBox="0 0 24 24" fill="#f2c94c"><circle cx="12" cy="12" r="4.5"/><g stroke="#f2c94c" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg>',
+  lluna:'<svg viewBox="0 0 24 24" fill="#dfe6f5"><path d="M15.5 3a8.5 8.5 0 1 0 5.5 14.9A9 9 0 0 1 15.5 3z"/></svg>',
+  clars:'<svg viewBox="0 0 24 24"><circle cx="8.5" cy="8.5" r="3.5" fill="#f2c94c"/><path fill="#dfe6f5" d="M17.5 19H8a4 4 0 0 1-.4-8 5 5 0 0 1 9.6 1.1A3.5 3.5 0 0 1 17.5 19z"/></svg>',
+  nuvol:'<svg viewBox="0 0 24 24" fill="#dfe6f5"><path d="M18 19H7a5 5 0 0 1-.5-10 6 6 0 0 1 11.4 1.6A4.2 4.2 0 0 1 18 19z"/></svg>',
+  boira:'<svg viewBox="0 0 24 24" stroke="#dfe6f5" stroke-width="2" stroke-linecap="round"><path d="M4 9h16M3 13h18M5 17h14"/></svg>',
+  pluja:'<svg viewBox="0 0 24 24"><path fill="#dfe6f5" d="M18 14H7a4.5 4.5 0 0 1-.4-9 5.5 5.5 0 0 1 10.5 1.5A3.8 3.8 0 0 1 18 14z"/><path stroke="#5fb4ff" stroke-width="2" stroke-linecap="round" d="M8 17l-1 3M12 17l-1 3M16 17l-1 3"/></svg>',
+  neu:'<svg viewBox="0 0 24 24"><path fill="#dfe6f5" d="M18 14H7a4.5 4.5 0 0 1-.4-9 5.5 5.5 0 0 1 10.5 1.5A3.8 3.8 0 0 1 18 14z"/><g fill="#fff"><circle cx="8" cy="18.5" r="1.2"/><circle cx="12" cy="20" r="1.2"/><circle cx="16" cy="18.5" r="1.2"/></g></svg>',
+  tempesta:'<svg viewBox="0 0 24 24"><path fill="#dfe6f5" d="M18 14H7a4.5 4.5 0 0 1-.4-9 5.5 5.5 0 0 1 10.5 1.5A3.8 3.8 0 0 1 18 14z"/><path fill="#f2c94c" d="M12 14l-3 5h2.5l-1 4 4-6h-2.5l1-3z"/></svg>'
+};
+function celDe(c, dia){
+  if (c === 0) return [dia ? "sol" : "lluna", "Serè"];
+  if (c <= 2) return [dia ? "clars" : "nuvol", "Mig ennuvolat"];
+  if (c === 3) return ["nuvol", "Ennuvolat"];
+  if (c <= 48) return ["boira", "Boira"];
+  if (c <= 67 || (c >= 80 && c <= 82)) return ["pluja", c <= 57 ? "Plugim" : "Pluja"];
+  if (c <= 77 || c === 85 || c === 86) return ["neu", "Neu"];
+  return ["tempesta", "Tempesta"];
+}
+function pintaTemps(){
+  if (!TEMPS || !TEMPS.current) return;
+  var c = TEMPS.current, d = TEMPS.daily || {}, cel = celDe(c.weather_code, c.is_day);
+  var max = d.temperature_2m_max ? Math.round(d.temperature_2m_max[0]) : null, min = d.temperature_2m_min ? Math.round(d.temperature_2m_min[0]) : null;
+  var h = CEL[cel[0]] + Math.round(c.temperature_2m) + '°<small>' + esc(cel[1]) + (max != null ? ' · ' + min + '° / ' + max + '°' : '') + ' · Vilassar</small>';
+  Array.prototype.forEach.call(document.querySelectorAll(".pc-temps"), function(e){ e.innerHTML = h; });
+}
+function carregaTemps(){
+  if (!PROVES) return;
+  try { var g = JSON.parse(localStorage.getItem("temps-cau") || "null"); if (g && Date.now() - g.t < 30*60*1000) { TEMPS = g.d; pintaTemps(); return; } if (g) { TEMPS = g.d; pintaTemps(); } } catch(e){}
+  var x = new XMLHttpRequest();
+  x.open("GET", "https://api.open-meteo.com/v1/forecast?latitude=41.505&longitude=2.392&current=temperature_2m,weather_code,is_day&daily=temperature_2m_max,temperature_2m_min&timezone=Europe%2FMadrid&forecast_days=1");
+  x.onload = function(){ try { TEMPS = JSON.parse(x.responseText); localStorage.setItem("temps-cau", JSON.stringify({t: Date.now(), d: TEMPS})); pintaTemps(); } catch(e){} };
+  x.send();
 }
 function horaPanells(){ var t = ($("hora") || {}).textContent || ""; Array.prototype.forEach.call(document.querySelectorAll(".pc-hora"), function(e){ e.textContent = t; }); }
 
@@ -1557,7 +1599,7 @@ window.menu=function(){
   avisa("Configuració: " + (o.existeix ? o.ruta : "la de l'APK (es pot canviar a " + o.ruta + ")"));
 };
 
-rellotge(); vesteixPanells(); setInterval(function(){ rellotge(); horaPanells(); }, 10000);
+rellotge(); vesteixPanells(); carregaTemps(); setInterval(carregaTemps, 30*60*1000); setInterval(function(){ rellotge(); horaPanells(); }, 10000);
 carregaConfig(function(c){ pinta(c); rellotge(); comprovaVersio(); carregaReceptes(true); });
 setInterval(comprovaVersio, 6*60*60*1000);
 })();
