@@ -236,6 +236,8 @@ body.nou{padding-top:2.6vw;padding-bottom:1.6vw}
 body.nou .cap{display:none}
 body.nou .cap-inici{margin-bottom:2.6vw}
 body.nou .cap-inici .etiq-proves{align-self:center;margin-left:.4vw}
+body.proves .cap-inici .pc-tit{white-space:nowrap;font-size:2.1vw;margin-bottom:-.2vw}
+body.proves .cap-inici .pc-temps{flex:none}
 body.nou .peu{border-top:.1vw solid rgba(255,255,255,.12);padding-top:1vw;margin-top:1vw;font-size:1.2vw}
 body.nou .marca-inici{position:fixed;right:-2vw;bottom:-3vw;z-index:0}
 /* Configuració amb el disseny de la Tele */
@@ -280,7 +282,7 @@ body.nou .marca-inici{position:fixed;right:-2vw;bottom:-3vw;z-index:0}
 #pcar.recp .hr-rec .hr-dm{-webkit-line-clamp:1;margin:.3vw 0 .7vw}
 #pcar.recp .hr-rec .hr-nm{font-size:2.5vw}
 #pcar.recp .tv-hr .tv-gr{margin-bottom:.2vw}
-.pc-cap .pc-xips{margin-left:1.4vw;display:flex;align-items:flex-end;gap:.8vw;white-space:nowrap;flex:none;font-size:1.25vw;color:var(--suau);margin-bottom:-.07vw}
+.pc-cap .pc-xips{margin-left:.8vw;display:flex;align-items:flex-end;gap:.8vw;white-space:nowrap;flex:none;font-size:1.25vw;color:var(--suau);margin-bottom:-.07vw}
 .pc-xips span{display:flex;align-items:flex-end;gap:.45vw}
 .pc-xips b{font-weight:500;color:var(--text)}
 .pc-xips svg{width:1.35vw;height:1.35vw;fill:currentColor;align-self:center}
@@ -367,6 +369,9 @@ body.nou .pc-marca svg{width:100%;height:auto;display:block}
 body.nou .pc-marca .lc{stroke:rgba(242,169,59,.14);fill:none}body.nou .pc-marca circle.lc{fill:rgba(242,169,59,.14);stroke:none}
 .pc-logo{display:block;color:#fff;height:3.1vw}
 .pc-logo svg{height:100%;width:auto;display:block}
+body.nou .pc-marca .lt{stroke:rgba(242,169,59,.14)}
+body.proves .pc-cap .pc-logo{height:2.75vw;flex:none}
+body.proves .pc-cap .pc-sep,body.proves .pc-cap .pc-hora,body.proves .pc-cap .pc-temps{flex:none}
 body.nou #prec{padding:2.6vw 5vw 1.6vw}
 body.nou #prec .rc-cap h2,body.nou #car-ajuda{display:none}
 .pc-foto{display:none}
@@ -2617,6 +2622,23 @@ function alFocusFons(el){
 /* ---------- Proves: capçalera i peu comuns a totes les pantalles ---------- */
 /* Logotip nou (proves): la paraula «cuina» d'un sol traç gruixut, amb la c i el punt de la i en taronja */
 var LOGO_NOU = '<svg viewBox="-3 -6 111 39" fill="none" stroke-linecap="round" stroke-linejoin="round"><path class="lc" d="M17.07,12.93 A10,10 0 1 0 17.07,27.07" stroke="#f2a93b" stroke-width="6"/><path d="M26,10 V21 A9,9 0 0 0 44,21 M44,10 V30 M53,12 V30 M61,30 V10 M61,19 A9,9 0 0 1 79,19 V30 M95,10 A10,10 0 1 0 95.01,10 M105,10 V30" stroke="currentColor" stroke-width="6"/><circle class="lc" cx="53" cy="2" r="3.6" fill="#f2a93b"/></svg>';
+// Proves: logotip «cuines TV» (la mateixa lletra de traç; «TV» en majúscules i taronja). LOGO_TV_PLURAL=false dona «cuina TV».
+var LOGO_TV_PLURAL = true;
+function logoTv(plural){
+  var b = 'stroke="currentColor" stroke-width="6"', t = 'stroke="#f2a93b" stroke-width="6"';
+  var lletres = '<path d="M17.07,12.93 A10,10 0 1 0 17.07,27.07 M26,10 V21 A9,9 0 0 0 44,21 M44,10 V30 M53,12 V30 M61,30 V10 M61,19 A9,9 0 0 1 79,19 V30" ' + b + '/><circle cx="53" cy="2" r="3.6" fill="currentColor"/>';
+  var x;
+  if (plural) { // e i s
+    lletres += '<path d="M85,20 H105 A10,10 0 1 0 102.07,27.07 M128,12.5 Q125,10 120,10 Q112,10 112,15 Q112,20 120,20 Q128,20 128,25 Q128,30 120,30 Q115,30 112,27.5" ' + b + '/>';
+    x = 141;
+  } else { // a
+    lletres += '<path d="M95,10 A10,10 0 1 0 95.01,10 M105,10 V30" ' + b + '/>';
+    x = 118;
+  }
+  lletres += '<path class="lt" d="M' + x + ',2 H' + (x + 18) + ' M' + (x + 9) + ',2 V30 M' + (x + 25) + ',2 L' + (x + 34) + ',30 L' + (x + 43) + ',2" ' + t + '/>';
+  return '<svg class="logo-tv" viewBox="-3 -6 ' + (x + 49) + ' 39" fill="none" stroke-linecap="round" stroke-linejoin="round">' + lletres + '</svg>';
+}
+if (PROVES) LOGO_NOU = logoTv(LOGO_TV_PLURAL);
 function vesteixPanells(){
   if (!NOU) return;
   var logo = (document.querySelector(".titol .logo") || {}).src || "";
