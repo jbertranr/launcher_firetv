@@ -1632,6 +1632,7 @@ function targetaCanal(x, fila){
   return el;
 }
 function obreCanalWeb(x){
+  aturaPrevia(true);
   anota("canals", x.clau, x.nom);
   try { localStorage.setItem("canals-llista", JSON.stringify(llistaWeb())); } catch(e){}
   obreUrl("file:///android_asset/web/tele/tele.html?i=" + x.i);
@@ -1685,37 +1686,50 @@ function alFocusCanal(el){
 }
 function comencaPrevia(h, x){
   if (PREVIA.clau !== x.clau || CAR !== "canals") return;
-  var v = h.querySelector("video"), et = h.querySelector(".tv-et"); if (!v) return;
+  var v = h.querySelector("video"), et = h.querySelector(".tv-et"), pant = h.querySelector(".tv-pant"); if (!v) return;
   aturaMiniatura();
-  et.textContent = "Connectant...";
-  v.muted = true;
-  var cv = h.querySelector("canvas"), pant = h.querySelector(".tv-pant"), ultim = 0, prova = 0;
+  var cv = h.querySelector("canvas"); if (cv) cv.remove(); // el vídeo es mostra tal qual: copiar-lo a un llenç encallava el Fire TV
+  var url = 0, ultimT = -1, quiet = 0, rec = 0;
+  function missatge(t){ if (PREVIA.clau === x.clau) et.textContent = t; }
   v.addEventListener("playing", function(){
     if (PREVIA.clau !== x.clau) return;
-    pant.classList.add("viu"); et.textContent = "";
-    if (PREVIA.raf) return;
-    function pinta(){
-      if (PREVIA.clau !== x.clau) return;
-      if (cv && v.readyState >= 2 && v.videoWidth) {
-        try {
-          if (cv.width !== 640) { cv.width = 640; cv.height = 360; }
-          cv.getContext("2d").drawImage(v, 0, 0, 640, 360);
-          if (!cv.classList.contains("va") && ++prova > 6) { if (fotograma(v, 32, 18)) cv.classList.add("va"); else if (prova > 60) { cv.remove(); cv = null; } }
-        } catch(e){ cv.remove(); cv = null; }
-        var ara = Date.now();
-        if (ara - ultim > 5000) { var d = fotograma(v); if (d) { ultim = ara; desaCap(x.clau, d); } }
-      }
-      PREVIA.raf = setTimeout(pinta, 66);
-    }
-    pinta();
+    pant.classList.add("viu"); missatge("");
+    // Amb so: el directe de dalt se sent (si el sistema no ho deixa, continua sense so)
+    if (v.muted) { v.muted = false; v.volume = 1; var p = v.play(); if (p && p.catch) p.catch(function(){ v.muted = true; v.play(); }); }
   });
-  var url = x.urls[0];
-  if (window.Hls && Hls.isSupported()) {
-    var hl = new Hls({maxBufferLength: 8, capLevelToPlayerSize: true, startLevel: 0});
-    hl.on(Hls.Events.ERROR, function(e, d){ if (d.fatal && PREVIA.clau === x.clau) { et.textContent = "Ara no es pot veure el directe aquí"; aturaPrevia(true); } });
-    hl.loadSource(url); hl.attachMedia(v); PREVIA.hls = hl;
-  } else v.src = url;
-  var p = v.play && v.play(); if (p && p.catch) p.catch(function(){});
+  function engega(){
+    if (PREVIA.clau !== x.clau) return;
+    if (PREVIA.hls) { try { PREVIA.hls.destroy(); } catch(e){} PREVIA.hls = null; }
+    missatge("Connectant...");
+    var u = x.urls[url];
+    if (window.Hls && Hls.isSupported()) {
+      var hl = new Hls({maxBufferLength: 20, capLevelToPlayerSize: true, startLevel: 0, liveSyncDurationCount: 3});
+      hl.on(Hls.Events.ERROR, function(e, d){
+        if (!d.fatal || PREVIA.clau !== x.clau) return;
+        if (d.type === Hls.ErrorTypes.MEDIA_ERROR && rec++ < 2) { hl.recoverMediaError(); return; }
+        if (d.type === Hls.ErrorTypes.NETWORK_ERROR && rec++ < 2) { hl.startLoad(); return; }
+        seguent();
+      });
+      hl.loadSource(u); hl.attachMedia(v); PREVIA.hls = hl;
+    } else v.src = u;
+    var p = v.play && v.play(); if (p && p.catch) p.catch(function(){});
+  }
+  function seguent(){
+    if (url + 1 < x.urls.length) { url++; rec = 0; engega(); }
+    else { missatge("Ara no es pot veure el directe aquí. Prem OK per obrir-lo."); if (PREVIA.hls) { try { PREVIA.hls.destroy(); } catch(e){} PREVIA.hls = null; } clearTimeout(PREVIA.raf); }
+  }
+  // Vigilant: si la imatge s'atura uns segons, la torna a engegar (o prova l'altra adreça del canal)
+  function vigila(){
+    if (PREVIA.clau !== x.clau) return;
+    if (!v.paused && v.currentTime === ultimT) {
+      if (++quiet >= 4) { quiet = 0; if (PREVIA.hls && rec++ < 3) { try { PREVIA.hls.recoverMediaError(); v.play(); } catch(e){} } else { rec = 0; seguent(); } }
+    } else quiet = 0;
+    if (v.paused && pant.classList.contains("viu")) { var p = v.play(); if (p && p.catch) p.catch(function(){}); }
+    ultimT = v.currentTime;
+    PREVIA.raf = setTimeout(vigila, 1500);
+  }
+  v.muted = true; // comença sense so (sempre es deixa engegar) i el so s'activa quan ja es veu
+  engega(); PREVIA.raf = setTimeout(vigila, 6000);
 }
 function aturaPrevia(deixaClau){
   clearTimeout(PREVIA.t); PREVIA.t = null; clearTimeout(PREVIA.raf); PREVIA.raf = null;
