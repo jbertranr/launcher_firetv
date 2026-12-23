@@ -105,6 +105,22 @@ body.proves::after{content:"";position:fixed;left:0;right:0;top:0;height:.45vw;z
 .ct.pista .nm{white-space:normal;font-weight:400;font-size:1.4vw;color:var(--suau);line-height:1.35}
 .ct.pista.focus,.ct.pista:focus{border-style:solid}
 
+/* Les meves webs a Proves: targeta baixa amb la icona enganxada a l'esquerra (disseny A3) */
+#pcar.webs .car-tit{margin:.5vw 0 0}
+#pcar.webs .car-fila{padding:.8vw 1vw .9vw;gap:1.1vw}
+#pcar.webs .ct{width:18vw;height:5.4vw;display:flex;align-items:center;gap:1.1vw;padding:0;border-radius:1vw}
+#pcar.webs .ct .im{width:5.4vw;height:5.4vw;flex:none;border-radius:0}
+#pcar.webs .ct .im .lt{font-size:2.1vw}
+#pcar.webs .ct .im svg{width:2.2vw;height:2.2vw}
+#pcar.webs .ct .im img[style]{inset:0;width:100%!important;height:100%!important;padding:.8vw!important;border-radius:0!important}
+#pcar.webs .ct .tx{padding:0 2vw 0 0;min-width:0;flex:1}
+#pcar.webs .ct .nm{font-size:1.35vw}
+#pcar.webs .ct .es{top:.4vw;right:.4vw;width:1.5vw;height:1.5vw}
+#pcar.webs .ct .es svg{width:1vw;height:1vw}
+#pcar.webs .ct.pista{width:34vw;height:auto}
+#pcar.webs .ct.pista .tx{padding:.9vw 1.3vw}
+#pcar.webs .ct.pista .nm{font-size:1.2vw}
+
 /* Peu */
 .peu{display:flex;justify-content:space-between;color:var(--suau);font-size:1.4vw;margin-top:2vw}
 .peu b{color:var(--text);font-weight:500}
@@ -1273,6 +1289,7 @@ function obreCar(tipus){
   CAR = tipus; ACT = null; CAR_ACT = null;
   $("car-titol").textContent = tipus === "apps" ? "Aplicacions" : "Les meves webs";
   $("car-ajuda").innerHTML = 'OK obre. Prem <b>☰</b> (el botó de les tres ratlles) per posar-la o treure-la de les preferides' + (tipus === "webs" ? ", o per canviar-li el nom o esborrar-la." : ".");
+  $("pcar").classList.toggle("webs", tipus === "webs");
   $("pcar").classList.add("obert"); $("car-cos").scrollTop = 0; pintaCar();
 }
 function tancaCar(){
