@@ -228,6 +228,15 @@ body.proves::after{content:"";position:fixed;left:0;right:0;top:0;height:.45vw;z
 .tv-pant .tv-gen.amb .lt{visibility:hidden}
 .tv-pant .tv-gen img{filter:none}
 
+/* Configuració amb el disseny de la Tele */
+.ct.tv.cf2 .im{background:var(--f)}
+.ct.tv.cf2 .im .ac{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%)}
+.ct.tv.cf2 .im .ac svg{width:3.4vw;height:3.4vw;fill:#fff;display:block}
+.ct.tv.cf2 .im .rn{position:absolute;left:0;right:0;bottom:0;padding:.6vw .9vw;font-size:1.1vw;font-weight:600;color:#fff;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ct.tv.cf2 .im .rn b{font-weight:600}
+.ct.tv.cf2 .tx{visibility:hidden}
+.rec-pant .ac svg{fill:rgba(255,255,255,.85)}
+
 /* Receptes amb el disseny de la Tele */
 .car-cerca{display:flex;align-items:center;gap:1vw;margin:.2vw 0 1.4vw;padding:0 1.4vw;height:4.2vw;border-radius:2.1vw;background:rgba(255,255,255,.1);border:.2vw solid transparent;max-width:52vw}
 .car-cerca .ic svg{width:1.8vw;height:1.8vw;fill:var(--suau);display:block}
@@ -724,7 +733,7 @@ function obre(i){
   if (PROVES && r.tipus==="webs") { recullPendents(); obreCar("webs"); return; }
   if (r.tipus==="app") { if (r.paquets && r.paquets[0]) anota("apps", r.paquets[0], r.nom); L.obreApp(JSON.stringify(r.paquets||[])); }
   else if (r.tipus==="web") obreUrl(r.url, r.navegador, r.mode);
-  else if (r.tipus==="ajustos") L.obreAjustos();
+  else if (r.tipus==="ajustos") { if (PROVES) obreCar("config"); else L.obreAjustos(); }
   else if (r.tipus==="apps") obrePanell();
   else if (r.tipus==="cerca") obreCerca(r);
   else if (r.tipus==="receptes") obreReceptes(r);
@@ -1429,6 +1438,7 @@ function alFocus(el){
   if (el && (CAR === "apps" || CAR === "webs") && $("pcar").classList.contains("obert")) { alFocusTv(el); return; }
   if (el && CAR === "fons" && $("pcar").classList.contains("obert")) { alFocusFons(el); return; }
   if (el && CAR === "receptes" && $("pcar").classList.contains("obert")) { alFocusRecepta(el); return; }
+  if (el && CAR === "config" && $("pcar").classList.contains("obert")) { alFocusConfig(el); return; }
   if (!el || !el.classList.contains("ct") || CAR !== "webs" || !$("pcar").classList.contains("obert")) return;
   var clau = el.dataset.clau || ""; if (clau === HEROI) return; HEROI = clau;
   var h = $("car-heroi"), aj = '<div class="hr-aj"><b>OK</b> obre · <b>☰</b> preferides i opcions</div>';
@@ -1452,6 +1462,7 @@ function elementsCar(){
   if (CAR === "canals") return elementsCanals();
   if (CAR === "fons") return elementsFons();
   if (CAR === "receptes") return elementsReceptes();
+  if (CAR === "config") return elementsConfig();
   if (CAR === "apps") {
     var a = []; try { a = JSON.parse(L.apps()); } catch(e){}
     return a.map(function(x){ return {clau:x.paquet, nom:x.nom}; });
@@ -1463,6 +1474,7 @@ function targetaCar(x, fila){
   if (CAR === "apps" || CAR === "webs") return targetaTv(x, fila);
   if (CAR === "fons") return targetaFons(x, fila);
   if (CAR === "receptes") return targetaRecepta(x, fila);
+  if (CAR === "config") return targetaConfig(x, fila);
   var el = document.createElement("div"); el.className = "ct"; el.tabIndex = 0; el.dataset.clau = x.clau; el.dataset.fila = fila;
   if (preferides(CAR).indexOf(x.clau) >= 0) el.classList.add("fav");
   if (CAR === "apps") {
@@ -1493,7 +1505,7 @@ function pintaCar(){
   var fav = preferides(CAR).filter(function(k){ return per[k]; }).map(function(k){ return per[k]; });
   var darreres = amb.slice().sort(function(a, b){ return (us[b].t||0) - (us[a].t||0); }).slice(0, 12).map(function(k){ return per[k]; });
   var mes = amb.slice().sort(function(a, b){ return (us[b].n||0) - (us[a].n||0) || (us[b].t||0) - (us[a].t||0); }).slice(0, 12).map(function(k){ return per[k]; });
-  var files = CAR === "canals" ? filesCanals(tots, fav, darreres, mes) : CAR === "fons" ? filesFons(tots) : CAR === "receptes" ? filesReceptes(tots, fav, darreres) : [
+  var files = CAR === "canals" ? filesCanals(tots, fav, darreres, mes) : CAR === "fons" ? filesFons(tots) : CAR === "receptes" ? filesReceptes(tots, fav, darreres) : CAR === "config" ? filesConfig(tots) : [
     {id:"fav", ic:"estrella", c:"#f2a93b", tit:"Preferides", sub: fav.length ? "les que tries tu" : "", el: fav,
      buit: "Encara no n'hi ha. Ves a qualsevol " + (CAR === "apps" ? "aplicació" : "web") + " d'aquí sota i prem ☰ (el botó de les tres ratlles) per posar-la aquí."},
     {id:"dar", ic:"rellotge", c:"#3e9bf0", tit:"Fetes servir darrerament", el: darreres, buit: "Quan n'obris alguna des de Cuina, sortirà aquí."},
@@ -1531,7 +1543,7 @@ function pintaCar(){
 }
 function obreCar(tipus){
   CAR = tipus; ACT = null; CAR_ACT = null; HEROI = null; ENTRADA = true;
-  $("car-titol").textContent = tipus === "apps" ? "Aplicacions" : tipus === "canals" ? "TeleMaite" : tipus === "fons" ? "Fons de pantalla" : tipus === "receptes" ? "Receptes" : "Les meves webs";
+  $("car-titol").textContent = tipus === "apps" ? "Aplicacions" : tipus === "canals" ? "TeleMaite" : tipus === "fons" ? "Fons de pantalla" : tipus === "receptes" ? "Receptes" : tipus === "config" ? "Configuració" : "Les meves webs";
   if (tipus === "canals") obreCanalsProves();
   $("car-ajuda").innerHTML = 'OK obre. Prem <b>☰</b> (el botó de les tres ratlles) per posar-la o treure-la de les preferides' + (tipus === "webs" ? ", o per canviar-li el nom o esborrar-la." : ".");
   // Totes les pantalles de carrusels fan servir el disseny de la Tele (vista gran a dalt i targetes 16:9)
@@ -1547,7 +1559,7 @@ function tancaCar(){
 function menuCar(el){
   CAR_ACT = el;
   var clau = el.dataset.clau; if (!clau || clau === "+afegeix") return;
-  if (CAR === "fons") return;
+  if (CAR === "fons" || CAR === "config") return;
   if (CAR === "receptes") { if (clau.indexOf("acc:") === 0) return; avisa(canviaPreferida("receptes", clau) ? "Posada a les preferides" : "Treta de les preferides"); HEROI = null; pintaCar(); return; }
   if (CAR === "canals") { if (clau.indexOf("acc:") === 0) return; avisa(canviaPreferida("canals", clau) ? "Posat als preferits" : "Tret dels preferits"); HEROI = null; pintaCar(); return; }
   if (CAR === "apps") { avisa(canviaPreferida("apps", clau) ? "Posada a les preferides" : "Treta de les preferides"); pintaCar(); return; }
@@ -1957,6 +1969,68 @@ function alFocusTv(el){
     '</div>';
 }
 
+
+/* ---------- Proves: Configuració amb el disseny de la Tele ---------- */
+function versioInstallada(){ var c = 0; try { c = L.codiVersio(); } catch(e){} return c; }
+function elementsConfig(){
+  var codi = versioInstallada();
+  return [
+    {clau:"cf:ajustos", fila:"fire", nom:"Ajustos del Fire TV", ic:"configuracio", c:"#5b5bd6", gr:"Fire TV",
+      desc:"Wifi, pantalla, so, aplicacions i comandaments. S'obren els ajustos de sempre del Fire TV.", xips:[]},
+    {clau:"cf:versio", fila:"cuina", nom: REMOTA ? "Hi ha la versió " + REMOTA.versio : "Cuina està al dia", ic:"app", c: REMOTA ? "#ea5b2a" : "#46a758", gr:"Versió de Cuina",
+      desc: REMOTA ? "Prem OK per baixar-la i instal·lar-la." : "Cuina ho mira sola cada vegada que hi tornes. Prem OK per mirar-ho ara.",
+      xips:[codi ? "Compilació " + codi : "Compilació desconeguda"]},
+    {clau:"cf:copia", fila:"cuina", nom:"Còpia de seguretat", ic:"llista", c:"#12a594", gr:"Cuina",
+      desc:"Webs, preferits, fons i historial es desen a la carpeta Cuina del Fire TV i es recuperen si es reinstal·la.",
+      xips:["OK la torna a desar ara"]},
+    {clau:"cf:fons", fila:"cuina", nom:"Fons de pantalla", ic:"fons", c:"#2fa3a0", gr:"Cuina",
+      desc:"Blau, una foto de Vilassar de Mar o totes alhora, que van canviant.", xips:[]},
+    {clau:"cf:tele", fila:"tele", nom: TELE_OK ? "La tele està connectada" : "Connexió a la tele", ic:"antena", c:"#ea5b2a", gr:"Tele LG",
+      desc: TELE_OK ? "Cuina pot posar l'antena i canviar de canal a la tele. Prem OK per tornar a connectar-hi." : "Prem OK per buscar la tele. El Fire TV i la tele han d'estar a la mateixa wifi.",
+      xips:[L.teleIp && L.teleIp() ? "Adreça " + L.teleIp() : "Encara sense adreça"]},
+    {clau:"cf:principal", fila:"proves", nom:"Torna a la principal", ic:"proves", c:"#8b95a1", gr:"Proves",
+      desc:"Surt de la zona de proves i torna a la pantalla de sempre.", xips:[]}
+  ];
+}
+function filesConfig(tots){
+  function de(f){ return tots.filter(function(x){ return x.fila === f; }); }
+  return [
+    {id:"fire", ic:"configuracio", c:"#5b5bd6", tit:"Aquest Fire TV", el: de("fire")},
+    {id:"cuina", ic:"app", c:"#46a758", tit:"Cuina", el: de("cuina")},
+    {id:"tele", ic:"antena", c:"#ea5b2a", tit:"La tele", el: de("tele")},
+    {id:"proves", ic:"proves", c:"#8b95a1", tit:"Zona de proves", el: de("proves")}
+  ];
+}
+function targetaConfig(x, fila){
+  var el = document.createElement("div"); el.className = "ct tv cf2"; el.tabIndex = 0; el.dataset.clau = x.clau; el.dataset.fila = fila;
+  el.innerHTML = '<div class="im amb" style="--f:' + x.c + '"><span class="ac">' + IC[x.ic] + '</span><span class="rn"><b>' + esc(x.nom) + '</b></span></div><div class="tx"><div class="nm">' + esc(x.nom) + '</div></div>';
+  el.addEventListener("click", function(){
+    posa(el);
+    if (x.clau === "cf:ajustos") L.obreAjustos();
+    else if (x.clau === "cf:versio") {
+      if (REMOTA && !BAIXANT) { BAIXANT = true; avisa("Baixant la versió " + REMOTA.versio + "..."); L.actualitza(REMOTA.apk || "https://jbertranr.github.io/launcher_firetv/cuina.apk"); }
+      else { comprovaVersio(); avisa("Mirant si hi ha versió nova..."); setTimeout(function(){ if (CAR === "config") { HEROI = null; pintaCar(); } }, 3000); }
+    }
+    else if (x.clau === "cf:copia") { if (window.desaPrefs) window.desaPrefs(); avisa("Preferències desades a la memòria del Fire TV"); }
+    else if (x.clau === "cf:fons") obreCar("fons");
+    else if (x.clau === "cf:tele") { if (L.teleConnecta) { L.teleConnecta(true); avisa("Buscant la tele..."); } setTimeout(function(){ if (CAR === "config") { HEROI = null; pintaCar(); } }, 5000); }
+    else if (x.clau === "cf:principal") surtProves();
+  });
+  return el;
+}
+function alFocusConfig(el){
+  setTimeout(function(){
+    var fila = el.parentNode, tit = fila && fila.previousElementSibling, cos = $("car-cos");
+    if (tit && tit.classList.contains("car-tit") && cos.contains(tit)) cos.scrollTo({top: Math.max(0, tit.offsetTop - 4), behavior: "smooth"});
+  }, 0);
+  var clau = el.dataset ? el.dataset.clau || "" : ""; if (clau === HEROI) return; HEROI = clau;
+  var x = null; elementsConfig().forEach(function(e){ if (e.clau === clau) x = e; }); if (!x) return;
+  $("car-llum").style.setProperty("--lc", x.c);
+  var xips = x.xips.map(function(t){ return '<span>' + esc(t) + '</span>'; }).join("");
+  $("car-heroi").innerHTML = '<div class="tv-hr hr-anim"><div class="hr-tx"><div class="tv-gr">' + esc(x.gr) + '</div><div class="hr-nm">' + esc(x.nom) + '</div>' +
+    '<div class="hr-dm">' + esc(x.desc) + '</div><div class="hr-xips">' + xips + '</div></div>' +
+    '<div class="tv-pant rec-pant" style="--c:' + x.c + '"><span class="ac">' + IC[x.ic] + '</span></div></div>';
+}
 
 /* ---------- Proves: Receptes amb el disseny de la Tele (la foto de la recepta en gran) ---------- */
 var CAMP_REC = null, PRIMER_RESULTAT = false;
