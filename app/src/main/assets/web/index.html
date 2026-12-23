@@ -299,9 +299,17 @@ body.nou .marca-inici{position:fixed;right:-2vw;bottom:-3vw;z-index:0}
 #car-cerca-lloc::before{content:"";position:absolute;left:0;right:0;top:-1.3vw;height:.1vw;background:rgba(255,255,255,.22)}
 
 /* Proves: finestra de resultats */
-#fin{display:none;position:fixed;inset:0;z-index:40;background:rgba(5,10,22,.74)}
+#fin{display:none;position:fixed;inset:0;z-index:40;background:rgba(2,5,12,.66)}
 #fin.obert{display:block}
-#fin .fin-caixa{position:absolute;inset:2.6vw 4vw;border-radius:1.6vw;background:linear-gradient(160deg,#16244a,#0f1a36);box-shadow:0 2vw 5vw rgba(0,0,0,.6);border:.1vw solid rgba(255,255,255,.12);display:flex;flex-direction:column;padding:1.8vw 2.4vw 0;overflow:hidden}
+#fin .fin-caixa{position:absolute;inset:3.4vw 6vw;border-radius:1.6vw;background:linear-gradient(165deg,#283a63,#1b2a4c 45%,#16223f);box-shadow:0 0 0 .1vw rgba(0,0,0,.5),0 3vw 8vw rgba(0,0,0,.8);border:.16vw solid rgba(255,255,255,.3);display:flex;flex-direction:column;padding:0 2.2vw;overflow:hidden;animation:finEntra .22s ease-out}
+@keyframes finEntra{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+#fin .fin-tit{flex:none;display:flex;align-items:center;gap:.9vw;margin:0 -2.2vw 1.3vw;padding:.9vw 1.4vw .9vw 2.2vw;background:rgba(0,0,0,.22);border-bottom:.1vw solid rgba(255,255,255,.14)}
+#fin .fin-tit .ic svg{width:1.6vw;height:1.6vw;fill:var(--taronja,#ea5b2a);display:block}
+#fin .fin-tit .tt{font-size:1.5vw;font-weight:600;letter-spacing:.01em}
+#fin .fin-tit .pista{margin-left:auto;font-size:1.15vw;color:var(--suau)}#fin .fin-tit .pista b{color:#fff;font-weight:600}
+#fin .fin-x{flex:none;width:2.8vw;height:2.8vw;border-radius:50%;display:flex;align-items:center;justify-content:center;border:.12vw solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);aspect-ratio:auto;padding:0}
+#fin .fin-x svg{width:1.5vw;height:1.5vw;fill:#fff;display:block}
+#fin .fin-x.focus{background:#fff;border-color:#fff;transform:none}#fin .fin-x.focus svg{fill:#101418}
 #fin .fin-cap{display:flex;align-items:center;gap:1.4vw;margin-bottom:1.4vw;flex:none}
 #fin .fin-cerca{margin:0;flex:0 0 34vw;display:flex;align-items:center;gap:1vw;height:3.8vw;border-radius:1.9vw;background:rgba(255,255,255,.1);padding:0 1.4vw;border:.2vw solid transparent}
 #fin .fin-cerca:has(input.focus),#fin .fin-cerca:focus-within{border-color:#fff}
@@ -309,7 +317,6 @@ body.nou .marca-inici{position:fixed;right:-2vw;bottom:-3vw;z-index:0}
 #fin .fin-cerca input{flex:1;min-width:0;background:none;border:0;outline:0;color:#fff;font:inherit;font-size:1.6vw}
 #fin .fin-n{font-size:1.35vw;color:var(--suau);white-space:nowrap}#fin .fin-n b{color:#fff;font-weight:600}
 #fin .fin-cap .car-web{height:3.8vw}
-#fin .fin-tanca{margin-left:auto;font-size:1.2vw;color:var(--suau);white-space:nowrap}
 #fin .fin-det{display:flex;gap:2vw;height:12.6vw;margin-bottom:1.2vw;flex:none}
 #fin .fin-foto{flex:none;width:22.4vw;height:12.6vw;border-radius:1vw;overflow:hidden;position:relative;background:var(--c,#2b3a5a);display:flex;align-items:center;justify-content:center}
 #fin .fin-foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -318,7 +325,7 @@ body.nou .marca-inici{position:fixed;right:-2vw;bottom:-3vw;z-index:0}
 #fin .fin-tx .hr-nm{font-size:2.4vw}
 #fin .fin-tx .hr-dm{-webkit-line-clamp:2;margin:.4vw 0 .7vw}
 #fin .fin-buit{padding-top:2vw}#fin .fin-buit .hr-nm{font-size:2.4vw;white-space:normal}
-#fin .fin-gr{flex:1;min-height:0;overflow-y:auto;scrollbar-width:none;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1.3vw 1.1vw;align-content:start;padding:.8vw .6vw 1.6vw;scroll-padding:.8vw}
+#fin .fin-gr{flex:1;min-height:0;overflow-y:auto;scrollbar-width:none;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1.3vw 1.1vw;align-content:start;padding:1.3vw 1.5vw 2vw;margin:0 -1.5vw;scroll-padding:1.3vw}
 #fin .fin-gr::-webkit-scrollbar{display:none}
 #fin .fin-gr .ct.tv{width:auto}
 .car-cerca-fila{display:flex;align-items:center;gap:1.2vw;margin:.9vw 0 1.4vw}
@@ -2383,14 +2390,16 @@ function obreFinestra(q){
   var o = $("fin");
   if (!o) {
     o = document.createElement("div"); o.id = "fin";
-    o.innerHTML = '<div class="fin-caixa"><div class="fin-cap"><form class="fin-cerca" action="#"><span class="ic">' + IC.cerca + '</span><input id="fin-text" type="text" autocomplete="off" enterkeyhint="search"></form>' +
-      '<div class="fin-n" id="fin-n"></div><span class="ct car-int car-web" id="fin-int" tabindex="0" data-clau="acc:internet">' + IC.globus + 'Busca a internet</span><div class="fin-tanca"><b>Enrere</b> tanca</div></div>' +
+    var creu = '<svg viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>';
+    o.innerHTML = '<div class="fin-caixa"><div class="fin-tit"><span class="ic">' + IC.cerca + '</span><span class="tt">Resultats de la cerca</span><span class="pista"><b>Enrere</b> per tancar</span><span class="ct fin-x" id="fin-x" tabindex="0" data-clau="acc:tanca">' + creu + '</span></div><div class="fin-cap"><form class="fin-cerca" action="#"><span class="ic">' + IC.cerca + '</span><input id="fin-text" type="text" autocomplete="off" enterkeyhint="search"></form>' +
+      '<div class="fin-n" id="fin-n"></div><span class="ct car-int car-web" id="fin-int" tabindex="0" data-clau="acc:internet">' + IC.globus + 'Busca a internet</span></div>' +
       '<div class="fin-det" id="fin-det"></div><div class="fin-gr" id="fin-gr"></div></div>';
     document.body.appendChild(o);
     o.querySelector("#fin-int").addEventListener("click", function(){
       var t = ($("fin-text").value || "").trim(); if (!t) { posa($("fin-text")); return; }
       obreUrl(((RCONF && RCONF.cercador) || CERCADOR) + encodeURIComponent("recepta " + t));
     });
+    o.querySelector("#fin-x").addEventListener("click", function(){ tancaFinestra(); });
     function cercaFin(){ var t = ($("fin-text").value || "").trim(); if (!t || t === FIN.q) return; if (L.amagaTeclat) L.amagaTeclat(); $("car-text").value = t; pintaFinestra(t); }
     o.querySelector("form").addEventListener("submit", function(ev){ ev.preventDefault(); cercaFin(); });
     $("fin-text").addEventListener("change", function(){ if (FIN.obert) cercaFin(); });
@@ -2416,7 +2425,7 @@ function mesFinestra(){
   FIN.vistes = fins;
 }
 function alFocusFinestra(el){
-  if (!el.dataset || !el.dataset.clau || el.id === "fin-int") return;
+  if (!el.dataset || !el.dataset.clau || el.id === "fin-int" || el.id === "fin-x") return;
   var cs = $("fin-gr").querySelectorAll(".ct"), i = Array.prototype.indexOf.call(cs, el);
   // En arribar a les darreres línies, se'n carreguen més soles
   if (i >= 0 && i >= FIN.vistes - 6 && FIN.vistes < FIN.llista.length) mesFinestra();
@@ -2449,6 +2458,8 @@ function tancaFinestra(){
   if (!FIN.obert) return false;
   FIN.obert = false; $("fin").classList.remove("obert");
   if (L.amagaTeclat) L.amagaTeclat();
+  var fa = document.activeElement; if (fa && fa.closest && fa.closest("#fin")) { SENSE_CANVI = true; fa.blur(); setTimeout(function(){ SENSE_CANVI = false; }, 0); }
+  var fl = $("fin").querySelector(".focus"); if (fl) fl.classList.remove("focus");
   if (ACT) ACT.classList.remove("focus"); ACT = null; CAR_ACT = null; HEROI = null;
   pintaCar(); posa($("car-text")); return true;
 }
@@ -2882,6 +2893,7 @@ document.addEventListener("keydown",function(ev){
   if (ev.target && ev.target.id==="fin-text") {
     if (c===66 && k.length===1) return;
     if (k==="Enter"||c===13||c===66||c===23||k==="ArrowDown"||c===40) { ev.preventDefault(); if (L.amagaTeclat) L.amagaTeclat(); var t = ev.target.value.trim(); ev.target.blur(); if (t) { $("car-text").value = t; pintaFinestra(t); } else { ACT = ev.target; mou("b"); } return; }
+    if (k==="ArrowUp"||c===38||((k==="ArrowRight"||c===39) && ev.target.selectionStart >= ev.target.value.length)) { ev.preventDefault(); if (L.amagaTeclat) L.amagaTeclat(); SENSE_CANVI = true; ev.target.blur(); setTimeout(function(){ SENSE_CANVI = false; }, 0); ACT = ev.target; mou(k==="ArrowUp"||c===38 ? "a" : "d"); return; }
     if (k==="Escape") { tancaFinestra(); return; }
     return;
   }
@@ -2889,6 +2901,7 @@ document.addEventListener("keydown",function(ev){
     if (c===66 && k.length===1) return; // la «b» del teclat té el mateix codi que l'Enter d'Android
     if ((k==="ArrowDown"||c===40) && !ev.target.value.trim()) { ev.preventDefault(); if (L.amagaTeclat) L.amagaTeclat(); mou("b"); return; }
     if ((k==="Enter"||c===13||c===66||c===23) && !ev.target.value.trim()) { ev.preventDefault(); ev.target.focus(); if (L.mostraTeclat) L.mostraTeclat(); return; }
+    if (PROVES && (k==="ArrowDown"||c===40)) { ev.preventDefault(); if (L.amagaTeclat) L.amagaTeclat(); SENSE_CANVI = true; ev.target.blur(); setTimeout(function(){ SENSE_CANVI = false; }, 0); ACT = ev.target; mou("b"); return; }
     if (k==="Enter"||c===13||c===66||c===23||k==="ArrowDown"||c===40) { ev.preventDefault(); cercaAlReceptari(); return; }
     // Al final del text, la fletxa dreta passa als botons del costat
     if (PROVES && (k==="ArrowRight"||c===39) && ev.target.selectionStart >= ev.target.value.length) { ev.preventDefault(); if (L.amagaTeclat) L.amagaTeclat(); SENSE_CANVI = true; ev.target.blur(); setTimeout(function(){ SENSE_CANVI = false; }, 0); ACT = ev.target; mou("d"); return; }
