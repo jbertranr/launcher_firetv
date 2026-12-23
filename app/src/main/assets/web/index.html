@@ -370,7 +370,8 @@ body.nou .pc-marca .lc{stroke:rgba(242,169,59,.14);fill:none}body.nou .pc-marca 
 .pc-logo{display:block;color:#fff;height:3.1vw}
 .pc-logo svg{height:100%;width:auto;display:block}
 body.nou .pc-marca .lt{stroke:rgba(242,169,59,.14)}
-body.proves .pc-cap .pc-logo{height:2.75vw;flex:none}
+/* El dibuix té 2 unitats de marge per baix (les puntes arrodonides no es tallen); la mida i la línia de base no canvien */
+body.proves .pc-cap .pc-logo{height:2.89vw;margin-bottom:-.14vw;flex:none}
 body.proves .pc-cap .pc-sep,body.proves .pc-cap .pc-hora,body.proves .pc-cap .pc-temps{flex:none}
 body.nou #prec{padding:2.6vw 5vw 1.6vw}
 body.nou #prec .rc-cap h2,body.nou #car-ajuda{display:none}
@@ -2636,7 +2637,7 @@ function logoTv(plural){
     x = 113;
   }
   lletres += '<path class="lt" d="M' + x + ',2 H' + (x + 18) + ' M' + (x + 9) + ',2 V30 M' + (x + 25) + ',2 L' + (x + 34) + ',30 L' + (x + 43) + ',2" ' + t + '/>';
-  return '<svg class="logo-tv" viewBox="-3 -6 ' + (x + 49) + ' 39" fill="none" stroke-linecap="round" stroke-linejoin="round">' + lletres + '</svg>';
+  return '<svg class="logo-tv" viewBox="-3 -6 ' + (x + 49) + ' 41" fill="none" stroke-linecap="round" stroke-linejoin="round">' + lletres + '</svg>';
 }
 if (PROVES) LOGO_NOU = logoTv(LOGO_TV_PLURAL);
 function vesteixPanells(){
