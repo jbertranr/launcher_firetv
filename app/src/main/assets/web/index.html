@@ -212,6 +212,8 @@ body.proves::after{content:"";position:fixed;left:0;right:0;top:0;height:.45vw;z
 .tv-pant .tv-et{z-index:2}
 .tv-pant.amplia{transition:left .45s cubic-bezier(.2,.8,.2,1),top .45s cubic-bezier(.2,.8,.2,1),width .45s cubic-bezier(.2,.8,.2,1),height .45s cubic-bezier(.2,.8,.2,1),border-radius .45s ease;border-radius:0;box-shadow:none}
 .tv-pant.amplia .tv-et{display:none}
+#previa-v{position:fixed;left:-3000px;top:0;width:320px;height:180px;z-index:40;background:#000;object-fit:cover;pointer-events:none}
+#previa-v.amplia{z-index:60;transition:left .45s cubic-bezier(.2,.8,.2,1),top .45s cubic-bezier(.2,.8,.2,1),width .45s cubic-bezier(.2,.8,.2,1),height .45s cubic-bezier(.2,.8,.2,1)}
 #pcar.tele .car-cos{padding-bottom:22vw}
 /* Targeta del color de fons del logotip: el logotip hi queda integrat, sense quadradet */
 .ct.tv .im.plena{background:var(--f);box-shadow:inset 0 0 0 .1vw rgba(255,255,255,.1)}
@@ -1633,6 +1635,7 @@ function targetaCanal(x, fila){
 }
 function obreCanalWeb(x){
   aturaPrevia(true);
+  var pa = document.querySelector(".tv-pant.amplia"); if (pa) pa.classList.remove("viu"); // mentre s'obre, el logotip en gran i no una pantalla negra
   anota("canals", x.clau, x.nom);
   try { localStorage.setItem("canals-llista", JSON.stringify(llistaWeb())); } catch(e){}
   obreUrl("file:///android_asset/web/tele/tele.html?i=" + x.i);
@@ -1645,6 +1648,8 @@ function ampliaPantalla(fet){
   document.body.appendChild(p); p.offsetWidth;
   p.classList.add("amplia");
   p.style.left = "0px"; p.style.top = "0px"; p.style.width = "100vw"; p.style.height = "100vh";
+  var pv = $("previa-v");
+  if (pv && pv.classList.contains("vist")) { pv.classList.add("amplia"); pv.style.left = "0px"; pv.style.top = "0px"; pv.style.width = "100vw"; pv.style.height = "100vh"; }
   setTimeout(fet, 480);
   return true;
 }
@@ -1684,19 +1689,32 @@ function alFocusCanal(el){
     PREVIA.t = setTimeout(function(){ comencaPrevia(h, x); }, 900);
   }
 }
+/* El vídeo del directe petit és un sol element fix a la pàgina, posat damunt del requadre de dalt a la dreta.
+   Dins del requadre (cantonades arrodonides, transparències) el Fire TV el feia sonar però no el pintava. */
+function videoPrevia(){
+  var v = $("previa-v");
+  if (!v) { v = document.createElement("video"); v.id = "previa-v"; v.setAttribute("playsinline", ""); v.muted = true; document.body.appendChild(v); }
+  return v;
+}
+function colocaVideo(v, pant){
+  var r = pant.getBoundingClientRect();
+  v.style.left = r.left + "px"; v.style.top = r.top + "px"; v.style.width = r.width + "px"; v.style.height = r.height + "px";
+  v.classList.add("vist");
+}
 function comencaPrevia(h, x){
   if (PREVIA.clau !== x.clau || CAR !== "canals") return;
-  var v = h.querySelector("video"), et = h.querySelector(".tv-et"), pant = h.querySelector(".tv-pant"); if (!v) return;
+  var hv = h.querySelector("video"); if (hv) hv.remove();
+  var v = videoPrevia(), et = h.querySelector(".tv-et"), pant = h.querySelector(".tv-pant"); if (!pant) return;
   aturaMiniatura();
   var cv = h.querySelector("canvas"); if (cv) cv.remove(); // el vídeo es mostra tal qual: copiar-lo a un llenç encallava el Fire TV
   var url = 0, ultimT = -1, quiet = 0, rec = 0;
   function missatge(t){ if (PREVIA.clau === x.clau) et.textContent = t; }
-  v.addEventListener("playing", function(){
+  v.onplaying = function(){
     if (PREVIA.clau !== x.clau) return;
-    pant.classList.add("viu"); missatge("");
+    pant.classList.add("viu"); missatge(""); colocaVideo(v, pant);
     // Amb so: el directe de dalt se sent (si el sistema no ho deixa, continua sense so)
     if (v.muted) { v.muted = false; v.volume = 1; var p = v.play(); if (p && p.catch) p.catch(function(){ v.muted = true; v.play(); }); }
-  });
+  };
   function engega(){
     if (PREVIA.clau !== x.clau) return;
     if (PREVIA.hls) { try { PREVIA.hls.destroy(); } catch(e){} PREVIA.hls = null; }
@@ -1734,7 +1752,8 @@ function comencaPrevia(h, x){
 function aturaPrevia(deixaClau){
   clearTimeout(PREVIA.t); PREVIA.t = null; clearTimeout(PREVIA.raf); PREVIA.raf = null;
   if (PREVIA.hls) { try { PREVIA.hls.destroy(); } catch(e){} PREVIA.hls = null; }
-  Array.prototype.forEach.call(document.querySelectorAll("#car-heroi video"), function(v){ try { v.pause(); v.removeAttribute("src"); v.load(); } catch(e){} });
+  var pv = $("previa-v");
+  if (pv) { pv.classList.remove("vist", "amplia"); pv.style.left = "-3000px"; try { pv.pause(); pv.muted = true; pv.removeAttribute("src"); pv.load(); } catch(e){} }
   if (!deixaClau) PREVIA.clau = null;
 }
 /* Miniatures: quan no mires cap directe, Cuina obre d'un en un (sense so) els canals que no tenen imatge
