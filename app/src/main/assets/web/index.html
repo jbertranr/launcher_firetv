@@ -280,11 +280,13 @@ body.nou .marca-inici{position:fixed;right:-2vw;bottom:-3vw;z-index:0}
 #pcar.recp .hr-rec .hr-dm{-webkit-line-clamp:1;margin:.3vw 0 .7vw}
 #pcar.recp .hr-rec .hr-nm{font-size:2.5vw}
 #pcar.recp .tv-hr .tv-gr{margin-bottom:.2vw}
-.pc-xips{margin-left:auto;display:flex;gap:.8vw;align-self:center}
-.pc-xips:empty{display:none}
-.pc-xips span{display:flex;align-items:center;gap:.5vw;font-size:1.2vw;color:var(--suau);padding:.35vw 1vw;border-radius:2vw;background:rgba(255,255,255,.08)}
-.pc-xips svg{width:1.3vw;height:1.3vw;fill:currentColor}
-.pc-xips:not(:empty) + .pc-temps{margin-left:2.4vw}
+.pc-cap .pc-xips{margin-left:auto;display:flex;align-items:flex-end;gap:1vw;font-size:1.25vw;color:var(--suau);margin-bottom:-.07vw}
+.pc-xips span{display:flex;align-items:flex-end;gap:.45vw}
+.pc-xips b{font-weight:500;color:var(--text)}
+.pc-xips svg{width:1.35vw;height:1.35vw;fill:currentColor;align-self:center}
+.pc-xips i{width:.3vw;height:.3vw;border-radius:50%;background:var(--suau);align-self:center}
+.pc-xips:empty,.pc-xips:empty + .pc-sepx{display:none}
+.pc-cap .pc-xips:not(:empty) ~ .pc-temps{margin-left:0}
 .car-cerca-fila{display:flex;align-items:center;gap:1.2vw;margin:.9vw 0 1.4vw}
 .car-cerca-fila .car-cerca{margin:0;flex:1;max-width:58vw}
 .car-cerca-fila .car-web{height:4.2vw;box-sizing:border-box;border-radius:2.1vw;padding:0 1.3vw;font-size:1.3vw;background:rgba(255,255,255,.1);border-color:transparent}
@@ -2308,10 +2310,13 @@ function campReceptes(){
 function xipsReceptes(){
   var cap = $("pcar").querySelector(".pc-cap"); if (!cap) return;
   var x = cap.querySelector(".pc-xips");
-  if (!x) { x = document.createElement("span"); x.className = "pc-xips"; cap.insertBefore(x, cap.querySelector(".pc-temps")); }
+  if (!x) {
+    x = document.createElement("span"); x.className = "pc-xips"; cap.insertBefore(x, cap.querySelector(".pc-temps"));
+    var sp = document.createElement("span"); sp.className = "pc-sep2 pc-sepx"; cap.insertBefore(sp, cap.querySelector(".pc-temps"));
+  }
   if (!(CAR === "receptes" && PROVES && REC)) { x.innerHTML = ""; return; }
   var n = REC.receptes.length, nw = (REC.webs || []).filter(function(w){ return w.receptes; }).length;
-  x.innerHTML = '<span>' + IC.receptes + n + ' receptes</span><span>' + IC.globus + nw + ' webs de cuina</span>';
+  x.innerHTML = '<span>' + IC.receptes + '<b>' + n + '</b> receptes</span><i></i><span>' + IC.globus + '<b>' + nw + '</b> webs de cuina</span>';
 }
 function cercaAlReceptari(){
   if (L.amagaTeclat) L.amagaTeclat(); var inp = $("car-text"); if (inp) inp.blur();
