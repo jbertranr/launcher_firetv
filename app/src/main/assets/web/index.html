@@ -228,6 +228,7 @@ body.proves::after{content:"";position:fixed;left:0;right:0;top:0;height:.45vw;z
 
 /* Proves: capçalera, peu i marca d'aigua comuns a totes les pantalles */
 .pc-cap,.pc-peu,.pc-marca{display:none}
+.pc-nova{margin-left:auto;margin-right:2vw;background:#f2a93b;color:#101418;font-weight:600;padding:.35vw 1.1vw;border-radius:5vw}
 body.proves .panell{padding-top:2.6vw;padding-bottom:1.6vw}
 body.proves .panell > h2{display:none}
 body.proves .pc-cap{display:flex;align-items:flex-end;gap:1.2vw;flex:none;margin-bottom:1.8vw;padding-bottom:1.2vw;position:relative;z-index:1;
@@ -1945,8 +1946,9 @@ window.versioRemota = function(text){
   if (!text) return;
   var r; try { r = JSON.parse(text); } catch(e) { return; }
   var actual = 0; try { actual = L.codiVersio(); } catch(e) {}
-  if (!r.codi || r.codi <= actual) { $("nova").hidden = true; return; }
+  if (!r.codi || r.codi <= actual) { $("nova").hidden = true; avisPanells(""); return; }
   REMOTA = r;
+  avisPanells("Versió nova " + r.versio + ": torna a l'inici per actualitzar");
   $("nova-text").textContent = "Hi ha una versió nova (" + r.versio + "). Prem OK per actualitzar.";
   $("nova").hidden = false;
 };
@@ -1957,6 +1959,15 @@ $("nova").addEventListener("click", function(){
   $("nova-text").textContent = "Baixant la versió " + REMOTA.versio + "...";
   L.actualitza(REMOTA.apk || "https://jbertranr.github.io/launcher_firetv/cuina.apk");
 });
+/* A Proves, l'avís de versió nova també surt al peu de cada pantalla (el botó taronja només és a l'inici) */
+function avisPanells(t){
+  Array.prototype.forEach.call(document.querySelectorAll(".pc-peu"), function(p){
+    var e = p.querySelector(".pc-nova");
+    if (!t) { if (e) e.remove(); return; }
+    if (!e) { e = document.createElement("span"); e.className = "pc-nova"; p.insertBefore(e, p.lastChild); }
+    e.textContent = t;
+  });
+}
 window.progresActualitzacio = function(pc){
   $("nova-barra").style.width = pc + "%";
   if (pc >= 100) {
