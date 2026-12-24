@@ -62,6 +62,11 @@ body{display:flex;flex-direction:column;padding:4.2vw 5vw 3vw;position:relative}
 .raj:focus,.raj.focus{transform:scale(1.07);border-color:var(--focus);background:rgba(255,255,255,.18);
   box-shadow:0 1.4vw 3vw rgba(0,0,0,.45)}
 .raj.falta{opacity:.45}
+/* Proves: l'engranatge de Configuració, petit, al peu, després de la versió */
+.raj.peu-cfg{display:inline-flex;align-items:center;justify-content:center;width:2.4vw;height:2.4vw;min-height:0;padding:0;margin:0 0 0 .9vw;border:0;border-radius:50%;background:rgba(255,255,255,.1);vertical-align:middle;box-shadow:none;transform:none}
+.raj.peu-cfg svg{width:1.4vw;height:1.4vw;fill:var(--suau);display:block}
+.raj.peu-cfg.focus,.raj.peu-cfg:focus{background:#fff;box-shadow:0 0 0 .2vw #fff;transform:scale(1.15)}
+.raj.peu-cfg.focus svg{fill:#101418}
 
 /* Avís de versió nova */
 .nova{align-self:center;margin-top:1.5vw;display:flex;align-items:center;gap:1.4vw;background:#f2a93b;color:#101418;
@@ -264,6 +269,10 @@ body.nou .marca-inici{position:fixed;right:-2vw;bottom:-3vw;z-index:0}
 #pcar.rec2 .ct.tv .im{height:6.3vw}
 #pcar.rec2 .ct.tv .rn b{font-size:1.05vw}
 .car-lupa.focus{background:#ea5b2a}
+body.proves #pcar.rec2 #car-cerca-lloc{display:none}
+#pcar .ct.tv.car-lupa2 .im{background:#24407e!important;border:.12vw solid rgba(255,255,255,.22);display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:.6vw;color:#fff;font-size:1.15vw;font-weight:600}
+#pcar .ct.tv.car-lupa2 .im svg{position:static!important;width:2.4vw!important;height:2.4vw!important;fill:#fff!important;display:block!important;opacity:1!important;transform:none!important}
+#pcar .ct.tv.car-lupa2 .im span{position:static!important;display:block!important;opacity:1!important}
 .car-lupa{pointer-events:auto;display:flex;align-items:center;gap:.8vw;height:4.6vw;padding:0 1.7vw 0 1.4vw;border-radius:2.3vw;background:#ea5b2a;color:#fff;font-size:1.5vw;font-weight:600;border:.2vw solid transparent;box-shadow:0 .6vw 1.6vw rgba(0,0,0,.3)}
 .car-lupa svg{width:2.1vw;height:2.1vw;fill:#fff;display:block}
 .car-lupa.focus{border-color:#fff;transform:scale(1.06)}
@@ -972,6 +981,7 @@ function pintaInici2(cfg){
   var cfgI = (cfg.rajoles || []).filter(function(r){ return r.tipus === "ajustos"; })[0] || {id:"configuracio", nom:"Configuració", tipus:"ajustos"};
   RAJ.push(Object.assign({}, cfgI, {i2:"cfg"}));
   RAJ.push(PROVES ? {id:"surt-proves", nom:"Principal", tipus:"proves", icona:"proves", i2:"surt"} : {id:"proves", nom:"Proves", tipus:"proves", icona:"proves", i2:"surt"});
+  Array.prototype.forEach.call(document.querySelectorAll(".peu-cfg"), function(e){ e.remove(); });
   var t = document.createElement("div"); t.className = "i2-tit"; t.textContent = "L'últim que has fet"; g.appendChild(t);
   var up = document.createElement("div"); up.className = "i2-up"; g.appendChild(up);
   up.appendChild(targetaDarreraRecepta());
@@ -981,7 +991,8 @@ function pintaInici2(cfg){
   var baix = document.createElement("div"); baix.className = "i2-baix"; g.appendChild(baix);
   RAJ.forEach(function(r, i){
     var el = document.createElement("div"); el.tabIndex = 0;
-    if (r.i2 === "cfg") { el.className = "raj i2-eina"; el.innerHTML = IC.configuracio + '<span>Configuració</span>'; baix.appendChild(el); }
+    if (r.i2 === "cfg" && PROVES) { el.className = "raj peu-cfg"; el.title = "Configuració"; el.innerHTML = IC.configuracio; $("versio").parentNode.appendChild(el); }
+    else if (r.i2 === "cfg") { el.className = "raj i2-eina"; el.innerHTML = IC.configuracio + '<span>Configuració</span>'; baix.appendChild(el); }
     else if (r.i2 === "surt") { el.className = "raj i2-eina"; el.innerHTML = IC.proves + '<span>' + (PROVES ? 'Principal' : 'Proves') + '</span>'; baix.appendChild(el); }
     else {
       el.className = "raj i2-b"; el.style.setProperty("--c", r.color || "#555");
@@ -992,7 +1003,7 @@ function pintaInici2(cfg){
   });
   var o={}; try{ o=JSON.parse(L.origenConfig()); }catch(e){}
   $("versio").textContent = "Versió " + (o.versio || "?");
-  var els = g.querySelectorAll(".raj"); posa(els[ultima()] || els[0]);
+  var els = rajolesInici(); posa(els[ultima()] || els[0]);
 }
 // Torna a pintar l'inici (dades noves, tornada d'una altra pantalla) sense moure el focus
 function refaInici(){
@@ -1000,9 +1011,10 @@ function refaInici(){
   if (document.querySelector(".panell.obert") || $("pcar").classList.contains("obert") || (FIN && FIN.obert)) return;
   var k = ACT && ACT.closest && ACT.closest("#graella") ? indexInici(ACT) : -1;
   pintaInici2(CFG);
-  if (k >= 0) { var els = $("graella").querySelectorAll(".raj"); posa(els[k] || els[0]); }
+  if (k >= 0) { var els = rajolesInici(); posa(els[k] || els[0]); }
 }
-function indexInici(el){ return Array.prototype.indexOf.call($("graella").querySelectorAll(".raj"), el); }
+function rajolesInici(){ return Array.prototype.slice.call($("graella").querySelectorAll(".raj")).concat(Array.prototype.slice.call(document.querySelectorAll(".peu-cfg"))); }
+function indexInici(el){ return rajolesInici().indexOf(el); }
 function targetaInici(cls, html, fer){
   var el = document.createElement("div"); el.className = "raj " + cls; el.tabIndex = 0; el.innerHTML = html;
   el.addEventListener("click", function(){ posa(el); localStorage.setItem(PROVES ? "ultima-proves" : "ultima", indexInici(el)); fer(); });
@@ -1072,7 +1084,7 @@ function obrePanell(){
 function tancaPanell(){
   if(!$("panell").classList.contains("obert")) return false;
   $("panell").classList.remove("obert");
-  var els=$("graella").querySelectorAll(".raj"), ult=ultima();
+  var els=rajolesInici(), ult=ultima();
   posa(els[ult]||els[0]); return true;
 }
 
@@ -1113,7 +1125,7 @@ function tancaCerca(){
   if (!$("pcerca").classList.contains("obert")) return false;
   if (L.amagaTeclat) L.amagaTeclat();
   $("pcerca").classList.remove("obert");
-  var els=$("graella").querySelectorAll(".raj"), ult=ultima();
+  var els=rajolesInici(), ult=ultima();
   posa(els[ult]||els[0]); return true;
 }
 function busca(on){
@@ -1339,7 +1351,7 @@ function tancaReceptes(){
   if (L.amagaTeclat) L.amagaTeclat();
   if (ACT && ACT.id === "rc-text" && $("rc-text").value) { $("rc-text").value = ""; pintaReceptes(false); }
   $("prec").classList.remove("obert");
-  var els=$("graella").querySelectorAll(".raj"), ult=ultima();
+  var els=rajolesInici(), ult=ultima();
   posa(els[ult]||els[0]); return true;
 }
 var RTIMER = null;
@@ -1397,7 +1409,7 @@ function obreFons(){ if (NOU) { obreCar("fons"); return; } $("pfons").classList.
 function tancaFons(){
   if (!$("pfons").classList.contains("obert")) return false;
   $("pfons").classList.remove("obert");
-  var els=$("graella").querySelectorAll(".raj"), ult=ultima();
+  var els=rajolesInici(), ult=ultima();
   posa(els[ult]||els[0]); return true;
 }
 aplicaFons();
@@ -1543,7 +1555,7 @@ function obreTeleAntena(){
 function tancaTele(){
   if (!$("ptele").classList.contains("obert")) return false;
   $("ptele").classList.remove("obert");
-  var els=$("graella").querySelectorAll(".raj"), ult=ultima();
+  var els=rajolesInici(), ult=ultima();
   posa(els[ult]||els[0]); return true;
 }
 $("tl-antena").addEventListener("click", posaAntena);
@@ -1696,7 +1708,7 @@ function tancaWebs(){
   if (MOU >= 0) { var j = MOU; MOU = -1; pintaMevesWebs(j); return true; }
   if (!$("pwebs").classList.contains("obert")) return false;
   $("pwebs").classList.remove("obert");
-  var els=$("graella").querySelectorAll(".raj"), ult=ultima();
+  var els=rajolesInici(), ult=ultima();
   posa(els[ult]||els[0]); return true;
 }
 function segona(titol, ajuda){ $("mw2-titol").textContent = titol; $("mw2-ajuda").innerHTML = ajuda || ""; $("mw2-cos").innerHTML = ""; $("mw2-cos").className = "mw-llista"; $("pwebs2").classList.add("obert"); return $("mw2-cos"); }
@@ -1906,8 +1918,7 @@ function pintaCar(){
     // Proves: el cercador puja al costat de la vista gran (a l'esquerra), i les xifres van a la capçalera
     var lloc = $("car-cerca-lloc");
     if (!lloc) { lloc = document.createElement("div"); lloc.id = "car-cerca-lloc"; $("car-heroi").parentNode.insertBefore(lloc, $("car-cos")); }
-    if (PROVES) { if (!$("car-lupa")) { lloc.innerHTML = '<span class="ct car-lupa" id="car-lupa" tabindex="0" data-clau="acc:lupa">' + IC.cerca + '<span>Cerca</span></span>';
-        $("car-lupa").addEventListener("click", function(){ obreFinestra(""); }); } }
+    if (PROVES) lloc.innerHTML = "";
     else if (lloc.firstChild !== CAMP_REC || !CAMP_REC) { lloc.innerHTML = ""; lloc.appendChild(campReceptes()); }
     xipsReceptes();
   } else if (CAR === "receptes") cos.appendChild(campReceptes());
@@ -1934,6 +1945,13 @@ function pintaCar(){
     }
     if (f.extra) { if (f.primer) r.insertBefore(f.extra, r.firstChild); else r.appendChild(f.extra); }
   });
+  // Proves: la cerca és la primera peça de la primera fila, com una targeta més (blava; quan hi ets, vora blanca)
+  if (CAR === "receptes" && PROVES) {
+    var pf = cos.querySelector(".car-fila");
+    if (pf) { var lu = document.createElement("div"); lu.className = "ct tv rec2 car-lupa2"; lu.id = "car-lupa"; lu.tabIndex = 0; lu.dataset.clau = "acc:lupa"; lu.dataset.fila = pf.dataset.id;
+      lu.innerHTML = '<div class="im">' + IC.cerca + '<span>Cerca una recepta</span></div>';
+      lu.addEventListener("click", function(){ obreFinestra(""); }); pf.insertBefore(lu, pf.firstChild); }
+  }
   var dest = null;
   if (focus && focus.fila) {
     Array.prototype.forEach.call(cos.querySelectorAll('.ct[data-fila="' + focus.fila + '"]'), function(e){ if (!dest && e.dataset.clau === focus.clau) dest = e; });
@@ -1967,7 +1985,7 @@ function tancaCar(){
   if (!$("pcar").classList.contains("obert")) return false;
   $("pcar").classList.remove("obert", "tele"); CAR = null; aturaPrevia(); aturaMiniatura();
   if (NOU) refaInici();
-  var els=$("graella").querySelectorAll(".raj"); posa(els[ultima()]||els[0]); return true;
+  var els=rajolesInici(); posa(els[ultima()]||els[0]); return true;
 }
 function menuCar(el){
   CAR_ACT = el;
@@ -3069,7 +3087,7 @@ function alFocusRecepta(el){
     var n = REC ? REC.receptes.length : 0, nw = REC ? (REC.webs || []).filter(function(w){ return w.receptes; }).length : 0;
     $("car-llum").style.setProperty("--lc", "#ea5b2a");
     h.innerHTML = '<div class="tv-hr hr-anim"><div class="hr-tx"><div class="tv-gr">Receptes</div><div class="hr-nm">' + (clau === "acc:google" ? "Busca a internet" : "Què vols cuinar?") + '</div>' +
-      '<div class="hr-dm">' + (clau === "acc:google" ? "S'obre la cerca de Google amb el que has escrit." : PROVES ? "Prem OK a la lupa i escriu un plat o un ingredient. També el troba si la recepta és en castellà." : "Escriu un plat o un ingredient i prem OK. També hi pots arribar en castellà.") + '</div>' +
+      '<div class="hr-dm">' + (clau === "acc:google" ? "S'obre la cerca de Google amb el que has escrit." : PROVES ? "Prem OK a «Cerca una recepta» i escriu un plat o un ingredient. També el troba si la recepta és en castellà." : "Escriu un plat o un ingredient i prem OK. També hi pots arribar en castellà.") + '</div>' +
       (NOU ? '' : '<div class="hr-xips">' + (n ? '<span>' + IC.receptes + n + ' receptes</span><span>' + IC.web + nw + ' webs de cuina</span>' : '<span>Baixant les receptes...</span>') + '</div>') + '</div>' +
       '<div class="tv-pant rec-pant">' + (clau === "acc:google" ? '<span class="ac">' + IC.cerca + '</span>' : senseFoto()) + '</div></div>';
     return;
