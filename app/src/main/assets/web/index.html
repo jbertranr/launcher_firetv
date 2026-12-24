@@ -2043,6 +2043,7 @@ function pintaCar(){
   posa(dest); if (dest) { dest.scrollIntoView({block:"nearest", inline:"nearest"}); if (dest.parentNode && dest.parentNode.firstElementChild === dest) dest.parentNode.scrollLeft = 0; }
 }
 function obreCar(tipus){
+  if (tipus === "config") comprovaVersioConfig();
   CAR = tipus; ACT = null; CAR_ACT = null; HEROI = null; ENTRADA = true;
   $("car-titol").textContent = tipus === "apps" ? "Aplicacions" : tipus === "canals" ? "TeleMaite" : tipus === "fons" ? "Fons de pantalla" : tipus === "receptes" ? "Receptes" : tipus === "config" ? "Configuració" : NOU ? "Internet" : "Les meves webs";
   if (tipus === "canals") obreCanalsProves();
@@ -2530,8 +2531,8 @@ function elementsConfig(){
   return [
     {clau:"cf:ajustos", fila:"fire", nom:"Ajustos del Fire TV", ic:"configuracio", c:"#5b5bd6", gr:"Fire TV",
       desc:"Wifi, pantalla, so, aplicacions i comandaments. S'obren els ajustos de sempre del Fire TV.", xips:[]},
-    {clau:"cf:versio", fila:"cuina", nom: REMOTA ? "Hi ha la versió " + REMOTA.versio : "maite TV està al dia", ic:"app", c: REMOTA ? "#ea5b2a" : "#46a758", gr:"Versió de maite TV",
-      desc: REMOTA ? "Prem OK per baixar-la i instal·lar-la." : "maite TV ho mira sola cada vegada que hi tornes. Prem OK per mirar-ho ara.",
+    {clau:"cf:versio", fila:"cuina", nom: REMOTA ? "Hi ha la versió " + REMOTA.versio : MIRANT_V ? "Mirant si hi ha versió nova..." : "maite TV està al dia", ic:"app", c: REMOTA ? "#ea5b2a" : "#46a758", gr:"Versió de maite TV",
+      desc: REMOTA ? "Prem OK per baixar-la i instal·lar-la." : MIRANT_V ? "Un moment, ho estic preguntant." : "maite TV ho mira sola cada vegada que hi tornes. Prem OK per mirar-ho ara.",
       xips:[codi ? "Compilació " + codi : "Compilació desconeguda"]},
     (function(){ var on = !L.obreEnEncendre || L.obreEnEncendre(); return {clau:"cf:encesa", fila:"cuina", nom: on ? "Surt en encendre" : "No surt en encendre", ic:"app", c: on ? "#46a758" : "#8b95a1", gr:"maite TV",
       desc: on ? "Quan el Fire TV es desperta o arrenca, maite TV surt sola. Prem OK per apagar-ho." : "En encendre la tele surt la pantalla d'Amazon. Prem OK perquè maite TV s'obri sola.",
@@ -3592,12 +3593,22 @@ document.addEventListener("keydown",function(ev){
 /* ---------- Versió nova ---------- */
 var URL_VERSIO = "https://jbertranr.github.io/launcher_firetv/versio.json";
 var REMOTA = null, BAIXANT = false;
+var MIRANT_V = false, MIRANT_T = null;
+function refaConfigVersio(){ if (CAR === "config" && $("pcar").classList.contains("obert")) { HEROI = null; pintaCar(); } }
+// Proves: en entrar a Configuració es torna a preguntar si hi ha versió nova, i la targeta diu que ho està mirant
+function comprovaVersioConfig(){
+  if (!PROVES || BAIXANT || !L.comprovaVersio || REMOTA) return;
+  MIRANT_V = true; clearTimeout(MIRANT_T);
+  MIRANT_T = setTimeout(function(){ if (MIRANT_V) { MIRANT_V = false; refaConfigVersio(); } }, 12000);
+  comprovaVersio();
+}
 function comprovaVersio(){
   if (BAIXANT || !L.comprovaVersio) return;
   var url = (CFG && CFG.actualitzacions) || URL_VERSIO;
   try { L.comprovaVersio(url); } catch(e) {}
 }
 window.versioRemota = function(text){
+  if (MIRANT_V) { MIRANT_V = false; clearTimeout(MIRANT_T); setTimeout(refaConfigVersio, 0); }
   if (!text) return;
   var r; try { r = JSON.parse(text); } catch(e) { return; }
   var actual = 0; try { actual = L.codiVersio(); } catch(e) {}
@@ -3698,7 +3709,7 @@ window.menu=function(){
 
 rellotge(); vesteixPanells(); carregaTemps(); setInterval(carregaTemps, 30*60*1000); setInterval(function(){ rellotge(); horaPanells(); }, 10000);
 carregaConfig(function(c){ pinta(c); rellotge(); comprovaVersio(); carregaReceptes(true); });
-setInterval(comprovaVersio, 6*60*60*1000);
+setInterval(comprovaVersio, (PROVES ? 30*60 : 6*60*60)*1000);
 })();
 </script>
 </body>
