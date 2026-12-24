@@ -820,7 +820,7 @@ var $ = function(id){ return document.getElementById(id); };
 var ACT = null;
 function posa(el){ if(!el) return; if(ACT) ACT.classList.remove("focus"); ACT=el; el.classList.add("focus");
   // Un camp de text només es marca: el teclat surt quan es prem OK a sobre (si no, el Fire TV l'obre sol)
-  if (NOU && el.tagName === "INPUT") { var a = document.activeElement; if (a && a !== document.body && a.blur) { SENSE_CANVI = true; a.blur(); setTimeout(function(){ SENSE_CANVI = false; }, 0); } if (L.amagaTeclat) L.amagaTeclat(); }
+  if (PROVES && el.tagName === "INPUT") { var a = document.activeElement; if (a && a !== document.body && a.blur) { SENSE_CANVI = true; a.blur(); setTimeout(function(){ SENSE_CANVI = false; }, 0); } if (L.amagaTeclat) L.amagaTeclat(); }
   else el.focus();
   alFocus(el); }
 var tAvis;
