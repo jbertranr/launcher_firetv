@@ -1,0 +1,1213 @@
+{
+ "_nota": "Receptes franceses i italianes de maite TV (24/12/2026). Nom i resum en català fets a mà; els plats amb \"cua\" entren de 5 en 5 per llengua a cada recull de dilluns (el resum es tradueix automàticament). Per afegir-ne: posa'n més al final amb \"cua\": true.",
+ "webs": [
+  {
+   "id": "marmiton",
+   "nom": "Marmiton",
+   "domini": "www.marmiton.org",
+   "llengua": "fr"
+  },
+  {
+   "id": "giallozafferano",
+   "nom": "GialloZafferano",
+   "domini": "ricette.giallozafferano.it",
+   "llengua": "it"
+  },
+  {
+   "id": "misya",
+   "nom": "Misya",
+   "domini": "www.misya.info",
+   "llengua": "it"
+  }
+ ],
+ "plats": [
+  {
+   "ll": "fr",
+   "nom": "Bou a la borgonyona",
+   "url": "https://www.marmiton.org/recettes/recette_boeuf-bourguignon_18889.aspx",
+   "resum": "Estofat de vedella amb vi negre, cansalada, xampinyons i cebetes, cuit a foc lent."
+  },
+  {
+   "ll": "fr",
+   "nom": "Gall al vi",
+   "url": "https://www.marmiton.org/recettes/recette_coq-au-vin-maison_25755.aspx",
+   "resum": "Pollastre o gall estofat amb vi negre, cansalada i bolets."
+  },
+  {
+   "ll": "fr",
+   "nom": "Blanqueta de vedella",
+   "url": "https://www.marmiton.org/recettes/recette_blanquette-de-veau_24069.aspx",
+   "resum": "Vedella cuita en brou amb una salsa blanca de nata i rovell d'ou."
+  },
+  {
+   "ll": "fr",
+   "nom": "Pot-au-feu, el bullit francès",
+   "url": "https://www.marmiton.org/recettes/recette_pot-au-feu_32792.aspx",
+   "resum": "Carn de vedella bullida a poc a poc amb verdures i el seu brou."
+  },
+  {
+   "ll": "fr",
+   "nom": "Cassoulet",
+   "url": "https://www.marmiton.org/recettes/recette_cassoulet-d-antan_70108.aspx",
+   "resum": "Mongetes blanques cuites al forn amb confit d'ànec, salsitxa i porc."
+  },
+  {
+   "ll": "fr",
+   "nom": "Ratatouille",
+   "url": "https://www.marmiton.org/recettes/recette_ratatouille_23223.aspx",
+   "resum": "Samfaina provençal de tomàquet, albergínia, carbassó, pebrot i ceba."
+  },
+  {
+   "ll": "fr",
+   "nom": "Quiche lorraine",
+   "url": "https://www.marmiton.org/recettes/recette_quiche-lorraine_30283.aspx",
+   "resum": "Tarta salada de pasta brisa amb ous, nata i cansalada."
+  },
+  {
+   "ll": "fr",
+   "nom": "Gratinat de patates a la delfinesa",
+   "url": "https://www.marmiton.org/recettes/recette_gratin-dauphinois_13809.aspx",
+   "resum": "Patates a làmines cuites al forn amb llet, nata i all."
+  },
+  {
+   "ll": "fr",
+   "nom": "Sopa de ceba gratinada",
+   "url": "https://www.marmiton.org/recettes/recette_soupe-a-l-oignon_10891.aspx",
+   "resum": "Sopa de ceba confitada amb brou, pa torrat i formatge gratinat."
+  },
+  {
+   "ll": "fr",
+   "nom": "Bullabessa",
+   "url": "https://www.marmiton.org/recettes/recette_bouillabaisse-facile_16116.aspx",
+   "resum": "Sopa de peix de Marsella amb safrà, fonoll i salsa rouille."
+  },
+  {
+   "ll": "fr",
+   "nom": "Hachis parmentier",
+   "url": "https://www.marmiton.org/recettes/recette_hachis-parmentier_222629.aspx",
+   "resum": "Carn picada coberta de puré de patata i gratinada al forn."
+  },
+  {
+   "ll": "fr",
+   "nom": "Croque-monsieur",
+   "url": "https://www.marmiton.org/recettes/recette_croque-monsieur_19208.aspx",
+   "resum": "Entrepà calent de pernil dolç i formatge, amb beixamel gratinada."
+  },
+  {
+   "ll": "fr",
+   "nom": "Tartiflette",
+   "url": "https://www.marmiton.org/recettes/recette_tartiflette_10514.aspx",
+   "resum": "Patates, cansalada, ceba i formatge reblochon fos al forn."
+  },
+  {
+   "ll": "fr",
+   "nom": "Amanida niçarda",
+   "url": "https://www.marmiton.org/recettes/recette_salade-nicoise_25614.aspx",
+   "resum": "Amanida de Niça amb tomàquet, ou dur, tonyina, anxoves i olives."
+  },
+  {
+   "ll": "fr",
+   "nom": "Crêpes",
+   "url": "https://www.marmiton.org/recettes/recette_pate-a-crepes_12372.aspx",
+   "resum": "Creps fines de farina, llet i ous, dolces o salades."
+  },
+  {
+   "ll": "fr",
+   "nom": "Tarta Tatin",
+   "url": "https://www.marmiton.org/recettes/recette_tarte-tatin_12456.aspx",
+   "resum": "Tarta de poma caramel·litzada, cuita a l'inrevés."
+  },
+  {
+   "ll": "fr",
+   "nom": "Crème brûlée",
+   "url": "https://www.marmiton.org/recettes/recette_creme-brulee_11491.aspx",
+   "resum": "Crema d'ou i nata amb una capa de sucre cremat a sobre."
+  },
+  {
+   "ll": "fr",
+   "nom": "Mousse de xocolata",
+   "url": "https://www.marmiton.org/recettes/recette_mousse-au-chocolat_30134.aspx",
+   "resum": "Escuma de xocolata negra amb clares muntades."
+  },
+  {
+   "ll": "fr",
+   "nom": "Clafoutis de cireres",
+   "url": "https://www.marmiton.org/recettes/recette_clafoutis-aux-cerises_30242.aspx",
+   "resum": "Pastís tou del Llemosí, entre flam i coca, amb cireres."
+  },
+  {
+   "ll": "fr",
+   "nom": "Magret d'ànec",
+   "url": "https://www.marmiton.org/recettes/recette_magret-de-canard_535694.aspx",
+   "resum": "Pit d'ànec fet a la paella amb la pell cruixent."
+  },
+  {
+   "ll": "fr",
+   "nom": "Confit d'ànec",
+   "url": "https://www.marmiton.org/recettes/recette_confit-de-canard_13512.aspx",
+   "resum": "Cuixes d'ànec cuites lentament en el seu greix."
+  },
+  {
+   "ll": "fr",
+   "nom": "Navarin de xai",
+   "url": "https://www.marmiton.org/recettes/recette_navarin-d-agneau_48254.aspx",
+   "resum": "Estofat de xai amb verdures de primavera."
+  },
+  {
+   "ll": "fr",
+   "nom": "Musclos a la marinera",
+   "url": "https://www.marmiton.org/recettes/recette_moules-marinieres_13214.aspx",
+   "resum": "Musclos oberts amb vi blanc, escalunya i julivert."
+  },
+  {
+   "ll": "fr",
+   "nom": "Llenguado a la molinera",
+   "url": "https://www.marmiton.org/recettes/recette_sole-meuniere_165182.aspx",
+   "resum": "Llenguado enfarinat i daurat amb mantega i llimona."
+  },
+  {
+   "ll": "fr",
+   "nom": "Brandada de bacallà",
+   "url": "https://www.marmiton.org/recettes/recette_brandade-de-morue_12736.aspx",
+   "resum": "Bacallà esqueixat i emulsionat amb oli, all i patata."
+  },
+  {
+   "ll": "fr",
+   "nom": "Pissaladiera",
+   "url": "https://www.marmiton.org/recettes/recette_pissaladiere_20407.aspx",
+   "resum": "Coca de Niça amb ceba confitada, anxoves i olives."
+  },
+  {
+   "ll": "fr",
+   "nom": "Aligot",
+   "url": "https://www.marmiton.org/recettes/recette_aligot-a-l-ancienne_25127.aspx",
+   "resum": "Puré de patata amb formatge tou que fa fils, de l'Aubrac."
+  },
+  {
+   "ll": "fr",
+   "nom": "Xucrut guarnit",
+   "url": "https://www.marmiton.org/recettes/recette_choucroute_20312.aspx",
+   "resum": "Col fermentada d'Alsàcia amb salsitxes, cansalada i patates."
+  },
+  {
+   "ll": "fr",
+   "nom": "Tarta flamejada",
+   "url": "https://www.marmiton.org/recettes/recette_tarte-flambee-alsacienne_11123.aspx",
+   "resum": "Flammekueche d'Alsàcia: massa fina amb nata, ceba i cansalada."
+  },
+  {
+   "ll": "fr",
+   "nom": "Gougères",
+   "url": "https://www.marmiton.org/recettes/recette_gougeres-faciles_13241.aspx",
+   "resum": "Bunyols de pasta choux amb formatge, de Borgonya."
+  },
+  {
+   "ll": "fr",
+   "nom": "Ous mimosa",
+   "url": "https://www.marmiton.org/recettes/recette_oeufs-mimosa_28602.aspx",
+   "resum": "Ous durs farcits del seu rovell amb maionesa."
+  },
+  {
+   "ll": "fr",
+   "nom": "Pollastre a la basca",
+   "url": "https://www.marmiton.org/recettes/recette_poulet-basquaise_16969.aspx",
+   "resum": "Pollastre amb pebrots, tomàquet i ceba, del País Basc francès."
+  },
+  {
+   "ll": "fr",
+   "nom": "Piperade",
+   "url": "https://www.marmiton.org/recettes/recette_piperade_31987.aspx",
+   "resum": "Sofregit de pebrots i tomàquet amb ou remenat i pernil."
+  },
+  {
+   "ll": "fr",
+   "nom": "Estofat provençal",
+   "url": "https://www.marmiton.org/recettes/recette_daube-provencale_11978.aspx",
+   "resum": "Vedella marinada en vi negre i cuita a foc lent amb herbes."
+  },
+  {
+   "ll": "fr",
+   "nom": "Conill a la mostassa",
+   "url": "https://www.marmiton.org/recettes/recette_lapin-a-la-moutarde_14990.aspx",
+   "resum": "Conill guisat amb mostassa de Dijon i nata."
+  },
+  {
+   "ll": "fr",
+   "nom": "Bistec al pebre",
+   "url": "https://www.marmiton.org/recettes/recette_steak-au-poivre-vert-et-au-vin-blanc_62512.aspx",
+   "resum": "Filet de vedella amb salsa de pebre negre i nata."
+  },
+  {
+   "ll": "fr",
+   "nom": "Suflé de formatge",
+   "url": "https://www.marmiton.org/recettes/recette_souffle-au-fromage_69641.aspx",
+   "resum": "Suflé de beixamel, ous i formatge que puja al forn."
+  },
+  {
+   "ll": "fr",
+   "nom": "Galeta bretona completa",
+   "url": "https://www.marmiton.org/recettes/recette_galette-complete_346407.aspx",
+   "resum": "Crep de blat sarraí amb pernil, formatge i ou."
+  },
+  {
+   "ll": "fr",
+   "nom": "Far bretó",
+   "url": "https://www.marmiton.org/recettes/recette_far-breton-facile_13202.aspx",
+   "resum": "Pastís de Bretanya, com un flam espès, amb prunes."
+  },
+  {
+   "ll": "fr",
+   "nom": "Magdalenes franceses",
+   "url": "https://www.marmiton.org/recettes/recette_madeleines_18544.aspx",
+   "resum": "Pastissets de mantega amb forma de petxina."
+  },
+  {
+   "ll": "fr",
+   "nom": "Èclairs",
+   "url": "https://www.marmiton.org/recettes/recette_eclairs_23989.aspx",
+   "resum": "Pastes llargues de pasta choux farcides de crema i glacejades."
+  },
+  {
+   "ll": "fr",
+   "nom": "Profiterols",
+   "url": "https://www.marmiton.org/recettes/recette_profiteroles-express_35165.aspx",
+   "resum": "Bunyols de pasta choux amb gelat o crema i xocolata calenta."
+  },
+  {
+   "ll": "fr",
+   "nom": "Paris-Brest",
+   "url": "https://www.marmiton.org/recettes/recette_paris-brest_20297.aspx",
+   "resum": "Corona de pasta choux farcida de crema de praliné."
+  },
+  {
+   "ll": "fr",
+   "nom": "Illa flotant",
+   "url": "https://www.marmiton.org/recettes/recette_ile-flottante_21741.aspx",
+   "resum": "Clares muntades cuites sobre una crema anglesa."
+  },
+  {
+   "ll": "fr",
+   "nom": "Tarta de llimona amb merenga",
+   "url": "https://www.marmiton.org/recettes/recette_tarte-au-citron-meringuee_92530.aspx",
+   "resum": "Tarta de crema de llimona coberta de merenga torrada."
+  },
+  {
+   "ll": "fr",
+   "nom": "Gallina a l'olla",
+   "url": "https://www.marmiton.org/recettes/recette_poule-au-pot-citronnee_72545.aspx",
+   "resum": "Gallina farcida i bullida amb verdures, plat d'Enric IV."
+  },
+  {
+   "ll": "fr",
+   "nom": "Tomàquets farcits",
+   "url": "https://www.marmiton.org/recettes/recette_tomates-farcies-facile_63622.aspx",
+   "resum": "Tomàquets farcits de carn picada i cuits al forn."
+  },
+  {
+   "ll": "fr",
+   "nom": "Endívies amb pernil",
+   "url": "https://www.marmiton.org/recettes/recette_endives-au-jambon_25868.aspx",
+   "resum": "Endívies embolicades amb pernil dolç i gratinades amb beixamel."
+  },
+  {
+   "ll": "fr",
+   "nom": "Sopa al pistou",
+   "url": "https://www.marmiton.org/recettes/recette_soupe-au-pistou_14626.aspx",
+   "resum": "Sopa provençal de verdures i mongetes amb pistou d'alfàbrega."
+  },
+  {
+   "ll": "fr",
+   "nom": "Fondue savoiana",
+   "url": "https://www.marmiton.org/recettes/recette_fondue-savoyarde_21964.aspx",
+   "resum": "Formatges fosos amb vi blanc per sucar-hi pa."
+  },
+  {
+   "ll": "it",
+   "nom": "Espaguetis a la carbonara",
+   "url": "https://ricette.giallozafferano.it/Spaghetti-alla-Carbonara.html",
+   "resum": "Pasta amb rovell d'ou, guanciale, formatge pecorino i pebre negre."
+  },
+  {
+   "ll": "it",
+   "nom": "Espaguetis a l'amatriciana",
+   "url": "https://ricette.giallozafferano.it/Spaghetti-all-Amatriciana.html",
+   "resum": "Pasta amb salsa de tomàquet, guanciale i pecorino."
+  },
+  {
+   "ll": "it",
+   "nom": "Espaguetis cacio e pepe",
+   "url": "https://ricette.giallozafferano.it/Spaghetti-Cacio-e-Pepe.html",
+   "resum": "Pasta romana amb pecorino i molt de pebre negre."
+  },
+  {
+   "ll": "it",
+   "nom": "Lasanya a la bolonyesa",
+   "url": "https://ricette.giallozafferano.it/Lasagne-alla-Bolognese.html",
+   "resum": "Capes de pasta amb ragú, beixamel i parmesà, al forn."
+  },
+  {
+   "ll": "it",
+   "nom": "Ragú a la bolonyesa",
+   "url": "https://ricette.giallozafferano.it/Ragu-alla-bolognese.html",
+   "resum": "Salsa de carn picada, sofregit i tomàquet cuita a foc lent."
+  },
+  {
+   "ll": "it",
+   "nom": "Risotto a la milanesa",
+   "url": "https://ricette.giallozafferano.it/Risotto-alla-milanese.html",
+   "resum": "Arròs cremós amb safrà, mantega i parmesà."
+  },
+  {
+   "ll": "it",
+   "nom": "Risotto de bolets",
+   "url": "https://ricette.giallozafferano.it/Risotto-ai-funghi.html",
+   "resum": "Arròs cremós amb bolets, vi blanc i parmesà."
+  },
+  {
+   "ll": "it",
+   "nom": "Ossobuco a la milanesa",
+   "url": "https://ricette.giallozafferano.it/Ossobuco-alla-milanese-con-risotto-giallo.html",
+   "resum": "Garró de vedella estofat amb gremolata de llimona i julivert."
+  },
+  {
+   "ll": "it",
+   "nom": "Vitello tonnato",
+   "url": "https://ricette.giallozafferano.it/Vitello-tonnato.html",
+   "resum": "Vedella freda a làmines amb salsa de tonyina i tàperes."
+  },
+  {
+   "ll": "it",
+   "nom": "Saltimbocca a la romana",
+   "url": "https://ricette.giallozafferano.it/Saltimbocca-alla-Romana.html",
+   "resum": "Filets de vedella amb pernil i sàlvia, amb vi blanc."
+  },
+  {
+   "ll": "it",
+   "nom": "Parmigiana d'albergínies",
+   "url": "https://ricette.giallozafferano.it/Parmigiana-di-melanzane.html",
+   "resum": "Albergínia fregida amb tomàquet, mozzarella i parmesà, al forn."
+  },
+  {
+   "ll": "it",
+   "nom": "Pizza margherita",
+   "url": "https://ricette.giallozafferano.it/Pizza-Margherita.html",
+   "resum": "Pizza napolitana amb tomàquet, mozzarella i alfàbrega."
+  },
+  {
+   "ll": "it",
+   "nom": "Focaccia genovesa",
+   "url": "https://ricette.giallozafferano.it/Focaccia.html",
+   "resum": "Pa pla de Gènova amb oli d'oliva i sal."
+  },
+  {
+   "ll": "it",
+   "nom": "Pesto a la genovesa",
+   "url": "https://ricette.giallozafferano.it/Pesto-alla-Genovese.html",
+   "resum": "Salsa d'alfàbrega, pinyons, all, parmesà i oli per a la pasta."
+  },
+  {
+   "ll": "it",
+   "nom": "Nyoquis de patata",
+   "url": "https://ricette.giallozafferano.it/Gnocchi-di-patate.html",
+   "resum": "Boletes de patata i farina, per menjar amb salsa."
+  },
+  {
+   "ll": "it",
+   "nom": "Tiramisú",
+   "url": "https://ricette.giallozafferano.it/Tiramisu.html",
+   "resum": "Postres de melindros xopats de cafè amb crema de mascarpone."
+  },
+  {
+   "ll": "it",
+   "nom": "Panna cotta",
+   "url": "https://ricette.giallozafferano.it/Panna-cotta.html",
+   "resum": "Nata cuita i quallada, amb coulis de fruits vermells."
+  },
+  {
+   "ll": "it",
+   "nom": "Cannoli sicilians",
+   "url": "https://ricette.giallozafferano.it/Cannoli-siciliani.html",
+   "resum": "Canonets cruixents farcits de ricotta dolça."
+  },
+  {
+   "ll": "it",
+   "nom": "Arancini",
+   "url": "https://ricette.giallozafferano.it/Arancini-di-riso.html",
+   "resum": "Boles d'arròs sicilianes farcides i fregides."
+  },
+  {
+   "ll": "it",
+   "nom": "Caponata siciliana",
+   "url": "https://ricette.giallozafferano.it/Caponata-di-melanzane-con-salsa-al-cacao.html",
+   "resum": "Albergínia agredolça amb api, olives i tàperes."
+  },
+  {
+   "ll": "it",
+   "nom": "Minestrone",
+   "url": "https://ricette.giallozafferano.it/Minestrone-di-verdure.html",
+   "resum": "Sopa espessa de verdures, llegums i pasta."
+  },
+  {
+   "ll": "it",
+   "nom": "Ribollita toscana",
+   "url": "https://ricette.giallozafferano.it/Ribollita.html",
+   "resum": "Sopa de pa, col negra i mongetes de la Toscana."
+  },
+  {
+   "ll": "it",
+   "nom": "Pappa al pomodoro",
+   "url": "https://ricette.giallozafferano.it/Pappa-al-pomodoro-estiva.html",
+   "resum": "Sopa toscana de pa i tomàquet amb alfàbrega."
+  },
+  {
+   "ll": "it",
+   "nom": "Panzanella",
+   "url": "https://ricette.giallozafferano.it/Panzanella.html",
+   "resum": "Amanida toscana de pa, tomàquet, ceba i alfàbrega."
+  },
+  {
+   "ll": "it",
+   "nom": "Bruschetta de tomàquet",
+   "url": "https://ricette.giallozafferano.it/Bruschette-al-pomodoro.html",
+   "resum": "Pa torrat amb all, tomàquet, alfàbrega i oli."
+  },
+  {
+   "ll": "it",
+   "nom": "Amanida caprese",
+   "url": "https://www.misya.info/ricetta/insalata-caprese.htm",
+   "resum": "Tomàquet, mozzarella i alfàbrega amb oli d'oliva."
+  },
+  {
+   "ll": "it",
+   "nom": "Polenta",
+   "url": "https://ricette.giallozafferano.it/Polenta.html",
+   "resum": "Farinetes de blat de moro, cremoses o a la planxa."
+  },
+  {
+   "ll": "it",
+   "nom": "Espaguetis amb cloïsses",
+   "url": "https://ricette.giallozafferano.it/Spaghetti-alle-vongole.html",
+   "resum": "Pasta amb cloïsses, all, julivert i vi blanc."
+  },
+  {
+   "ll": "it",
+   "nom": "Pasta a la Norma",
+   "url": "https://ricette.giallozafferano.it/Pasta-alla-Norma-leggera.html",
+   "resum": "Pasta siciliana amb tomàquet, albergínia fregida i ricotta salada."
+  },
+  {
+   "ll": "it",
+   "nom": "Tortellini en brou",
+   "url": "https://ricette.giallozafferano.it/Tortellini-in-brodo.html",
+   "resum": "Pasta farcida de carn servida en brou."
+  },
+  {
+   "ll": "it",
+   "nom": "Pasta amb mongetes",
+   "url": "https://ricette.giallozafferano.it/Pasta-e-fagioli.html",
+   "resum": "Sopa espessa de pasta i mongetes."
+  },
+  {
+   "ll": "it",
+   "nom": "Pollastre a la caçadora",
+   "url": "https://ricette.giallozafferano.it/Pollo-alla-cacciatora.html",
+   "resum": "Pollastre guisat amb tomàquet, olives i romaní."
+  },
+  {
+   "ll": "it",
+   "nom": "Bistec a la florentina",
+   "url": "https://ricette.giallozafferano.it/Bistecca-alla-fiorentina.html",
+   "resum": "Llom de vedella gruixut a la brasa."
+  },
+  {
+   "ll": "it",
+   "nom": "Frittata",
+   "url": "https://ricette.giallozafferano.it/Frittata.html",
+   "resum": "Truita italiana gruixuda, feta a la paella o al forn."
+  },
+  {
+   "ll": "it",
+   "nom": "Supplì romans",
+   "url": "https://ricette.giallozafferano.it/Suppli-di-pasta-e-patate.html",
+   "resum": "Croquetes d'arròs amb tomàquet i mozzarella."
+  },
+  {
+   "ll": "it",
+   "nom": "Piadina romanyola",
+   "url": "https://ricette.giallozafferano.it/Piadina-Romagnola.html",
+   "resum": "Pa pla sense llevat per farcir."
+  },
+  {
+   "ll": "it",
+   "nom": "Crostata de melmelada",
+   "url": "https://ricette.giallozafferano.it/Crostata-di-marmellata.html",
+   "resum": "Tarta de pasta brisa dolça amb melmelada i reixeta."
+  },
+  {
+   "ll": "it",
+   "nom": "Sambaione",
+   "url": "https://ricette.giallozafferano.it/Zabaione.html",
+   "resum": "Crema escumosa de rovells, sucre i vi Marsala."
+  },
+  {
+   "ll": "it",
+   "nom": "Cantucci",
+   "url": "https://ricette.giallozafferano.it/Cantucci.html",
+   "resum": "Galetes toscanes cruixents d'ametlla."
+  },
+  {
+   "ll": "it",
+   "nom": "Babà napolità",
+   "url": "https://ricette.giallozafferano.it/Baba-napoletano.html",
+   "resum": "Pa de pessic xopat amb almívar de rom."
+  },
+  {
+   "ll": "it",
+   "nom": "Pastiera napolitana",
+   "url": "https://ricette.giallozafferano.it/Pastiera-napoletana.html",
+   "resum": "Tarta de Pasqua amb ricotta, blat cuit i flor de taronger."
+  },
+  {
+   "ll": "it",
+   "nom": "Espaguetis amb all, oli i bitxo",
+   "url": "https://ricette.giallozafferano.it/Spaghetti-aglio-olio-e-peperoncino.html",
+   "resum": "La pasta més senzilla: all, oli d'oliva i bitxo."
+  },
+  {
+   "ll": "it",
+   "nom": "Penne a l'arrabbiata",
+   "url": "https://ricette.giallozafferano.it/Penne-all-Arrabbiata.html",
+   "resum": "Pasta amb salsa de tomàquet picant."
+  },
+  {
+   "ll": "it",
+   "nom": "Costella a la milanesa",
+   "url": "https://ricette.giallozafferano.it/Cotoletta-alla-milanese.html",
+   "resum": "Costella de vedella arrebossada i fregida amb mantega."
+  },
+  {
+   "ll": "it",
+   "nom": "Carpaccio de vedella",
+   "url": "https://ricette.giallozafferano.it/Carpaccio-di-zucchine-alla-ligure.html",
+   "resum": "Vedella crua a làmines fines amb parmesà i oli."
+  },
+  {
+   "ll": "it",
+   "nom": "Bacallà a la vicentina",
+   "url": "https://ricette.giallozafferano.it/Baccala-alla-vicentina.html",
+   "resum": "Bacallà cuit amb llet, ceba i anxoves, amb polenta."
+  },
+  {
+   "ll": "it",
+   "nom": "Tagliatelle al ragú",
+   "url": "https://ricette.giallozafferano.it/Tagliatelle-al-ragu-bianco.html",
+   "resum": "Pasta d'ou fresca amb ragú a la bolonyesa."
+  },
+  {
+   "ll": "it",
+   "nom": "Nyoquis a la sorrentina",
+   "url": "https://ricette.giallozafferano.it/Gnocchi-alla-sorrentina.html",
+   "resum": "Nyoquis amb tomàquet i mozzarella gratinats."
+  },
+  {
+   "ll": "it",
+   "nom": "Calzone",
+   "url": "https://ricette.giallozafferano.it/Calzone-ripieno.html",
+   "resum": "Pizza plegada i farcida."
+  },
+  {
+   "ll": "it",
+   "nom": "Albergínies farcides",
+   "url": "https://ricette.giallozafferano.it/Melanzane-ripiene.html",
+   "resum": "Albergínies buidades i farcides de la seva carn, pa i formatge, al forn."
+  },
+  {
+   "ll": "fr",
+   "nom": "Kouign-amann",
+   "url": "https://www.marmiton.org/recettes/recette_kouign-amann_72749.aspx",
+   "cua": true
+  },
+  {
+   "ll": "fr",
+   "nom": "Financiers",
+   "url": "https://www.marmiton.org/recettes/recette_financiers_13690.aspx",
+   "cua": true
+  },
+  {
+   "ll": "fr",
+   "nom": "Canelés de Bordeus",
+   "url": "https://www.marmiton.org/recettes/recette_caneles_349006.aspx",
+   "cua": true
+  },
+  {
+   "ll": "fr",
+   "nom": "Milfulls",
+   "url": "https://www.marmiton.org/recettes/recette_mille-feuille-au-chocolat_24071.aspx",
+   "cua": true
+  },
+  {
+   "ll": "fr",
+   "nom": "Paté en crosta",
+   "url": "https://www.marmiton.org/recettes/recette_pate-en-croute_334241.aspx",
+   "cua": true
+  },
+  {
+   "ll": "fr",
+   "nom": "Terrina de pagès",
+   "url": "https://www.marmiton.org/recettes/recette_terrine-de-campagne-maison_36276.aspx",
+   "cua": true
+  },
+  {
+   "ll": "fr",
+   "nom": "Amanida lionesa",
+   "url": "https://www.marmiton.org/recettes/recette_salade-lyonnaise_21573.aspx",
+   "cua": true
+  },
+  {
+   "ll": "fr",
+   "nom": "Quenelles de Lió",
+   "url": "https://www.marmiton.org/recettes/recette_quenelles-au-four_82385.aspx",
+   "cua": true
+  },
+  {
+   "ll": "fr",
+   "nom": "Tapenade",
+   "url": "https://www.marmiton.org/recettes/recette_tapenade_14528.aspx",
+   "cua": true
+  },
+  {
+   "ll": "fr",
+   "nom": "Crema de porro i patata",
+   "url": "https://www.marmiton.org/recettes/recette_potage-parmentier_537332.aspx",
+   "cua": true
+  },
+  {
+   "ll": "fr",
+   "nom": "Vichyssoise",
+   "url": "https://www.marmiton.org/recettes/recette_creme-vichyssoise_12288.aspx",
+   "cua": true
+  },
+  {
+   "ll": "fr",
+   "nom": "Ous en meurette",
+   "url": "https://www.marmiton.org/recettes/recette_oeufs-en-meurette_22037.aspx",
+   "cua": true
+  },
+  {
+   "ll": "fr",
+   "nom": "Patates dauphine",
+   "url": "https://www.marmiton.org/recettes/recette_pommes-dauphines_22232.aspx",
+   "cua": true
+  },
+  {
+   "ll": "fr",
+   "nom": "Patates a la sarladesa",
+   "url": "https://www.marmiton.org/recettes/recette_pommes-sarladaises-aux-cepes_11409.aspx",
+   "cua": true
+  },
+  {
+   "ll": "fr",
+   "nom": "Flamiche de porros",
+   "url": "https://www.marmiton.org/recettes/recette_flamiche-aux-poireaux_14246.aspx",
+   "cua": true
+  },
+  {
+   "ll": "fr",
+   "nom": "Potée, olla de col i porc",
+   "url": "https://www.marmiton.org/recettes/recette_potee_538036.aspx",
+   "cua": true
+  },
+  {
+   "ll": "fr",
+   "nom": "Garbure",
+   "url": "https://www.marmiton.org/recettes/recette_garbure-landaise_29513.aspx",
+   "cua": true
+  },
+  {
+   "ll": "fr",
+   "nom": "Tian provençal",
+   "url": "https://www.marmiton.org/recettes/recette_tian-express_39500.aspx",
+   "cua": true
+  },
+  {
+   "ll": "fr",
+   "nom": "Gran allioli provençal",
+   "url": "https://www.marmiton.org/recettes/recette_aioli_11511.aspx",
+   "cua": true
+  },
+  {
+   "ll": "fr",
+   "nom": "Sopa de peix",
+   "url": "https://www.marmiton.org/recettes/recette_soupe-de-poisson_11076.aspx",
+   "cua": true
+  },
+  {
+   "ll": "fr",
+   "nom": "Musclos amb patates fregides",
+   "url": "https://www.marmiton.org/recettes/recette_moules-frites-revisitees_383358.aspx",
+   "cua": true
+  },
+  {
+   "ll": "fr",
+   "nom": "Vieires gratinades",
+   "url": "https://www.marmiton.org/recettes/recette_coquilles-saint-jacques-a-l-ancienne_24318.aspx",
+   "cua": true
+  },
+  {
+   "ll": "fr",
+   "nom": "Rap a l'armoricana",
+   "url": "https://www.marmiton.org/recettes/recette_lotte-a-l-armoricaine_16975.aspx",
+   "cua": true
+  },
+  {
+   "ll": "fr",
+   "nom": "Pollastre rostit",
+   "url": "https://www.marmiton.org/recettes/recette_poulet-roti_340001.aspx",
+   "cua": true
+  },
+  {
+   "ll": "fr",
+   "nom": "Ànec a la taronja",
+   "url": "https://www.marmiton.org/recettes/recette_canard-a-l-orange_36586.aspx",
+   "cua": true
+  },
+  {
+   "ll": "fr",
+   "nom": "Galtes de vedella",
+   "url": "https://www.marmiton.org/recettes/recette_joue-de-boeuf-a-la-giri_38666.aspx",
+   "cua": true
+  },
+  {
+   "ll": "fr",
+   "nom": "Tournedos Rossini",
+   "url": "https://www.marmiton.org/recettes/recette_tournedos-rossini_25347.aspx",
+   "cua": true
+  },
+  {
+   "ll": "fr",
+   "nom": "Petit salé amb llenties",
+   "url": "https://www.marmiton.org/recettes/recette_petit-sale-aux-lentilles_19044.aspx",
+   "cua": true
+  },
+  {
+   "ll": "fr",
+   "nom": "Carbonada flamenca",
+   "url": "https://www.marmiton.org/recettes/recette_carbonade-flamande-belgique_13458.aspx",
+   "cua": true
+  },
+  {
+   "ll": "fr",
+   "nom": "Brioix",
+   "url": "https://www.marmiton.org/recettes/recette_brioche_16881.aspx",
+   "cua": true
+  },
+  {
+   "ll": "fr",
+   "nom": "Torrades de Santa Teresa a la francesa",
+   "url": "https://www.marmiton.org/recettes/recette_pain-perdu_10975.aspx",
+   "cua": true
+  },
+  {
+   "ll": "fr",
+   "nom": "Flam de caramel",
+   "url": "https://www.marmiton.org/recettes/recette_creme-caramel-classique_22944.aspx",
+   "cua": true
+  },
+  {
+   "ll": "fr",
+   "nom": "Tarta fina de poma",
+   "url": "https://www.marmiton.org/recettes/recette_tarte-fine-aux-pommes_166096.aspx",
+   "cua": true
+  },
+  {
+   "ll": "fr",
+   "nom": "Tarta Bourdaloue de pera",
+   "url": "https://www.marmiton.org/recettes/recette_tarte-bourdaloue-aux-poires_168578.aspx",
+   "cua": true
+  },
+  {
+   "ll": "fr",
+   "nom": "Galette des rois",
+   "url": "https://www.marmiton.org/recettes/recette_galette-des-rois_10832.aspx",
+   "cua": true
+  },
+  {
+   "ll": "fr",
+   "nom": "Tronc de Nadal",
+   "url": "https://www.marmiton.org/recettes/recette_buche-de-noel_19015.aspx",
+   "cua": true
+  },
+  {
+   "ll": "fr",
+   "nom": "Macarons",
+   "url": "https://www.marmiton.org/recettes/recette_macarons_18378.aspx",
+   "cua": true
+  },
+  {
+   "ll": "fr",
+   "nom": "Gofres",
+   "url": "https://www.marmiton.org/recettes/recette_gaufres_14801.aspx",
+   "cua": true
+  },
+  {
+   "ll": "fr",
+   "nom": "Saint-Honoré",
+   "url": "https://www.marmiton.org/recettes/recette_saint-honore_168940.aspx",
+   "cua": true
+  },
+  {
+   "ll": "fr",
+   "nom": "Pastís Òpera",
+   "url": "https://www.marmiton.org/recettes/recette_opera_530986.aspx",
+   "cua": true
+  },
+  {
+   "ll": "fr",
+   "nom": "Fraisier, pastís de maduixes",
+   "url": "https://www.marmiton.org/recettes/recette_fraisier_11593.aspx",
+   "cua": true
+  },
+  {
+   "ll": "fr",
+   "nom": "Kugelhopf",
+   "url": "https://www.marmiton.org/recettes/recette_kouglof_335953.aspx",
+   "cua": true
+  },
+  {
+   "ll": "fr",
+   "nom": "Babà al rom",
+   "url": "https://www.marmiton.org/recettes/recette_baba-au-rhum-maison_36850.aspx",
+   "cua": true
+  },
+  {
+   "ll": "fr",
+   "nom": "Galetes bretones",
+   "url": "https://www.marmiton.org/recettes/recette_sables-bretons_336373.aspx",
+   "cua": true
+  },
+  {
+   "ll": "fr",
+   "nom": "Quatre-quarts",
+   "url": "https://www.marmiton.org/recettes/recette_quatre-quarts-facile_26543.aspx",
+   "cua": true
+  },
+  {
+   "ll": "fr",
+   "nom": "Pastís basc",
+   "url": "https://www.marmiton.org/recettes/recette_gateau-basque_10524.aspx",
+   "cua": true
+  },
+  {
+   "ll": "fr",
+   "nom": "Tarta de maduixes",
+   "url": "https://www.marmiton.org/recettes/recette_tarte-aux-fraises_22643.aspx",
+   "cua": true
+  },
+  {
+   "ll": "fr",
+   "nom": "Crema de carbassa",
+   "url": "https://www.marmiton.org/recettes/recette_veloute-de-potiron_18663.aspx",
+   "cua": true
+  },
+  {
+   "ll": "fr",
+   "nom": "Ous a la cocotte",
+   "url": "https://www.marmiton.org/recettes/recette_oeufs-cocottes_66170.aspx",
+   "cua": true
+  },
+  {
+   "ll": "it",
+   "nom": "Involtini",
+   "url": "https://ricette.giallozafferano.it/Involtini-di-carpaccio-in-padella.html",
+   "cua": true
+  },
+  {
+   "ll": "it",
+   "nom": "Sfogliatelle napolitanes",
+   "url": "https://ricette.giallozafferano.it/Sfogliatelle-facili.html",
+   "cua": true
+  },
+  {
+   "ll": "it",
+   "nom": "Zuppa inglese",
+   "url": "https://ricette.giallozafferano.it/Zuppa-inglese.html",
+   "cua": true
+  },
+  {
+   "ll": "it",
+   "nom": "Pasta al forn",
+   "url": "https://ricette.giallozafferano.it/Pasta-al-forno.html",
+   "cua": true
+  },
+  {
+   "ll": "it",
+   "nom": "Canelons a la italiana",
+   "url": "https://ricette.giallozafferano.it/Cannelloni.html",
+   "cua": true
+  },
+  {
+   "ll": "it",
+   "nom": "Raviolis",
+   "url": "https://ricette.giallozafferano.it/Ravioli-senza-uova-ai-pomodori.html",
+   "cua": true
+  },
+  {
+   "ll": "it",
+   "nom": "Tortelli de carbassa",
+   "url": "https://ricette.giallozafferano.it/Tortelli-di-zucca.html",
+   "cua": true
+  },
+  {
+   "ll": "it",
+   "nom": "Pizzoccheri de la Valtellina",
+   "url": "https://ricette.giallozafferano.it/Pizzoccheri-alla-valtellinese.html",
+   "cua": true
+  },
+  {
+   "ll": "it",
+   "nom": "Canederli",
+   "url": "https://ricette.giallozafferano.it/Canederli-agli-spinaci.html",
+   "cua": true
+  },
+  {
+   "ll": "it",
+   "nom": "Espaguetis a la puttanesca",
+   "url": "https://ricette.giallozafferano.it/Spaghetti-alla-puttanesca.html",
+   "cua": true
+  },
+  {
+   "ll": "it",
+   "nom": "Pasta a la gricia",
+   "url": "https://ricette.giallozafferano.it/Pasta-alla-gricia.html",
+   "cua": true
+  },
+  {
+   "ll": "it",
+   "nom": "Pesto a la trapanesa",
+   "url": "https://ricette.giallozafferano.it/Pesto-alla-trapanese.html",
+   "cua": true
+  },
+  {
+   "ll": "it",
+   "nom": "Espaguetis amb marisc",
+   "url": "https://ricette.giallozafferano.it/Spaghetti-allo-scoglio.html",
+   "cua": true
+  },
+  {
+   "ll": "it",
+   "nom": "Risotto a la marinera",
+   "url": "https://ricette.giallozafferano.it/Risotto-alla-pescatora.html",
+   "cua": true
+  },
+  {
+   "ll": "it",
+   "nom": "Risotto de carbassa",
+   "url": "https://ricette.giallozafferano.it/Risotto-alla-zucca.html",
+   "cua": true
+  },
+  {
+   "ll": "it",
+   "nom": "Arròs amb pèsols venecià",
+   "url": "https://ricette.giallozafferano.it/Risi-e-bisi.html",
+   "cua": true
+  },
+  {
+   "ll": "it",
+   "nom": "Fetge a la veneciana",
+   "url": "https://ricette.giallozafferano.it/Fegato-alla-veneziana.html",
+   "cua": true
+  },
+  {
+   "ll": "it",
+   "nom": "Sardines en saor",
+   "url": "https://ricette.giallozafferano.it/Sarde-in-saor.html",
+   "cua": true
+  },
+  {
+   "ll": "it",
+   "nom": "Mandonguilles amb salsa",
+   "url": "https://ricette.giallozafferano.it/Polpette-al-sugo.html",
+   "cua": true
+  },
+  {
+   "ll": "it",
+   "nom": "Estofat al Barolo",
+   "url": "https://ricette.giallozafferano.it/Brasato-al-Barolo.html",
+   "cua": true
+  },
+  {
+   "ll": "it",
+   "nom": "Bullit mixt",
+   "url": "https://ricette.giallozafferano.it/Bollito-misto-alla-Piemontese.html",
+   "cua": true
+  },
+  {
+   "ll": "it",
+   "nom": "Porchetta",
+   "url": "https://ricette.giallozafferano.it/Arrosto-di-maiale-in-porchetta.html",
+   "cua": true
+  },
+  {
+   "ll": "it",
+   "nom": "Pollastre a la diable",
+   "url": "https://ricette.giallozafferano.it/Pollo-alla-diavola.html",
+   "cua": true
+  },
+  {
+   "ll": "it",
+   "nom": "Escalopes a la llimona",
+   "url": "https://ricette.giallozafferano.it/Scaloppine-al-limone.html",
+   "cua": true
+  },
+  {
+   "ll": "it",
+   "nom": "Estofat de vedella amb patates",
+   "url": "https://ricette.giallozafferano.it/Spezzatino-di-vitello-con-fagioli.html",
+   "cua": true
+  },
+  {
+   "ll": "it",
+   "nom": "Peperonata",
+   "url": "https://ricette.giallozafferano.it/Peperonata.html",
+   "cua": true
+  },
+  {
+   "ll": "it",
+   "nom": "Carxofes a la romana",
+   "url": "https://ricette.giallozafferano.it/Carciofi-alla-romana.html",
+   "cua": true
+  },
+  {
+   "ll": "it",
+   "nom": "Flors de carbassó fregides",
+   "url": "https://ricette.giallozafferano.it/Fiori-di-zucca-ripieni.html",
+   "cua": true
+  },
+  {
+   "ll": "it",
+   "nom": "Olives a l'ascolana",
+   "url": "https://ricette.giallozafferano.it/Olive-all-ascolana.html",
+   "cua": true
+  },
+  {
+   "ll": "it",
+   "nom": "Mozzarella in carrozza",
+   "url": "https://ricette.giallozafferano.it/Mozzarella-in-carrozza.html",
+   "cua": true
+  },
+  {
+   "ll": "it",
+   "nom": "Croquetes de patata napolitanes",
+   "url": "https://ricette.giallozafferano.it/Crocchette-di-patate.html",
+   "cua": true
+  },
+  {
+   "ll": "it",
+   "nom": "Farinata de cigró",
+   "url": "https://ricette.giallozafferano.it/Farinata-di-ceci.html",
+   "cua": true
+  },
+  {
+   "ll": "it",
+   "nom": "Gnocco fritto",
+   "url": "https://ricette.giallozafferano.it/Gnocco-fritto.html",
+   "cua": true
+  },
+  {
+   "ll": "it",
+   "nom": "Focaccia de Recco",
+   "url": "https://www.misya.info/ricetta/focaccia-di-recco.htm",
+   "cua": true
+  },
+  {
+   "ll": "it",
+   "nom": "Pizza fregida",
+   "url": "https://ricette.giallozafferano.it/Pizza-fritta.html",
+   "cua": true
+  },
+  {
+   "ll": "it",
+   "nom": "Sfincione palermità",
+   "url": "https://ricette.giallozafferano.it/Sfincione-palermitano.html",
+   "cua": true
+  },
+  {
+   "ll": "it",
+   "nom": "Torta pasqualina",
+   "url": "https://ricette.giallozafferano.it/Torta-Pasqualina.html",
+   "cua": true
+  },
+  {
+   "ll": "it",
+   "nom": "Panforte de Siena",
+   "url": "https://ricette.giallozafferano.it/Panforte.html",
+   "cua": true
+  },
+  {
+   "ll": "it",
+   "nom": "Ricciarelli",
+   "url": "https://ricette.giallozafferano.it/Ricciarelli.html",
+   "cua": true
+  },
+  {
+   "ll": "it",
+   "nom": "Cassata siciliana",
+   "url": "https://www.misya.info/ricetta/cassata-siciliana.htm",
+   "cua": true
+  },
+  {
+   "ll": "it",
+   "nom": "Torta caprese",
+   "url": "https://ricette.giallozafferano.it/Torta-caprese.html",
+   "cua": true
+  },
+  {
+   "ll": "it",
+   "nom": "Amaretti",
+   "url": "https://ricette.giallozafferano.it/Amaretti.html",
+   "cua": true
+  },
+  {
+   "ll": "it",
+   "nom": "Bonet piemontès",
+   "url": "https://ricette.giallozafferano.it/Bonet.html",
+   "cua": true
+  },
+  {
+   "ll": "it",
+   "nom": "Torta de l'àvia",
+   "url": "https://ricette.giallozafferano.it/Torta-della-nonna.html",
+   "cua": true
+  },
+  {
+   "ll": "it",
+   "nom": "Maritozzi amb nata",
+   "url": "https://ricette.giallozafferano.it/Maritozzi.html",
+   "cua": true
+  },
+  {
+   "ll": "it",
+   "nom": "Struffoli",
+   "url": "https://ricette.giallozafferano.it/Struffoli.html",
+   "cua": true
+  },
+  {
+   "ll": "it",
+   "nom": "Zeppole de Sant Josep",
+   "url": "https://ricette.giallozafferano.it/Zeppole-di-San-Giuseppe.html",
+   "cua": true
+  },
+  {
+   "ll": "it",
+   "nom": "Risotto de radicchio",
+   "url": "https://ricette.giallozafferano.it/Risotto-al-radicchio.html",
+   "cua": true
+  },
+  {
+   "ll": "it",
+   "nom": "Lasanya al pesto",
+   "url": "https://ricette.giallozafferano.it/Lasagne-al-pesto.html",
+   "cua": true
+  }
+ ]
+}
