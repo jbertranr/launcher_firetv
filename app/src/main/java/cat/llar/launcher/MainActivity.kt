@@ -234,6 +234,45 @@ class MainActivity : Activity() {
             return false
         }
 
+        /** Paquet de Spotify instal·lat, o "" si no n'hi ha. */
+        @JavascriptInterface
+        fun spotify(): String = Musica.paquet(this@MainActivity) ?: ""
+
+        /** Sona música ara mateix (Spotify o una altra aplicació)? */
+        @JavascriptInterface
+        fun musicaSona(): Boolean = Musica.sona(this@MainActivity)
+
+        @JavascriptInterface
+        fun musicaPausa() { Musica.tecla(this@MainActivity, KeyEvent.KEYCODE_MEDIA_PAUSE) }
+
+        @JavascriptInterface
+        fun musicaPlay() { Musica.tecla(this@MainActivity, KeyEvent.KEYCODE_MEDIA_PLAY) }
+
+        /** Si la música ha de tornar a sonar en sortir d'un canal o d'un vídeo. */
+        @JavascriptInterface
+        fun posaReprenMusica(si: Boolean) {
+            getSharedPreferences("ajustos", Context.MODE_PRIVATE).edit().putBoolean("musica_repren", si).apply()
+        }
+
+        /** Obre una llista de Spotify i la fa sonar; si sona, maite TV torna al davant. */
+        @JavascriptInterface
+        fun spotifyEngega(uri: String): Boolean {
+            val pq = Musica.paquet(this@MainActivity) ?: run { avisa("Spotify no està instal·lat"); return false }
+            val ok = try {
+                startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(uri)).setPackage(pq).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); true
+            } catch (e: Exception) { obrePaquet(pq) }
+            if (!ok) return false
+            val h = android.os.Handler(android.os.Looper.getMainLooper())
+            h.postDelayed({ if (!Musica.sona(this@MainActivity)) Musica.tecla(this@MainActivity, KeyEvent.KEYCODE_MEDIA_PLAY) }, 6000)
+            h.postDelayed({
+                if (Musica.sona(this@MainActivity)) try {
+                    startActivity(Intent(this@MainActivity, MainActivity::class.java)
+                        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_REORDER_TO_FRONT))
+                } catch (e: Exception) {}
+            }, 9000)
+            return true
+        }
+
         /** Obre un enllaç dins del navegador propi del launcher. */
         @JavascriptInterface
         fun obreWebPropi(url: String): Boolean = obreWebMode(url, "")

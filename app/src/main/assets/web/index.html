@@ -249,6 +249,11 @@ body.nou .marca-inici{position:fixed;right:-2vw;bottom:-3vw;z-index:0}
 .ct.tv.cf2 .tx{visibility:hidden}
 .rec-pant .ac svg{fill:rgba(255,255,255,.85)}
 
+/* Proves: botó de Spotify sota l'hora */
+.cap-inici{position:relative}
+.spot{display:none;position:absolute;right:0;top:calc(100% + .7vw);align-items:center;gap:.45vw;height:2.3vw;padding:0 .95vw 0 .7vw;border-radius:1.15vw;background:#1db954;color:#fff;font-size:1.05vw;font-weight:600;border:.18vw solid transparent;z-index:2;white-space:nowrap}
+.spot.vist{display:flex}.spot svg{width:1.2vw;height:1.2vw;fill:#fff;display:block}
+.spot.focus{border-color:#fff;transform:scale(1.08);box-shadow:0 .5vw 1.2vw rgba(0,0,0,.35)}
 /* El cor de les receptes que m'agraden: sempre visible, buit o vermell */
 :root{--cor:#e5484d}body.nou{--cor:#e07a80}
 .ct .orig{position:absolute;left:.6vw;bottom:.6vw;z-index:2;display:flex;align-items:center;gap:.35vw;padding:.2vw .6vw .2vw .45vw;border-radius:1vw;background:rgba(8,16,40,.62);font-size:.85vw;font-weight:600;color:#fff;line-height:1.2}
@@ -710,6 +715,9 @@ body.amb-foto .hora,body.amb-foto .data,body.amb-foto .titol,body.amb-foto .peu{
 
 /* ---------- Icones (SVG propis, sense dependències) ---------- */
 var IC = {
+  nota: '<svg viewBox="0 0 24 24"><path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z"/></svg>',
+  pausa: '<svg viewBox="0 0 24 24"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>',
+  play: '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>',
   youtube: '<svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg>',
   receptes: '<svg viewBox="0 0 24 24"><path d="M5 2h1.4v6.2h1.2V2H9v6.2h1.2V2h1.4v7c0 1.5-1 2.7-2.3 3V22H7.3V12C6 11.7 5 10.5 5 9z"/><path d="M17 2c1.9 0 3.3 3 3.3 6.4 0 2.3-.9 4.1-2.2 4.8V22h-2.3V2.2c.4-.1.8-.2 1.2-.2z"/></svg>',
   navegador: '<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm6.9 6h-3a15.7 15.7 0 0 0-1.4-3.6A8 8 0 0 1 18.9 8zM12 4.1c.8 1.1 1.5 2.4 1.9 3.9h-3.8c.4-1.5 1.1-2.8 1.9-3.9zM4.3 14a8.2 8.2 0 0 1 0-4h3.4a16.5 16.5 0 0 0 0 4zm.8 2h3a15.7 15.7 0 0 0 1.4 3.6A8 8 0 0 1 5.1 16zm3-8h-3a8 8 0 0 1 4.4-3.6A15.7 15.7 0 0 0 8.1 8zM12 19.9c-.8-1.1-1.5-2.4-1.9-3.9h3.8c-.4 1.5-1.1 2.8-1.9 3.9zM14.3 14H9.7a14.7 14.7 0 0 1 0-4h4.6a14.7 14.7 0 0 1 0 4zm.2 5.6c.6-1.1 1.1-2.3 1.4-3.6h3a8 8 0 0 1-4.4 3.6zm1.8-5.6a16.5 16.5 0 0 0 0-4h3.4a8.2 8.2 0 0 1 0 4z"/></svg>',
@@ -759,7 +767,7 @@ var L = REAL ? window.Llancador : {
     {nom:"Silk",paquet:"g"},{nom:"Spotify",paquet:"h"},{nom:"3Cat",paquet:"i"},{nom:"YouTube",paquet:"j"}]); },
   estaInstallat: function(){ return true; },
   codiVersio: function(){ return 1; },
-  mostraTeclat: function(){}, amagaTeclat: function(){},
+  mostraTeclat: function(){}, amagaTeclat: function(){}, spotify: function(){ return "com.spotify.tv.android"; }, musicaSona: function(){ return false; },
   baixaText: function(u, clau){
     function prova(url, seg){ fetch(url).then(function(r){ if(!r.ok) throw 0; return r.text(); })
       .then(function(t){ window.textRemot(clau, t); }).catch(function(){ if (seg) prova(seg, null); else window.textRemot(clau, null); }); }
@@ -820,7 +828,7 @@ var $ = function(id){ return document.getElementById(id); };
 var ACT = null;
 function posa(el){ if(!el) return; if(ACT) ACT.classList.remove("focus"); ACT=el; el.classList.add("focus");
   // Un camp de text només es marca: el teclat surt quan es prem OK a sobre (si no, el Fire TV l'obre sol)
-  if (PROVES && el.tagName === "INPUT") { var a = document.activeElement; if (a && a !== document.body && a.blur) { SENSE_CANVI = true; a.blur(); setTimeout(function(){ SENSE_CANVI = false; }, 0); } if (L.amagaTeclat) L.amagaTeclat(); }
+  if (PROVES && el.tagName === "INPUT") { var a = document.activeElement; if (a && a !== document.body && a.blur) { var eraCamp = a.tagName === "INPUT"; SENSE_CANVI = true; a.blur(); setTimeout(function(){ SENSE_CANVI = false; }, 0); if (eraCamp && L.amagaTeclat) L.amagaTeclat(); } }
   else el.focus();
   alFocus(el); }
 var tAvis;
@@ -2494,7 +2502,7 @@ function campReceptes(){
     if (!NOU) CAMP_REC = CAMP_REC.firstChild;
     var inp = CAMP_REC.querySelector("input");
     inp.dataset.clau = "";
-    function demanaText(){ avisa("Escriu primer què vols buscar"); posa(inp); inp.focus(); if (L.mostraTeclat) L.mostraTeclat(); }
+    function demanaText(){ avisa("Escriu primer què vols buscar"); posa(inp); obreTeclat(inp); }
     var bi = CAMP_REC.querySelector("#car-int");
     if (bi) bi.addEventListener("click", function(){
       var q = textReceptes(); if (!q) { demanaText(); return; }
@@ -2633,7 +2641,7 @@ function campInternet(){
 function cercaInternet(){
   var inp = $("int-text"); if (!inp) return; var q = inp.value.trim();
   if (L.amagaTeclat) L.amagaTeclat(); SENSE_CANVI = true; inp.blur(); setTimeout(function(){ SENSE_CANVI = false; }, 0);
-  if (!q) { avisa("Escriu primer què vols buscar"); posa(inp); inp.focus(); if (L.mostraTeclat) L.mostraTeclat(); return; }
+  if (!q) { avisa("Escriu primer què vols buscar"); posa(inp); obreTeclat(inp); return; }
   var adr = /^\S+\.[a-z]{2,}(\/\S*)?$/i.test(q) && q.indexOf(" ") < 0;
   obreUrl(adr ? (/^https?:\/\//i.test(q) ? q : "https://" + q) : CERCADOR + encodeURIComponent(q));
 }
@@ -2974,7 +2982,9 @@ function vesteixPanells(){
   var ci = document.createElement("div"); ci.className = "pc-cap cap-inici";
   ci.innerHTML = '<span class="pc-logo">' + LOGO_NOU + '</span><span class="pc-sep"></span><span class="pc-tit" id="data-nou"></span>' +
     (PROVES ? '<span class="etiq-proves">Proves</span>' : '') + '<span class="pc-temps"></span><span class="pc-sep2"></span><span class="pc-hora"></span>';
+  if (PROVES) ci.insertAdjacentHTML("beforeend", '<span class="spot" id="spot" tabindex="0"><span class="sp-ic">' + IC.nota + '</span><span class="sp-tx">Spotify</span></span>');
   $("graella").parentNode.insertBefore(ci, $("graella"));
+  if (PROVES) iniciaSpotify();
   var mi = document.createElement("div"); mi.className = "pc-marca marca-inici"; mi.innerHTML = LOGO_NOU; document.body.appendChild(mi);
   horaPanells();
 }
@@ -3036,7 +3046,7 @@ function focusables(){
           : $("pwebs2").classList.contains("obert") ? "#pwebs2 .mw, #pwebs2 .cbt, #pwebs2 .cerca-camp"
           : $("pcar").classList.contains("obert") ? "#pcar .ct, #car-text, #int-text"
           : $("pwebs").classList.contains("obert") ? "#pwebs .mw"
-          : $("panell").classList.contains("obert") ? ".app" : ".raj, .nova:not([hidden])";
+          : $("panell").classList.contains("obert") ? ".app" : ".raj, .nova:not([hidden]), #spot.vist";
   return Array.prototype.slice.call(document.querySelectorAll(sel));
 }
 function mou(dir){
@@ -3083,7 +3093,7 @@ document.addEventListener("keydown",function(ev){
   if (ev.target && ev.target.id==="int-text") {
     if (c===66 && k.length===1) return;
     var vt = ev.target.value.trim();
-    if ((k==="Enter"||c===13||c===66||c===23) && !vt) { ev.preventDefault(); ev.target.focus(); if (L.mostraTeclat) L.mostraTeclat(); return; }
+    if ((k==="Enter"||c===13||c===66||c===23) && !vt) { ev.preventDefault(); obreTeclat(ev.target); return; }
     if (k==="Enter"||c===13||c===66||c===23) { ev.preventDefault(); cercaInternet(); return; }
     if (k==="ArrowDown"||c===40||k==="ArrowUp"||c===38||((k==="ArrowRight"||c===39) && ev.target.selectionStart >= ev.target.value.length)) {
       ev.preventDefault(); if (L.amagaTeclat) L.amagaTeclat(); SENSE_CANVI = true; ev.target.blur(); setTimeout(function(){ SENSE_CANVI = false; }, 0); ACT = ev.target;
@@ -3094,7 +3104,7 @@ document.addEventListener("keydown",function(ev){
   if (ev.target && ev.target.id==="car-text") {
     if (c===66 && k.length===1) return; // la «b» del teclat té el mateix codi que l'Enter d'Android
     if ((k==="ArrowDown"||c===40) && !ev.target.value.trim()) { ev.preventDefault(); if (L.amagaTeclat) L.amagaTeclat(); mou("b"); return; }
-    if ((k==="Enter"||c===13||c===66||c===23) && !ev.target.value.trim()) { ev.preventDefault(); ev.target.focus(); if (L.mostraTeclat) L.mostraTeclat(); return; }
+    if ((k==="Enter"||c===13||c===66||c===23) && !ev.target.value.trim()) { ev.preventDefault(); obreTeclat(ev.target); return; }
     if (NOU && (k==="ArrowDown"||c===40)) { ev.preventDefault(); if (L.amagaTeclat) L.amagaTeclat(); SENSE_CANVI = true; ev.target.blur(); setTimeout(function(){ SENSE_CANVI = false; }, 0); ACT = ev.target; mou("b"); return; }
     if (k==="Enter"||c===13||c===66||c===23||k==="ArrowDown"||c===40) { ev.preventDefault(); cercaAlReceptari(); return; }
     // Al final del text, la fletxa dreta passa als botons del costat
@@ -3168,26 +3178,50 @@ window.errorActualitzacio = function(t){
 };
 
 /* Cridats des d'Android */
-/* A Proves, el camp de text agafa el focus quan es deixa anar el botó OK: si el focus hi arriba mentre el botó
-   encara és premut, el Fire TV ho pren com un Enter dins del camp i torna a tancar el teclat. */
-var TECLAT_PEND = null, TECLAT_T = null;
+/* A Proves, OK sobre el camp només li dona el focus, com feia la principal en arribar-hi: el WebView ja obre el
+   teclat tot sol. Si a més el demanem nosaltres (mostraTeclat), el teclat del Fire TV s'obre i es torna a tancar. */
 function obreTeclat(el){
-  if (!PROVES) { el.focus(); if (L.mostraTeclat) L.mostraTeclat(); return; }
-  TECLAT_PEND = el; clearTimeout(TECLAT_T); TECLAT_T = setTimeout(fesTeclat, 700);
+  el.focus();
+  if (!PROVES && L.mostraTeclat) L.mostraTeclat();
 }
-function fesTeclat(){
-  var el = TECLAT_PEND; TECLAT_PEND = null; clearTimeout(TECLAT_T); if (!el) return;
-  setTimeout(function(){ if (ACT !== el) return; el.focus(); if (L.mostraTeclatFort) L.mostraTeclatFort(); else if (L.mostraTeclat) L.mostraTeclat(); }, 120);
+/* ---------- Proves: Spotify, un botó petit sota l'hora ---------- */
+// Llistes de Spotify per sonar mentre cuines: se'n tria una a l'atzar
+var LLISTES_SPOTIFY = ["37i9dQZF1DX4sWSpwq3LiO","37i9dQZF1DWWQRwui0ExPn","37i9dQZF1DX4WYpdgoIcn6","37i9dQZF1DXbITWG1ZJKYt",
+  "37i9dQZF1DX0SM0LYsmbMT","37i9dQZF1DWTwnEm1IYyoj","37i9dQZF1DXcBWIGoYBM5M","37i9dQZF1DX10zKzsJ2jva"];
+var SPOT_PQ = "", SPOT_ESPERA = 0;
+function iniciaSpotify(){
+  var b = $("spot"); if (!b) return;
+  try { SPOT_PQ = L.spotify ? L.spotify() : ""; } catch(e){ SPOT_PQ = ""; }
+  if (!SPOT_PQ) return;
+  b.classList.add("vist");
+  if (L.posaReprenMusica) L.posaReprenMusica(true);
+  b.addEventListener("click", function(){
+    posa(b);
+    if (sonaMusica()) { if (L.musicaPausa) L.musicaPausa(); avisa("Música aturada"); setTimeout(pintaSpotify, 700); return; }
+    var id = LLISTES_SPOTIFY[Math.floor(Math.random() * LLISTES_SPOTIFY.length)];
+    avisa("Engegant Spotify...");
+    SPOT_ESPERA = Date.now();
+    if (L.spotifyEngega) L.spotifyEngega("spotify:playlist:" + id);
+  });
+  pintaSpotify(); setInterval(pintaSpotify, 4000);
 }
-document.addEventListener("keyup", function(){ if (TECLAT_PEND) fesTeclat(); }, true);
+function sonaMusica(){ try { return !!(L.musicaSona && L.musicaSona()); } catch(e){ return false; } }
+function pintaSpotify(){
+  var b = $("spot"); if (!b || !SPOT_PQ) return;
+  var s = sonaMusica();
+  b.classList.toggle("sona", s);
+  b.querySelector(".sp-ic").innerHTML = s ? IC.pausa : IC.nota;
+  b.querySelector(".sp-tx").textContent = s ? "Atura la música" : "Spotify";
+}
 function surtProves(){ if (!PROVES) return false; location.href = location.pathname; return true; }
 window.enrere=function(){ return surtAntena() || tancaFinestra() || tancaCerca() || tancaReceptes() || tancaFons() || tancaTele() || tancaWebs() || tancaCar() || tancaPanell() || surtProves(); };
 window.enTornar=function(){
-  rellotge(); comprovaVersio(); recullPendents(); refaInici();
+  rellotge(); comprovaVersio(); recullPendents(); refaInici(); if (PROVES) pintaSpotify();
   if (FORA) { FORA = false; if (CAR === "canals") { HEROI = null; aturaPrevia(); var pa = document.querySelector(".tv-pant.amplia"); if (pa) pa.remove(); pintaCar(); } }
 };
 window.enMarxar=function(){ FORA = true; aturaPrevia(); };
 window.menu=function(){
+  if (ACT && ACT.id === "spot" && SPOT_PQ) { L.obreApp(JSON.stringify([SPOT_PQ])); return; }
   if ($("pcar").classList.contains("obert") && !$("pwebs2").classList.contains("obert") && ACT && ACT.classList.contains("ct")) { menuCar(ACT); return; }
   if ($("pwebs").classList.contains("obert") && ACT && ACT.dataset && ACT.dataset.i) { editaWeb(parseInt(ACT.dataset.i, 10)); return; }
   var o={}; try{ o=JSON.parse(L.origenConfig()); }catch(e){}

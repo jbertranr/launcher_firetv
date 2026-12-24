@@ -136,10 +136,13 @@ class NavegadorActivity : Activity() {
     private lateinit var escriu: EditText
     private lateinit var etiqueta: TextView
     private var py = 0f
+    /** Sonava música (Spotify) abans d'obrir aquesta pantalla? En sortir, la tornem a engegar. */
+    private var musicaAbans = false
 
     @SuppressLint("SetJavaScriptEnabled")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        musicaAbans = Musica.sona(this)
         arrel = FrameLayout(this)
         arrel.setBackgroundColor(Color.parseColor("#101418"))
 
@@ -515,6 +518,7 @@ class NavegadorActivity : Activity() {
 
     override fun onDestroy() {
         web.destroy()
+        Musica.tornaSiCal(this, musicaAbans)
         super.onDestroy()
     }
 }
