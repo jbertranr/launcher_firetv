@@ -103,12 +103,20 @@ class ReproductorActivity : Activity() {
         // La música d'Spotify NO s'atura aquí: si hi ha altaveu, la música hi continua i el canal sona per la tele
         val jaAturada = intent.getBooleanExtra(EXTRA_MUSICA, false)
         musicaAbans = Musica.sona(this)
+        val musicaSonava = musicaAbans
         val am = getSystemService(Context.AUDIO_SERVICE) as AudioManager
         val sortides = am.getDevices(AudioManager.GET_DEVICES_OUTPUTS)
         val tele = sortides.firstOrNull { it.type == AudioDeviceInfo.TYPE_HDMI || it.type == AudioDeviceInfo.TYPE_HDMI_ARC }
         bt = sortides.any { it.type == AudioDeviceInfo.TYPE_BLUETOOTH_A2DP }
+        musicaAlAltaveu = bt && (musicaSonava || intent.getBooleanExtra(EXTRA_MUSICA, false))
 
-        val p = ExoPlayer.Builder(this).build()
+        // Connexió amb redireccions http/https i temps límit curts; els directes comencen pel punt en viu
+        val http = androidx.media3.datasource.DefaultHttpDataSource.Factory()
+            .setAllowCrossProtocolRedirects(true).setConnectTimeoutMs(8000).setReadTimeoutMs(8000)
+            .setUserAgent("Mozilla/5.0 (Linux; Android 9; AFTKA) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Safari/537.36")
+        val fonts = androidx.media3.exoplayer.source.DefaultMediaSourceFactory(
+            androidx.media3.datasource.DefaultDataSource.Factory(this, http))
+        val p = ExoPlayer.Builder(this).setMediaSourceFactory(fonts).build()
         player = p; vista.player = p
         // Sense focus d'àudio quan hi ha altaveu: així Spotify no es posa en pausa
         p.setAudioAttributes(androidx.media3.common.AudioAttributes.Builder()
@@ -118,17 +126,18 @@ class ReproductorActivity : Activity() {
         p.addListener(object : Player.Listener {
             override fun onPlaybackStateChanged(s: Int) {
                 if (s == Player.STATE_READY) {
+                    et.removeCallbacks(vigila)
                     et.text = llista[idx].nom + (if (bt) " · so per la tele, música a l'altaveu" else "")
                     et.removeCallbacks(amagaEt); et.postDelayed(amagaEt, 4000)
                 }
             }
             override fun onPlayerError(e: PlaybackException) {
-                val c = llista[idx]
-                if (intentUrl + 1 < c.urls.size) { intentUrl++; posa(); return }
-                // Aquí no va: es prova amb el reproductor de sempre, que el sap obrir d'una altra manera
-                if (!provatVell) { provatVell = true; passaAlVell(); return }
-                et.animate().cancel(); et.alpha = 1f
-                et.text = "Ara no es pot veure " + c.nom + ". Prova un altre canal amb amunt o avall."
+                et.removeCallbacks(vigila)
+                // El directe s'ha avançat massa: es torna al punt en viu sense canviar de canal
+                if (e.errorCode == PlaybackException.ERROR_CODE_BEHIND_LIVE_WINDOW) {
+                    player?.seekToDefaultPosition(); player?.prepare(); return
+                }
+                endavant()
             }
         })
         posa()
@@ -144,6 +153,28 @@ class ReproductorActivity : Activity() {
     }
 
     private var provatVell = false
+    private var reintentat = false
+    private var musicaAlAltaveu = false
+
+    /** Si en 12 s el canal no ha arrencat, es torna a provar un cop i després es passa a la següent adreça. */
+    private val vigila = Runnable {
+        val p = player
+        if (p != null && p.playbackState != Player.STATE_READY) {
+            if (!reintentat) { reintentat = true; et.text = llista[idx].nom + " · Tornant-ho a provar..."; p.stop(); p.prepare(); p.playWhenReady = true; rearma() }
+            else endavant()
+        }
+    }
+    private fun rearma() { et.removeCallbacks(vigila); et.postDelayed(vigila, 12000) }
+
+    /** Aquesta adreça no va: la següent, i si no n'hi ha cap més, el reproductor de sempre. */
+    private fun endavant() {
+        val c = llista[idx]
+        reintentat = false
+        if (intentUrl + 1 < c.urls.size) { intentUrl++; posa(); return }
+        if (!provatVell) { provatVell = true; passaAlVell(); return }
+        et.animate().cancel(); et.alpha = 1f
+        et.text = "Ara no es pot veure " + c.nom + ". Prova un altre canal amb amunt o avall."
+    }
 
     private fun posa() {
         val c = llista[idx]
@@ -151,12 +182,13 @@ class ReproductorActivity : Activity() {
         et.animate().cancel(); et.alpha = 1f; et.text = c.nom + " · Connectant..."
         val p = player ?: return
         p.setMediaItem(MediaItem.fromUri(Uri.parse(c.urls.getOrElse(intentUrl) { "" })))
-        p.prepare(); p.playWhenReady = true
+        p.stop(); p.prepare(); p.playWhenReady = true
+        rearma()
     }
 
     private fun canvia(d: Int) {
         if (llista.size < 2) return
-        idx = (idx + d + llista.size) % llista.size; intentUrl = 0
+        idx = (idx + d + llista.size) % llista.size; intentUrl = 0; reintentat = false
         provatVell = false
         if (esNatiu(llista[idx].nom)) { posa(); return }
         passaAlVell()
@@ -168,7 +200,7 @@ class ReproductorActivity : Activity() {
             startActivity(Intent(this, NavegadorActivity::class.java)
                 .putExtra(NavegadorActivity.EXTRA_URL, "file:///android_asset/web/tele/tele.html?i=$idx&proves=1&vol=$vol")
                 .putExtra(EXTRA_MUSICA, musicaAbans))
-            musicaAbans = false // ara se n'encarrega l'altre reproductor
+            musicaAbans = false; musicaAlAltaveu = false // ara se n'encarrega l'altre reproductor
             finish()
         } catch (e: Exception) { posa() }
     }
@@ -279,8 +311,14 @@ class ReproductorActivity : Activity() {
     override fun onStop() { super.onStop(); player?.pause() }
 
     override fun onDestroy() {
+        et.removeCallbacks(vigila)
         player?.release(); player = null
         feina.shutdownNow()
+        // Amb altaveu, la música no s'havia d'aturar: si en sortir no sona, se li torna a donar al play
+        if (musicaAlAltaveu && !musicaAbans) {
+            val ctx = applicationContext
+            android.os.Handler(mainLooper).postDelayed({ if (!Musica.sona(ctx)) Musica.tecla(ctx, KeyEvent.KEYCODE_MEDIA_PLAY) }, 1200)
+        }
         Musica.tornaSiCal(this, musicaAbans)
         super.onDestroy()
     }
