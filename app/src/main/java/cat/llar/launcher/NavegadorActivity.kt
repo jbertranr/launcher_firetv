@@ -147,6 +147,10 @@ class NavegadorActivity : Activity() {
         arrel.setBackgroundColor(Color.parseColor("#101418"))
 
         modeTv = intent.getStringExtra(EXTRA_MODE) == "tv"
+        // Un canal o YouTube en gran: la música de fons s'atura i, en tancar, torna a sonar la mateixa cançó
+        val ambSo = modeTv || (intent.getStringExtra(EXTRA_URL) ?: "").startsWith("file:///android_asset/")
+        if (musicaAbans && ambSo && Musica.repren(this)) Musica.tecla(this, android.view.KeyEvent.KEYCODE_MEDIA_PAUSE)
+        if (!ambSo) musicaAbans = false
 
         // Rebutja les galetes no essencials de Google i YouTube perquè no surti
         // la finestra de consentiment (que no es pot fer servir amb el comandament).

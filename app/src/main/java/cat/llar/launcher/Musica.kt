@@ -31,6 +31,9 @@ object Musica {
     }
 
     private var vigilaFins = 0L
+    /** Quan s'ha demanat que la música torni a sonar (els primers segons encara no sona, però ja hi és) */
+    @Volatile var reprenT = 0L
+    fun recent(): Boolean = System.currentTimeMillis() - reprenT < 10_000L
 
     /** Després d'obrir Spotify des de maite TV: quan la cançó que has triat fa 4 s que sona, maite TV torna al davant
      *  (així no cal sortir d'Spotify amb Enrere, que pregunta si el vols tancar i atura la música). Vigila 10 minuts. */
@@ -59,6 +62,7 @@ object Musica {
         if (!sonavaAbans || !repren(ctx)) return
         val app = ctx.applicationContext
         val h = Handler(Looper.getMainLooper())
+        reprenT = System.currentTimeMillis()
         h.postDelayed({
             if (sona(app)) return@postDelayed
             tecla(app, KeyEvent.KEYCODE_MEDIA_PLAY)

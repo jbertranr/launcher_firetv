@@ -267,6 +267,10 @@ class MainActivity : Activity() {
         @JavascriptInterface
         fun musicaSona(): Boolean = Musica.sona(this@MainActivity)
 
+        /** La música acaba de rebre l'ordre de tornar a sonar (encara pot no sonar). */
+        @JavascriptInterface
+        fun musicaRecent(): Boolean = Musica.recent()
+
         @JavascriptInterface
         fun musicaPausa() { Musica.tecla(this@MainActivity, KeyEvent.KEYCODE_MEDIA_PAUSE) }
 
@@ -297,12 +301,7 @@ class MainActivity : Activity() {
             if (!ok) return false
             val h = android.os.Handler(android.os.Looper.getMainLooper())
             h.postDelayed({ if (!Musica.sona(this@MainActivity)) Musica.tecla(this@MainActivity, KeyEvent.KEYCODE_MEDIA_PLAY) }, 6000)
-            h.postDelayed({
-                if (Musica.sona(this@MainActivity)) try {
-                    startActivity(Intent(this@MainActivity, MainActivity::class.java)
-                        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_REORDER_TO_FRONT))
-                } catch (e: Exception) {}
-            }, 9000)
+            Musica.vigilaITorna(this@MainActivity)
             return true
         }
 

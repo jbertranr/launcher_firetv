@@ -322,6 +322,7 @@ body.proves #pcar #car-cerca-lloc{display:none}
 #fin.f2 .fin-sg.focus{background:#fff;color:#101418;transform:scale(1.05)}
 #fin.f2 .fin-sg-buit{font-size:1.15vw;color:var(--suau)}
 #fin.f2 .fin-bts{display:flex;gap:1vw;margin-top:auto}
+#fin.f2 .fin-bts{flex-direction:column}#fin.f2 .fin-bts .fin-bt{flex:none;height:4.8vw}
 #fin.f2 .fin-bt{flex:1;display:flex;align-items:center;gap:1.2vw;height:5.6vw;padding:0 1.6vw;border-radius:1.1vw;background:#4f6bd8;border:.2vw solid transparent;width:auto;aspect-ratio:auto}
 #fin.f2 .fin-bt-rec{background:#ea5b2a}
 #fin.f2 .fin-bt svg{width:2.2vw;height:2.2vw;fill:#fff;flex:none}
@@ -340,6 +341,8 @@ body.proves #pcar #car-cerca-lloc{display:none}
 #fin.f2 .fin-fsum:empty{display:none}
 #fin.f2 .fin-fil{display:none;flex-direction:column;gap:1.5vw;padding:1.6vw 1.8vw;margin:0 0 1.4vw;border-radius:1.2vw;background:rgba(255,255,255,.05);flex:none}
 #fin.f2.filt .fin-fil{display:flex}#fin.f2.filt .fin-det{display:none}
+#fin.f2.web .fin-bt-fil{display:none!important}
+#fin.f2 .fin-bt-fil{background:#24407e}
 #fin.f2.escriu .fin-fil,#fin.f2.escriu .fin-filt,#fin.f2.escriu .fin-fsum,#fin.f2.web .fin-filt,#fin.f2.web .fin-fsum,#fin.f2.web .fin-fil{display:none!important}
 #fin.f2 .ff-fila{display:flex;align-items:flex-start;gap:2vw}
 #fin.f2 .ff-et{width:11vw;flex:none;font-size:1.4vw;font-weight:600;padding-top:.6vw}
@@ -364,6 +367,9 @@ body.proves #pcar #car-cerca-lloc{display:none}
 .cap-inici{position:relative}
 .spot{display:none;position:absolute;right:0;top:calc(100% + .7vw);align-items:center;gap:.45vw;height:2.3vw;padding:0 .95vw 0 .7vw;border-radius:1.15vw;background:#1db954;color:#fff;font-size:1.05vw;font-weight:600;border:.18vw solid transparent;z-index:2;white-space:nowrap}
 .spot.vist{display:flex}.spot svg{width:1.2vw;height:1.2vw;fill:#fff;display:block}
+.spot-fila{position:absolute;right:0;top:calc(100% + .7vw);display:flex;gap:.6vw;z-index:2}
+.spot-fila .spot{position:static}
+.spot.spot2{background:rgba(255,255,255,.12)}.spot.spot2.amaga{display:none}
 .spot.focus{border-color:#fff;transform:scale(1.08);box-shadow:0 .5vw 1.2vw rgba(0,0,0,.35)}
 /* El cor de les receptes que m'agraden: sempre visible, buit o vermell */
 :root{--cor:#e5484d}body.nou{--cor:#e07a80}
@@ -698,6 +704,11 @@ body.amb-foto .raj:focus,body.amb-foto .raj.focus{background:rgba(20,40,80,.78)}
 body.amb-foto .hora,body.amb-foto .data,body.amb-foto .titol,body.amb-foto .peu{text-shadow:0 .15vw .6vw rgba(0,0,0,.6)}
 .foto{position:fixed;inset:0;z-index:0;background:#0b1e46 center/cover no-repeat;opacity:0;transition:opacity 1.6s ease;pointer-events:none}
 .foto.vist{opacity:1}
+/* Proves: vel fosc sobre la foto de fons perquè es llegeixi bé (més dens a dalt i a baix) */
+.vel-foto{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0;transition:opacity 1.6s ease;
+  background:linear-gradient(180deg,rgba(6,12,28,.82) 0,rgba(6,12,28,.55) 16%,rgba(6,12,28,.42) 50%,rgba(6,12,28,.58) 82%,rgba(6,12,28,.85) 100%)}
+body.proves.amb-foto .vel-foto{opacity:1}
+body.proves.amb-foto .pc-cap{text-shadow:0 .12vw .5vw rgba(0,0,0,.55)}
 .foto::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,12,30,.72) 0%,rgba(5,12,30,.35) 38%,rgba(5,12,30,.45) 70%,rgba(5,12,30,.8) 100%)}
 .credit{color:var(--suau);font-size:1.15vw;margin-right:2vw}
 .credit:empty{display:none}
@@ -732,7 +743,7 @@ body.amb-foto .hora,body.amb-foto .data,body.amb-foto .titol,body.amb-foto .peu{
       <path d="M0 160 C 250 90 500 230 750 160 S 1250 90 1500 160 S 1750 230 2000 160"/>
     </svg>
   </div>
-  <div class="foto" id="foto1"></div><div class="foto" id="foto2"></div>
+  <div class="foto" id="foto1"></div><div class="foto" id="foto2"></div><div class="vel-foto"></div>
   <div class="cap">
     <div>
       <div class="hora" id="hora">--:--</div>
@@ -833,6 +844,7 @@ body.amb-foto .hora,body.amb-foto .data,body.amb-foto .titol,body.amb-foto .peu{
 var IC = {
   esborra: '<svg viewBox="0 0 24 24"><path d="M22 3H7c-.69 0-1.23.35-1.59.88L0 12l5.41 8.11c.36.53.9.89 1.59.89h15c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-3 12.59L17.59 17 14 13.41 10.41 17 9 15.59 12.59 12 9 8.41 10.41 7 14 10.59 17.59 7 19 8.41 15.41 12 19 15.59z"/></svg>',
   nota: '<svg viewBox="0 0 24 24"><path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z"/></svg>',
+  atzar: '<svg viewBox="0 0 24 24"><path d="M10.59 9.17 5.41 4 4 5.41l5.17 5.17 1.42-1.41zM14.5 4l2.04 2.04L4 18.59 5.41 20 17.96 7.46 20 9.5V4h-5.5zm.33 9.41-1.41 1.41 3.13 3.13L14.5 20H20v-5.5l-2.04 2.04-3.13-3.13z"/></svg>',
   pausa: '<svg viewBox="0 0 24 24"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>',
   play: '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>',
   youtube: '<svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg>',
@@ -2300,7 +2312,8 @@ function comencaPrevia(h, x){
     if (PREVIA.clau !== x.clau) return;
     pant.classList.add("viu"); missatge(""); colocaVideo(v, pant);
     // Amb so: el directe de dalt se sent (si el sistema no ho deixa, continua sense so)
-    if (v.muted) { v.muted = false; v.volume = 1; var p = v.play(); if (p && p.catch) p.catch(function(){ v.muted = true; v.play(); }); }
+    // Si sona música de fons (Spotify), la miniatura es queda sense so i no la toca
+    if (v.muted && !(PROVES && (sonaMusica() || (L.musicaRecent && L.musicaRecent())))) { v.muted = false; v.volume = 1; var p = v.play(); if (p && p.catch) p.catch(function(){ v.muted = true; v.play(); }); }
   };
   function engega(){
     if (PREVIA.clau !== x.clau) return;
@@ -2798,7 +2811,8 @@ function obreFinestra2(q, mode){
     o.innerHTML = '<div class="fin-caixa"><div class="fin-tit"><span class="ic">' + IC.cerca + '</span><span class="tt">Cerca de receptes</span><span class="pista"><b>Enrere</b> per tancar</span><span class="ct fin-x" id="fin-x" tabindex="0" data-clau="acc:tanca">' + creu + '</span></div>' +
       '<div class="fin-esc"><div class="fin-esq"><div class="fin-camp"><span class="ic">' + IC.cerca + '</span><span id="fin-q"></span><i class="cursor"></i><span class="ph" id="fin-ph">Què vols cuinar?</span></div><div class="tec">' + tec + '</div></div>' +
       '<div class="fin-dre"><div class="fin-et">Suggeriments</div><div class="fin-sug" id="fin-sug"></div>' +
-      '<div class="fin-bts"><span class="ct fin-bt" id="fin-int" tabindex="0" data-clau="acc:fint">' + IC.globus + '<span><b>Busca a internet</b><small>Si no la trobes aquí, la busquem a Google</small></span></span></div></div></div>' +
+      '<div class="fin-bts"><span class="ct fin-bt fin-bt-fil" id="fin-filt2" tabindex="0" data-clau="acc:filt2">' + IC.filtre + '<span><b>Filtres</b><small>Per ingredients, temps i llengua</small></span></span>' +
+      '<span class="ct fin-bt" id="fin-int" tabindex="0" data-clau="acc:fint">' + IC.globus + '<span><b>Busca a internet</b><small>Si no la trobes aquí, la busquem a Google</small></span></span></div></div></div>' +
       '<div class="fin-cap2"><span class="ct fin-edita" id="fin-edita" tabindex="0" data-clau="acc:edita">' + IC.teclat + '<span id="fin-edq"></span></span>' +
       '<span class="ct fin-filt" id="fin-filt" tabindex="0" data-clau="acc:filt" title="Filtres">' + IC.filtre + '</span><span class="fin-fsum" id="fin-fsum"></span><div class="fin-n" id="fin-n"></div></div>' +
       '<div class="fin-fil" id="fin-fil"></div>' +
@@ -2816,6 +2830,7 @@ function obreFinestra2(q, mode){
     });
     o.querySelector("#fin-edita").addEventListener("click", function(){ escriuFin(true); });
     o.querySelector("#fin-filt").addEventListener("click", function(){ plegaFiltres(!$("fin").classList.contains("filt")); });
+    o.querySelector("#fin-filt2").addEventListener("click", function(){ escriuFin(false); if (!FIN.base.length) resultatsFin(false); plegaFiltres(true); });
   }
   // Mateixa finestra i mateix teclat per a Receptes i per a Internet, però cada una busca pel seu compte
   FIN.mode = mode || "rec"; var wb = FIN.mode === "web";
@@ -2826,7 +2841,7 @@ function obreFinestra2(q, mode){
     : IC.globus + '<span><b>Busca la recepta a internet</b><small>Si no la trobes aquí, la busquem a Google</small></span>';
   FIN.torna = ACT; FIN.obert = true; o.classList.add("obert");
   FIN.q = q || ""; FIN.llista = []; FIN.base = []; FIN.vistes = 0; $("fin-gr").innerHTML = ""; $("fin-det").innerHTML = "";
-  FIN.filt = {si:{}, no:{}, temps:"", ll:""}; o.classList.remove("filt"); $("fin-fil").innerHTML = ""; $("fin-fsum").textContent = "";
+  FIN.filt = {si:{}, no:{}, temps:"", ll:""}; FIN.filMes = false; o.classList.remove("filt"); $("fin-fil").innerHTML = ""; $("fin-fsum").textContent = "";
   pintaCamp(); escriuFin(true);
   if (FIN.q) resultatsFin(false);
   else $("fin-n").textContent = "Escriu amb el teclat i aniran sortint les receptes.";
@@ -2892,8 +2907,10 @@ function ordreFin(llista, q){
 }
 function resultatsFin(anar){
   var q = FIN.q.trim(); $("fin-gr").innerHTML = ""; $("fin-gr").scrollTop = 0; FIN.vistes = 0;
-  if (q.length < 2) { FIN.llista = []; $("fin-n").textContent = q ? "Continua escrivint..." : "Escriu amb el teclat i aniran sortint les receptes."; return; }
-  FIN.base = ordreFin(resultatsCerca(q).slice(), q);
+  var totes = q.length < 2 && FIN.mode !== "web" && (filtresActius() || $("fin").classList.contains("filt"));
+  if (q.length < 2 && !totes) { FIN.llista = []; FIN.base = []; resumFiltres(); $("fin-n").textContent = q ? "Continua escrivint..." : "Escriu amb el teclat i aniran sortint les receptes."; return; }
+  // Sense paraules però amb filtres: es filtra tot el receptari
+  FIN.base = totes ? ordreFin(elementsReceptes().slice(), "") : ordreFin(resultatsCerca(q).slice(), q);
   FIN.llista = aplicaFiltres(FIN.base);
   var n = FIN.llista.length, nm = FIN.llista.filter(function(x){ return agrada(x.clau); }).length, nf = filtresActius();
   $("fin-n").innerHTML = n ? '<b>' + n + '</b> ' + (n === 1 ? "recepta" : "receptes") + (nf ? "" : (nm ? " · primer les que t'agraden i les que has mirat" : "") + (anar ? "" : " · baixa per veure-les"))
@@ -2925,6 +2942,7 @@ function resumFiltres(){
   FIL_TEMPS.forEach(function(o){ if (f.temps === o[0]) t.push(o[1].toLowerCase()); });
   FIL_LL.forEach(function(o){ if (f.ll === o[0]) t.push(o[1].toLowerCase()); });
   $("fin-fsum").textContent = t.join(" · ");
+  var f2 = $("fin-filt2"); if (f2) f2.querySelector("small").textContent = t.length ? t.join(" · ") : "Per ingredients, temps i llengua";
   $("fin-filt").classList.toggle("actiu", t.length > 0);
 }
 function xipFiltre(clau, nom, n, estat){
@@ -2938,14 +2956,16 @@ function pintaFiltres(){
   // Ingredients més freqüents de les receptes que surten ara (sense els que porta gairebé tot)
   base.forEach(function(x){ if (!passaFiltres(x, f)) return; var r = x.r || {}; (r.ing || []).forEach(function(i){ compte[i] = (compte[i] || 0) + 1; }); });
   var nq = " " + norm(FIN.q) + " ";
-  var ings = Object.keys(compte).filter(function(i){ return !FIL_OBVI[i] && !triats[i] && nq.indexOf(" " + norm(i)) < 0; }).sort(function(a, b){ return compte[b] - compte[a]; }).slice(0, Math.max(3, 8 - Object.keys(triats).length));
+  var ings = Object.keys(compte).filter(function(i){ return !FIL_OBVI[i] && !triats[i] && nq.indexOf(" " + norm(i)) < 0; }).sort(function(a, b){ return compte[b] - compte[a]; }).slice(0, Math.max(3, (FIN.filMes ? 40 : 10) - Object.keys(triats).length));
+  var hiMes = Object.keys(compte).length > 10;
   ings = Object.keys(triats).concat(ings);
   var hiIng = ings.length > 0;
   function quants(fn){ return base.filter(fn).length; }
   var h = '';
   h += '<div class="ff-fila"><div class="ff-et">Ingredients<small>Un cop: que en porti. Dos: que no.</small></div><div class="ff-xips">' +
     (hiIng ? ings.map(function(i){ var est = f.si[i] ? "si" : f.no[i] ? "no" : "";
-      return xipFiltre("i:" + i, i, est ? null : (compte[i] || 0), est); }).join("") : '<span class="ff-res">Aquestes receptes no tenen la llista d\'ingredients.</span>') + '</div></div>';
+      return xipFiltre("i:" + i, i, est ? null : (compte[i] || 0), est); }).join("") +
+      (hiMes ? '<span class="ct ff-x ff-treu" tabindex="0" data-clau="fl:mes"><span>' + (FIN.filMes ? "Menys ingredients" : "Més ingredients") + '</span></span>' : '') : '<span class="ff-res">Aquestes receptes no tenen la llista d\'ingredients.</span>') + '</div></div>';
   h += '<div class="ff-fila"><div class="ff-et">Temps</div><div class="ff-xips">' + FIL_TEMPS.map(function(o){
     var n = quants(function(x){ if (!passaFiltres(x, f, "t:")) return false; var m = (x.r || {}).minuts; return m && (o[0] === "30" ? m <= 30 : o[0] === "60" ? m <= 60 : m > 60); });
     return xipFiltre("t:" + o[0], o[1], f.temps === o[0] ? null : n, f.temps === o[0] ? "si" : ""); }).join("") + '</div></div>';
@@ -2959,6 +2979,7 @@ function pintaFiltres(){
 function triaFiltre(k){
   var f = FIN.filt, ara = k;
   if (k === "treu") { FIN.filt = {si:{}, no:{}, temps:"", ll:""}; ara = null; }
+  else if (k === "mes") FIN.filMes = !FIN.filMes;
   else if (k.indexOf("i:") === 0) { var i = k.slice(2);
     if (f.si[i]) { delete f.si[i]; f.no[i] = 1; } else if (f.no[i]) delete f.no[i]; else f.si[i] = 1; }
   else if (k.indexOf("t:") === 0) f.temps = f.temps === k.slice(2) ? "" : k.slice(2);
@@ -2969,6 +2990,7 @@ function triaFiltre(k){
 }
 function plegaFiltres(obre){
   var o = $("fin"); o.classList.toggle("filt", obre);
+  if (obre && !FIN.base.length) resultatsFin(false);
   if (obre) { pintaFiltres(); var p = $("fin-fil").querySelector(".ff-x"); if (p) posa(p); }
 }
 function plegaFiltresEnrere(){
@@ -3395,7 +3417,7 @@ function vesteixPanells(){
   var ci = document.createElement("div"); ci.className = "pc-cap cap-inici";
   ci.innerHTML = '<span class="pc-logo">' + LOGO_NOU + '</span><span class="pc-sep"></span><span class="pc-tit" id="data-nou"></span>' +
     (PROVES ? '<span class="etiq-proves">Proves</span>' : '') + '<span class="pc-temps"></span><span class="pc-sep2"></span><span class="pc-hora"></span>';
-  if (PROVES) ci.insertAdjacentHTML("beforeend", '<span class="spot" id="spot" tabindex="0"><span class="sp-ic">' + IC.nota + '</span><span class="sp-tx">Spotify</span></span>');
+  if (PROVES) ci.insertAdjacentHTML("beforeend", '<span class="spot-fila"><span class="spot spot2" id="spot2" tabindex="0"><span class="sp-ic">' + IC.atzar + '</span><span class="sp-tx">A l\'atzar</span></span><span class="spot" id="spot" tabindex="0"><span class="sp-ic">' + IC.nota + '</span><span class="sp-tx">Spotify</span></span></span>');
   $("graella").parentNode.insertBefore(ci, $("graella"));
   if (PROVES) iniciaSpotify();
   var mi = document.createElement("div"); mi.className = "pc-marca marca-inici"; mi.innerHTML = LOGO_NOU; document.body.appendChild(mi);
@@ -3460,7 +3482,7 @@ function focusables(){
           : $("pwebs2").classList.contains("obert") ? "#pwebs2 .mw, #pwebs2 .cbt, #pwebs2 .cerca-camp"
           : $("pcar").classList.contains("obert") ? "#pcar .ct, #car-text, #int-text"
           : $("pwebs").classList.contains("obert") ? "#pwebs .mw"
-          : $("panell").classList.contains("obert") ? ".app" : ".raj, .nova:not([hidden]), #spot.vist";
+          : $("panell").classList.contains("obert") ? ".app" : ".raj, .nova:not([hidden]), #spot.vist, #spot2.vist:not(.amaga)";
   return Array.prototype.slice.call(document.querySelectorAll(sel));
 }
 function movTeclat(act, dir){
@@ -3636,6 +3658,12 @@ function iniciaSpotify(){
     // Només obre Spotify: la cançó la tries tu. En tornar a maite TV, el mateix botó l'atura.
     if (L.spotifyObre) { L.spotifyObre(); avisa("Tria la cançó: quan soni, tornaràs aquí sol"); } else L.obreApp(JSON.stringify([SPOT_PQ]));
   });
+  var b2 = $("spot2");
+  if (b2 && L.spotifyEngega) { b2.classList.add("vist"); b2.addEventListener("click", function(){
+    posa(b2);
+    var id = LLISTES_SPOTIFY[Math.floor(Math.random() * LLISTES_SPOTIFY.length)];
+    if (L.spotifyEngega("spotify:playlist:" + id)) avisa("Posant música a l'atzar: tornaràs aquí sol");
+  }); }
   pintaSpotify(); setInterval(pintaSpotify, 4000);
 }
 function sonaMusica(){ try { return !!(L.musicaSona && L.musicaSona()); } catch(e){ return false; } }
@@ -3645,6 +3673,7 @@ function pintaSpotify(){
   b.classList.toggle("sona", s);
   b.querySelector(".sp-ic").innerHTML = s ? IC.pausa : IC.nota;
   b.querySelector(".sp-tx").textContent = s ? "Atura la música" : "Spotify";
+  var b2 = $("spot2"); if (b2 && b2.classList.contains("vist") !== undefined) b2.classList.toggle("amaga", s);
 }
 function surtProves(){ if (!PROVES) return false; location.href = location.pathname; return true; }
 window.enrere=function(){ return tancaCopiaMobil() || surtAntena() || plegaFiltresEnrere() || tancaFinestra() || tancaCerca() || tancaReceptes() || tancaFons() || tancaTele() || tancaWebs() || tancaCar() || tancaPanell() || surtProves(); };
