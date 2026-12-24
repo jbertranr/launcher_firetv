@@ -35,7 +35,6 @@ video{position:fixed;inset:0;width:100%;height:100%;background:#000}
 <video id="v" autoplay playsinline></video>
 <div class="estat" id="estat">Carregant...</div>
 <div class="cartell" id="cartell"><img id="logo" alt="" hidden><div><div class="nm" id="nom"></div><div class="ajuda">Amunt i avall: canvia de canal · OK: graella de canals · Enrere: torna a Cuina</div></div></div>
-<div class="vol" id="vol"><span>Volum del canal</span><i><b id="vol-b"></b></i></div>
 <div class="graella" id="graella"><h3>Canals · OK canvia · Enrere tanca</h3><div class="ll" id="ll"></div></div>
 <script src="hls.min.js"></script>
 <script>
@@ -45,19 +44,10 @@ var LLISTA = [], I = 0, hls = null, intent = 0, T = null, TCART = null;
 try { LLISTA = JSON.parse(localStorage.getItem("canals-llista") || "[]"); } catch(e){}
 var m = /[?&]i=(\d+)/.exec(location.search); I = m ? parseInt(m[1], 10) : 0;
 var v = document.getElementById("v");
-/* Proves: esquerra i dreta = volum del canal (els botons de volum queden per a la música de l'altaveu);
+/* Proves: el volum només amb els botons de volum del comandament (esquerra i dreta no fan res);
    la graella només s'obre amb OK; un canal que va amb el reproductor propi s'hi passa sol */
-var PROVES = /[?&]proves=1/.test(location.search), VOL = 1, TVOL = null;
-var mv = /[?&]vol=([\d.]+)/.exec(location.search);
-try { VOL = mv ? parseFloat(mv[1]) : parseFloat(localStorage.getItem("vol-canal") || "1"); } catch(e){}
-if (!(VOL >= 0 && VOL <= 1)) VOL = 1;
-if (PROVES) v.volume = VOL;
-function volum(d){
-  VOL = Math.max(0, Math.min(1, Math.round((VOL + d) * 10) / 10)); v.volume = VOL; v.muted = false;
-  try { localStorage.setItem("vol-canal", String(VOL)); } catch(e){}
-  $("vol-b").style.width = (VOL * 100) + "%"; $("vol").classList.add("vist");
-  clearTimeout(TVOL); TVOL = setTimeout(function(){ $("vol").classList.remove("vist"); }, 2000);
-}
+var PROVES = /[?&]proves=1/.test(location.search);
+if (PROVES) v.volume = 1;
 // Proves: tots els canals van amb el reproductor propi; aquí només s'hi arriba si un canal no hi funciona
 function esNatiu(c){ return PROVES && c && c.urls && c.urls.length; }
 function $(id){ return document.getElementById(id); }
@@ -124,7 +114,7 @@ window.enrere = function(){ return tancaGraella(); };
 function canvia(d){ if (!LLISTA.length) return; vesA((I + d + LLISTA.length) % LLISTA.length); }
 function vesA(i){ I = i; intent = 0;
   if (esNatiu(LLISTA[I])) { if (hls) { hls.destroy(); hls = null; } v.removeAttribute("src");
-    location.href = "maitetv://natiu?i=" + I + "&vol=" + VOL + "&l=" + encodeURIComponent(JSON.stringify(LLISTA)); return; }
+    location.href = "maitetv://natiu?i=" + I + "&l=" + encodeURIComponent(JSON.stringify(LLISTA)); return; }
   posa(); }
 document.addEventListener("keydown", function(ev){
   var k = ev.key, c = ev.keyCode;
@@ -135,14 +125,13 @@ document.addEventListener("keydown", function(ev){
     else if (k === "Escape" || k === "ArrowRight" || c === 39) tancaGraella();
     ev.preventDefault(); return;
   }
-  if (PROVES && (k === "ArrowLeft" || c === 37)) { volum(-0.1); ev.preventDefault(); return; }
-  if (PROVES && (k === "ArrowRight" || c === 39)) { volum(0.1); ev.preventDefault(); return; }
+  if (PROVES && (k === "ArrowLeft" || c === 37 || k === "ArrowRight" || c === 39)) { ev.preventDefault(); return; } // el volum, amb els botons de volum
   if (k === "Enter" || c === 13 || c === 23 || k === "ArrowLeft" || c === 37) { obreGraella(); ev.preventDefault(); return; }
   if (k === "ArrowUp" || c === 38 || k === "ChannelUp" || c === 166) { canvia(-1); ev.preventDefault(); }
   else if (k === "ArrowDown" || c === 40 || k === "ChannelDown" || c === 167) { canvia(1); ev.preventDefault(); }
   else if (k === "Enter" || c === 13 || c === 23 || k === "ArrowLeft" || k === "ArrowRight") { cartell(); ev.preventDefault(); }
 });
-if (PROVES) $("cartell").querySelector(".ajuda").textContent = "Amunt i avall: canvia de canal · Esquerra i dreta: volum · OK: graella de canals · Enrere: torna a maite TV";
+if (PROVES) $("cartell").querySelector(".ajuda").textContent = "Amunt i avall: canvia de canal · OK: graella de canals · Enrere: torna a maite TV";
 posa();
 })();
 </script>

@@ -152,7 +152,9 @@ class NavegadorActivity : Activity() {
         modeTv = intent.getStringExtra(EXTRA_MODE) == "tv"
         // Un canal o YouTube en gran: la música de fons s'atura i, en tancar, torna a sonar la mateixa cançó
         val ambSo = modeTv || (intent.getStringExtra(EXTRA_URL) ?: "").startsWith("file:///android_asset/")
-        if (musicaAbans && ambSo && Musica.repren(this)) Musica.tecla(this, android.view.KeyEvent.KEYCODE_MEDIA_PAUSE)
+        // Proves: mai dues coses alhora, la música s'atura sempre (en sortir torna només si està triat)
+        val proves = (intent.getStringExtra(EXTRA_URL) ?: "").contains("proves=1")
+        if (musicaAbans && ambSo && (proves || Musica.repren(this))) Musica.tecla(this, android.view.KeyEvent.KEYCODE_MEDIA_PAUSE)
         if (!ambSo) musicaAbans = false
         if (musicaJaAturada) musicaAbans = true
 
@@ -207,7 +209,6 @@ class NavegadorActivity : Activity() {
                         startActivity(Intent(this@NavegadorActivity, ReproductorActivity::class.java)
                             .putExtra(ReproductorActivity.EXTRA_LLISTA, req.url.getQueryParameter("l") ?: "[]")
                             .putExtra(ReproductorActivity.EXTRA_I, (req.url.getQueryParameter("i") ?: "0").toIntOrNull() ?: 0)
-                            .putExtra(ReproductorActivity.EXTRA_VOL, (req.url.getQueryParameter("vol") ?: "1").toFloatOrNull() ?: 1f)
                             .putExtra(ReproductorActivity.EXTRA_MUSICA, musicaAbans))
                         musicaAbans = false // ara se n'encarrega el reproductor
                         finish()

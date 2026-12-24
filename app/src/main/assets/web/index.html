@@ -1540,7 +1540,7 @@ function logoDe(nom){
 function demanaCanals(){ if (L.teleOrdre) L.teleOrdre("tv/getChannelList", "", "canals"); }
 /* Mentre la tele mostra l'antena, Cuina continua oberta al Fire TV i fa de comandament:
    amunt i avall canvien de canal a la tele; Enrere o OK la tornen a l'HDMI del Fire TV. */
-var ANT_ACTIVA = false, HDMI = null;
+var ANT_ACTIVA = false, HDMI = null, MUSICA_ANT = false;
 try { HDMI = localStorage.getItem("tele-hdmi"); } catch(e){}
 function entraAntena(canal){
   if (!L.teleOrdre) return;
@@ -1552,6 +1552,9 @@ function entraAntena(canal){
     setTimeout(function(){ L.teleOrdre("system.notifications/createToast", JSON.stringify({message:"maite TV: amunt i avall canvien de canal. Enrere torna a maite TV."}), "toast"); }, 2500);
   }, 500);
   ANT_ACTIVA = true;
+  // Proves: mai dues coses alhora; si sona música (potser a l'altaveu), s'atura mentre mires l'antena i torna en sortir
+  MUSICA_ANT = false;
+  if (PROVES && sonaMusica() && L.musicaPausa) { L.musicaPausa(); MUSICA_ANT = true; }
   $("ant-activa").classList.add("vist");
   teleEstat(canal ? "Posant " + canal.nom + " a la tele..." : "Canviant la tele a l'antena...");
 }
@@ -1565,6 +1568,7 @@ function surtAntena(){
     else L.teleOrdre("tv/getExternalInputList", "", "entrades");
   }
   teleEstat("Tornant a maite TV...");
+  if (MUSICA_ANT && L.musicaPlay) { MUSICA_ANT = false; setTimeout(function(){ if (!sonaMusica()) L.musicaPlay(); }, 1500); }
   return true;
 }
 function triaEntrada(llista){
