@@ -274,6 +274,13 @@ class MainActivity : Activity() {
                 .putExtra(ReproductorActivity.EXTRA_URL, url).putExtra(ReproductorActivity.EXTRA_NOM, nom)); true
         } catch (e: Exception) { false }
 
+        /** Proves: el reproductor propi amb tota la llista de canals, perquè amunt i avall hi canviïn de canal. */
+        @JavascriptInterface
+        fun obreCanalNatiu2(llista: String, i: Int): Boolean = try {
+            startActivity(Intent(this@MainActivity, ReproductorActivity::class.java)
+                .putExtra(ReproductorActivity.EXTRA_LLISTA, llista).putExtra(ReproductorActivity.EXTRA_I, i)); true
+        } catch (e: Exception) { false }
+
         /** La música acaba de rebre l'ordre de tornar a sonar (encara pot no sonar). */
         @JavascriptInterface
         fun musicaRecent(): Boolean = Musica.recent()

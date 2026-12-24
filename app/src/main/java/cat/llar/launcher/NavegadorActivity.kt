@@ -14,6 +14,7 @@ import android.graphics.Path
 import android.os.SystemClock
 import android.view.MotionEvent
 import android.view.inputmethod.InputMethodManager
+import android.content.Intent
 import android.os.Bundle
 import android.view.Gravity
 import android.view.KeyEvent
@@ -143,6 +144,8 @@ class NavegadorActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         musicaAbans = Musica.sona(this)
+        // Ve del reproductor propi, que ja havia aturat la música: en tancar, s'ha de tornar a engegar
+        val musicaJaAturada = intent.getBooleanExtra(ReproductorActivity.EXTRA_MUSICA, false)
         arrel = FrameLayout(this)
         arrel.setBackgroundColor(Color.parseColor("#101418"))
 
@@ -151,6 +154,7 @@ class NavegadorActivity : Activity() {
         val ambSo = modeTv || (intent.getStringExtra(EXTRA_URL) ?: "").startsWith("file:///android_asset/")
         if (musicaAbans && ambSo && Musica.repren(this)) Musica.tecla(this, android.view.KeyEvent.KEYCODE_MEDIA_PAUSE)
         if (!ambSo) musicaAbans = false
+        if (musicaJaAturada) musicaAbans = true
 
         // Rebutja les galetes no essencials de Google i YouTube perquè no surti
         // la finestra de consentiment (que no es pot fer servir amb el comandament).
@@ -197,6 +201,19 @@ class NavegadorActivity : Activity() {
             // Tot s'obre dins d'aquesta mateixa pantalla
             override fun shouldOverrideUrlLoading(view: WebView, req: WebResourceRequest): Boolean {
                 val esquema = req.url.scheme ?: ""
+                // Proves: el canal següent va amb el reproductor propi (tele.html hi passa la llista i el volum)
+                if (esquema == "maitetv" && req.url.host == "natiu") {
+                    try {
+                        startActivity(Intent(this@NavegadorActivity, ReproductorActivity::class.java)
+                            .putExtra(ReproductorActivity.EXTRA_LLISTA, req.url.getQueryParameter("l") ?: "[]")
+                            .putExtra(ReproductorActivity.EXTRA_I, (req.url.getQueryParameter("i") ?: "0").toIntOrNull() ?: 0)
+                            .putExtra(ReproductorActivity.EXTRA_VOL, (req.url.getQueryParameter("vol") ?: "1").toFloatOrNull() ?: 1f)
+                            .putExtra(ReproductorActivity.EXTRA_MUSICA, musicaAbans))
+                        musicaAbans = false // ara se n'encarrega el reproductor
+                        finish()
+                    } catch (e: Exception) {}
+                    return true
+                }
                 return !(esquema == "http" || esquema == "https")
             }
             override fun onPageFinished(view: WebView, url: String) {

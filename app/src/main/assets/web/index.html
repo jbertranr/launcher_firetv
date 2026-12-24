@@ -2236,6 +2236,7 @@ function targetaCanal(x, fila){
 // Proves: prova del reproductor propi només amb Euronews (so per la tele i música a l'altaveu Bluetooth)
 function canalNatiu(x){
   if (!PROVES || !L.obreCanalNatiu || !/euronews/i.test(x.nom || "") || !x.urls || !x.urls.length) return false;
+  if (L.obreCanalNatiu2) { try { return L.obreCanalNatiu2(JSON.stringify(llistaWeb()), x.i); } catch(e){} }
   return L.obreCanalNatiu(x.urls[0], x.nom);
 }
 function obreCanalWeb(x){
@@ -2245,7 +2246,7 @@ function obreCanalWeb(x){
   try { localStorage.setItem("canals-llista", JSON.stringify(llistaWeb())); } catch(e){}
   FORA = true; aturaPrevia();
   if (canalNatiu(x)) return;
-  obreUrl("file:///android_asset/web/tele/tele.html?i=" + x.i);
+  obreUrl("file:///android_asset/web/tele/tele.html?i=" + x.i + (PROVES ? "&proves=1" : ""));
 }
 function ampliaPantalla(fet){
   var p = document.querySelector("#car-heroi .tv-pant"); if (!p || p.classList.contains("amplia")) return false;
