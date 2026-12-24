@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cuina</title>
+<title>maite TV</title>
 <style>
 :root{
   --fons:#0a1630; --fons2:rgba(255,255,255,.08); --text:#eef1f4; --suau:#a9bbd6;
@@ -298,6 +298,36 @@ body.nou .marca-inici{position:fixed;right:-2vw;bottom:-3vw;z-index:0}
 .pc-cap .pc-sepx:has(+ .pc-temps:empty){display:none}
 #car-cerca-lloc::before{content:"";position:absolute;left:0;right:0;top:-1.3vw;height:.1vw;background:rgba(255,255,255,.22)}
 
+/* Proves: pàgina d'inici nova */
+#graella.i2{display:flex;flex-direction:column;align-content:normal;gap:0;position:relative;z-index:1}
+#graella.i2 .raj{border:0;padding:0;margin:0;min-height:0;height:auto;text-align:left;background:none;box-shadow:none;transform:none}
+.i2-tit{display:flex;align-items:center;gap:1vw;font-size:1.55vw;margin:0 0 1.1vw}.i2-tit::after{content:"";flex:1;height:.1vw;background:linear-gradient(90deg,rgba(255,255,255,.18),transparent)}
+.i2-up{display:flex;gap:1.4vw;height:22vw;margin-bottom:2.4vw;flex:none}
+#graella.i2 .i2-gran{text-align:left;flex:0 0 46vw;border-radius:1.4vw;overflow:hidden;position:relative;display:block;background:#2b3a5a;transition:transform .15s,box-shadow .15s}
+.i2-gran > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.i2-gran > .ac{position:absolute;right:4vw;top:50%;transform:translateY(-50%)}.i2-gran > .ac svg{width:8vw;height:8vw;fill:rgba(255,255,255,.25)}
+.i2-gran::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(0,0,0,.8),rgba(0,0,0,.1) 72%)}
+.i2-gran .t{position:absolute;z-index:2;left:2vw;bottom:1.8vw;right:10vw}
+#graella.i2 .k{font-size:1.05vw;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.75)}
+.i2-gran h3{font-size:3vw;margin:.4vw 0 .5vw;line-height:1.05;font-weight:700;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.i2-gran p{margin:0;font-size:1.3vw;color:rgba(255,255,255,.85)}.i2-gran .cor svg{width:1.2vw;height:1.2vw;fill:#ff5a5f;vertical-align:-.15vw;margin-right:.3vw}
+.i2-gran .ok{display:inline-block;margin-top:1vw;background:#fff;color:#101418;border-radius:2vw;padding:.45vw 1.2vw;font-size:1.2vw}
+.i2-col{flex:1;display:flex;flex-direction:column;gap:1.4vw;min-width:0}
+#graella.i2 .i2-pet{flex-direction:row;justify-content:flex-start;text-align:left;flex:1;border-radius:1.2vw;display:flex;align-items:center;gap:1.4vw;padding:0 1.6vw;background:rgba(255,255,255,.08);transition:transform .15s,box-shadow .15s}
+.i2-pet .im{flex:none;width:12.8vw;height:7.2vw;border-radius:.8vw;overflow:hidden;display:flex;align-items:center;justify-content:center;background:var(--f);position:relative}
+.i2-pet .im img{max-width:70%;max-height:70%;object-fit:contain}.i2-pet .im svg{width:3.4vw;height:3.4vw;fill:#fff}
+.i2-pet .im b{font-size:2.6vw;font-weight:800;color:#fff}.i2-pet .im .lt{font-size:3.4vw;font-weight:800}.i2-pet .im img[style*=block]{position:absolute}
+.i2-pet > div:not(.ic){flex:1;width:auto;min-width:0}.i2-pet h4{margin:.3vw 0 .2vw;font-size:1.9vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.i2-pet p{margin:0;font-size:1.15vw;color:var(--suau)}
+.i2-sec{display:grid;grid-template-columns:repeat(5,1fr);gap:1.4vw;flex:none}
+#graella.i2 .i2-b{height:9vw;border-radius:1.1vw;background:linear-gradient(150deg,var(--c),color-mix(in srgb,var(--c) 70%,#0b1e46));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.5vw;text-align:center;box-shadow:inset 0 .1vw 0 rgba(255,255,255,.25),0 .6vw 1.4vw rgba(0,0,0,.25);transition:transform .15s,box-shadow .15s}
+.i2-b .i svg{width:2.9vw;height:2.9vw;fill:#fff;display:block;filter:drop-shadow(0 .15vw .3vw rgba(0,0,0,.25))}
+.i2-b b{white-space:nowrap;font-size:1.6vw;font-weight:600;color:#fff;text-shadow:0 .1vw .3vw rgba(0,0,0,.3)}.i2-b small{white-space:nowrap;font-size:1vw;color:rgba(255,255,255,.9)}
+.i2-baix{display:flex;justify-content:flex-end;gap:1vw;margin-top:auto;padding-top:1.4vw;flex:none}
+#graella.i2 .i2-eina{flex-direction:row;display:flex;align-items:center;gap:.6vw;height:3.2vw;padding:0 1.3vw 0 .9vw;border-radius:2vw;background:rgba(255,255,255,.1);font-size:1.2vw;color:var(--suau)}
+.i2-eina svg{width:1.8vw;height:1.8vw;fill:currentColor}
+#graella.i2 .raj.focus{box-shadow:0 0 0 .3vw #fff,0 1vw 2.4vw rgba(0,0,0,.5);transform:scale(1.04);z-index:2}
+#graella.i2 .i2-gran.focus{transform:scale(1.02)}
+#graella.i2 .i2-eina.focus{background:#fff;color:#101418;transform:none}
 /* Proves: finestra de resultats */
 #fin{display:none;position:fixed;inset:0;z-index:40;background:rgba(2,5,12,.66)}
 #fin.obert{display:block}
@@ -581,7 +611,7 @@ body.amb-foto .hora,body.amb-foto .data,body.amb-foto .titol,body.amb-foto .peu{
       <div class="hora" id="hora">--:--</div>
       <div class="data" id="data"></div>
     </div>
-    <div class="titol"><img class="logo" alt="" src="data:image/png;base64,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"><span id="titol">Cuina</span><span class="etiq-proves">Proves</span></div>
+    <div class="titol"><img class="logo" alt="" src="data:image/png;base64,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"><span id="titol">maite TV</span><span class="etiq-proves">Proves</span></div>
   </div>
 
   <div class="graella" id="graella"></div>
@@ -643,7 +673,7 @@ body.amb-foto .hora,body.amb-foto .data,body.amb-foto .titol,body.amb-foto .peu{
     <div id="mw2-cos" class="mw-llista"></div>
   </div>
 
-  <div id="ant-activa"><div>La tele està mostrant l'antena.</div><div class="aj">Amunt i avall: canvia de canal a la tele · OK o Enrere: torna a Cuina</div></div>
+  <div id="ant-activa"><div>La tele està mostrant l'antena.</div><div class="aj">Amunt i avall: canvia de canal a la tele · OK o Enrere: torna a maite TV</div></div>
 
   <div class="panell" id="ptele">
     <h2>Antena</h2>
@@ -699,7 +729,7 @@ var IC = {
   check: '<svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>',
   carrusel: '<svg viewBox="0 0 24 24"><path d="M12 4a8 8 0 0 1 7.7 5.9l1.8-1-.1 5-4.3-2.6 1.6-.9A6 6 0 0 0 6.3 9L4.5 8.1A8 8 0 0 1 12 4zm-7.4 7.1 4.3 2.6-1.6.9a6 6 0 0 0 11.4.4l1.8.9A8 8 0 0 1 4.3 15l-1.8 1z"/></svg>'
 };
-var TIPUS = {proves:"En desenvolupament", webs:"Les teves adreces", tele:"Canals de la TDT a la tele", fons:"Tria la imatge de fons", receptes:"Receptes de webs de cuina", app:"Aplicació", web:"Pàgina web", ajustos:"Cuina i el Fire TV", apps:"Totes les instal·lades", cerca:"Escriu i busca"};
+var TIPUS = {proves:"En desenvolupament", webs:"Les teves adreces", tele:"Canals de la TDT a la tele", fons:"Tria la imatge de fons", receptes:"Receptes de webs de cuina", app:"Aplicació", web:"Pàgina web", ajustos:"maite TV i el Fire TV", apps:"Totes les instal·lades", cerca:"Escriu i busca"};
 
 /* ---------- Pont amb Android (o simulació a la vista prèvia) ---------- */
 var REAL = typeof window.Llancador !== "undefined";
@@ -814,7 +844,8 @@ function carregaConfig(cb){
 var CFG, RAJ=[];
 function pinta(cfg){
   CFG=cfg;
-  $("titol").textContent = cfg.titol || "Cuina";
+  if (PROVES) { pintaInici2(cfg); return; }
+  $("titol").textContent = cfg.titol || "maite TV";
   var g=$("graella"); g.style.setProperty("--col", cfg.columnes || 4); g.innerHTML="";
   RAJ = (cfg.rajoles || []).filter(function(r){ return r.tipus !== "proves"; });
   RAJ.push(PROVES ? {id:"surt-proves", nom:"Principal", tipus:"proves", icona:"proves", color:"#8b95a1", descripcio:"Surt de les proves"}
@@ -837,6 +868,89 @@ function pinta(cfg){
   var els=g.querySelectorAll(".raj"); posa(els[ultima()]||els[0]);
 }
 
+/* ---------- Proves: pàgina d'inici amb «L'últim que has fet» i botons de color ---------- */
+var INICI2_IDS = ["receptes", "antena", "webs", "apps", "youtube"];
+function darrer(tipus){
+  var u = llegeix("us-" + tipus, {}), k = Object.keys(u).sort(function(a, b){ return (u[b].t||0) - (u[a].t||0); });
+  return k.map(function(c){ return {clau:c, u:u[c]}; });
+}
+function pintaInici2(cfg){
+  var g = $("graella"); g.className = "graella i2"; g.innerHTML = "";
+  var per = {}; (cfg.rajoles || []).forEach(function(r){ per[r.id] = r; });
+  RAJ = INICI2_IDS.map(function(id){ return per[id]; }).filter(Boolean).map(function(r){
+    if (r.id === "webs") return Object.assign({}, r, {nom:"Internet", descripcio:"Busca i les teves webs", icona:"navegador", color:"#4f6bd8"});
+    if (r.id === "receptes") return Object.assign({}, r, {descripcio:"Cerca i les del cor"});
+    if (r.id === "antena") return Object.assign({}, r, {descripcio:"TeleMaite i l'antena"});
+    if (r.id === "apps") return Object.assign({}, r, {descripcio:"Les instal·lades"});
+    return r;
+  });
+  var cfgI = (cfg.rajoles || []).filter(function(r){ return r.tipus === "ajustos"; })[0] || {id:"configuracio", nom:"Configuració", tipus:"ajustos"};
+  RAJ.push(Object.assign({}, cfgI, {i2:"cfg"}));
+  RAJ.push({id:"surt-proves", nom:"Principal", tipus:"proves", icona:"proves", i2:"surt"});
+  var t = document.createElement("div"); t.className = "i2-tit"; t.textContent = "L'últim que has fet"; g.appendChild(t);
+  var up = document.createElement("div"); up.className = "i2-up"; g.appendChild(up);
+  up.appendChild(targetaDarreraRecepta());
+  var col = document.createElement("div"); col.className = "i2-col"; up.appendChild(col);
+  col.appendChild(targetaDarrerCanal()); col.appendChild(targetaDarreraWeb());
+  var sec = document.createElement("div"); sec.className = "i2-sec"; g.appendChild(sec);
+  var baix = document.createElement("div"); baix.className = "i2-baix"; g.appendChild(baix);
+  RAJ.forEach(function(r, i){
+    var el = document.createElement("div"); el.tabIndex = 0;
+    if (r.i2 === "cfg") { el.className = "raj i2-eina"; el.innerHTML = IC.configuracio + '<span>Configuració</span>'; baix.appendChild(el); }
+    else if (r.i2 === "surt") { el.className = "raj i2-eina"; el.innerHTML = IC.proves + '<span>Principal</span>'; baix.appendChild(el); }
+    else {
+      el.className = "raj i2-b"; el.style.setProperty("--c", r.color || "#555");
+      el.innerHTML = '<span class="i">' + (IC[r.icona] || IC[r.tipus] || IC.app) + '</span><b>' + esc(r.nom) + '</b><small>' + esc(r.descripcio || "") + '</small>';
+      sec.appendChild(el);
+    }
+    el.addEventListener("click", function(){ posa(el); var k = indexInici(el); obre(i); localStorage.setItem("ultima-proves", k); });
+  });
+  var o={}; try{ o=JSON.parse(L.origenConfig()); }catch(e){}
+  $("versio").textContent = "Versió " + (o.versio || "?");
+  var els = g.querySelectorAll(".raj"); posa(els[ultima()] || els[0]);
+}
+// Torna a pintar l'inici (dades noves, tornada d'una altra pantalla) sense moure el focus
+function refaInici(){
+  if (!PROVES || !CFG || !$("graella").classList.contains("i2")) return;
+  if (document.querySelector(".panell.obert") || $("pcar").classList.contains("obert") || (FIN && FIN.obert)) return;
+  var k = ACT && ACT.closest && ACT.closest("#graella") ? indexInici(ACT) : -1;
+  pintaInici2(CFG);
+  if (k >= 0) { var els = $("graella").querySelectorAll(".raj"); posa(els[k] || els[0]); }
+}
+function indexInici(el){ return Array.prototype.indexOf.call($("graella").querySelectorAll(".raj"), el); }
+function targetaInici(cls, html, fer){
+  var el = document.createElement("div"); el.className = "raj " + cls; el.tabIndex = 0; el.innerHTML = html;
+  el.addEventListener("click", function(){ posa(el); localStorage.setItem("ultima-proves", indexInici(el)); fer(); });
+  return el;
+}
+function targetaDarreraRecepta(){
+  var tots = REC ? elementsReceptes() : [], per = {}; tots.forEach(function(x){ per[x.clau] = x; });
+  var d = darrer("receptes").filter(function(o){ return per[o.clau]; })[0];
+  if (!d) return targetaInici("i2-gran i2-buida", '<div class="t"><div class="k">Darrera recepta oberta</div><h3>Encara cap</h3><p>Quan obris una recepta, sortirà aquí. Prem OK per anar a Receptes.</p></div>', function(){ obreCar("receptes"); });
+  var x = per[d.clau], r = x.r || {}, w = (REC._webs && REC._webs[r.web]) || {nom: r.web || domini(r.url || "")};
+  var fav = agrada ? agrada(x.clau) : false;
+  var det = [w.nom]; if (r.minuts) det.push(tempsRecepta(r.minuts)); if (r.racions && r.racions.length < 18) det.push(/^\d+$/.test(r.racions) ? r.racions + (r.racions === "1" ? " ració" : " racions") : r.racions);
+  var html = (r.foto ? '<img alt="" src="' + esc(r.foto) + '">' : '<span class="ac">' + IC.receptes + '</span>') +
+    '<div class="t"><div class="k">Darrera recepta oberta · ' + esc(quanFa(d.u.t)) + '</div><h3>' + esc(x.nom) + '</h3><p>' + esc(det.join(" · ")) +
+    (fav ? ' · <span class="cor">' + IC.cor + 'T\'agrada</span>' : '') + '</p><span class="ok"><b>OK</b> la torna a obrir</span></div>';
+  return targetaInici("i2-gran", html, function(){ targetaRecepta(x, "inici").click(); posa(document.querySelector("#graella .i2-gran")); });
+}
+function targetaDarrerCanal(){
+  var tots = [], per = {}; try { tots = elementsCanals(); } catch(e){} tots.forEach(function(x){ per[x.clau] = x; });
+  var d = darrer("canals").filter(function(o){ return per[o.clau]; })[0];
+  if (!d) return targetaInici("i2-pet", '<span class="im" style="--f:#ea5b2a">' + IC.antena + '</span><div><div class="k">Darrer canal</div><h4>Encara cap</h4><p>OK obre TeleMaite</p></div>', function(){ obreCar("canals"); });
+  var x = per[d.clau], fl = x.logo ? fonsLogo(x.logo) : "";
+  var im = x.logo ? '<span class="im" style="--f:' + (fl || "#fff") + '"><img alt="" src="' + esc(x.logo) + '"></span>' : '<span class="im" style="--f:#0a4b8c"><b>' + esc(x.nom) + '</b></span>';
+  return targetaInici("i2-pet", im + '<div><div class="k">Darrer canal</div><h4>' + esc(x.nom) + '</h4><p>' + esc(quanFa(d.u.t)) + ' · OK hi torna</p></div>', function(){ targetaCanal(x, "inici").click(); });
+}
+function targetaDarreraWeb(){
+  var w = mevesWebs(), per = {}; w.forEach(function(x){ per[x.url] = x; });
+  var d = darrer("webs").filter(function(o){ return per[o.clau]; })[0];
+  if (!d) return targetaInici("i2-pet", '<span class="im" style="--f:#4f6bd8">' + IC.navegador + '</span><div><div class="k">Darrera web</div><h4>Encara cap</h4><p>OK obre Internet</p></div>', function(){ recullPendents(); obreCar("webs"); });
+  var x = per[d.clau], dm = domini(x.url), nom = x.nom || dm;
+  var im = '<span class="im" style="--f:#fff"><span class="lt" style="color:' + colorDe(dm) + '">' + esc(nom.trim().charAt(0).toUpperCase()) + '</span><img alt="" src="https://www.google.com/s2/favicons?sz=128&domain_url=' + encodeURIComponent(x.url) + '" onload="if(this.naturalWidth>32){this.style.display=\'block\'}" style="display:none"></span>';
+  return targetaInici("i2-pet", im + '<div><div class="k">Darrera web</div><h4>' + esc(nom) + '</h4><p>' + esc(quanFa(d.u.t)) + ' · OK la torna a obrir</p></div>', function(){ anota("webs", x.url, nom); obreUrl(x.url); });
+}
 function ultima(){ return parseInt(localStorage.getItem(PROVES ? "ultima-proves" : "ultima")||"0",10); }
 function obre(i){
   var r=RAJ[i]; if(!r) return;
@@ -982,6 +1096,7 @@ window.textRemot = function(clau, text){
     REC = d; try { localStorage.setItem("receptes-dades", text); } catch(e){}
     if ($("prec").classList.contains("obert")) pintaReceptes(false);
     if (CAR === "receptes" && $("pcar").classList.contains("obert") && !(ACT && ACT.id === "car-text")) pintaCar();
+    refaInici();
   } catch(e){}
 };
 function filtra(text){
@@ -1265,7 +1380,7 @@ function entraAntena(canal){
   setTimeout(function(){
     L.teleOrdre("system.launcher/launch", JSON.stringify({id:"com.webos.app.livetv"}), "antena");
     if (canal) setTimeout(function(){ L.teleOrdre("tv/openChannel", JSON.stringify({channelId:canal.id}), "canal"); }, 1500);
-    setTimeout(function(){ L.teleOrdre("system.notifications/createToast", JSON.stringify({message:"Cuina: amunt i avall canvien de canal. Enrere torna a Cuina."}), "toast"); }, 2500);
+    setTimeout(function(){ L.teleOrdre("system.notifications/createToast", JSON.stringify({message:"maite TV: amunt i avall canvien de canal. Enrere torna a maite TV."}), "toast"); }, 2500);
   }, 500);
   ANT_ACTIVA = true;
   $("ant-activa").classList.add("vist");
@@ -1280,7 +1395,7 @@ function surtAntena(){
     if (HDMI) L.teleOrdre("system.launcher/launch", JSON.stringify({id:HDMI}), "torna");
     else L.teleOrdre("tv/getExternalInputList", "", "entrades");
   }
-  teleEstat("Tornant a Cuina...");
+  teleEstat("Tornant a maite TV...");
   return true;
 }
 function triaEntrada(llista){
@@ -1355,6 +1470,7 @@ $("tl-web").querySelector(".ic").innerHTML = IC.navegador;
 function rebCanalsWeb(text){
   if (!text) { if (TMODE === "internet" && !WEB_CANALS) teleEstat("No s'ha pogut baixar la llista de canals. Comprova la connexió.", true); return; }
   try { var d = JSON.parse(text); if (!d.grups) return; WEB_CANALS = d; INDEX_LOGOS = null; localStorage.setItem("canals-web", text); } catch(e){ return; }
+  refaInici();
   if (CAR === "canals") { pintaCar(); return; }
   if (TMODE === "internet") pintaCanalsWeb(true); else if ($("ptele").classList.contains("obert")) pintaCanals();
 }
@@ -1638,7 +1754,7 @@ function alFocus(el){
   var w = null; mevesWebs().forEach(function(x){ if (x.url === clau) w = x; }); if (!w) return;
   var d = domini(w.url), col = colorDe(d), u = llegeix("us-webs", {})[clau] || {}, fav = preferides("webs").indexOf(clau) >= 0;
   $("car-llum").style.setProperty("--lc", col);
-  var xips = (u.t ? '<span>' + IC.rellotge + 'Oberta ' + esc(quanFa(u.t)) + '</span>' : '<span>' + IC.rellotge + 'Encara no l\'has oberta des de Cuina</span>') +
+  var xips = (u.t ? '<span>' + IC.rellotge + 'Oberta ' + esc(quanFa(u.t)) + '</span>' : '<span>' + IC.rellotge + 'Encara no l\'has oberta des de maite TV</span>') +
     (u.n ? '<span>' + IC.grafic + u.n + (u.n === 1 ? ' vegada' : ' vegades') + '</span>' : '') +
     (fav ? '<span class="pref">' + IC.estrella + 'Preferida</span>' : '');
   h.innerHTML = '<div class="hr-ic hr-anim" style="--c:' + col + '"><span>' + esc((w.nom || d || "?").trim().charAt(0).toUpperCase()) + '</span>' +
@@ -1693,10 +1809,10 @@ function pintaCar(){
   var darreres = amb.slice().sort(function(a, b){ return (us[b].t||0) - (us[a].t||0); }).slice(0, 12).map(function(k){ return per[k]; });
   var mes = amb.slice().sort(function(a, b){ return (us[b].n||0) - (us[a].n||0) || (us[b].t||0) - (us[a].t||0); }).slice(0, 12).map(function(k){ return per[k]; });
   var files = CAR === "canals" ? filesCanals(tots, fav, darreres, mes) : CAR === "fons" ? filesFons(tots) : CAR === "receptes" ? filesReceptes(tots, fav, darreres) : CAR === "config" ? filesConfig(tots) : [
-    {id:"fav", ic:"estrella", c:"#f2a93b", tit:"Preferides", sub: fav.length ? "les que tries tu" : "", el: fav,
+    {id:"fav", ic:"estrella", c:"#f2a93b", tit: CAR === "webs" && PROVES ? "Webs favorites" : "Preferides", sub: fav.length ? "les que tries tu" : "", el: fav,
      buit: "Encara no n'hi ha. Ves a qualsevol " + (CAR === "apps" ? "aplicació" : "web") + " d'aquí sota i prem ☰ (el botó de les tres ratlles) per posar-la aquí."},
-    {id:"dar", ic:"rellotge", c:"#3e9bf0", tit:"Fetes servir darrerament", el: darreres, buit: "Quan n'obris alguna des de Cuina, sortirà aquí."},
-    {id:"mes", ic:"grafic", c:"#46a758", tit:"Les més utilitzades", el: mes, buit: "Cuina va comptant les vegades que obres cada una."},
+    {id:"dar", ic:"rellotge", c:"#3e9bf0", tit: CAR === "webs" && PROVES ? "Consultades darrerament" : "Fetes servir darrerament", el: darreres, buit: "Quan n'obris alguna des de maite TV, sortirà aquí."},
+    {id:"mes", ic:"grafic", c:"#46a758", tit:"Les més utilitzades", el: mes, buit: "maite TV va comptant les vegades que obres cada una."},
     {id:"tot", ic:"apps", c:"#9b6cf0", tit: CAR === "apps" ? "Totes les aplicacions" : "Totes les meves webs", sub: tots.length + "", el: tots}
   ];
   if (CAR === "receptes" && NOU) {
@@ -1706,6 +1822,11 @@ function pintaCar(){
     if (lloc.firstChild !== CAMP_REC || !CAMP_REC) { lloc.innerHTML = ""; lloc.appendChild(campReceptes()); }
     xipsReceptes();
   } else if (CAR === "receptes") cos.appendChild(campReceptes());
+  else if (CAR === "webs" && PROVES) {
+    var ll = $("car-cerca-lloc");
+    if (!ll) { ll = document.createElement("div"); ll.id = "car-cerca-lloc"; $("car-heroi").parentNode.insertBefore(ll, $("car-cos")); }
+    if (ll.firstChild !== CAMP_INT || !CAMP_INT) { ll.innerHTML = ""; ll.appendChild(campInternet()); }
+  }
   var fila = 0;
   files.forEach(function(f){
     if (f.amaga) return;
@@ -1731,6 +1852,7 @@ function pintaCar(){
   }
   dest = dest || cos.querySelector(".ct");
   if (CAR === "receptes" && (!focus || !focus.clau) && !PRIMER_RESULTAT) dest = $("car-text");
+  if (CAR === "webs" && PROVES && (!focus || !focus.clau) && $("int-text")) dest = $("int-text");
   if (PRIMER_RESULTAT) { dest = cos.querySelector('.ct[data-fila="res"]') || dest; PRIMER_RESULTAT = false; }
   ENTRADA = false;
   if (FIN.obert) { refaCorsFinestra(); return; }
@@ -1738,7 +1860,7 @@ function pintaCar(){
 }
 function obreCar(tipus){
   CAR = tipus; ACT = null; CAR_ACT = null; HEROI = null; ENTRADA = true;
-  $("car-titol").textContent = tipus === "apps" ? "Aplicacions" : tipus === "canals" ? "TeleMaite" : tipus === "fons" ? "Fons de pantalla" : tipus === "receptes" ? "Receptes" : tipus === "config" ? "Configuració" : "Les meves webs";
+  $("car-titol").textContent = tipus === "apps" ? "Aplicacions" : tipus === "canals" ? "TeleMaite" : tipus === "fons" ? "Fons de pantalla" : tipus === "receptes" ? "Receptes" : tipus === "config" ? "Configuració" : PROVES ? "Internet" : "Les meves webs";
   if (tipus === "canals") obreCanalsProves();
   if (tipus === "receptes" && NOU) setTimeout(completaFotos, 1500);
   var pp = $("pcar").querySelector(".pc-peu span");
@@ -1748,12 +1870,13 @@ function obreCar(tipus){
   // Totes les pantalles de carrusels fan servir el disseny de la Tele (vista gran a dalt i targetes 16:9)
   $("pcar").classList.remove("webs");
   $("pcar").classList.add("tele");
-  $("pcar").classList.toggle("recp", tipus === "receptes" && NOU); xipsReceptes();
+  $("pcar").classList.toggle("recp", (tipus === "receptes" && NOU) || (tipus === "webs" && PROVES)); xipsReceptes();
   $("pcar").classList.add("obert"); $("car-cos").scrollTop = 0; pintaCar();
 }
 function tancaCar(){
   if (!$("pcar").classList.contains("obert")) return false;
   $("pcar").classList.remove("obert", "tele"); CAR = null; aturaPrevia(); aturaMiniatura();
+  if (PROVES) refaInici();
   var els=$("graella").querySelectorAll(".raj"); posa(els[ultima()]||els[0]); return true;
 }
 function menuCar(el){
@@ -1863,10 +1986,10 @@ function filesCanals(tots, fav, darrers, mes){
   else f.push({id:"ant", ic:"antena", c:"#ea5b2a", tit:"Antena de la tele", el:[], extra:acc, primer:true,
     sub: TELE_OK ? "la tele no té canals sintonitzats" : "connectant amb la tele"});
   // 2. Els darrers que has mirat (l'últim, al davant), els preferits i els més vistos
-  f.push({id:"dar", ic:"rellotge", c:"#3e9bf0", tit:"Vistos darrerament", el: darrers, buit:"Quan miris algun canal des de Cuina, sortirà aquí."});
+  f.push({id:"dar", ic:"rellotge", c:"#3e9bf0", tit:"Vistos darrerament", el: darrers, buit:"Quan miris algun canal des de maite TV, sortirà aquí."});
   f.push({id:"fav", ic:"polze", c:"#f2a93b", tit:"Preferits", sub: fav.length ? "els que tries tu" : "", el: perRecents(fav),
      buit:"Encara no n'hi ha. Ves a qualsevol canal d'aquí sota i prem ☰ (el botó de les tres ratlles) per posar-lo aquí."});
-  f.push({id:"mes", ic:"grafic", c:"#46a758", tit:"Els més vistos", el: mes, buit:"Cuina va comptant les vegades que mires cada canal."});
+  f.push({id:"mes", ic:"grafic", c:"#46a758", tit:"Els més vistos", el: mes, buit:"maite TV va comptant les vegades que mires cada canal."});
   // 3. Els grups de canals
   if (!WEB_CANALS) f.push({id:"carrega", ic:"app", c:"#3e9bf0", tit:"Canals per internet", el:[], buit:"Baixant la llista de canals..."});
   grups.forEach(function(g, n){
@@ -1954,11 +2077,11 @@ function alFocusCanal(el){
   $("car-llum").style.setProperty("--lc", col);
   var on = x.tipus === "web" ? "En directe per internet" : x.tipus === "app" ? "Aplicació de tele" : x.tipus === "ant" ? "Antena de la tele · canal " + esc(x.n) : "La tele LG";
   var xips = (x.tipus === "web" ? '<span class="dir"><i></i>En directe</span>' : '') +
-    (x.tipus !== "acc" ? (u.t ? '<span>' + IC.rellotge + 'Vist ' + esc(quanFa(u.t)) + '</span>' : '<span>' + IC.rellotge + 'Encara no l\'has mirat des de Cuina</span>') : '') +
+    (x.tipus !== "acc" ? (u.t ? '<span>' + IC.rellotge + 'Vist ' + esc(quanFa(u.t)) + '</span>' : '<span>' + IC.rellotge + 'Encara no l\'has mirat des de maite TV</span>') : '') +
     (u.n ? '<span>' + IC.grafic + u.n + (u.n === 1 ? ' vegada' : ' vegades') + '</span>' : '') +
     (fav ? '<span class="pref">' + IC.polze + 'Preferit</span>' : '');
-  var desc = x.tipus === "acc" ? "Canvia la tele LG a l'antena. Amunt i avall canvien de canal i Enrere torna a Cuina." :
-    x.tipus === "app" ? "S'obre l'aplicació al Fire TV." : x.tipus === "ant" ? "Es veu per l'antena de la LG; Cuina fa de comandament." : esc(x.grup || "");
+  var desc = x.tipus === "acc" ? "Canvia la tele LG a l'antena. Amunt i avall canvien de canal i Enrere torna a maite TV." :
+    x.tipus === "app" ? "S'obre l'aplicació al Fire TV." : x.tipus === "ant" ? "Es veu per l'antena de la LG; maite TV fa de comandament." : esc(x.grup || "");
   var pant = x.tipus === "app" && ICONES[x.paquet] ? '<img class="ap" alt="" src="' + ICONES[x.paquet] + '" onload="this.parentNode.classList.add(\'amb\')">' :
     x.tipus === "acc" ? '<span class="ac">' + IC.antena + '</span>' : marcaCanal(x);
   var cph = x.tipus === "web" ? caps()[clau] : null;
@@ -2158,6 +2281,14 @@ function alFocusTv(el){
   }, 0);
   var clau = el.dataset ? el.dataset.clau || "" : ""; if (clau === HEROI) return; HEROI = clau;
   var h = $("car-heroi"), x = null;
+  if (PROVES && CAR === "webs" && (el.id === "int-text" || clau.indexOf("int:") === 0)) {
+    $("car-llum").style.setProperty("--lc", "#4f6bd8");
+    var nav = clau === "int:nav";
+    h.innerHTML = '<div class="tv-hr hr-anim"><div class="hr-tx"><div class="tv-gr">Internet</div><div class="hr-nm">' + (nav ? "Navegador" : "Busca a internet") + '</div>' +
+      '<div class="hr-dm">' + (nav ? "Obre Google al navegador de maite TV, per anar on vulguis." : "Escriu què vols buscar a Google, o l'adreça d'una web, i prem OK.") + '</div><div class="hr-xips"><span>' + IC.estrella + preferides("webs").length + ' favorites</span><span>' + IC.webs + mevesWebs().length + ' webs desades</span></div></div>' +
+      '<div class="tv-pant rec-pant" style="--c:#4f6bd8"><span class="ac">' + (nav ? IC.navegador : IC.cerca) + '</span></div></div>';
+    return;
+  }
   elementsCar().forEach(function(e){ if (e.clau === clau) x = e; });
   if (clau === "+afegeix") x = {clau:clau, nom:"Afegeix webs"};
   if (!x) { h.innerHTML = ""; return; }
@@ -2165,8 +2296,8 @@ function alFocusTv(el){
   $("car-llum").style.setProperty("--lc", g.fons);
   var app = CAR === "apps", af = clau === "+afegeix";
   var gr = af ? "Les meves webs" : app ? "Aplicació" : esc(domini(x.clau));
-  var desc = af ? "Tria-les de la llista o escriu l'adreça." : app ? "S'obre al Fire TV." : "S'obre dins de Cuina, amb el punter i el teclat propi.";
-  var xips = af ? "" : (u.t ? '<span>' + IC.rellotge + (app ? 'Oberta ' : 'Oberta ') + esc(quanFa(u.t)) + '</span>' : '<span>' + IC.rellotge + 'Encara no l\'has oberta des de Cuina</span>') +
+  var desc = af ? "Tria-les de la llista o escriu l'adreça." : app ? "S'obre al Fire TV." : "S'obre dins de maite TV, amb el punter i el teclat propi.";
+  var xips = af ? "" : (u.t ? '<span>' + IC.rellotge + (app ? 'Oberta ' : 'Oberta ') + esc(quanFa(u.t)) + '</span>' : '<span>' + IC.rellotge + 'Encara no l\'has oberta des de maite TV</span>') +
     (u.n ? '<span>' + IC.grafic + u.n + (u.n === 1 ? ' vegada' : ' vegades') + '</span>' : '') +
     (fav ? '<span class="pref">' + IC.estrella + 'Preferida</span>' : '');
   h.innerHTML = '<div class="tv-hr hr-anim">' +
@@ -2183,31 +2314,31 @@ function elementsConfig(){
   return [
     {clau:"cf:ajustos", fila:"fire", nom:"Ajustos del Fire TV", ic:"configuracio", c:"#5b5bd6", gr:"Fire TV",
       desc:"Wifi, pantalla, so, aplicacions i comandaments. S'obren els ajustos de sempre del Fire TV.", xips:[]},
-    {clau:"cf:versio", fila:"cuina", nom: REMOTA ? "Hi ha la versió " + REMOTA.versio : "Cuina està al dia", ic:"app", c: REMOTA ? "#ea5b2a" : "#46a758", gr:"Versió de Cuina",
-      desc: REMOTA ? "Prem OK per baixar-la i instal·lar-la." : "Cuina ho mira sola cada vegada que hi tornes. Prem OK per mirar-ho ara.",
+    {clau:"cf:versio", fila:"cuina", nom: REMOTA ? "Hi ha la versió " + REMOTA.versio : "maite TV està al dia", ic:"app", c: REMOTA ? "#ea5b2a" : "#46a758", gr:"Versió de maite TV",
+      desc: REMOTA ? "Prem OK per baixar-la i instal·lar-la." : "maite TV ho mira sola cada vegada que hi tornes. Prem OK per mirar-ho ara.",
       xips:[codi ? "Compilació " + codi : "Compilació desconeguda"]},
-    (function(){ var on = !L.obreEnEncendre || L.obreEnEncendre(); return {clau:"cf:encesa", fila:"cuina", nom: on ? "Surt en encendre" : "No surt en encendre", ic:"app", c: on ? "#46a758" : "#8b95a1", gr:"Cuina",
-      desc: on ? "Quan el Fire TV es desperta o arrenca, Cuina surt sola. Prem OK per apagar-ho." : "En encendre la tele surt la pantalla d'Amazon. Prem OK perquè Cuina s'obri sola.",
+    (function(){ var on = !L.obreEnEncendre || L.obreEnEncendre(); return {clau:"cf:encesa", fila:"cuina", nom: on ? "Surt en encendre" : "No surt en encendre", ic:"app", c: on ? "#46a758" : "#8b95a1", gr:"maite TV",
+      desc: on ? "Quan el Fire TV es desperta o arrenca, maite TV surt sola. Prem OK per apagar-ho." : "En encendre la tele surt la pantalla d'Amazon. Prem OK perquè maite TV s'obri sola.",
       xips:[on ? "Activat" : "Apagat"]}; })(),
-    {clau:"cf:copia", fila:"cuina", nom:"Còpia de seguretat", ic:"llista", c:"#12a594", gr:"Cuina",
+    {clau:"cf:copia", fila:"cuina", nom:"Còpia de seguretat", ic:"llista", c:"#12a594", gr:"maite TV",
       desc:"Webs, preferits, fons i historial es desen a la carpeta Cuina del Fire TV i es recuperen si es reinstal·la.",
       xips:["OK la torna a desar ara"]},
-    {clau:"cf:fons", fila:"cuina", nom:"Fons de pantalla", ic:"fons", c:"#2fa3a0", gr:"Cuina",
+    {clau:"cf:fons", fila:"cuina", nom:"Fons de pantalla", ic:"fons", c:"#2fa3a0", gr:"maite TV",
       desc:"Blau, una foto de Vilassar de Mar o totes alhora, que van canviant.", xips:[]},
     {clau:"cf:tele", fila:"tele", nom: TELE_OK ? "La tele està connectada" : "Connexió a la tele", ic:"antena", c:"#ea5b2a", gr:"Tele LG",
-      desc: TELE_OK ? "Cuina pot posar l'antena i canviar de canal a la tele. Prem OK per tornar a connectar-hi." : "Prem OK per buscar la tele. El Fire TV i la tele han d'estar a la mateixa wifi.",
+      desc: TELE_OK ? "maite TV pot posar l'antena i canviar de canal a la tele. Prem OK per tornar a connectar-hi." : "Prem OK per buscar la tele. El Fire TV i la tele han d'estar a la mateixa wifi.",
       xips:[L.teleIp && L.teleIp() ? "Adreça " + L.teleIp() : "Encara sense adreça"]},
     PROVES ? {clau:"cf:principal", fila:"proves", nom:"Torna a la principal", ic:"proves", c:"#8b95a1", gr:"Proves",
       desc:"Surt de la zona de proves i torna a la pantalla principal.", xips:[]}
     : {clau:"cf:proves", fila:"proves", nom:"Obre la zona de proves", ic:"proves", c:"#f2a93b", gr:"Proves",
-      desc:"Una còpia de Cuina on es proven els canvis nous abans de passar-los a la pantalla principal.", xips:[]}
+      desc:"Una còpia de maite TV on es proven els canvis nous abans de passar-los a la pantalla principal.", xips:[]}
   ];
 }
 function filesConfig(tots){
   function de(f){ return tots.filter(function(x){ return x.fila === f; }); }
   return [
     {id:"fire", ic:"configuracio", c:"#5b5bd6", tit:"Aquest Fire TV", el: de("fire")},
-    {id:"cuina", ic:"app", c:"#46a758", tit:"Cuina", el: de("cuina")},
+    {id:"cuina", ic:"app", c:"#46a758", tit:"maite TV", el: de("cuina")},
     {id:"tele", ic:"antena", c:"#ea5b2a", tit:"La tele", el: de("tele")},
     {id:"proves", ic:"proves", c:"#8b95a1", tit:"Zona de proves", el: de("proves")}
   ];
@@ -2222,7 +2353,7 @@ function targetaConfig(x, fila){
       if (REMOTA && !BAIXANT) { BAIXANT = true; avisa("Baixant la versió " + REMOTA.versio + "..."); L.actualitza(REMOTA.apk || "https://jbertranr.github.io/launcher_firetv/cuina.apk"); }
       else { comprovaVersio(); avisa("Mirant si hi ha versió nova..."); setTimeout(function(){ if (CAR === "config") { HEROI = null; pintaCar(); } }, 3000); }
     }
-    else if (x.clau === "cf:encesa") { var on = !L.obreEnEncendre || L.obreEnEncendre(); if (L.posaObreEnEncendre) L.posaObreEnEncendre(!on); avisa(on ? "Cuina ja no s'obrirà sola en encendre" : "Cuina s'obrirà sola en encendre la tele"); HEROI = null; pintaCar(); posa(document.querySelector('#pcar .ct[data-clau="cf:encesa"]')); }
+    else if (x.clau === "cf:encesa") { var on = !L.obreEnEncendre || L.obreEnEncendre(); if (L.posaObreEnEncendre) L.posaObreEnEncendre(!on); avisa(on ? "maite TV ja no s'obrirà sola en encendre" : "maite TV s'obrirà sola en encendre la tele"); HEROI = null; pintaCar(); posa(document.querySelector('#pcar .ct[data-clau="cf:encesa"]')); }
     else if (x.clau === "cf:copia") { if (window.desaPrefs) window.desaPrefs(); avisa("Preferències desades a la memòria del Fire TV"); }
     else if (x.clau === "cf:fons") obreCar("fons");
     else if (x.clau === "cf:tele") { if (L.teleConnecta) { L.teleConnecta(true); avisa("Buscant la tele..."); } setTimeout(function(){ if (CAR === "config") { HEROI = null; pintaCar(); } }, 5000); }
@@ -2246,7 +2377,7 @@ function alFocusConfig(el){
 }
 
 /* ---------- Proves: receptes trobades a internet ----------
-   Cuina pregunta en directe al cercador propi (WordPress) de les webs de receptes que ho permeten
+   maite TV pregunta en directe al cercador propi (WordPress) de les webs de receptes que ho permeten
    (robots.txt i Content-Signal comprovats el 23/12). Les castellanes reben les paraules traduïdes. */
 var WEBS_INTERNET = [
   {id:"gourmet", domini:"www.elgourmetcatala.cat", ca:true},
@@ -2467,6 +2598,30 @@ function tancaFinestra(){
   if (ACT) ACT.classList.remove("focus"); ACT = null; CAR_ACT = null; HEROI = null;
   pintaCar(); posa($("car-text")); return true;
 }
+/* ---------- Proves: Internet (cercador de Google, navegador i les meves webs en una sola pantalla) ---------- */
+var CAMP_INT = null;
+function campInternet(){
+  if (CAMP_INT) return CAMP_INT;
+  CAMP_INT = document.createElement("div"); CAMP_INT.className = "car-cerca-fila";
+  CAMP_INT.innerHTML = '<form class="car-cerca" action="#"><span class="ic">' + IC.cerca + '</span><input id="int-text" type="text" placeholder="Busca a Google o escriu una adreça..." autocomplete="off" enterkeyhint="search">' +
+    '<span class="ct car-int car-rec" id="int-cerca" tabindex="0" data-clau="int:cerca">' + IC.cerca + 'Busca a Google</span></form>' +
+    '<span class="ct car-int car-web" id="int-nav" tabindex="0" data-clau="int:nav">' + IC.navegador + 'Navegador</span>';
+  var inp = CAMP_INT.querySelector("input");
+  inp.dataset.clau = "";
+  CAMP_INT.querySelector("form").addEventListener("submit", function(ev){ ev.preventDefault(); cercaInternet(); });
+  inp.addEventListener("change", function(){ if (SENSE_CANVI) { SENSE_CANVI = false; return; } if (inp.value.trim()) cercaInternet(); });
+  inp.addEventListener("focus", function(){ HEROI = null; alFocusTv(inp); });
+  CAMP_INT.querySelector("#int-cerca").addEventListener("click", function(){ cercaInternet(); });
+  CAMP_INT.querySelector("#int-nav").addEventListener("click", function(){ obreUrl("https://www.google.com/?hl=ca"); });
+  return CAMP_INT;
+}
+function cercaInternet(){
+  var inp = $("int-text"); if (!inp) return; var q = inp.value.trim();
+  if (L.amagaTeclat) L.amagaTeclat(); SENSE_CANVI = true; inp.blur(); setTimeout(function(){ SENSE_CANVI = false; }, 0);
+  if (!q) { avisa("Escriu primer què vols buscar"); posa(inp); inp.focus(); if (L.mostraTeclat) L.mostraTeclat(); return; }
+  var adr = /^\S+\.[a-z]{2,}(\/\S*)?$/i.test(q) && q.indexOf(" ") < 0;
+  obreUrl(adr ? (/^https?:\/\//i.test(q) ? q : "https://" + q) : CERCADOR + encodeURIComponent(q));
+}
 function cercaAlReceptari(){
   if (L.amagaTeclat) L.amagaTeclat(); var inp = $("car-text"); if (inp) { SENSE_CANVI = true; inp.blur(); setTimeout(function(){ SENSE_CANVI = false; }, 0); }
   if (NOU && REC) { obreFinestra(textReceptes()); return; }
@@ -2592,7 +2747,7 @@ function filesReceptesNou(tots, darreres, q, per){
   }
   f.push({id:"mev", bloc:"Tot el receptari", ic:"cor", c:"#e5484d", tit:"Receptes que m'agraden", sub: meves.length ? meves.length + "" : "", el: meves,
     buit:"Prem ☰ sobre qualsevol recepta per omplir-ne el cor, i sortirà aquí. També des de la pàgina de la recepta, al navegador."});
-  f.push({id:"dar", ic:"rellotge", c:"#3e9bf0", tit:"Mirades darrerament", el: darreres, buit:"Quan obris alguna recepta des de Cuina, sortirà aquí."});
+  f.push({id:"dar", ic:"rellotge", c:"#3e9bf0", tit:"Mirades darrerament", el: darreres, buit:"Quan obris alguna recepta des de maite TV, sortirà aquí."});
   var llav = idDia(), idees = [], vistes = {};
   for (var i = 0; idees.length < 14 && i < 400; i++) {
     llav = (llav * 1103515245 + 12345) % 2147483648;
@@ -2614,11 +2769,11 @@ function filesReceptes(tots, fav, darreres){
   if (q) {
     var res = (NOU ? filtraParaules(q) : filtra(q)).slice(0, 40).map(function(r){ return per[r.url]; }).filter(Boolean);
     var gg = targetaRecepta({clau:"acc:google", nom:"Busca «recepta " + q + "» a Google", acc:true}, "res");
-    f.push({id:"res", ic:"cerca", c:"#3e9bf0", tit: NOU ? "Al receptari de Cuina" : "Receptes amb «" + q + "»", sub: res.length >= 40 ? "les 40 primeres" : res.length + "", el:res, extra: NOU ? null : gg,
+    f.push({id:"res", ic:"cerca", c:"#3e9bf0", tit: NOU ? "Al receptari de maite TV" : "Receptes amb «" + q + "»", sub: res.length >= 40 ? "les 40 primeres" : res.length + "", el:res, extra: NOU ? null : gg,
       buit: NOU ? "Cap de les receptes recollides té totes aquestes paraules." : "Cap recepta recollida ho té. Ho pots buscar a Google."});
   }
   if (NOU) f.push(filaDesades(tots, q));
-  f.push({id:"dar", ic:"rellotge", c:"#3e9bf0", tit:"Mirades darrerament", el: darreres, buit:"Quan obris alguna recepta des de Cuina, sortirà aquí."});
+  f.push({id:"dar", ic:"rellotge", c:"#3e9bf0", tit:"Mirades darrerament", el: darreres, buit:"Quan obris alguna recepta des de maite TV, sortirà aquí."});
   f.push({id:"fav", ic:"estrella", c:"#f2a93b", tit:"Preferides", sub: fav.length ? "les que tries tu" : "", el: fav,
     buit:"Encara no n'hi ha. Ves a qualsevol recepta i prem ☰ (el botó de les tres ratlles) per guardar-la aquí."});
   // Idees del dia: canvien cada dia, una mica de cada web
@@ -2774,7 +2929,16 @@ function logoTv(plural){
   lletres += '<path class="lt" d="M' + x + ',2 H' + (x + 18) + ' M' + (x + 9) + ',2 V30 M' + (x + 25) + ',2 L' + (x + 34) + ',30 L' + (x + 43) + ',2" ' + t + '/>';
   return '<svg class="logo-tv" viewBox="-3 -6 ' + (x + 49) + ' 41" fill="none" stroke-linecap="round" stroke-linejoin="round">' + lletres + '</svg>';
 }
-if (NOU) LOGO_NOU = logoTv(LOGO_TV_PLURAL);
+// Proves: logotip «maite TV» (la m, el punt de la i i «TV» en taronja; la mateixa lletra de traç)
+function logoMaite(){
+  var b = 'stroke="currentColor" stroke-width="6"', t = 'stroke="#f2a93b" stroke-width="6"', x = 122;
+  return '<svg class="logo-tv" viewBox="-3 -6 ' + (x + 49) + ' 41" fill="none" stroke-linecap="round" stroke-linejoin="round">' +
+    '<path class="lc" d="M0,30 V10 M0,18 A8,8 0 0 1 16,18 V30 M16,18 A8,8 0 0 1 32,18 V30" ' + t + '/>' +
+    '<path d="M61,20 A10,10 0 1 0 41,20 A10,10 0 1 0 61,20 M61,10 V30 M70,12 V30 M79,3 V24 A6,6 0 0 0 85,30 H86 M74,10 H86 M94,20 H114 A10,10 0 1 0 111.07,27.07" ' + b + '/>' +
+    '<circle class="lc" cx="70" cy="2" r="3.6" fill="#f2a93b"/>' +
+    '<path class="lt" d="M' + x + ',2 H' + (x + 18) + ' M' + (x + 9) + ',2 V30 M' + (x + 25) + ',2 L' + (x + 34) + ',30 L' + (x + 43) + ',2" ' + t + '/></svg>';
+}
+if (NOU) LOGO_NOU = logoMaite();
 function vesteixPanells(){
   if (!NOU) return;
   var logo = (document.querySelector(".titol .logo") || {}).src || "";
@@ -2855,7 +3019,7 @@ function focusables(){
           : $("pfons").classList.contains("obert") ? ".fo"
           : $("ptele").classList.contains("obert") ? "#ptele .cbt, #tl-ip-camp.vist, .can"
           : $("pwebs2").classList.contains("obert") ? "#pwebs2 .mw, #pwebs2 .cbt, #pwebs2 .cerca-camp"
-          : $("pcar").classList.contains("obert") ? "#pcar .ct, #car-text"
+          : $("pcar").classList.contains("obert") ? "#pcar .ct, #car-text, #int-text"
           : $("pwebs").classList.contains("obert") ? "#pwebs .mw"
           : $("panell").classList.contains("obert") ? ".app" : ".raj, .nova:not([hidden])";
   return Array.prototype.slice.call(document.querySelectorAll(sel));
@@ -2901,6 +3065,17 @@ document.addEventListener("keydown",function(ev){
     if (k==="Escape") { tancaFinestra(); return; }
     return;
   }
+  if (ev.target && ev.target.id==="int-text") {
+    if (c===66 && k.length===1) return;
+    var vt = ev.target.value.trim();
+    if ((k==="Enter"||c===13||c===66||c===23) && !vt) { ev.preventDefault(); ev.target.focus(); if (L.mostraTeclat) L.mostraTeclat(); return; }
+    if (k==="Enter"||c===13||c===66||c===23) { ev.preventDefault(); cercaInternet(); return; }
+    if (k==="ArrowDown"||c===40||k==="ArrowUp"||c===38||((k==="ArrowRight"||c===39) && ev.target.selectionStart >= ev.target.value.length)) {
+      ev.preventDefault(); if (L.amagaTeclat) L.amagaTeclat(); SENSE_CANVI = true; ev.target.blur(); setTimeout(function(){ SENSE_CANVI = false; }, 0); ACT = ev.target;
+      mou(k==="ArrowDown"||c===40 ? "b" : k==="ArrowUp"||c===38 ? "a" : "d"); return; }
+    if (k==="Escape") { tancaCar(); return; }
+    return;
+  }
   if (ev.target && ev.target.id==="car-text") {
     if (c===66 && k.length===1) return; // la «b» del teclat té el mateix codi que l'Enter d'Android
     if ((k==="ArrowDown"||c===40) && !ev.target.value.trim()) { ev.preventDefault(); if (L.amagaTeclat) L.amagaTeclat(); mou("b"); return; }
@@ -2927,7 +3102,7 @@ document.addEventListener("keydown",function(ev){
   else if(k==="ArrowRight"||c===39){ mou("d"); ev.preventDefault(); }
   else if(k==="ArrowUp"||c===38){ mou("a"); ev.preventDefault(); }
   else if(k==="ArrowDown"||c===40){ mou("b"); ev.preventDefault(); }
-  else if(k==="Enter"||c===13||c===23){ if(ACT && ACT.id==="cerca-text"){ teclat(); } else if(ACT && (ACT.id==="mw-url"||ACT.id==="mw-nom"||ACT.id==="tl-ip-camp")){ ACT.focus(); if (L.mostraTeclat) L.mostraTeclat(); } else if(ACT && (ACT.id==="rc-text"||ACT.id==="car-text"||ACT.id==="fin-text")){ ACT.focus(); if (L.mostraTeclat) L.mostraTeclat(); } else if(ACT) ACT.click(); ev.preventDefault(); }
+  else if(k==="Enter"||c===13||c===23){ if(ACT && ACT.id==="cerca-text"){ teclat(); } else if(ACT && (ACT.id==="mw-url"||ACT.id==="mw-nom"||ACT.id==="tl-ip-camp")){ ACT.focus(); if (L.mostraTeclat) L.mostraTeclat(); } else if(ACT && (ACT.id==="rc-text"||ACT.id==="car-text"||ACT.id==="fin-text"||ACT.id==="int-text")){ ACT.focus(); if (L.mostraTeclat) L.mostraTeclat(); } else if(ACT) ACT.click(); ev.preventDefault(); }
   else if(k==="Escape"||k==="Backspace"){ tancaFinestra() || tancaCerca() || tancaReceptes() || tancaFons() || tancaTele() || tancaWebs() || tancaCar() || tancaPanell() || surtProves(); }
 });
 
@@ -2981,7 +3156,7 @@ window.errorActualitzacio = function(t){
 function surtProves(){ if (!PROVES) return false; location.href = location.pathname; return true; }
 window.enrere=function(){ return surtAntena() || tancaFinestra() || tancaCerca() || tancaReceptes() || tancaFons() || tancaTele() || tancaWebs() || tancaCar() || tancaPanell() || surtProves(); };
 window.enTornar=function(){
-  rellotge(); comprovaVersio(); recullPendents();
+  rellotge(); comprovaVersio(); recullPendents(); refaInici();
   if (FORA) { FORA = false; if (CAR === "canals") { HEROI = null; aturaPrevia(); var pa = document.querySelector(".tv-pant.amplia"); if (pa) pa.remove(); pintaCar(); } }
 };
 window.enMarxar=function(){ FORA = true; aturaPrevia(); };

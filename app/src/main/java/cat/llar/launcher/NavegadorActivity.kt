@@ -447,7 +447,7 @@ class NavegadorActivity : Activity() {
         val cor = if (agrada(url)) "Ja no m'agrada aquesta recepta" else "M'agrada aquesta recepta"
         AlertDialog.Builder(this)
             .setTitle(titol)
-            .setItems(arrayOf(cor, "Desa a les meves webs", "Mida de la lletra (ara ${lletra()} %)", "Marge a les vores (ara ${marge()} %)", "Torna a Cuina")) { _, quin ->
+            .setItems(arrayOf(cor, "Desa a les meves webs", "Mida de la lletra (ara ${lletra()} %)", "Marge a les vores (ara ${marge()} %)", "Torna a maite TV")) { _, quin ->
                 when (quin) {
                     0 -> web.evaluateJavascript(JS_RECEPTA) { res ->
                         var o = JSONObject()

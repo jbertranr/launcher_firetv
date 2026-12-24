@@ -107,15 +107,15 @@ class ServeiEncesa : Service() {
         val n: Notification = if (Build.VERSION.SDK_INT >= 26) {
             val nm = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
             if (nm.getNotificationChannel(CANAL) == null) {
-                nm.createNotificationChannel(NotificationChannel(CANAL, "Obre Cuina en encendre", NotificationManager.IMPORTANCE_MIN))
+                nm.createNotificationChannel(NotificationChannel(CANAL, "Obre maite TV en encendre", NotificationManager.IMPORTANCE_MIN))
             }
             Notification.Builder(this, CANAL)
         } else {
             @Suppress("DEPRECATION")
             Notification.Builder(this).setPriority(Notification.PRIORITY_MIN)
         }.setSmallIcon(R.mipmap.icona)
-            .setContentTitle("Cuina")
-            .setContentText("Cuina s'obrirà sola en encendre la tele")
+            .setContentTitle("maite TV")
+            .setContentText("maite TV s'obrirà sola en encendre la tele")
             .setOngoing(true)
             .build()
         startForeground(46, n)
