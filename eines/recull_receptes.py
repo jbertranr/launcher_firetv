@@ -56,9 +56,23 @@ WEBS = [
      "patro": r"recetasdesbieta\.com/[a-z0-9-]+/?$", "llengua": "es"},
     {"id": "javi", "nom": "Javi Recetas", "domini": "javirecetas.com",
      "patro": r"javirecetas\.com/[a-z0-9-]+/?$", "llengua": "es"},
+    # Les franceses i les italianes van a part: vegeu MON i recull_mon()
 ]
 
 CATALA = 400       # receptes per web en català (les de castellà van amb --max i --tope)
+
+# Receptes franceses i italianes (des del 24/12/2026): no es recorren webs senceres, sinó
+# la llista de plats de receptes_mon.json (nom i resum en català fets a mà). La primera
+# tanda entra de cop; dels plats marcats "cua" n'entren CUA_SETMANA per llengua a cada recull.
+MON = "receptes_mon.json"
+CUA_SETMANA = 5
+TRAD_MAX = 4000    # caràcters que es poden enviar al traductor gratuït en un recull
+_trad = {"usats": 0}
+CATEGORIES = {"plat principal": "Plat principal", "plats principaux": "Plat principal", "dessert": "Postres", "desserts": "Postres",
+              "entrée": "Entrant", "entree": "Entrant", "accompagnement": "Acompanyament", "amuse-gueule": "Aperitiu",
+              "sauce": "Salsa", "boisson": "Beguda", "confiserie": "Llaminadures", "primi piatti": "Primer plat",
+              "secondi piatti": "Segon plat", "dolci": "Postres", "antipasti": "Entrant", "piatti unici": "Plat únic",
+              "contorni": "Acompanyament", "lievitati": "Masses fermentades", "salse e sughi": "Salsa", "torte salate": "Coca salada"}
 
 _ultima = {}
 
@@ -224,6 +238,96 @@ def llegeix_recepta(url, web):
     return None
 
 
+def tradueix(text, de):
+    """Traducció automàtica gratuïta al català, sense clau: primer el traductor web de Google
+    (adreça pública translate.googleapis.com), i si falla, MyMemory. Torna None si no pot."""
+    text = (text or "").strip()[:450]
+    if not text or _trad["usats"] + len(text) > TRAD_MAX:
+        return None
+    _trad["usats"] += len(text)
+    u = "https://translate.googleapis.com/translate_a/single?" + urllib.parse.urlencode(
+        {"client": "gtx", "sl": de, "tl": "ca", "dt": "t", "q": text})
+    try:
+        d = json.loads(baixa(u, "translate.googleapis.com") or "")
+        t = "".join(x[0] for x in d[0] if x and x[0])
+        if t:
+            return t
+    except (ValueError, TypeError, IndexError):
+        pass
+    u = "https://api.mymemory.translated.net/get?" + urllib.parse.urlencode({"q": text, "langpair": de + "|ca"})
+    try:
+        d = json.loads(baixa(u, "api.mymemory.translated.net") or "")
+        t = (d.get("responseData") or {}).get("translatedText") or ""
+        if d.get("responseStatus") == 200 and t and "MYMEMORY WARNING" not in t.upper():
+            return html.unescape(t)
+    except ValueError:
+        pass
+    return None
+
+
+def recull_mon(anterior, receptes, webs):
+    """Afegeix les receptes franceses i italianes de la llista MON."""
+    import os
+    try:
+        mon = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), MON), encoding="utf-8"))
+    except (OSError, ValueError) as e:
+        print(f"sense {MON}: {e}", file=sys.stderr)
+        return
+    per_domini = {w["domini"]: w for w in mon["webs"]}
+    velles = {w["id"]: list(anterior.get(w["id"], [])) for w in mon["webs"]}
+    ja = {r["url"] for v in velles.values() for r in v}
+    robots, noves = {}, {w["id"]: [] for w in mon["webs"]}
+    cua = {}
+    for p in mon["plats"]:
+        if not p.get("url") or p["url"] in ja:
+            continue
+        if p.get("cua"):
+            cua[p["ll"]] = cua.get(p["ll"], 0) + 1
+            if cua[p["ll"]] > CUA_SETMANA:
+                continue
+        domini = urllib.parse.urlparse(p["url"]).netloc
+        web = per_domini.get(domini)
+        if not web:
+            continue
+        if domini not in robots:
+            rob = baixa(f"https://{domini}/robots.txt", domini)
+            rp = urllib.robotparser.RobotFileParser(); rp.parse((rob or "").splitlines())
+            robots[domini] = rp if rob is not None and senyal_cerca(rob) else None
+        rp = robots[domini]
+        if not rp or not rp.can_fetch(UA, p["url"]):
+            continue
+        r = llegeix_recepta(p["url"], web)
+        if not r:
+            print(f"   no s'ha pogut llegir {p['url']}", file=sys.stderr)
+            continue
+        r["nom_or"] = re.sub(r"\s*[:|-]\s*(la )?(meilleure|vraie|ricetta|recette).*$", "", r["nom"], flags=re.I)[:80]
+        r["categoria"] = CATEGORIES.get((r.get("categoria") or "").strip().lower())
+        r["nom"] = p["nom"]
+        if p.get("resum"):
+            r["resum"] = p["resum"]
+        else:
+            t = tradueix(r.get("resum"), web["llengua"])
+            if t:
+                r["resum"] = text_net(t, 220)
+            else:
+                r["resum_or"] = True  # es tornarà a provar de traduir en el proper recull
+        r["web"] = web["id"]
+        noves[web["id"]].append(r)
+    # Resums que no es van poder traduir: es torna a provar
+    for v in velles.values():
+        for r in v:
+            if r.get("resum_or"):
+                w = next((x for x in mon["webs"] if x["id"] == r["web"]), None)
+                t = tradueix(r.get("resum"), w["llengua"]) if w else None
+                if t:
+                    r["resum"] = text_net(t, 220); r.pop("resum_or", None)
+    for w in mon["webs"]:
+        totes = noves[w["id"]] + velles[w["id"]]
+        receptes.extend(totes)
+        print(f"== {w['nom']}: {len(noves[w['id']])} receptes noves, {len(totes)} en total", file=sys.stderr)
+        webs.append({**{k: w[k] for k in ("id", "nom", "domini", "llengua")}, "estat": "ok", "receptes": len(totes)})
+
+
 def main():
     sortida = sys.argv[1] if len(sys.argv) > 1 else "receptes.json"
     maxim = int(sys.argv[sys.argv.index("--max") + 1]) if "--max" in sys.argv else 40
@@ -300,6 +404,8 @@ def main():
         receptes.extend(totes)
         print(f"   {len(noves)} receptes noves, {len(totes)} en total", file=sys.stderr)
         webs.append({**{k: web[k] for k in ("id", "nom", "domini", "llengua")}, "estat": "ok", "receptes": len(totes)})
+    if "--web" not in sys.argv or "mon" in sys.argv:
+        recull_mon(anterior, receptes, webs)
     for rc in receptes:
         ING.afegeix(rc)
     out = {"actualitzat": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),

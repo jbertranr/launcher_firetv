@@ -732,6 +732,38 @@ body.proves.amb-foto .pc-cap{text-shadow:0 .12vw .5vw rgba(0,0,0,.55)}
   background:#f2f4f6;color:#111;padding:1.1vw 2vw;border-radius:1.2vw;font-size:1.6vw;
   transition:opacity .2s ease, transform .2s ease;pointer-events:none;max-width:80vw;text-align:center}
 .avis.vist{opacity:1;transform:translateX(-50%)}
+/* Mode cuina (Proves, des de la 0.97): la recepta pas a pas, amb lletra grossa */
+#mcu{position:fixed;inset:0;z-index:60;display:none;flex-direction:column;padding:3.2vw 5vw 3vw;color:#fff;
+  background:linear-gradient(90deg,rgba(11,18,38,.97) 0%,rgba(11,18,38,.93) 60%,rgba(11,18,38,.82) 100%),var(--mcu-foto,none) center/cover no-repeat,#0b1226}
+#mcu.obert{display:flex}
+body.proves .avis{z-index:70}
+#mcu .mc-cap{display:flex;align-items:baseline;gap:1.6vw}
+#mcu .mc-nom{font-size:2.1vw;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:46vw}
+#mcu .mc-sub{font-size:1.25vw;letter-spacing:.18em;text-transform:uppercase;color:#9fb0d6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
+#mcu .mc-hora{font-size:3vw;font-weight:300;margin-left:auto}
+#mcu .mc-barra{height:.45vw;border-radius:1vw;background:rgba(255,255,255,.14);margin:1.6vw 0 2.2vw;overflow:hidden}
+#mcu .mc-barra i{display:block;height:100%;width:0;background:#ea5b2a;border-radius:1vw;transition:width .3s}
+#mcu .mc-cos{flex:1;display:flex;gap:3vw;min-height:0}
+#mcu .mc-pas{flex:1;display:flex;flex-direction:column;min-width:0}
+#mcu .mc-np{font-size:1.6vw;font-weight:700;letter-spacing:.08em;color:#ea5b2a;text-transform:uppercase}
+#mcu .mc-np small{font-size:1vw;color:#9fb0d6;letter-spacing:.04em;margin-left:1vw;text-transform:none;font-weight:400}
+#mcu .mc-tx{font-size:3.1vw;line-height:1.3;font-weight:500;margin-top:1.4vw;overflow:hidden}
+#mcu .mc-tx.mitja{font-size:2.5vw}#mcu .mc-tx.llarg{font-size:2vw}#mcu .mc-tx.molt{font-size:1.6vw}
+#mcu .mc-crono{align-self:flex-start;display:none;align-items:center;gap:.8vw;margin-top:2vw;padding:.9vw 1.8vw;border-radius:3vw;background:#24407e;font-size:1.5vw}
+#mcu .mc-crono.vist{display:flex}#mcu .mc-crono svg{width:1.8vw;height:1.8vw;fill:#fff}
+#mcu .mc-crono.compta{background:#2f7a4f}#mcu .mc-crono.fi{background:#ea5b2a;animation:mcpic 1s infinite}
+@keyframes mcpic{50%{opacity:.45}}
+#mcu .mc-ing{width:29vw;flex:none;background:rgba(255,255,255,.07);border-radius:1.4vw;padding:1.8vw 2.2vw;overflow:hidden;display:flex;flex-direction:column}
+#mcu .mc-ing h3{margin:0 0 1vw;font-size:1.5vw;color:#9fb0d6;font-weight:600}
+#mcu .mc-ing ul{list-style:none;margin:0;padding:0;font-size:1.35vw;line-height:1.55;overflow:hidden}
+#mcu .mc-ing.molts ul{font-size:1.1vw;line-height:1.45}
+#mcu .mc-peu{display:flex;align-items:center;gap:1.4vw;margin-top:2vw}
+#mcu .mc-bt{display:flex;align-items:center;gap:.7vw;padding:1vw 2.2vw;border-radius:3vw;background:rgba(255,255,255,.09);font-size:1.55vw;border:.2vw solid transparent;outline:none}
+#mcu .mc-bt svg{width:1.4vw;height:1.4vw;fill:currentColor}
+#mcu .mc-bt.focus{background:#ea5b2a;border-color:#fff}
+#mcu .mc-ajuda{margin-left:auto;font-size:1.2vw;color:#9fb0d6;text-align:right}
+#mcu .mc-carrega{flex:1;display:flex;align-items:center;justify-content:center;font-size:2vw;color:#9fb0d6}
+#mcu .mc-trad{font-size:1vw;color:#9fb0d6;margin-top:auto;padding-top:1vw}
 </style>
 </head>
 <body>
@@ -833,6 +865,7 @@ body.proves.amb-foto .pc-cap{text-shadow:0 .12vw .5vw rgba(0,0,0,.55)}
   </div>
 
   <div class="avis" id="avis"></div>
+  <div id="mcu"></div>
 
 <script src="fons/fons.js"></script>
 <script src="tele/hls.min.js"></script>
@@ -1241,7 +1274,7 @@ function termes(q){
 function prepara(d){
   var webs = {}; (d.webs||[]).forEach(function(w, i){ w.c = COLORS[i % COLORS.length]; webs[w.id] = w; });
   (d.receptes||[]).forEach(function(r){
-    r._n = " " + norm(r.nom);
+    r._n = " " + norm(r.nom) + (r.nom_or ? " " + norm(r.nom_or) : "");
     r._t = r._n + " " + norm((r.resum||"") + " " + (r.categoria||"") + " " + (r.ingredients||[]).join(" "));
   });
   d._webs = webs; return d;
@@ -1257,6 +1290,8 @@ window.textRemot = function(clau, text){
   if (clau === "canals") { rebCanalsWeb(text); return; }
   if (clau.indexOf("rint:") === 0 || clau.indexOf("rmed:") === 0) { rebInternet(clau, text); return; }
   if (clau.indexOf("rfot:") === 0) { rebFoto(clau, text); return; }
+  if (clau.indexOf("rcui:") === 0) { rebCuina(clau, text); return; }
+  if (clau.indexOf("rtra:") === 0) { rebTraduccio(clau, text); return; }
   if (clau !== "receptes" || !text) return;
   try {
     var d = prepara(JSON.parse(text)); if (!d.receptes || !d.receptes.length) return;
@@ -2863,7 +2898,7 @@ function obreFinestra2(q, mode){
 }
 // «4 4 persones» (el número repetit a la web d'origen) es mostra «4 persones»
 function racionsText(t){
-  t = String(t).replace(/^(\d+)\s+\1\b/, "$1").replace(/\bporcions\b/, "racions").trim();
+  t = String(t).replace(/^(\d+)\s+\1\b/, "$1").replace(/\bporcions\b/, "racions").replace(/\b(personnes|persone|porzioni|portions?|portion\(s\))\b/i, "persones").trim();
   return /^\d+$/.test(t) ? t + (t === "1" ? " ració" : " racions") : t;
 }
 function escriuFin(si){
@@ -2936,9 +2971,9 @@ function resultatsFin(anar){
   if (anar) { escriuFin(false); posa($("fin-gr").querySelector(".ct")); }
 }
 // Proves: filtres de la cerca de receptes (ingredients que hi siguin o no, temps i llengua)
-var FIL_TEMPS = [["30", "Fins a 30 min"], ["60", "Fins a 1 hora"], ["mes", "Més d'1 hora"]], FIL_LL = [["ca", "En català"], ["es", "En castellà"]];
+var FIL_TEMPS = [["30", "Fins a 30 min"], ["60", "Fins a 1 hora"], ["mes", "Més d'1 hora"]], FIL_LL = [["ca", "En català"], ["es", "En castellà"], ["fr", "Franceses"], ["it", "Italianes"]];
 var FIL_OBVI = {"sal":1, "pebre":1, "aigua":1, "oli d'oliva":1};
-function llenguaRecepta(r){ var w = REC && REC._webs && REC._webs[r.web]; return w ? (w.llengua === "es" ? "es" : "ca") : (r.ca === false ? "es" : "ca"); }
+function llenguaRecepta(r){ var w = REC && REC._webs && REC._webs[r.web]; return w ? (w.llengua === "es" || w.llengua === "fr" || w.llengua === "it" ? w.llengua : "ca") : (r.ca === false ? "es" : "ca"); }
 function filtresActius(){ var f = FIN.filt; return f ? Object.keys(f.si).length + Object.keys(f.no).length + (f.temps ? 1 : 0) + (f.ll ? 1 : 0) : 0; }
 function passaFiltres(x, f, menys){
   var r = x.r || dadesRecepta(x.clau) || {}, ing = r.ing || [];
@@ -3052,7 +3087,7 @@ function detallFinestra(clau){
     (r.racions && r.racions.length < 18 ? '<span>' + esc(racionsText(r.racions)) + '</span>' : '');
   var cor = fav ? '<span class="nm-cor cor-si">' + IC.cor + 'T\'agrada</span>' : '<span class="nm-cor">' + IC.corbuit + '☰ si t\'agrada</span>';
   $("fin-det").innerHTML = '<div class="fin-foto" style="--c:' + w.c + '">' + senseFoto() + (r.foto ? '<img alt="" src="' + esc(r.foto) + '" onerror="this.remove()">' : '') + '</div>' +
-    '<div class="fin-tx hr-rec"><div class="tv-gr">' + esc(w.nom) + (r.categoria ? ' · ' + esc(netejaText(r.categoria)) : '') + '</div>' +
+    '<div class="fin-tx hr-rec"><div class="tv-gr">' + esc(w.nom) + (r.categoria ? ' · ' + esc(netejaText(r.categoria)) : '') + (r.nom_or ? ' · ' + esc(r.nom_or) : '') + '</div>' +
     '<div class="hr-nmf"><div class="hr-nm">' + esc(r.nom) + '</div>' + cor + '</div>' +
     (r.resum ? '<div class="hr-dm">' + esc(netejaText(r.resum)) + '</div>' : '') + (xips ? '<div class="hr-xips">' + xips + '</div>' : '') + '</div>';
 }
@@ -3288,7 +3323,7 @@ function targetaRecepta(x, fila){
   el.style.setProperty("--c", w.c);
   el.innerHTML = '<div class="im amb">' + senseFoto() + (r.foto ? '<img class="rf" alt="" loading="lazy" src="' + esc(r.foto) + '" onerror="this.remove()">' : '') +
     '<span class="rn"><b>' + esc(r.nom) + '</b></span></div><div class="tx"><div class="nm">' + esc(r.nom) + '</div></div><span class="es">' + (NOU ? (fv ? IC.cor : IC.corbuit) : IC.estrella) + '</span>';
-  el.addEventListener("click", function(){ posa(el); if (INTERNET.per[x.clau]) desaExtra(INTERNET.per[x.clau]); anota("receptes", x.clau, r.nom); obreUrl(r.url); });
+  el.addEventListener("click", function(){ posa(el); if (INTERNET.per[x.clau]) desaExtra(INTERNET.per[x.clau]); anota("receptes", x.clau, r.nom); obreRecepta(r); });
   return el;
 }
 function alFocusRecepta(el){
@@ -3485,6 +3520,215 @@ function carregaTemps(){
   x.send();
 }
 function horaPanells(){ var t = ($("hora") || {}).textContent || ""; Array.prototype.forEach.call(document.querySelectorAll(".pc-hora"), function(e){ e.textContent = t; }); }
+
+/* ---------- Mode cuina (Proves, des de la 0.97) ----------
+   La recepta pas a pas, amb lletra grossa. Els passos i els ingredients es llegeixen de la
+   pàgina de la recepta en el moment d'obrir-la (dades schema.org/Recipe) i no es desen enlloc
+   fora de la tele. Les receptes en francès i en italià es tradueixen al català amb el traductor
+   gratuït (primer Google, si no MyMemory); la traducció es guarda a la tele (cuina-cau).
+   Esquerra i dreta: pas anterior i següent. OK: el botó marcat. Avall: compte enrere. Enrere: surt. */
+var MCU = {obert:false, r:null, passos:[], ing:[], i:0, bt:1, ll:"ca", trad:false, crono:null, cronoFi:0, cronoMin:0, tCrono:null, demanat:0};
+function llenguaWeb(r){ var w = REC && REC._webs && REC._webs[r.web]; return w && w.llengua ? w.llengua : (r.ca === false ? "es" : "ca"); }
+function cauCuina(){ try { return JSON.parse(localStorage.getItem("cuina-cau") || "{}"); } catch(e){ return {}; } }
+function desaCauCuina(url, d){
+  var c = cauCuina(); d.t = Date.now(); c[url] = d;
+  var k = Object.keys(c).sort(function(a, b){ return c[b].t - c[a].t; }); k.slice(40).forEach(function(x){ delete c[x]; });
+  try { localStorage.setItem("cuina-cau", JSON.stringify(c)); } catch(e){}
+}
+function textNet(t){ var d = document.createElement("div"); d.innerHTML = String(t || "").replace(/<br\s*\/?>/gi, " "); return (d.textContent || "").replace(/\s+/g, " ").trim(); }
+function buscaRecepta(o){
+  if (Array.isArray(o)) { for (var i = 0; i < o.length; i++) { var r = buscaRecepta(o[i]); if (r) return r; } return null; }
+  if (!o || typeof o !== "object") return null;
+  var t = o["@type"]; if (t === "Recipe" || (Array.isArray(t) && t.indexOf("Recipe") >= 0)) return o;
+  var cl = ["@graph", "mainEntity", "itemListElement"];
+  for (var j = 0; j < cl.length; j++) if (o[cl[j]]) { var r2 = buscaRecepta(o[cl[j]]); if (r2) return r2; }
+  return null;
+}
+function passosDe(ins){
+  var out = [];
+  (function va(x){
+    if (!x) return;
+    if (typeof x === "string") { textNet(x).split(/\s*(?:\r?\n)+\s*/).forEach(function(p){ if (p) out.push(p); }); return; }
+    if (Array.isArray(x)) { x.forEach(va); return; }
+    if (x.itemListElement) { va(x.itemListElement); return; }
+    if (x.text) va(x.text); else if (x.name) va(x.name);
+  })(ins);
+  // Un sol bloc llarg: es parteix per frases, unes quantes per pas
+  if (out.length === 1 && out[0].length > 420) {
+    var fr = out[0].match(/[^.!?]+[.!?]+(\s|$)|[^.!?]+$/g) || [out[0]], pas = []; out = [];
+    fr.forEach(function(f){ pas.push(f.trim()); if (pas.join(" ").length > 220) { out.push(pas.join(" ")); pas = []; } });
+    if (pas.length) out.push(pas.join(" "));
+  }
+  // GialloZafferano posa el número de la foto dins del text («pebre negre 8 .»): es treu
+  out = out.map(function(p){ return p.replace(/\s\d{1,2}\s+(?=[.,;:!?])/g, "").replace(/\s\d{1,2}$/, ""); });
+  return out.filter(function(p){ return p.length > 2; }).slice(0, 40);
+}
+function llegeixPagina(html){
+  var re = /<script[^>]+application\/ld\+json[^>]*>([\s\S]*?)<\/script>/gi, m;
+  while ((m = re.exec(html))) {
+    var d; try { d = JSON.parse(m[1].trim()); } catch(e){ continue; }
+    var r = buscaRecepta(d); if (!r) continue;
+    var ing = r.recipeIngredient || []; if (typeof ing === "string") ing = [ing];
+    return {passos: passosDe(r.recipeInstructions), ing: ing.map(textNet).filter(Boolean).slice(0, 30)};
+  }
+  return null;
+}
+function obreRecepta(r){
+  if (!PROVES || !r || !r.url) { obreUrl(r.url); return; }
+  MCU = {obert:true, r:r, passos:[], ing:[], i:0, bt:1, ll:llenguaWeb(r), trad:false, crono:MCU.crono, cronoFi:MCU.cronoFi, cronoMin:MCU.cronoMin, tCrono:MCU.tCrono, demanat:Date.now()};
+  var m = $("mcu"); m.classList.add("obert");
+  m.style.setProperty("--mcu-foto", r.foto ? 'url("' + String(r.foto).replace(/"/g, "%22") + '")' : "none");
+  var c = cauCuina()[r.url];
+  if (c && c.passos && c.passos.length && (MCU.ll === "ca" || MCU.ll === "es" || c.trad)) { MCU.passos = c.passos; MCU.ing = c.ing; MCU.trad = !!c.trad; pintaCuina(); return; }
+  pintaCuina("Llegint la recepta...");
+  if (L.baixaText) try { L.baixaText(r.url, "rcui:" + MCU.demanat); } catch(e){ sensePassos(); }
+  setTimeout(function(){ if (MCU.obert && !MCU.passos.length && $("mcu").querySelector(".mc-carrega")) sensePassos(); }, 25000);
+}
+function sensePassos(){ if (!MCU.obert) return; var u = MCU.r.url; tancaCuina(true); avisa("Aquesta recepta no té els passos per al mode cuina: s'obre la web"); obreUrl(u); }
+function rebCuina(clau, text){
+  if (!MCU.obert || clau !== "rcui:" + MCU.demanat) return;
+  var d = text ? llegeixPagina(text) : null;
+  if (!d || !d.passos.length) { sensePassos(); return; }
+  MCU.passos = d.passos; MCU.ing = d.ing.length ? d.ing : (MCU.r.ingredients || []);
+  if (MCU.ll === "ca" || MCU.ll === "es") { desaCauCuina(MCU.r.url, {passos: MCU.passos, ing: MCU.ing}); pintaCuina(); return; }
+  pintaCuina(); tradueixCuina();
+}
+/* Traducció al català: es fan trossos de fins a 1.400 caràcters, una línia per pas o ingredient */
+function tradueixCuina(){
+  var linies = MCU.ing.concat(MCU.passos), trossos = [], tros = [];
+  linies.forEach(function(l){ l = l.replace(/\n/g, " ");
+    if (tros.length && (tros.join("\n").length + l.length > 1400)) { trossos.push(tros); tros = []; } tros.push(l); });
+  if (tros.length) trossos.push(tros);
+  MCU.trossos = trossos; MCU.fets = []; MCU.pendents = trossos.length;
+  trossos.forEach(function(t, i){ demanaTraduccio(t.join("\n"), i, "g"); });
+}
+function demanaTraduccio(q, i, on, j, k){
+  var u = on === "g" ? "https://translate.googleapis.com/translate_a/single?client=gtx&dt=t&sl=" + MCU.ll + "&tl=ca&q=" + encodeURIComponent(q)
+                     : "https://api.mymemory.translated.net/get?langpair=" + MCU.ll + "|ca&q=" + encodeURIComponent(q);
+  try { L.baixaText(u, "rtra:" + MCU.demanat + ":" + i + ":" + on + (on === "m" ? ":" + j + ":" + k : "")); } catch(e){ rebTraduccio("rtra:" + MCU.demanat + ":" + i + ":" + on + (on === "m" ? ":" + j + ":" + k : ""), null); }
+}
+/* MyMemory accepta fins a 500 caràcters: les línies llargues es parteixen per frases */
+function trossets(l){
+  if (l.length <= 450) return [l];
+  var fr = l.match(/[^.!?;]+[.!?;]*\s*/g) || [l], out = [], cur = "";
+  fr.forEach(function(f){ if (cur && (cur + f).length > 450) { out.push(cur.trim()); cur = ""; } cur += f; });
+  if (cur.trim()) out.push(cur.trim());
+  return out.map(function(x){ return x.slice(0, 480); });
+}
+function tancaTros(i, ls, ok){
+  MCU.fets[i] = ls; if (ok) MCU.algun = true; MCU.pendents--;
+  if (MCU.pendents > 0) return;
+  var tot = [].concat.apply([], MCU.fets), ni = MCU.ing.length;
+  MCU.ing = tot.slice(0, ni); MCU.passos = tot.slice(ni); MCU.trad = !!MCU.algun;
+  if (MCU.trad) desaCauCuina(MCU.r.url, {passos: MCU.passos, ing: MCU.ing, trad: true});
+  pintaCuina();
+}
+function rebTraduccio(clau, text){
+  var p = clau.split(":"); if (!MCU.obert || p[1] !== String(MCU.demanat)) return;
+  var i = +p[2], on = p[3], orig = MCU.trossos[i], t = "";
+  try { var d = JSON.parse(text || "");
+    if (on === "g") t = (d[0] || []).map(function(x){ return x && x[0] || ""; }).join("");
+    else if (d.responseStatus === 200 && !/MYMEMORY WARNING/i.test(d.responseData.translatedText)) t = textNet(d.responseData.translatedText);
+  } catch(e){}
+  if (on === "g") {
+    var ls = t ? t.split(/\n/).map(function(x){ return x.trim(); }) : [];
+    if (ls.length === orig.length) { tancaTros(i, ls, true); return; }
+    // Google no ha respost bé: es prova amb MyMemory, línia per línia
+    var pc = orig.map(trossets); MCU.peces = MCU.peces || {}; MCU.peces[i] = {pc: pc, tr: pc.map(function(x){ return []; }), falten: 0, ok: 0};
+    pc.forEach(function(x){ MCU.peces[i].falten += x.length; });
+    pc.forEach(function(x, j){ x.forEach(function(q, k){ demanaTraduccio(q, i, "m", j, k); }); });
+    return;
+  }
+  var P = MCU.peces && MCU.peces[i]; if (!P) return;
+  var j = +p[4], k = +p[5];
+  P.tr[j][k] = t || P.pc[j][k]; if (t) P.ok++;
+  if (--P.falten > 0) return;
+  tancaTros(i, P.tr.map(function(x){ return x.join(" "); }), P.ok > 0);
+}
+function minutsDelPas(t){
+  var n = norm(t), m = n.match(/(\d+)\s*(?:a|o|-)?\s*(\d+)?\s*(min|minut|minute|minuti|minutos)/), h = n.match(/(\d+)\s*(h|hora|hores|heure|heures|ore|ora|horas)\b/);
+  var min = m ? +(m[2] || m[1]) : 0; if (h) min += +h[1] * 60;
+  return min > 0 && min <= 600 ? min : 0;
+}
+var NOMS_LL = {fr:"en francès", it:"en italià", es:"en castellà"};
+function pintaCuina(carrega){
+  var m = $("mcu"), r = MCU.r, w = (REC && REC._webs[r.web]) || {nom: r.web || domini(r.url || "")};
+  var cap = '<div class="mc-cap"><div class="mc-nom">' + esc(r.nom) + '</div><div class="mc-sub">Mode cuina · ' + esc(w.nom) + '</div><div class="mc-hora pc-hora">' + esc(($("hora") || {}).textContent || "") + '</div></div>';
+  var n = MCU.passos.length, i = Math.min(MCU.i, Math.max(0, n - 1));
+  var barra = '<div class="mc-barra"><i style="width:' + (n ? Math.round((i + 1) / n * 100) : 0) + '%"></i></div>';
+  if (carrega || !n) { m.innerHTML = cap + barra + '<div class="mc-carrega">' + esc(carrega || "Llegint la recepta...") + '</div>'; return; }
+  var tx = MCU.passos[i], cl = tx.length > 420 ? " molt" : tx.length > 260 ? " llarg" : tx.length > 150 ? " mitja" : "";
+  var min = minutsDelPas(tx);
+  var trad = MCU.ll !== "ca" && MCU.ll !== "es" ? (MCU.trad ? "Traduït automàticament " + (MCU.ll === "fr" ? "del francès" : "de l'italià") : (MCU.pendents > 0 ? "Traduint al català..." : "No s'ha pogut traduir: text " + NOMS_LL[MCU.ll])) : "";
+  m.innerHTML = cap + barra + '<div class="mc-cos"><div class="mc-pas"><div class="mc-np">Pas ' + (i + 1) + ' de ' + n + (r.nom_or ? '<small>' + esc(r.nom_or) + '</small>' : '') + '</div>' +
+    '<div class="mc-tx' + cl + '">' + esc(tx) + '</div>' +
+    '<div class="mc-crono" id="mc-crono">' + IC.rellotge + '<span></span></div>' +
+    (trad ? '<div class="mc-trad">' + esc(trad) + '</div>' : '') + '</div>' +
+    (MCU.ing.length ? '<div class="mc-ing' + (MCU.ing.length > 11 ? " molts" : "") + '"><h3>Ingredients</h3><ul>' + MCU.ing.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join("") + '</ul></div>' : '') + '</div>' +
+    '<div class="mc-peu"><span class="mc-bt" data-b="0"><svg viewBox="0 0 24 24"><path d="M15.4 7.4 14 6l-6 6 6 6 1.4-1.4-4.6-4.6z"/></svg>Pas anterior</span>' +
+    '<span class="mc-bt" data-b="1">' + (i >= n - 1 ? "Acaba" : "Pas següent") + '<svg viewBox="0 0 24 24"><path d="M8.6 16.6 10 18l6-6-6-6-1.4 1.4 4.6 4.6z"/></svg></span>' +
+    '<span class="mc-bt" data-b="2">Obre la web</span><span class="mc-ajuda">Enrere per sortir</span></div>';
+  MCU.minPas = min; pintaCrono(); marcaBotoCuina();
+}
+function marcaBotoCuina(){ Array.prototype.forEach.call($("mcu").querySelectorAll(".mc-bt"), function(b){ b.classList.toggle("focus", +b.dataset.b === MCU.bt); }); }
+function pintaCrono(){
+  var c = $("mc-crono"); if (!c) return; var s = c.querySelector("span");
+  c.classList.remove("compta", "fi");
+  if (MCU.cronoFi) {
+    var falta = Math.round((MCU.cronoFi - Date.now()) / 1000);
+    if (falta > 0) { c.classList.add("vist", "compta"); s.textContent = Math.floor(falta / 60) + ":" + ("0" + falta % 60).slice(-2) + " · Avall: atura-ho"; }
+    else { c.classList.add("vist", "fi"); s.textContent = "Ja han passat els " + MCU.cronoMin + " min · Avall: d'acord"; }
+    return;
+  }
+  if (MCU.minPas) { c.classList.add("vist"); s.textContent = "Avall: compte enrere de " + (MCU.minPas >= 60 ? Math.floor(MCU.minPas / 60) + " h " + (MCU.minPas % 60 ? MCU.minPas % 60 + " min" : "") : MCU.minPas + " min"); }
+  else c.classList.remove("vist");
+}
+function xiulet(){
+  try { var A = window.AudioContext || window.webkitAudioContext; if (!A) return; var a = new A();
+    [0, .35, .7].forEach(function(t){ var o = a.createOscillator(), g = a.createGain(); o.frequency.value = 880; o.connect(g); g.connect(a.destination);
+      g.gain.setValueAtTime(.25, a.currentTime + t); g.gain.setValueAtTime(0, a.currentTime + t + .22); o.start(a.currentTime + t); o.stop(a.currentTime + t + .25); });
+  } catch(e){}
+}
+function cronoCuina(){
+  if (MCU.cronoFi) { MCU.cronoFi = 0; clearInterval(MCU.tCrono); MCU.tCrono = null; pintaCrono(); return; }
+  if (!MCU.minPas) return;
+  MCU.cronoMin = MCU.minPas; MCU.cronoFi = Date.now() + MCU.minPas * 60000; var avisat = false;
+  clearInterval(MCU.tCrono);
+  MCU.tCrono = setInterval(function(){
+    if (MCU.cronoFi && Date.now() >= MCU.cronoFi && !avisat) { avisat = true; xiulet(); avisa("Temps! Ja han passat els " + MCU.cronoMin + " minuts", 8000); }
+    if (MCU.cronoFi && avisat && (Date.now() - MCU.cronoFi) % 20000 < 1000) xiulet();
+    if (MCU.obert) pintaCrono();
+  }, 1000);
+  pintaCrono();
+}
+function pasCuina(d){
+  var n = MCU.passos.length; if (!n) return;
+  if (d > 0 && MCU.i >= n - 1) { tancaCuina(); return; }
+  MCU.i = Math.max(0, Math.min(n - 1, MCU.i + d)); pintaCuina();
+}
+function tancaCuina(sense){
+  if (!MCU.obert) return false;
+  MCU.obert = false; $("mcu").classList.remove("obert"); $("mcu").innerHTML = "";
+  if (!sense && ACT) posa(ACT);
+  return true;
+}
+document.addEventListener("keydown", function(ev){
+  if (!MCU.obert) return;
+  var k = ev.key || "", c = ev.keyCode;
+  ev.preventDefault(); ev.stopImmediatePropagation();
+  if (k === "Escape" || k === "Backspace") { tancaCuina(); return; }
+  if (!MCU.passos.length) return;
+  if (k === "ArrowLeft" || c === 37) { MCU.bt = Math.max(0, MCU.bt - 1); marcaBotoCuina(); }
+  else if (k === "ArrowRight" || c === 39) { MCU.bt = Math.min(2, MCU.bt + 1); marcaBotoCuina(); }
+  else if (k === "ArrowDown" || c === 40) cronoCuina();
+  else if (k === "Enter" || c === 13 || c === 23 || c === 66) {
+    if (MCU.bt === 0) pasCuina(-1); else if (MCU.bt === 1) pasCuina(1);
+    else { var u = MCU.r.url; tancaCuina(); obreUrl(u); }
+  }
+}, true);
+// Vista prèvia: per provar el mode cuina des de fora (a la tele no hi és)
+if (!REAL) window.PREVIA_CUINA = {obre: function(nom){ var r = REC && REC.receptes.filter(function(x){ return x.nom === nom; })[0]; if (r) obreRecepta(r); return r ? r.url : null; },
+  estat: function(){ return {n: MCU.passos.length, trad: MCU.trad, i: MCU.i, ing: MCU.ing.slice(0, 3), pas: MCU.passos[MCU.i]}; }, carrega: function(){ carregaReceptes(true); }};
 
 /* ---------- Navegació amb el comandament (fletxes) ---------- */
 function focusables(){
