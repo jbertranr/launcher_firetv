@@ -518,6 +518,7 @@ class NavegadorActivity : Activity() {
 
     override fun onDestroy() {
         web.destroy()
+        Musica.tornaSiCal(this, musicaAbans)
         super.onDestroy()
     }
 }

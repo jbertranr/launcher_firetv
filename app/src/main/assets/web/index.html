@@ -3194,7 +3194,7 @@ function iniciaSpotify(){
   try { SPOT_PQ = L.spotify ? L.spotify() : ""; } catch(e){ SPOT_PQ = ""; }
   if (!SPOT_PQ) return;
   b.classList.add("vist");
-  if (L.posaReprenMusica) L.posaReprenMusica(false);
+  if (L.posaReprenMusica) L.posaReprenMusica(true);
   b.addEventListener("click", function(){
     posa(b);
     if (sonaMusica()) { if (L.musicaPausa) L.musicaPausa(); avisa("Música aturada"); setTimeout(pintaSpotify, 700); return; }

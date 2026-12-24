@@ -23,6 +23,13 @@ object Musica {
         so.dispatchMediaKeyEvent(KeyEvent(KeyEvent.ACTION_UP, codi))
     }
 
+    fun tornaAMaite(ctx: Context) {
+        try {
+            ctx.startActivity(android.content.Intent(ctx, MainActivity::class.java)
+                .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK or android.content.Intent.FLAG_ACTIVITY_REORDER_TO_FRONT))
+        } catch (e: Exception) {}
+    }
+
     fun repren(ctx: Context): Boolean =
         ctx.getSharedPreferences("ajustos", Context.MODE_PRIVATE).getBoolean("musica_repren", false)
 
@@ -30,8 +37,12 @@ object Musica {
     fun tornaSiCal(ctx: Context, sonavaAbans: Boolean) {
         if (!sonavaAbans || !repren(ctx)) return
         val app = ctx.applicationContext
-        Handler(Looper.getMainLooper()).postDelayed({
-            if (!sona(app)) tecla(app, KeyEvent.KEYCODE_MEDIA_PLAY)
+        val h = Handler(Looper.getMainLooper())
+        h.postDelayed({
+            if (sona(app)) return@postDelayed
+            tecla(app, KeyEvent.KEYCODE_MEDIA_PLAY)
+            // Si Spotify s'ha posat al davant en rebre el «play», maite TV hi torna: la música continua de fons
+            for (t in longArrayOf(900L, 2000L, 3500L)) h.postDelayed({ if (!MainActivity.davant) tornaAMaite(app) }, t)
         }, 1200)
     }
 }

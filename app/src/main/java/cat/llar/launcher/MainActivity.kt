@@ -43,6 +43,11 @@ import java.net.URL
  */
 class MainActivity : Activity() {
 
+    companion object {
+        /** maite TV és a la pantalla ara mateix (entre onResume i onPause). */
+        @Volatile var davant = false
+    }
+
     private lateinit var web: WebView
 
     @SuppressLint("SetJavaScriptEnabled")
@@ -87,6 +92,7 @@ class MainActivity : Activity() {
 
     override fun onResume() {
         super.onResume()
+        davant = true
         amagaBarres()
         if (::web.isInitialized) {
             web.onResume()
@@ -97,6 +103,7 @@ class MainActivity : Activity() {
     // Quan s'obre una altra pantalla (el canal a pantalla completa, una aplicació...), Cuina para el seu vídeo:
     // si no, el directe petit continuava sonant al darrere i es disputava el descodificador amb el canal obert.
     override fun onPause() {
+        davant = false
         if (::web.isInitialized) {
             web.evaluateJavascript("window.enMarxar && window.enMarxar()", null)
             web.onPause()
