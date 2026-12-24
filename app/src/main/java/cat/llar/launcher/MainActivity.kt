@@ -532,10 +532,17 @@ class MainActivity : Activity() {
         @JavascriptInterface
         fun actualitza(url: String) {
             Thread {
+                // Fins a 3 intents: el primer cop la connexió pot tardar a despertar i tallar-se
+                var fet = false
+                for (prova in 1..3) {
                 try {
-                    val desti = File(getExternalFilesDir(null) ?: filesDir, ProveidorApk.NOM)
+                    val dir = getExternalFilesDir(null) ?: filesDir
+                    dir.mkdirs()
+                    val desti = File(dir, ProveidorApk.NOM)
                     val c = URL(url + "?t=" + System.currentTimeMillis()).openConnection() as HttpURLConnection
-                    c.connectTimeout = 10000; c.readTimeout = 20000
+                    c.connectTimeout = 15000; c.readTimeout = 30000
+                    c.instanceFollowRedirects = true
+                    if (c.responseCode != 200) throw java.io.IOException("HTTP " + c.responseCode)
                     val total = c.contentLength.toLong()
                     var llegit = 0L; var ultim = -1
                     c.inputStream.use { ent ->
@@ -555,8 +562,15 @@ class MainActivity : Activity() {
                         }
                     }
                     c.disconnect()
+                    if (total > 0 && llegit < total) throw java.io.IOException("Baixada incompleta")
+                    fet = true
                     runOnUiThread { instalaApk() }
+                    break
                 } catch (e: Exception) {
+                    if (prova < 3) { try { Thread.sleep(2000L * prova) } catch (ie: InterruptedException) {} }
+                }
+                }
+                if (!fet) {
                     val msg = JSONObject.quote("No s'ha pogut baixar la versió nova")
                     runOnUiThread { web.evaluateJavascript("window.errorActualitzacio && window.errorActualitzacio($msg)", null) }
                 }

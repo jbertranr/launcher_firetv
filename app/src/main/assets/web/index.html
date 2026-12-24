@@ -2570,8 +2570,8 @@ function targetaConfig(x, fila){
     posa(el);
     if (x.clau === "cf:ajustos") L.obreAjustos();
     else if (x.clau === "cf:versio") {
-      if (REMOTA && !BAIXANT) { BAIXANT = true; avisa("Baixant la versió " + REMOTA.versio + "..."); L.actualitza(REMOTA.apk || "https://jbertranr.github.io/launcher_firetv/cuina.apk"); }
-      else { comprovaVersio(); avisa("Mirant si hi ha versió nova..."); setTimeout(function(){ if (CAR === "config") { HEROI = null; pintaCar(); } }, 3000); }
+      if (REMOTA && !BAIXANT) baixaVersio();
+      else { if (PROVES) BAIXA_SI_N_HI_HA = true; MIRANT_V = PROVES; comprovaVersio(); avisa("Mirant si hi ha versió nova..."); setTimeout(function(){ if (CAR === "config") { HEROI = null; pintaCar(); } }, 3000); }
     }
     else if (x.clau === "cf:encesa") { var on = !L.obreEnEncendre || L.obreEnEncendre(); if (L.posaObreEnEncendre) L.posaObreEnEncendre(!on); avisa(on ? "maite TV ja no s'obrirà sola en encendre" : "maite TV s'obrirà sola en encendre la tele"); HEROI = null; pintaCar(); posa(document.querySelector('#pcar .ct[data-clau="cf:encesa"]')); }
     else if (x.clau === "cf:copia") { if (window.desaPrefs) window.desaPrefs(); avisa("Preferències desades a la memòria del Fire TV"); }
@@ -3593,7 +3593,9 @@ document.addEventListener("keydown",function(ev){
 /* ---------- Versió nova ---------- */
 var URL_VERSIO = "https://jbertranr.github.io/launcher_firetv/versio.json";
 var REMOTA = null, BAIXANT = false;
-var MIRANT_V = false, MIRANT_T = null;
+var MIRANT_V = false, MIRANT_T = null, BAIXA_SI_N_HI_HA = false;
+function baixaVersio(){ if (!REMOTA || BAIXANT) return; BAIXANT = true; avisa("Baixant la versió " + REMOTA.versio + "...");
+  L.actualitza(REMOTA.apk || "https://jbertranr.github.io/launcher_firetv/cuina.apk"); }
 function refaConfigVersio(){ if (CAR === "config" && $("pcar").classList.contains("obert")) { HEROI = null; pintaCar(); } }
 // Proves: en entrar a Configuració es torna a preguntar si hi ha versió nova, i la targeta diu que ho està mirant
 function comprovaVersioConfig(){
@@ -3609,11 +3611,14 @@ function comprovaVersio(){
 }
 window.versioRemota = function(text){
   if (MIRANT_V) { MIRANT_V = false; clearTimeout(MIRANT_T); setTimeout(refaConfigVersio, 0); }
-  if (!text) return;
+  var demanat = PROVES && BAIXA_SI_N_HI_HA; BAIXA_SI_N_HI_HA = false;
+  if (!text) { if (demanat) avisa("No he pogut mirar si hi ha versió nova. Torna-ho a provar."); return; }
   var r; try { r = JSON.parse(text); } catch(e) { return; }
   var actual = 0; try { actual = L.codiVersio(); } catch(e) {}
-  if (!r.codi || r.codi <= actual) { $("nova").hidden = true; avisPanells(""); return; }
+  if (!r.codi || r.codi <= actual) { $("nova").hidden = true; avisPanells(""); if (demanat) avisa("maite TV està al dia"); return; }
   REMOTA = r;
+  // Proves: si l'has demanada prement la targeta, es baixa de seguida (un sol cop)
+  if (demanat) baixaVersio();
   // Proves: la versió nova només es veu a Configuració; a fora, un puntet a l'engranatge
   if (PROVES) { $("nova").hidden = true; marcaEngranatge(); if (CAR === "config" && $("pcar").classList.contains("obert")) { HEROI = null; pintaCar(); } return; }
   avisPanells("Versió nova " + r.versio + ": torna a l'inici per actualitzar");
