@@ -3115,7 +3115,7 @@ document.addEventListener("keydown",function(ev){
   else if(k==="ArrowRight"||c===39){ mou("d"); ev.preventDefault(); }
   else if(k==="ArrowUp"||c===38){ mou("a"); ev.preventDefault(); }
   else if(k==="ArrowDown"||c===40){ mou("b"); ev.preventDefault(); }
-  else if(k==="Enter"||c===13||c===23){ if(ACT && ACT.id==="cerca-text"){ teclat(); } else if(ACT && (ACT.id==="mw-url"||ACT.id==="mw-nom"||ACT.id==="tl-ip-camp")){ ACT.focus(); if (L.mostraTeclat) L.mostraTeclat(); } else if(ACT && (ACT.id==="rc-text"||ACT.id==="car-text"||ACT.id==="fin-text"||ACT.id==="int-text")){ ACT.focus(); if (L.mostraTeclat) L.mostraTeclat(); } else if(ACT) ACT.click(); ev.preventDefault(); }
+  else if(k==="Enter"||c===13||c===23){ if(ACT && ACT.id==="cerca-text"){ teclat(); } else if(ACT && (ACT.id==="mw-url"||ACT.id==="mw-nom"||ACT.id==="tl-ip-camp")){ ACT.focus(); if (L.mostraTeclat) L.mostraTeclat(); } else if(ACT && (ACT.id==="rc-text"||ACT.id==="car-text"||ACT.id==="fin-text"||ACT.id==="int-text")){ obreTeclat(ACT); } else if(ACT) ACT.click(); ev.preventDefault(); }
   else if(k==="Escape"||k==="Backspace"){ tancaFinestra() || tancaCerca() || tancaReceptes() || tancaFons() || tancaTele() || tancaWebs() || tancaCar() || tancaPanell() || surtProves(); }
 });
 
@@ -3166,6 +3166,18 @@ window.errorActualitzacio = function(t){
 };
 
 /* Cridats des d'Android */
+/* A Proves, el camp de text agafa el focus quan es deixa anar el botó OK: si el focus hi arriba mentre el botó
+   encara és premut, el Fire TV ho pren com un Enter dins del camp i torna a tancar el teclat. */
+var TECLAT_PEND = null, TECLAT_T = null;
+function obreTeclat(el){
+  if (!PROVES) { el.focus(); if (L.mostraTeclat) L.mostraTeclat(); return; }
+  TECLAT_PEND = el; clearTimeout(TECLAT_T); TECLAT_T = setTimeout(fesTeclat, 700);
+}
+function fesTeclat(){
+  var el = TECLAT_PEND; TECLAT_PEND = null; clearTimeout(TECLAT_T); if (!el) return;
+  setTimeout(function(){ if (ACT !== el) return; el.focus(); if (L.mostraTeclat) L.mostraTeclat(); }, 120);
+}
+document.addEventListener("keyup", function(){ if (TECLAT_PEND) fesTeclat(); }, true);
 function surtProves(){ if (!PROVES) return false; location.href = location.pathname; return true; }
 window.enrere=function(){ return surtAntena() || tancaFinestra() || tancaCerca() || tancaReceptes() || tancaFons() || tancaTele() || tancaWebs() || tancaCar() || tancaPanell() || surtProves(); };
 window.enTornar=function(){
