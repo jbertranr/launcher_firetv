@@ -249,6 +249,60 @@ body.nou .marca-inici{position:fixed;right:-2vw;bottom:-3vw;z-index:0}
 .ct.tv.cf2 .tx{visibility:hidden}
 .rec-pant .ac svg{fill:rgba(255,255,255,.85)}
 
+/* Proves: Receptes amb la lupa i la vista gran més petita, perquè hi càpiguen tres files */
+#pcar.rec2 .car-heroi{height:11.6vw}
+#pcar.rec2 .tv-pant{width:20.6vw;height:11.6vw;margin-top:0}
+#pcar.rec2 .tv-hr .hr-tx{max-width:calc(100% - 13vw)}
+#pcar.rec2 .hr-rec .hr-nm{font-size:2.2vw}
+#pcar.rec2 #car-cerca-lloc{margin-top:-8.6vw;margin-bottom:3.6vw;height:5vw;display:flex;justify-content:flex-end;width:calc(100% - 23.6vw);pointer-events:none}
+#pcar.rec2 #car-cerca-lloc::before{display:none}
+#pcar.rec2 #car-cerca-lloc{margin-bottom:3.4vw}
+#pcar.rec2 .car-bloc{display:none}
+#pcar.rec2 .car-tit{margin:.3vw 0 0}
+#pcar.rec2 .car-fila{padding:.7vw 1vw .8vw;gap:1.1vw}
+#pcar.rec2 .ct.tv{width:11.2vw}
+#pcar.rec2 .ct.tv .im{height:6.3vw}
+#pcar.rec2 .ct.tv .rn b{font-size:1.05vw}
+.car-lupa.focus{background:#ea5b2a}
+.car-lupa{pointer-events:auto;display:flex;align-items:center;gap:.8vw;height:4.6vw;padding:0 1.7vw 0 1.4vw;border-radius:2.3vw;background:#ea5b2a;color:#fff;font-size:1.5vw;font-weight:600;border:.2vw solid transparent;box-shadow:0 .6vw 1.6vw rgba(0,0,0,.3)}
+.car-lupa svg{width:2.1vw;height:2.1vw;fill:#fff;display:block}
+.car-lupa.focus{border-color:#fff;transform:scale(1.06)}
+/* Proves: finestra de cerca amb el teclat de maite TV */
+#fin.f2 .fin-esc{display:none;gap:2vw;flex:none;margin-bottom:1.2vw}
+#fin.f2.escriu .fin-esc{display:flex}
+#fin.f2.escriu .fin-det,#fin.f2.escriu .fin-edita{display:none}
+#fin.f2 .fin-esq{flex:0 0 56%;min-width:0}
+#fin.f2 .fin-camp{display:flex;align-items:center;gap:1vw;height:4vw;padding:0 1.4vw;border-radius:2vw;background:rgba(255,255,255,.1);border:.2vw solid rgba(255,255,255,.55);margin-bottom:1vw;font-size:1.8vw}
+#fin.f2 .fin-camp .ic svg{width:1.7vw;height:1.7vw;fill:var(--suau);display:block}
+#fin.f2 .fin-camp .ph{color:var(--suau);margin-left:-.6vw}
+#fin.f2 .fin-camp #fin-q{white-space:pre}
+#fin.f2 .fin-camp .cursor{width:.16vw;height:2.2vw;background:#ea5b2a;margin-left:-.7vw;animation:parpella 1s steps(1) infinite}
+@keyframes parpella{50%{opacity:0}}
+#fin.f2 .tec{display:flex;flex-direction:column;gap:.55vw}
+#fin.f2 .tc-fila{display:grid;grid-template-columns:repeat(10,1fr);gap:.55vw}
+#fin.f2 .tc{height:3.2vw;border-radius:.8vw;background:rgba(255,255,255,.08);border:.12vw solid rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;gap:.5vw;font-size:1.65vw;color:#fff;aspect-ratio:auto;padding:0;width:auto;transition:transform .1s,background .1s}
+#fin.f2 .tc svg{width:1.5vw;height:1.5vw;fill:#fff;display:block}
+#fin.f2 .tc span{font-size:1.1vw}
+#fin.f2 .tc-esb{background:rgba(255,255,255,.14)}
+#fin.f2 .tc-fila:last-child{grid-template-columns:7fr 3fr}
+#fin.f2 .tc-esp,#fin.f2 .tc-net{font-size:1.2vw}
+#fin.f2 .tc.focus{background:#fff;color:#101418;border-color:#fff;transform:scale(1.1);z-index:1}#fin.f2 .tc.focus svg{fill:#101418}
+#fin.f2 .fin-dre{flex:1;min-width:0;display:flex;flex-direction:column}
+#fin.f2 .fin-et{font-size:1vw;letter-spacing:.18em;text-transform:uppercase;color:var(--suau);margin:.4vw 0 .7vw}
+#fin.f2 .fin-sug{display:flex;flex-wrap:wrap;gap:.6vw;min-height:5.6vw;align-content:flex-start}
+#fin.f2 .fin-sg{height:2.5vw;padding:0 1.1vw;border-radius:1.25vw;background:rgba(255,255,255,.1);border:.12vw solid rgba(255,255,255,.12);display:flex;align-items:center;font-size:1.25vw;width:auto;aspect-ratio:auto}
+#fin.f2 .fin-sg.focus{background:#fff;color:#101418;transform:scale(1.05)}
+#fin.f2 .fin-sg-buit{font-size:1.15vw;color:var(--suau)}
+#fin.f2 .fin-bts{display:flex;gap:1vw;margin-top:auto}
+#fin.f2 .fin-bt{flex:1;display:flex;align-items:center;gap:1vw;height:5.2vw;padding:0 1.3vw;border-radius:1.1vw;background:#4f6bd8;border:.2vw solid transparent;width:auto;aspect-ratio:auto}
+#fin.f2 .fin-bt-rec{background:#ea5b2a}
+#fin.f2 .fin-bt svg{width:2.2vw;height:2.2vw;fill:#fff;flex:none}
+#fin.f2 .fin-bt b{display:block;font-size:1.45vw}#fin.f2 .fin-bt small{display:block;font-size:1vw;opacity:.85}
+#fin.f2 .fin-bt.focus{border-color:#fff;transform:scale(1.04)}
+#fin.f2 .fin-cap2{display:flex;align-items:center;gap:1.4vw;margin-bottom:1vw;flex:none}
+#fin.f2 .fin-edita{display:flex;align-items:center;gap:.8vw;height:3.4vw;padding:0 1.4vw;border-radius:1.7vw;background:rgba(255,255,255,.1);border:.2vw solid transparent;font-size:1.35vw;width:auto;aspect-ratio:auto}
+#fin.f2 .fin-edita svg{width:1.6vw;height:1.6vw;fill:#fff}
+#fin.f2 .fin-edita.focus{border-color:#fff;background:rgba(255,255,255,.18);transform:none}
 /* Proves: botó de Spotify sota l'hora */
 .cap-inici{position:relative}
 .spot{display:none;position:absolute;right:0;top:calc(100% + .7vw);align-items:center;gap:.45vw;height:2.3vw;padding:0 .95vw 0 .7vw;border-radius:1.15vw;background:#1db954;color:#fff;font-size:1.05vw;font-weight:600;border:.18vw solid transparent;z-index:2;white-space:nowrap}
@@ -715,6 +769,7 @@ body.amb-foto .hora,body.amb-foto .data,body.amb-foto .titol,body.amb-foto .peu{
 
 /* ---------- Icones (SVG propis, sense dependències) ---------- */
 var IC = {
+  esborra: '<svg viewBox="0 0 24 24"><path d="M22 3H7c-.69 0-1.23.35-1.59.88L0 12l5.41 8.11c.36.53.9.89 1.59.89h15c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-3 12.59L17.59 17 14 13.41 10.41 17 9 15.59 12.59 12 9 8.41 10.41 7 14 10.59 17.59 7 19 8.41 15.41 12 19 15.59z"/></svg>',
   nota: '<svg viewBox="0 0 24 24"><path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z"/></svg>',
   pausa: '<svg viewBox="0 0 24 24"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>',
   play: '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>',
@@ -1837,7 +1892,9 @@ function pintaCar(){
     // Proves: el cercador puja al costat de la vista gran (a l'esquerra), i les xifres van a la capçalera
     var lloc = $("car-cerca-lloc");
     if (!lloc) { lloc = document.createElement("div"); lloc.id = "car-cerca-lloc"; $("car-heroi").parentNode.insertBefore(lloc, $("car-cos")); }
-    if (lloc.firstChild !== CAMP_REC || !CAMP_REC) { lloc.innerHTML = ""; lloc.appendChild(campReceptes()); }
+    if (PROVES) { if (!$("car-lupa")) { lloc.innerHTML = '<span class="ct car-lupa" id="car-lupa" tabindex="0" data-clau="acc:lupa">' + IC.cerca + '<span>Cerca</span></span>';
+        $("car-lupa").addEventListener("click", function(){ obreFinestra(""); }); } }
+    else if (lloc.firstChild !== CAMP_REC || !CAMP_REC) { lloc.innerHTML = ""; lloc.appendChild(campReceptes()); }
     xipsReceptes();
   } else if (CAR === "receptes") cos.appendChild(campReceptes());
   else if (CAR === "webs" && NOU) {
@@ -1869,7 +1926,7 @@ function pintaCar(){
     dest = dest || cos.querySelector('.ct[data-fila="' + focus.fila + '"]');
   }
   dest = dest || cos.querySelector(".ct");
-  if (CAR === "receptes" && (!focus || !focus.clau) && !PRIMER_RESULTAT) dest = $("car-text");
+  if (CAR === "receptes" && (!focus || !focus.clau) && !PRIMER_RESULTAT) dest = PROVES ? $("car-lupa") : $("car-text");
   if (CAR === "webs" && NOU && (!focus || !focus.clau) && $("int-text")) dest = $("int-text");
   if (PRIMER_RESULTAT) { dest = cos.querySelector('.ct[data-fila="res"]') || dest; PRIMER_RESULTAT = false; }
   ENTRADA = false;
@@ -1889,6 +1946,7 @@ function obreCar(tipus){
   $("pcar").classList.remove("webs");
   $("pcar").classList.add("tele");
   $("pcar").classList.toggle("recp", (tipus === "receptes" && NOU) || (tipus === "webs" && NOU)); xipsReceptes();
+  $("pcar").classList.toggle("rec2", tipus === "receptes" && PROVES);
   $("pcar").classList.add("obert"); $("car-cos").scrollTop = 0; pintaCar();
 }
 function tancaCar(){
@@ -2545,6 +2603,7 @@ function resultatsCerca(q){
   return mq.concat(res);
 }
 function obreFinestra(q){
+  if (PROVES) { obreFinestra2(q); return; }
   var o = $("fin");
   if (!o) {
     o = document.createElement("div"); o.id = "fin";
@@ -2565,6 +2624,99 @@ function obreFinestra(q){
   FIN.torna = ACT; FIN.obert = true; o.classList.add("obert");
   pintaFinestra(q);
 }
+/* ---------- Proves: finestra de cerca amb el teclat propi de maite TV ---------- */
+var TECLES = [["a","b","c","ç","d","e","f","g","h","i"],["j","k","l","m","n","o","p","q","r","s"],["t","u","v","w","x","y","z","·","'","esb"],["esp","net"]];
+var IDEES_CERCA = ["pollastre","arròs","macarrons","sopa","amanida","croquetes","postres","peix","canelons","llenties","bacallà","truita"];
+var PARAULES_REC = null, FIN_T = null;
+function paraulesReceptari(){
+  if (PARAULES_REC || !REC) return PARAULES_REC || [];
+  var c = {};
+  REC.receptes.forEach(function(r){ (r.nom || "").toLowerCase().split(/[^a-zàèéíïòóúüç·]+/).forEach(function(w){
+    if (w.length < 4 || PARAULES_BUIDES[norm(w)]) return; var k = norm(w); if (!c[k]) c[k] = {w:w, n:0}; c[k].n++; }); });
+  PARAULES_REC = Object.keys(c).map(function(k){ return {k:k, w:c[k].w, n:c[k].n}; }).sort(function(a, b){ return b.n - a.n; });
+  return PARAULES_REC;
+}
+function suggeriments(q){
+  var pars = q.split(" "), dar = norm(pars[pars.length - 1] || "");
+  if (!dar) return q.trim() ? [] : IDEES_CERCA.slice(0, 6);
+  var out = [];
+  paraulesReceptari().some(function(x){ if (x.k.indexOf(dar) === 0 && x.k !== dar) out.push(x.w); return out.length >= 6; });
+  return out;
+}
+function obreFinestra2(q){
+  var o = $("fin");
+  if (!o) {
+    o = document.createElement("div"); o.id = "fin"; o.className = "f2";
+    var creu = '<svg viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>';
+    var tec = TECLES.map(function(fila){ return '<div class="tc-fila">' + fila.map(function(k){
+      var nom = k === "esb" ? IC.esborra : k === "esp" ? 'Espai' : k === "net" ? 'Esborra-ho tot' : esc(k);
+      return '<span class="ct tc' + (k.length > 1 ? ' tc-' + k : '') + '" tabindex="0" data-clau="tc:' + esc(k) + '">' + nom + '</span>'; }).join("") + '</div>'; }).join("");
+    o.innerHTML = '<div class="fin-caixa"><div class="fin-tit"><span class="ic">' + IC.cerca + '</span><span class="tt">Cerca de receptes</span><span class="pista"><b>Enrere</b> per tancar</span><span class="ct fin-x" id="fin-x" tabindex="0" data-clau="acc:tanca">' + creu + '</span></div>' +
+      '<div class="fin-esc"><div class="fin-esq"><div class="fin-camp"><span class="ic">' + IC.cerca + '</span><span id="fin-q"></span><i class="cursor"></i><span class="ph" id="fin-ph">Què vols cuinar?</span></div><div class="tec">' + tec + '</div></div>' +
+      '<div class="fin-dre"><div class="fin-et">Suggeriments</div><div class="fin-sug" id="fin-sug"></div>' +
+      '<div class="fin-bts"><span class="ct fin-bt fin-bt-rec" id="fin-rec" tabindex="0" data-clau="acc:frec">' + IC.receptes + '<span><b>Receptari</b><small>Veure les receptes</small></span></span>' +
+      '<span class="ct fin-bt" id="fin-int" tabindex="0" data-clau="acc:fint">' + IC.globus + '<span><b>Internet</b><small>Buscar a Google</small></span></span></div></div></div>' +
+      '<div class="fin-cap2"><span class="ct fin-edita" id="fin-edita" tabindex="0" data-clau="acc:edita">' + IC.teclat + '<span id="fin-edq"></span></span><div class="fin-n" id="fin-n"></div></div>' +
+      '<div class="fin-det" id="fin-det"></div><div class="fin-gr" id="fin-gr"></div></div>';
+    document.body.appendChild(o);
+    Array.prototype.forEach.call(o.querySelectorAll(".tc"), function(t){ t.addEventListener("click", function(){ prem(t.dataset.clau.slice(3)); }); });
+    o.querySelector("#fin-x").addEventListener("click", function(){ tancaFinestra(); });
+    o.querySelector("#fin-rec").addEventListener("click", function(){
+      if (!FIN.q.trim()) { avisa("Escriu primer què vols cuinar"); return; }
+      clearTimeout(FIN_T); resultatsFin(true);
+    });
+    o.querySelector("#fin-int").addEventListener("click", function(){
+      if (!FIN.q.trim()) { avisa("Escriu primer què vols buscar"); return; }
+      anota("receptes", "acc:google", "Busca a internet");
+      obreUrl(((RCONF && RCONF.cercador) || CERCADOR) + encodeURIComponent("recepta " + FIN.q.trim()));
+    });
+    o.querySelector("#fin-edita").addEventListener("click", function(){ escriuFin(true); });
+  }
+  FIN.torna = ACT; FIN.obert = true; o.classList.add("obert");
+  FIN.q = q || ""; FIN.llista = []; FIN.vistes = 0; $("fin-gr").innerHTML = ""; $("fin-det").innerHTML = "";
+  pintaCamp(); escriuFin(true);
+  if (FIN.q) resultatsFin(false);
+  else $("fin-n").textContent = "Escriu amb el teclat i aniran sortint les receptes.";
+}
+function escriuFin(si){
+  $("fin").classList.toggle("escriu", si);
+  if (si) { var k = $("fin").querySelector('.tc[data-clau="tc:a"]'); posa(k); }
+}
+function prem(k){
+  var q = FIN.q;
+  if (k === "esb") q = q.slice(0, -1);
+  else if (k === "net") q = "";
+  else if (k === "esp") { if (q && q.slice(-1) !== " ") q += " "; }
+  else if (q.length < 40) q += k;
+  FIN.q = q; pintaCamp();
+  clearTimeout(FIN_T); FIN_T = setTimeout(function(){ resultatsFin(false); }, 350);
+}
+function triaSuggeriment(w){
+  var pars = FIN.q.split(" "); pars[pars.length - 1] = w; FIN.q = pars.join(" ") + " ";
+  pintaCamp(); clearTimeout(FIN_T); resultatsFin(false);
+}
+function pintaCamp(){
+  $("fin-q").textContent = FIN.q; $("fin-ph").style.display = FIN.q ? "none" : "";
+  $("fin-edq").textContent = FIN.q.trim() ? "«" + FIN.q.trim() + "» · Canvia la cerca" : "Escriu què vols cuinar";
+  var sg = $("fin-sug"), ara = ACT && ACT.closest && ACT.closest("#fin-sug") ? Array.prototype.indexOf.call(sg.children, ACT) : -1;
+  sg.innerHTML = "";
+  suggeriments(FIN.q).forEach(function(w){
+    var e = document.createElement("span"); e.className = "ct fin-sg"; e.tabIndex = 0; e.dataset.clau = "sg:" + w; e.textContent = w;
+    e.addEventListener("click", function(){ triaSuggeriment(w); }); sg.appendChild(e);
+  });
+  if (!sg.children.length) sg.innerHTML = '<span class="fin-sg-buit">' + (FIN.q.trim() ? "Cap paraula més" : "") + '</span>';
+  if (ara >= 0) posa(sg.children[Math.min(ara, sg.children.length - 1)].classList.contains("ct") ? sg.children[Math.min(ara, sg.children.length - 1)] : $("fin").querySelector('.tc[data-clau="tc:a"]'));
+}
+function resultatsFin(anar){
+  var q = FIN.q.trim(); $("fin-gr").innerHTML = ""; $("fin-gr").scrollTop = 0; FIN.vistes = 0;
+  if (q.length < 2) { FIN.llista = []; $("fin-n").textContent = q ? "Continua escrivint..." : "Escriu amb el teclat i aniran sortint les receptes."; return; }
+  FIN.llista = resultatsCerca(q);
+  var n = FIN.llista.length, nm = FIN.llista.filter(function(x){ return agrada(x.clau); }).length;
+  $("fin-n").innerHTML = n ? '<b>' + n + '</b> ' + (n === 1 ? "recepta" : "receptes") + (nm ? " · primer les que t'agraden" : "") + (anar ? "" : " · baixa per veure-les") : "Cap recepta té totes aquestes paraules. Prova una altra paraula, o «Internet».";
+  if (!n) return;
+  mesFinestra();
+  if (anar) { escriuFin(false); posa($("fin-gr").querySelector(".ct")); }
+}
 function pintaFinestra(q){
   FIN.q = q; FIN.llista = resultatsCerca(q); FIN.vistes = 0;
   $("fin-text").value = q;
@@ -2583,7 +2735,8 @@ function mesFinestra(){
   FIN.vistes = fins;
 }
 function alFocusFinestra(el){
-  if (!el.dataset || !el.dataset.clau || el.id === "fin-int" || el.id === "fin-x") return;
+  if (PROVES && el.closest && el.closest("#fin-gr") && $("fin").classList.contains("escriu")) escriuFin(false);
+  if (!el.dataset || !el.dataset.clau || el.id === "fin-int" || el.id === "fin-x" || el.id === "fin-rec" || el.id === "fin-edita" || /^(tc|sg):/.test(el.dataset.clau)) return;
   var cs = $("fin-gr").querySelectorAll(".ct"), i = Array.prototype.indexOf.call(cs, el);
   // En arribar a les darreres línies, se'n carreguen més soles
   if (i >= 0 && i >= FIN.vistes - 6 && FIN.vistes < FIN.llista.length) mesFinestra();
@@ -2619,7 +2772,7 @@ function tancaFinestra(){
   var fa = document.activeElement; if (fa && fa.closest && fa.closest("#fin")) { SENSE_CANVI = true; fa.blur(); setTimeout(function(){ SENSE_CANVI = false; }, 0); }
   var fl = $("fin").querySelector(".focus"); if (fl) fl.classList.remove("focus");
   if (ACT) ACT.classList.remove("focus"); ACT = null; CAR_ACT = null; HEROI = null;
-  pintaCar(); posa($("car-text")); return true;
+  pintaCar(); posa(PROVES ? (FIN.torna && document.body.contains(FIN.torna) ? FIN.torna : $("car-lupa")) : $("car-text")); return true;
 }
 /* ---------- Proves: Internet (cercador de Google, navegador i les meves webs en una sola pantalla) ---------- */
 var CAMP_INT = null;
@@ -2851,7 +3004,7 @@ function alFocusRecepta(el){
   var clau = el.id === "car-text" ? "#cerca" : el.dataset ? el.dataset.clau || "" : ""; if (clau === HEROI) return; HEROI = clau;
   var h = $("car-heroi");
   if (clau === "acc:internet") clau = "acc:google";
-  if (clau === "acc:rec") clau = "#cerca";
+  if (clau === "acc:rec" || clau === "acc:lupa") clau = "#cerca";
   if (clau === "acc:mes") {
     $("car-llum").style.setProperty("--lc", "#3e9bf0");
     h.innerHTML = '<div class="tv-hr hr-anim"><div class="hr-tx"><div class="tv-gr">Cerca</div><div class="hr-nm">Més resultats</div>' +
@@ -2863,7 +3016,7 @@ function alFocusRecepta(el){
     var n = REC ? REC.receptes.length : 0, nw = REC ? (REC.webs || []).filter(function(w){ return w.receptes; }).length : 0;
     $("car-llum").style.setProperty("--lc", "#ea5b2a");
     h.innerHTML = '<div class="tv-hr hr-anim"><div class="hr-tx"><div class="tv-gr">Receptes</div><div class="hr-nm">' + (clau === "acc:google" ? "Busca a internet" : "Què vols cuinar?") + '</div>' +
-      '<div class="hr-dm">' + (clau === "acc:google" ? "S'obre la cerca de Google amb el que has escrit." : "Escriu un plat o un ingredient i prem OK. També hi pots arribar en castellà.") + '</div>' +
+      '<div class="hr-dm">' + (clau === "acc:google" ? "S'obre la cerca de Google amb el que has escrit." : PROVES ? "Prem OK a la lupa i escriu un plat o un ingredient. També el troba si la recepta és en castellà." : "Escriu un plat o un ingredient i prem OK. També hi pots arribar en castellà.") + '</div>' +
       (NOU ? '' : '<div class="hr-xips">' + (n ? '<span>' + IC.receptes + n + ' receptes</span><span>' + IC.web + nw + ' webs de cuina</span>' : '<span>Baixant les receptes...</span>') + '</div>') + '</div>' +
       '<div class="tv-pant rec-pant"><span class="ac">' + (clau === "acc:google" ? IC.cerca : IC_PLAT) + '</span></div></div>';
     return;
@@ -3038,6 +3191,7 @@ function horaPanells(){ var t = ($("hora") || {}).textContent || ""; Array.proto
 
 /* ---------- Navegació amb el comandament (fletxes) ---------- */
 function focusables(){
+  if (FIN.obert && PROVES) return Array.prototype.slice.call(document.querySelectorAll("#fin .ct")).filter(function(e){ return e.offsetParent !== null; });
   var sel = FIN.obert ? "#fin .ct, #fin-text"
           : $("pcerca").classList.contains("obert") ? "#pcerca .cerca-camp, #pcerca .cbt"
           : $("prec").classList.contains("obert") ? "#rc-text, .rw, .rr, #rc-llista .cbt"
@@ -3052,6 +3206,8 @@ function focusables(){
 function mou(dir){
   var els=focusables(); if(!els.length) return;
   var act=ACT; if(els.indexOf(act)<0){ posa(els[0]); return; }
+  // Proves: a la finestra de cerca, la X només s'hi arriba des de dalt de tot o amb la dreta; des dels plats, amunt va a «Canvia la cerca» o al teclat
+  if (PROVES && FIN.obert && dir === "a" && act.closest && act.closest("#fin-gr")) els = els.filter(function(e){ return e.id !== "fin-x"; });
   // Proves: dins d'una fila, a dreta i esquerra no se'n surt (al final s'hi queda, no salta a la fila de sota)
   if (NOU && (dir==="e"||dir==="d") && act.parentNode && act.parentNode.classList && act.parentNode.classList.contains("car-fila"))
     els = els.filter(function(e){ return e.parentNode === act.parentNode; });
