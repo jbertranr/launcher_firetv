@@ -62,8 +62,10 @@ jobs:
           if [ "${{ inputs.recull_nou }}" = "true" ]; then
             python3 eines/recull_receptes.py sortida/receptes.json --max 60 --tope 300
           elif [ "$NOMES_RECEPTES" = "true" ] || ! curl -fsSL "$WEB/receptes.json" -o sortida/receptes.json; then
-            python3 eines/recull_receptes.py sortida/receptes.json --max 60 --tope 300 --anterior "$WEB/receptes.json"
+            python3 eines/recull_receptes.py sortida/receptes.json --max 60 --tope 300 --anterior "$WEB/receptes.json" --reprocessa 400
           fi
+          # Ingredients nets per al filtre (també quan es reaprofita el recull publicat)
+          python3 eines/ingredients.py sortida/receptes.json
           python3 -c "import json;d=json.load(open('sortida/receptes.json'));print(len(d['receptes']),'receptes', d['actualitzat'])"
       - name: Recupera l'APK publicat (només receptes; just abans de publicar, per agafar la darrera versió)
         if: env.NOMES_RECEPTES == 'true'

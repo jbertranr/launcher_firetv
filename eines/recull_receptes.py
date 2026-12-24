@@ -16,6 +16,7 @@ Només fa servir la biblioteca estàndard de Python.
 """
 import gzip, html, json, random, re, sys, time, urllib.parse, urllib.request
 import urllib.robotparser
+import ingredients as ING
 from datetime import datetime, timezone
 
 UA = "LauncherCuinaBot/0.8 (+https://jbertranr.github.io/launcher_firetv/)"
@@ -183,7 +184,12 @@ def llegeix_recepta(url, web):
         r = busca_recepta(dades)
         if not r or not r.get("name"):
             continue
-        ingr = [text_net(i, 60) for i in (r.get("recipeIngredient") or [])][:15]
+        crus = r.get("recipeIngredient") or []
+        if isinstance(crus, str):
+            crus = [crus]
+        ingr = [text_net(i, 60) for i in crus][:15]
+        # Ingredients nets per al filtre, a partir de la llista sencera (abans de retallar-la)
+        ing = ING.extreu([text_net(i) for i in crus] + [text_net(r.get("name"))]) if crus else None
         temps = minuts(r.get("totalTime")) or (
             (minuts(r.get("prepTime")) or 0) + (minuts(r.get("cookTime")) or 0)) or None
         cat = r.get("recipeCategory")
@@ -203,6 +209,7 @@ def llegeix_recepta(url, web):
             "racions": text_net(r.get("recipeYield"), 30) or None,
             "categoria": text_net(cat, 40) or None,
             "ingredients": ingr,
+            **({"ing": ing, "ingc": True} if ing is not None else {}),
         }
     if web.get("meta"):
         # Web sense dades de recepta: només títol, resum i foto de la pàgina
@@ -261,6 +268,21 @@ def main():
         velles = anterior.get(web["id"], [])
         ja = {r["url"] for r in velles}
         max_web = max(maxim, tope_web - len(velles)) if web["llengua"] == "ca" else max_web
+        # Receptes velles sense ingredients nets complets: se'n tornen a llegir unes quantes
+        refes = int(sys.argv[sys.argv.index("--reprocessa") + 1]) if "--reprocessa" in sys.argv else 0
+        if refes and not web.get("meta"):
+            fetes = 0
+            for i, v in enumerate(velles):
+                if fetes >= refes:
+                    break
+                if v.get("ingc"):
+                    continue
+                fetes += 1
+                nova = llegeix_recepta(v["url"], web)
+                if nova:
+                    nova["web"] = web["id"]
+                    velles[i] = nova
+            print(f"   {fetes} receptes velles tornades a llegir", file=sys.stderr)
         noves, intents = [], 0
         for u in urls:
             if len(noves) >= max_web or intents >= max_web * 2 + 5:
@@ -277,6 +299,8 @@ def main():
         receptes.extend(totes)
         print(f"   {len(noves)} receptes noves, {len(totes)} en total", file=sys.stderr)
         webs.append({**{k: web[k] for k in ("id", "nom", "domini", "llengua")}, "estat": "ok", "receptes": len(totes)})
+    for rc in receptes:
+        ING.afegeix(rc)
     out = {"actualitzat": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
            "webs": webs, "receptes": receptes}
     with open(sortida, "w", encoding="utf-8") as f:
