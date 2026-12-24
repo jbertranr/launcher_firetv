@@ -2486,9 +2486,11 @@ function campReceptes(){
     // Proves: dins del requadre, «Cerca al receptari»; fora, a la dreta, «Busca a internet». Tots dos sempre actius.
     var etq = NOU ? "form" : "div";
     var caixa = '<' + etq + ' class="car-cerca" action="#"><span class="ic">' + IC.cerca + '</span><input id="car-text" type="text" placeholder="' + (NOU ? "Plat o ingredient..." : "Busca una recepta: macarrons, pollastre, postres...") + '" autocomplete="off" enterkeyhint="search">' +
-      (NOU ? '<span class="ct car-int car-rec" id="car-rec" tabindex="0" data-clau="acc:rec">' + IC.receptes + 'Cerca al receptari</span>' : '') + '</' + etq + '>';
+      (NOU && !PROVES ? '<span class="ct car-int car-rec" id="car-rec" tabindex="0" data-clau="acc:rec">' + IC.receptes + 'Cerca al receptari</span>' : '') + '</' + etq + '>';
+    // Proves: el requadre només té el text; els dos botons van a fora, separats i amb el nom curt
+    if (PROVES) caixa += '<span class="ct car-int car-web" id="car-rec" tabindex="0" data-clau="acc:rec">' + IC.receptes + 'Receptari</span>';
     CAMP_REC = document.createElement("div"); CAMP_REC.className = NOU ? "car-cerca-fila" : "car-cerca-sol";
-    CAMP_REC.innerHTML = caixa + (NOU ? '<span class="ct car-int car-web" id="car-int" tabindex="0" data-clau="acc:internet">' + IC.globus + 'Busca a internet</span>' : '');
+    CAMP_REC.innerHTML = caixa + (NOU ? '<span class="ct car-int car-web" id="car-int" tabindex="0" data-clau="acc:internet">' + IC.globus + (PROVES ? 'Internet' : 'Busca a internet') + '</span>' : '');
     if (!NOU) CAMP_REC = CAMP_REC.firstChild;
     var inp = CAMP_REC.querySelector("input");
     inp.dataset.clau = "";
@@ -2616,8 +2618,8 @@ var CAMP_INT = null;
 function campInternet(){
   if (CAMP_INT) return CAMP_INT;
   CAMP_INT = document.createElement("div"); CAMP_INT.className = "car-cerca-fila";
-  CAMP_INT.innerHTML = '<form class="car-cerca" action="#"><span class="ic">' + IC.cerca + '</span><input id="int-text" type="text" placeholder="Busca a Google o escriu una adreça..." autocomplete="off" enterkeyhint="search">' +
-    '<span class="ct car-int car-rec" id="int-cerca" tabindex="0" data-clau="int:cerca">' + IC.cerca + 'Busca a Google</span></form>' +
+  CAMP_INT.innerHTML = '<form class="car-cerca" action="#"><span class="ic">' + IC.cerca + '</span><input id="int-text" type="text" placeholder="' + (PROVES ? "Què vols buscar?" : "Busca a Google o escriu una adreça...") + '" autocomplete="off" enterkeyhint="search">' +
+    '</form><span class="ct car-int car-web" id="int-cerca" tabindex="0" data-clau="int:cerca">' + IC.cerca + 'Google</span>' +
     '<span class="ct car-int car-web" id="int-nav" tabindex="0" data-clau="int:nav">' + IC.navegador + 'Navegador</span>';
   var inp = CAMP_INT.querySelector("input");
   inp.dataset.clau = "";
@@ -3175,7 +3177,7 @@ function obreTeclat(el){
 }
 function fesTeclat(){
   var el = TECLAT_PEND; TECLAT_PEND = null; clearTimeout(TECLAT_T); if (!el) return;
-  setTimeout(function(){ if (ACT !== el) return; el.focus(); if (L.mostraTeclat) L.mostraTeclat(); }, 120);
+  setTimeout(function(){ if (ACT !== el) return; el.focus(); if (L.mostraTeclatFort) L.mostraTeclatFort(); else if (L.mostraTeclat) L.mostraTeclat(); }, 120);
 }
 document.addEventListener("keyup", function(){ if (TECLAT_PEND) fesTeclat(); }, true);
 function surtProves(){ if (!PROVES) return false; location.href = location.pathname; return true; }

@@ -375,6 +375,23 @@ class MainActivity : Activity() {
             }
         }
 
+        /** Com mostraTeclat, però el torna a demanar al cap d'una estona, per si el WebView l'ha tancat tot sol. */
+        @JavascriptInterface
+        fun mostraTeclatFort() {
+            runOnUiThread {
+                web.requestFocus()
+                val imm = getSystemService(INPUT_METHOD_SERVICE) as InputMethodManager
+                @Suppress("DEPRECATION")
+                imm.showSoftInput(web, InputMethodManager.SHOW_FORCED)
+                for (t in longArrayOf(400L, 1000L)) web.postDelayed({
+                    web.evaluateJavascript("(function(){var a=document.activeElement;return !!(a&&a.tagName==='INPUT');})()") { r ->
+                        @Suppress("DEPRECATION")
+                        if (r == "true") imm.showSoftInput(web, InputMethodManager.SHOW_FORCED)
+                    }
+                }, t)
+            }
+        }
+
         /** Amaga el teclat de pantalla. */
         @JavascriptInterface
         fun amagaTeclat() {
