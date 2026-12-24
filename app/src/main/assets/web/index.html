@@ -269,7 +269,7 @@ body.nou .marca-inici{position:fixed;right:-2vw;bottom:-3vw;z-index:0}
 #pcar.rec2 .ct.tv .im{height:6.3vw}
 #pcar.rec2 .ct.tv .rn b{font-size:1.05vw}
 .car-lupa.focus{background:#ea5b2a}
-body.proves #pcar.rec2 #car-cerca-lloc{display:none}
+body.proves #pcar #car-cerca-lloc{display:none}
 #pcar .ct.tv.car-lupa2 .im{background:#24407e!important;border:.12vw solid rgba(255,255,255,.22);display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:.6vw;color:#fff;font-size:1.15vw;font-weight:600}
 #pcar .ct.tv.car-lupa2 .im svg{position:static!important;width:2.4vw!important;height:2.4vw!important;fill:#fff!important;display:block!important;opacity:1!important;transform:none!important}
 #pcar .ct.tv.car-lupa2 .im span{position:static!important;display:block!important;opacity:1!important}
@@ -278,6 +278,8 @@ body.proves #pcar.rec2 #car-cerca-lloc{display:none}
 .car-lupa.focus{border-color:#fff;transform:scale(1.06)}
 /* Proves: finestra de cerca amb el teclat de maite TV */
 #fin.f2 .fin-caixa{inset:1.6vw 2.6vw}
+#fin.f2.web .fin-cap2,#fin.f2.web .fin-det,#fin.f2.web .fin-gr{display:none!important}
+#fin.f2 .fin-sg svg{width:1.1vw;height:1.1vw;fill:currentColor;margin-right:.45vw;opacity:.8}
 #fin.f2 .fin-sg.dar svg{width:1.1vw;height:1.1vw;fill:currentColor;margin-right:.45vw;opacity:.8}
 #fin.f2 .fin-esc{display:none;gap:2vw;flex:none;margin-bottom:1.2vw}
 #fin.f2.escriu .fin-esc{display:flex}
@@ -384,6 +386,9 @@ body.proves #pcar.rec2 #car-cerca-lloc{display:none}
 
 /* Proves: pàgina d'inici nova */
 #graella.i2{display:flex;flex-direction:column;align-content:normal;gap:0;position:relative;z-index:1}
+body.proves #pcar.tele .ct.tv .tx{opacity:.8}
+body.proves #pcar.tele .car-fila{padding-bottom:2.4vw}
+body.proves #pcar.tele .ct.tv.focus .tx{opacity:1}
 #graella.i2 .raj{border:0;padding:0;margin:0;min-height:0;height:auto;text-align:left;background:none;box-shadow:none;transform:none}
 .i2-tit{display:flex;align-items:center;gap:1vw;font-size:1.55vw;margin:0 0 1.1vw}.i2-tit::after{content:"";flex:1;height:.1vw;background:linear-gradient(90deg,rgba(255,255,255,.18),transparent)}
 .i2-up{display:flex;gap:1.4vw;height:22vw;margin-bottom:2.4vw;flex:none}
@@ -401,6 +406,8 @@ body.proves #pcar.rec2 #car-cerca-lloc{display:none}
 .i2-pet .im{flex:none;width:12.8vw;height:7.2vw;border-radius:.8vw;overflow:hidden;display:flex;align-items:center;justify-content:center;background:var(--f);position:relative}
 .i2-pet .im img{max-width:70%;max-height:70%;object-fit:contain}.i2-pet .im svg{width:3.4vw;height:3.4vw;fill:#fff}
 .i2-pet .im b{font-size:2.6vw;font-weight:800;color:#fff}.i2-pet .im .lt{font-size:3.4vw;font-weight:800}.i2-pet .im img[style*=block]{position:absolute}
+body.proves .i2-sec{grid-template-columns:repeat(4,1fr)}
+body.proves .i2-baix:empty{display:none}
 .i2-pet > div:not(.ic){flex:1;width:auto;min-width:0}.i2-pet h4{margin:.3vw 0 .2vw;font-size:1.9vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.i2-pet p{margin:0;font-size:1.15vw;color:var(--suau)}
 .i2-sec{display:grid;grid-template-columns:repeat(5,1fr);gap:1.4vw;flex:none}
 #graella.i2 .i2-b{height:9vw;border-radius:1.1vw;background:var(--c);position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:.2vw;text-align:left;padding:1.2vw 1.5vw;box-shadow:0 .8vw 2vw rgba(0,0,0,.3);transition:transform .15s,box-shadow .15s}
@@ -871,7 +878,7 @@ var L = REAL ? window.Llancador : {
 
 /* ---------- Preferències: còpia a la memòria del Fire TV (no es perden si es desinstal·la Cuina) ---------- */
 (function(){
-  var CLAUS = ["fons", "webs", "ultima", "tele-hdmi", "canals", "us-apps", "us-webs", "fav-apps", "fav-webs", "us-canals", "fav-canals", "us-receptes", "fav-receptes", "rec-extres"], tDesa = null, desant = false;
+  var CLAUS = ["fons", "webs", "ultima", "tele-hdmi", "canals", "us-apps", "us-webs", "fav-apps", "fav-webs", "us-canals", "fav-canals", "us-receptes", "fav-receptes", "rec-extres", "cerques-rec", "cerques-web"], tDesa = null, desant = false;
   function recupera(){
     if (!L.llegeixPrefs) return false;
     var o = null; try { var t = L.llegeixPrefs(); if (t) o = JSON.parse(t); } catch(e){}
@@ -980,7 +987,8 @@ function pintaInici2(cfg){
   });
   var cfgI = (cfg.rajoles || []).filter(function(r){ return r.tipus === "ajustos"; })[0] || {id:"configuracio", nom:"Configuració", tipus:"ajustos"};
   RAJ.push(Object.assign({}, cfgI, {i2:"cfg"}));
-  RAJ.push(PROVES ? {id:"surt-proves", nom:"Principal", tipus:"proves", icona:"proves", i2:"surt"} : {id:"proves", nom:"Proves", tipus:"proves", icona:"proves", i2:"surt"});
+  // Proves: el canvi entre Proves i la principal és dins de Configuració
+  if (!PROVES) RAJ.push({id:"proves", nom:"Proves", tipus:"proves", icona:"proves", i2:"surt"});
   Array.prototype.forEach.call(document.querySelectorAll(".peu-cfg"), function(e){ e.remove(); });
   var t = document.createElement("div"); t.className = "i2-tit"; t.textContent = "L'últim que has fet"; g.appendChild(t);
   var up = document.createElement("div"); up.className = "i2-up"; g.appendChild(up);
@@ -991,7 +999,8 @@ function pintaInici2(cfg){
   var baix = document.createElement("div"); baix.className = "i2-baix"; g.appendChild(baix);
   RAJ.forEach(function(r, i){
     var el = document.createElement("div"); el.tabIndex = 0;
-    if (r.i2 === "cfg" && PROVES) { el.className = "raj peu-cfg"; el.title = "Configuració"; el.innerHTML = IC.configuracio; $("versio").parentNode.appendChild(el); }
+    if (r.id === "apps" && PROVES) { el.className = "raj peu-cfg"; el.title = "Aplicacions"; el.innerHTML = IC.apps; $("versio").parentNode.appendChild(el); }
+    else if (r.i2 === "cfg" && PROVES) { el.className = "raj peu-cfg"; el.title = "Configuració"; el.innerHTML = IC.configuracio; $("versio").parentNode.appendChild(el); }
     else if (r.i2 === "cfg") { el.className = "raj i2-eina"; el.innerHTML = IC.configuracio + '<span>Configuració</span>'; baix.appendChild(el); }
     else if (r.i2 === "surt") { el.className = "raj i2-eina"; el.innerHTML = IC.proves + '<span>' + (PROVES ? 'Principal' : 'Proves') + '</span>'; baix.appendChild(el); }
     else {
@@ -1925,7 +1934,8 @@ function pintaCar(){
   else if (CAR === "webs" && NOU) {
     var ll = $("car-cerca-lloc");
     if (!ll) { ll = document.createElement("div"); ll.id = "car-cerca-lloc"; $("car-heroi").parentNode.insertBefore(ll, $("car-cos")); }
-    if (ll.firstChild !== CAMP_INT || !CAMP_INT) { ll.innerHTML = ""; ll.appendChild(campInternet()); }
+    if (PROVES) ll.innerHTML = "";
+    else if (ll.firstChild !== CAMP_INT || !CAMP_INT) { ll.innerHTML = ""; ll.appendChild(campInternet()); }
   }
   var fila = 0;
   files.forEach(function(f){
@@ -1946,6 +1956,12 @@ function pintaCar(){
     if (f.extra) { if (f.primer) r.insertBefore(f.extra, r.firstChild); else r.appendChild(f.extra); }
   });
   // Proves: la cerca és la primera peça de la primera fila, com una targeta més (blava; quan hi ets, vora blanca)
+  if (CAR === "webs" && PROVES) {
+    var pw = cos.querySelector(".car-fila");
+    if (pw) [["int:nav", "Navegador", IC.navegador, function(){ obreUrl("https://www.google.com/?hl=ca"); }], ["int:cerca", "Cerca a internet", IC.cerca, function(){ obreFinestra2("", "web"); }]].forEach(function(b){
+      var e = document.createElement("div"); e.className = "ct tv car-lupa2"; if (b[0] === "int:cerca") e.id = "int-lupa"; e.tabIndex = 0; e.dataset.clau = b[0]; e.dataset.fila = pw.dataset.id;
+      e.innerHTML = '<div class="im">' + b[2] + '<span>' + b[1] + '</span></div>'; e.addEventListener("click", b[3]); pw.insertBefore(e, pw.firstChild); });
+  }
   if (CAR === "receptes" && PROVES) {
     var pf = cos.querySelector(".car-fila");
     if (pf) { var lu = document.createElement("div"); lu.className = "ct tv rec2 car-lupa2"; lu.id = "car-lupa"; lu.tabIndex = 0; lu.dataset.clau = "acc:lupa"; lu.dataset.fila = pf.dataset.id;
@@ -1959,7 +1975,7 @@ function pintaCar(){
   }
   dest = dest || cos.querySelector(".ct");
   if (CAR === "receptes" && (!focus || !focus.clau) && !PRIMER_RESULTAT) dest = PROVES ? $("car-lupa") : $("car-text");
-  if (CAR === "webs" && NOU && (!focus || !focus.clau) && $("int-text")) dest = $("int-text");
+  if (CAR === "webs" && NOU && (!focus || !focus.clau) && (PROVES ? $("int-lupa") : $("int-text"))) dest = PROVES ? $("int-lupa") : $("int-text");
   if (PRIMER_RESULTAT) { dest = cos.querySelector('.ct[data-fila="res"]') || dest; PRIMER_RESULTAT = false; }
   ENTRADA = false;
   if (FIN.obert) { refaCorsFinestra(); return; }
@@ -2089,15 +2105,20 @@ function filesCanals(tots, fav, darrers, mes){
   // 1. L'antena de la tele, a dalt de tot, amb la targeta per posar la tele a l'antena al davant
   var acc = targetaCanal({clau:"acc:antena", nom:"Posa la tele a l'antena", tipus:"acc"}, "ant");
   var f = [];
+  // Proves: a dalt de tot, els teus canals (els del cor i els més vistos, junts)
+  if (PROVES) { var vistM = {}, meus = [];
+    perRecents(fav).concat(mes).forEach(function(x){ if (!vistM[x.clau]) { vistM[x.clau] = 1; meus.push(x); } });
+    f.push({id:"meus", ic:"cor", c:"var(--cor)", tit:"Els meus canals", sub: meus.length ? "els del cor i els que més mires" : "", el: meus,
+      buit:"Prem ☰ sobre qualsevol canal per posar-hi el cor, i sortirà aquí. Els que més miris també hi aniran sortint."}); }
   if (per["Antena de la tele"]) f.push({id:"ant", ic:"antena", c:"#ea5b2a", tit:"Antena de la tele", sub: per["Antena de la tele"].length + "",
     el: perRecents(per["Antena de la tele"]), extra:acc, primer:true});
   else f.push({id:"ant", ic:"antena", c:"#ea5b2a", tit:"Antena de la tele", el:[], extra:acc, primer:true,
     sub: TELE_OK ? "la tele no té canals sintonitzats" : "connectant amb la tele"});
   // 2. Els darrers que has mirat (l'últim, al davant), els preferits i els més vistos
   f.push({id:"dar", ic:"rellotge", c:"#3e9bf0", tit:"Vistos darrerament", el: darrers, buit:"Quan miris algun canal des de maite TV, sortirà aquí."});
-  f.push({id:"fav", ic: NOU ? "cor" : "polze", c: NOU ? "var(--cor)" : "#f2a93b", tit:"Preferits", sub: fav.length ? "els que tries tu" : "", el: perRecents(fav),
+  if (!PROVES) f.push({id:"fav", ic: NOU ? "cor" : "polze", c: NOU ? "var(--cor)" : "#f2a93b", tit:"Preferits", sub: fav.length ? "els que tries tu" : "", el: perRecents(fav),
      buit:"Encara no n'hi ha. Ves a qualsevol canal d'aquí sota i prem ☰ (el botó de les tres ratlles) per posar-lo aquí."});
-  f.push({id:"mes", ic:"grafic", c:"#46a758", tit:"Els més vistos", el: mes, buit:"maite TV va comptant les vegades que mires cada canal."});
+  if (!PROVES) f.push({id:"mes", ic:"grafic", c:"#46a758", tit:"Els més vistos", el: mes, buit:"maite TV va comptant les vegades que mires cada canal."});
   // 3. Els grups de canals
   if (!WEB_CANALS) f.push({id:"carrega", ic:"app", c:"#3e9bf0", tit:"Canals per internet", el:[], buit:"Baixant la llista de canals..."});
   grups.forEach(function(g, n){
@@ -2131,7 +2152,7 @@ function targetaCanal(x, fila){
   el.innerHTML = '<div class="im' + (x.tipus === "acc" ? ' amb' : '') + (cp ? ' tv-fot' : '') + (fl ? ' plena' + (fl.indexOf("gradient") >= 0 ? ' degr' : '') : '') + '">' + (cp ? '<img class="fr" alt="" src="' + cp.d + '">' : '') +
     '<span class="lt">' + esc(x.nom) + '</span>' + cos + (cp ? '<span class="nm2">' + esc(x.nom) + '</span>' : '') +
     (x.tipus === "ant" ? '<span class="nu">' + esc(x.n) + '</span>' : '') +
-    (NOU && x.tipus !== "acc" ? '<span class="orig">' + (x.tipus === "ant" ? IC.antena + 'Antena' : x.tipus === "app" ? IC.apps + 'Aplicació' : IC.globus + 'Internet') + '</span>' : '') + '</div>' +
+    (NOU && x.tipus !== "acc" && (!PROVES || x.tipus === "ant") ? '<span class="orig">' + (x.tipus === "ant" ? IC.antena + 'Antena' : x.tipus === "app" ? IC.apps + 'Aplicació' : IC.globus + 'Internet') + '</span>' : '') + '</div>' +
     '<div class="tx"><div class="nm">' + esc(x.nom) + '</div></div><span class="es">' + (NOU ? (el.classList.contains("fav") ? IC.cor : IC.corbuit) : IC.polze) + '</span>';
   if (NOU && x.tipus !== "acc") el.classList.add("amb-cor");
   el.addEventListener("click", function(){
@@ -2396,7 +2417,7 @@ function alFocusTv(el){
     $("car-llum").style.setProperty("--lc", "#4f6bd8");
     var nav = clau === "int:nav";
     h.innerHTML = '<div class="tv-hr hr-anim"><div class="hr-tx"><div class="tv-gr">Internet</div><div class="hr-nm">' + (nav ? "Navegador" : "Busca a internet") + '</div>' +
-      '<div class="hr-dm">' + (nav ? "Obre Google al navegador de maite TV, per anar on vulguis." : "Escriu què vols buscar a Google, o l'adreça d'una web, i prem OK.") + '</div><div class="hr-xips"><span>' + IC.cor + preferides("webs").length + ' favorites</span><span>' + IC.webs + mevesWebs().length + ' webs desades</span></div></div>' +
+      '<div class="hr-dm">' + (nav ? "Obre Google al navegador de maite TV, per anar on vulguis." : (PROVES ? "Prem OK i escriu què vols buscar a Google, o l'adreça d'una web." : "Escriu què vols buscar a Google, o l'adreça d'una web, i prem OK.")) + '</div><div class="hr-xips"><span>' + IC.cor + preferides("webs").length + ' favorites</span><span>' + IC.webs + mevesWebs().length + ' webs desades</span></div></div>' +
       '<div class="tv-pant rec-pant" style="--c:#4f6bd8"><span class="ac">' + (nav ? IC.navegador : IC.cerca) + '</span></div></div>';
     return;
   }
@@ -2673,14 +2694,22 @@ function paraulesReceptari(){
   PARAULES_REC = Object.keys(c).map(function(k){ return {k:k, w:c[k].w, n:c[k].n, lg: c[k].es > c[k].ca ? "es" : "ca"}; }).sort(function(a, b){ return b.n - a.n; });
   return PARAULES_REC;
 }
-function darreresCerques(){ return llegeix("cerques-rec", []); }
+function clauCerques(){ return FIN.mode === "web" ? "cerques-web" : "cerques-rec"; }
+function darreresCerques(){ return llegeix(clauCerques(), []); }
 function desaCerca(q){
   q = (q || "").trim().replace(/\s+/g, " "); if (q.length < 3) return;
   var d = darreresCerques().filter(function(x){ return norm(x) !== norm(q); }); d.unshift(q);
-  try { localStorage.setItem("cerques-rec", JSON.stringify(d.slice(0, 8))); } catch(e){}
+  try { localStorage.setItem(clauCerques(), JSON.stringify(d.slice(0, 8))); } catch(e){}
 }
 // Suggeriments en tres files: les darreres cerques, les paraules en català i les paraules en castellà
+function suggerimentsWeb(q){
+  var nq = norm(q).trim(), f = {dar:[], webs:[], url:{}};
+  darreresCerques().forEach(function(x){ if (f.dar.length < 4 && norm(x) !== nq && (!nq || norm(x).indexOf(nq) === 0)) f.dar.push(x); });
+  mevesWebs().forEach(function(w){ if (f.webs.length < 4 && w.nom && (!nq || norm(w.nom).indexOf(nq) >= 0 || norm(w.url || "").indexOf(nq) >= 0)) { f.webs.push(w.nom); f.url[w.nom] = w.url; } });
+  return f;
+}
 function suggeriments(q){
+  if (FIN.mode === "web") return suggerimentsWeb(q);
   var vist = {}, nq = norm(q).trim(), f = {dar:[], ca:[], es:[]};
   function afegeix(fila, w, max){ var k = norm(w).trim(); if (vist[k] || k === nq || f[fila].length >= max) return; vist[k] = 1; f[fila].push(w); }
   darreresCerques().forEach(function(x){ if (!nq || norm(x).indexOf(nq) === 0) afegeix("dar", x, 3); });
@@ -2689,7 +2718,7 @@ function suggeriments(q){
   if (dar) paraulesReceptari().some(function(x){ if (x.k.indexOf(dar) === 0 && x.k !== dar) afegeix(x.lg, cap.concat([x.w]).join(" "), 4); return f.ca.length >= 4 && f.es.length >= 4; });
   return f;
 }
-function obreFinestra2(q){
+function obreFinestra2(q, mode){
   var o = $("fin");
   if (!o) {
     o = document.createElement("div"); o.id = "fin"; o.className = "f2";
@@ -2709,11 +2738,20 @@ function obreFinestra2(q){
     o.querySelector("#fin-int").addEventListener("click", function(){
       if (!FIN.q.trim()) { avisa("Escriu primer què vols buscar"); return; }
       desaCerca(FIN.q);
+      if (FIN.mode === "web") { var qq = FIN.q.trim(), adr = /^\S+\.[a-z]{2,}(\/\S*)?$/i.test(qq);
+        obreUrl(adr ? (/^https?:\/\//i.test(qq) ? qq : "https://" + qq) : CERCADOR + encodeURIComponent(qq)); return; }
       anota("receptes", "acc:google", "Busca a internet");
       obreUrl(((RCONF && RCONF.cercador) || CERCADOR) + encodeURIComponent("recepta " + FIN.q.trim()));
     });
     o.querySelector("#fin-edita").addEventListener("click", function(){ escriuFin(true); });
   }
+  // Mateixa finestra i mateix teclat per a Receptes i per a Internet, però cada una busca pel seu compte
+  FIN.mode = mode || "rec"; var wb = FIN.mode === "web";
+  o.classList.toggle("web", wb);
+  o.querySelector(".fin-tit .tt").textContent = wb ? "Cerca a internet" : "Cerca de receptes";
+  $("fin-ph").textContent = wb ? "Què vols buscar?" : "Què vols cuinar?";
+  $("fin-int").innerHTML = wb ? IC.cerca + '<span><b>Busca a Google</b><small>També hi pots escriure l\'adreça d\'una web</small></span>'
+    : IC.globus + '<span><b>Busca la recepta a internet</b><small>Si no la trobes aquí, la busquem a Google</small></span>';
   FIN.torna = ACT; FIN.obert = true; o.classList.add("obert");
   FIN.q = q || ""; FIN.llista = []; FIN.vistes = 0; $("fin-gr").innerHTML = ""; $("fin-det").innerHTML = "";
   pintaCamp(); escriuFin(true);
@@ -2738,10 +2776,10 @@ function prem(k){
   else if (k === "esp") { if (q && q.slice(-1) !== " ") q += " "; }
   else if (q.length < 40) q += k;
   FIN.q = q; pintaCamp();
-  clearTimeout(FIN_T); FIN_T = setTimeout(function(){ resultatsFin(false); }, 350);
+  clearTimeout(FIN_T); if (FIN.mode !== "web") FIN_T = setTimeout(function(){ resultatsFin(false); }, 350);
 }
 function triaSuggeriment(w){
-  FIN.q = w; pintaCamp(); clearTimeout(FIN_T); resultatsFin(false);
+  FIN.q = w; pintaCamp(); clearTimeout(FIN_T); if (FIN.mode !== "web") resultatsFin(false);
 }
 function pintaCamp(){
   $("fin-q").textContent = FIN.q; $("fin-ph").style.display = FIN.q ? "none" : "";
@@ -2749,13 +2787,14 @@ function pintaCamp(){
   var sg = $("fin-sug"), ara = ACT && ACT.closest && ACT.closest("#fin-sug") ? Array.prototype.indexOf.call(sg.querySelectorAll(".fin-sg"), ACT) : -1;
   sg.innerHTML = "";
   var su = suggeriments(FIN.q), tots = [];
-  [["dar", "Darreres"], ["ca", "En català"], ["es", "En castellà"]].forEach(function(fl){
-    if (!su[fl[0]].length) return;
+  (FIN.mode === "web" ? [["dar", "Darreres"], ["webs", "Les meves webs"]] : [["dar", "Darreres"], ["ca", "En català"], ["es", "En castellà"]]).forEach(function(fl){
+    if (!su[fl[0]] || !su[fl[0]].length) return;
     var row = document.createElement("div"); row.className = "fin-sgf"; row.innerHTML = '<span class="fin-sgt">' + fl[1] + '</span>';
     su[fl[0]].forEach(function(w){
       var e = document.createElement("span"); e.className = "ct fin-sg" + (fl[0] === "dar" ? " dar" : ""); e.tabIndex = 0; e.dataset.clau = "sg:" + w;
       e.innerHTML = (fl[0] === "dar" ? IC.rellotge : "") + esc(w);
-      e.addEventListener("click", function(){ triaSuggeriment(w); }); row.appendChild(e); tots.push(e);
+      if (fl[0] === "webs") e.innerHTML = IC.globus + esc(w);
+      e.addEventListener("click", function(){ if (fl[0] === "webs") obreUrl(su.url[w]); else triaSuggeriment(w); }); row.appendChild(e); tots.push(e);
     });
     sg.appendChild(row);
   });
@@ -2843,7 +2882,7 @@ function tancaFinestra(){
   var fa = document.activeElement; if (fa && fa.closest && fa.closest("#fin")) { SENSE_CANVI = true; fa.blur(); setTimeout(function(){ SENSE_CANVI = false; }, 0); }
   var fl = $("fin").querySelector(".focus"); if (fl) fl.classList.remove("focus");
   if (ACT) ACT.classList.remove("focus"); ACT = null; CAR_ACT = null; HEROI = null;
-  pintaCar(); posa(PROVES ? (FIN.torna && document.body.contains(FIN.torna) ? FIN.torna : $("car-lupa")) : $("car-text")); return true;
+  pintaCar(); posa(PROVES ? (FIN.torna && document.body.contains(FIN.torna) ? FIN.torna : ($("car-lupa") || $("int-lupa"))) : $("car-text")); return true;
 }
 /* ---------- Proves: Internet (cercador de Google, navegador i les meves webs en una sola pantalla) ---------- */
 var CAMP_INT = null;
