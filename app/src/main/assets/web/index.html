@@ -3194,14 +3194,12 @@ function iniciaSpotify(){
   try { SPOT_PQ = L.spotify ? L.spotify() : ""; } catch(e){ SPOT_PQ = ""; }
   if (!SPOT_PQ) return;
   b.classList.add("vist");
-  if (L.posaReprenMusica) L.posaReprenMusica(true);
+  if (L.posaReprenMusica) L.posaReprenMusica(false);
   b.addEventListener("click", function(){
     posa(b);
     if (sonaMusica()) { if (L.musicaPausa) L.musicaPausa(); avisa("Música aturada"); setTimeout(pintaSpotify, 700); return; }
-    var id = LLISTES_SPOTIFY[Math.floor(Math.random() * LLISTES_SPOTIFY.length)];
-    avisa("Engegant Spotify...");
-    SPOT_ESPERA = Date.now();
-    if (L.spotifyEngega) L.spotifyEngega("spotify:playlist:" + id);
+    // Només obre Spotify: la cançó la tries tu. En tornar a maite TV, el mateix botó l'atura.
+    L.obreApp(JSON.stringify([SPOT_PQ]));
   });
   pintaSpotify(); setInterval(pintaSpotify, 4000);
 }
