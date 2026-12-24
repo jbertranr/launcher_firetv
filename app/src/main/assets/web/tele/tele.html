@@ -58,7 +58,8 @@ function volum(d){
   $("vol-b").style.width = (VOL * 100) + "%"; $("vol").classList.add("vist");
   clearTimeout(TVOL); TVOL = setTimeout(function(){ $("vol").classList.remove("vist"); }, 2000);
 }
-function esNatiu(c){ return PROVES && c && /euronews/i.test(c.nom || "") && c.urls && c.urls.length; }
+// Proves: tots els canals van amb el reproductor propi; aquí només s'hi arriba si un canal no hi funciona
+function esNatiu(c){ return PROVES && c && c.urls && c.urls.length; }
 function $(id){ return document.getElementById(id); }
 function estat(t){ $("estat").textContent = t || ""; }
 function cartell(){

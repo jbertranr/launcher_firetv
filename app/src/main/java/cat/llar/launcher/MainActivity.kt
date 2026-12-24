@@ -100,6 +100,8 @@ class MainActivity : Activity() {
         amagaBarres()
         if (::web.isInitialized) {
             web.onResume()
+            val vistos = ReproductorActivity.treuVistos()
+            if (vistos.isNotEmpty()) web.evaluateJavascript("window.canalsVistos && window.canalsVistos(" + org.json.JSONArray(vistos) + ")", null)
             web.evaluateJavascript("window.enTornar && window.enTornar()", null)
         }
     }

@@ -33,10 +33,22 @@ class ReproductorActivity : Activity() {
         const val EXTRA_URL = "url"; const val EXTRA_NOM = "nom"
         const val EXTRA_LLISTA = "llista"; const val EXTRA_I = "i"
         const val EXTRA_VOL = "vol"; const val EXTRA_MUSICA = "musica_aturada"
-        fun esNatiu(nom: String) = Regex("euronews", RegexOption.IGNORE_CASE).containsMatchIn(nom)
+        /** Proves: tots els canals d'internet van amb aquest reproductor. */
+        fun esNatiu(nom: String) = true
+        private val vistos = mutableListOf<String>()
+        /** Canals mirats aquí (canviant amb amunt i avall), perquè maite TV els compti com a vistos. */
+        @Synchronized fun treuVistos(): List<String> { val l = vistos.toList(); vistos.clear(); return l }
+        @Synchronized private fun anota(nom: String) { vistos.add(nom) }
+        private val logos = HashMap<String, android.graphics.Bitmap>()
     }
 
-    private class Canal(val nom: String, val urls: List<String>)
+    private class Canal(val nom: String, val urls: List<String>, val grup: String, val logo: String)
+    private var graella: FrameLayout? = null
+    private var scroll: android.widget.ScrollView? = null
+    private val files = mutableListOf<LinearLayout>()
+    private var sel = -1
+    private var primer = true
+    private val feina = java.util.concurrent.Executors.newFixedThreadPool(3)
 
     private var player: ExoPlayer? = null
     private var musicaAbans = false
@@ -78,10 +90,11 @@ class ReproductorActivity : Activity() {
             val a = JSONArray(intent.getStringExtra(EXTRA_LLISTA) ?: "[]")
             llista = (0 until a.length()).map { k ->
                 val o = a.getJSONObject(k); val u = o.optJSONArray("urls")
-                Canal(o.optString("nom", "Canal"), if (u == null) listOf() else (0 until u.length()).map { u.getString(it) })
+                Canal(o.optString("nom", "Canal"), if (u == null) listOf() else (0 until u.length()).map { u.getString(it) },
+                    o.optString("grup", ""), o.optString("logo", ""))
             }
         } catch (e: Exception) {}
-        if (llista.isEmpty()) llista = listOf(Canal(intent.getStringExtra(EXTRA_NOM) ?: "Canal", listOf(intent.getStringExtra(EXTRA_URL) ?: "")))
+        if (llista.isEmpty()) llista = listOf(Canal(intent.getStringExtra(EXTRA_NOM) ?: "Canal", listOf(intent.getStringExtra(EXTRA_URL) ?: ""), "", ""))
         idx = intent.getIntExtra(EXTRA_I, 0).coerceIn(0, llista.size - 1)
         val prefs = getSharedPreferences("ajustos", Context.MODE_PRIVATE)
         vol = if (intent.hasExtra(EXTRA_VOL)) intent.getFloatExtra(EXTRA_VOL, 1f) else prefs.getFloat("vol_canal", 1f)
@@ -112,6 +125,8 @@ class ReproductorActivity : Activity() {
             override fun onPlayerError(e: PlaybackException) {
                 val c = llista[idx]
                 if (intentUrl + 1 < c.urls.size) { intentUrl++; posa(); return }
+                // Aquí no va: es prova amb el reproductor de sempre, que el sap obrir d'una altra manera
+                if (!provatVell) { provatVell = true; passaAlVell(); return }
                 et.animate().cancel(); et.alpha = 1f
                 et.text = "Ara no es pot veure " + c.nom + ". Prova un altre canal amb amunt o avall."
             }
@@ -128,8 +143,11 @@ class ReproductorActivity : Activity() {
         Toast.makeText(this, if (bt) "Altaveu Bluetooth connectat: el canal sona per la tele" else "Sense altaveu Bluetooth", Toast.LENGTH_SHORT).show()
     }
 
+    private var provatVell = false
+
     private fun posa() {
         val c = llista[idx]
+        if (intentUrl == 0) { if (primer) primer = false else anota(c.nom) } // el primer ja l'ha comptat maite TV
         et.animate().cancel(); et.alpha = 1f; et.text = c.nom + " · Connectant..."
         val p = player ?: return
         p.setMediaItem(MediaItem.fromUri(Uri.parse(c.urls.getOrElse(intentUrl) { "" })))
@@ -139,8 +157,13 @@ class ReproductorActivity : Activity() {
     private fun canvia(d: Int) {
         if (llista.size < 2) return
         idx = (idx + d + llista.size) % llista.size; intentUrl = 0
+        provatVell = false
         if (esNatiu(llista[idx].nom)) { posa(); return }
-        // Aquest canal va amb el reproductor de sempre: s'hi passa amb la mateixa llista i el mateix volum
+        passaAlVell()
+    }
+
+    /** El canal triat va amb el reproductor de sempre: s'hi passa amb la mateixa llista i el mateix volum. */
+    private fun passaAlVell() {
         try {
             startActivity(Intent(this, NavegadorActivity::class.java)
                 .putExtra(NavegadorActivity.EXTRA_URL, "file:///android_asset/web/tele/tele.html?i=$idx&proves=1&vol=$vol")
@@ -160,24 +183,104 @@ class ReproductorActivity : Activity() {
     }
 
     override fun onKeyDown(keyCode: Int, event: KeyEvent?): Boolean {
+        if (graella?.visibility == android.view.View.VISIBLE) {
+            when (keyCode) {
+                KeyEvent.KEYCODE_DPAD_UP -> { marca((sel - 1 + llista.size) % llista.size); return true }
+                KeyEvent.KEYCODE_DPAD_DOWN -> { marca((sel + 1) % llista.size); return true }
+                KeyEvent.KEYCODE_DPAD_CENTER, KeyEvent.KEYCODE_ENTER -> {
+                    tancaGraella()
+                    if (sel != idx) { canvia(sel - idx) }
+                    return true
+                }
+                KeyEvent.KEYCODE_BACK, KeyEvent.KEYCODE_ESCAPE, KeyEvent.KEYCODE_DPAD_RIGHT -> { tancaGraella(); return true }
+                KeyEvent.KEYCODE_DPAD_LEFT -> return true
+            }
+        }
         when (keyCode) {
             KeyEvent.KEYCODE_BACK, KeyEvent.KEYCODE_ESCAPE -> { finish(); return true }
             KeyEvent.KEYCODE_DPAD_UP, KeyEvent.KEYCODE_CHANNEL_UP -> { canvia(-1); return true }
             KeyEvent.KEYCODE_DPAD_DOWN, KeyEvent.KEYCODE_CHANNEL_DOWN -> { canvia(1); return true }
             KeyEvent.KEYCODE_DPAD_LEFT -> { volum(-0.1f); return true }
             KeyEvent.KEYCODE_DPAD_RIGHT -> { volum(0.1f); return true }
-            KeyEvent.KEYCODE_DPAD_CENTER, KeyEvent.KEYCODE_ENTER -> {
-                et.animate().cancel(); et.alpha = 1f; et.text = llista[idx].nom
-                et.removeCallbacks(amagaEt); et.postDelayed(amagaEt, 3000); return true
-            }
+            KeyEvent.KEYCODE_DPAD_CENTER, KeyEvent.KEYCODE_ENTER -> { obreGraella(); return true }
         }
         return super.onKeyDown(keyCode, event)
+    }
+
+    /* Graella de canals a l'esquerra, a sobre del vídeo, que continua sonant */
+    private fun obreGraella() {
+        if (llista.size < 2) return
+        if (graella == null) pintaGraella()
+        graella?.visibility = android.view.View.VISIBLE
+        marca(idx)
+    }
+    private fun tancaGraella() { graella?.visibility = android.view.View.GONE }
+    private fun dp(v: Int) = (v * resources.displayMetrics.density).toInt()
+    private fun pintaGraella() {
+        val g = FrameLayout(this)
+        g.background = android.graphics.drawable.GradientDrawable(android.graphics.drawable.GradientDrawable.Orientation.LEFT_RIGHT,
+            intArrayOf(Color.parseColor("#F0101418"), Color.parseColor("#D8101418"), Color.parseColor("#00101418")))
+        val sc = android.widget.ScrollView(this); sc.isVerticalScrollBarEnabled = false; sc.isFocusable = false
+        val col = LinearLayout(this); col.orientation = LinearLayout.VERTICAL; col.setPadding(dp(24), dp(20), dp(16), dp(40))
+        val cap = TextView(this); cap.text = "Canals · OK canvia · Enrere tanca"; cap.setTextColor(Color.parseColor("#AAB4C0")); cap.textSize = 13f
+        cap.setPadding(dp(8), 0, 0, dp(10)); col.addView(cap)
+        var grup = ""
+        files.clear()
+        llista.forEachIndexed { i, c ->
+            if (c.grup.isNotEmpty() && c.grup != grup) {
+                grup = c.grup
+                val h = TextView(this); h.text = grup.uppercase(); h.setTextColor(Color.parseColor("#EA5B2A")); h.textSize = 11f
+                h.setPadding(dp(8), dp(12), 0, dp(4)); h.letterSpacing = 0.08f; col.addView(h)
+            }
+            val f = LinearLayout(this); f.orientation = LinearLayout.HORIZONTAL; f.gravity = Gravity.CENTER_VERTICAL
+            f.setPadding(dp(8), dp(5), dp(8), dp(5))
+            val im = android.widget.ImageView(this); im.scaleType = android.widget.ImageView.ScaleType.FIT_CENTER
+            im.background = GradientDrawable().apply { setColor(Color.parseColor("#26FFFFFF")); cornerRadius = dp(4).toFloat() }
+            im.setPadding(dp(3), dp(3), dp(3), dp(3))
+            f.addView(im, LinearLayout.LayoutParams(dp(56), dp(32)))
+            val t = TextView(this); t.text = c.nom; t.setTextColor(Color.WHITE); t.textSize = 15f; t.setSingleLine(); t.setPadding(dp(12), 0, 0, 0)
+            f.addView(t, LinearLayout.LayoutParams(-1, -2))
+            col.addView(f, LinearLayout.LayoutParams(-1, -2))
+            files.add(f)
+            if (c.logo.isNotEmpty()) posaLogo(im, c.logo)
+        }
+        sc.addView(col)
+        g.addView(sc, FrameLayout.LayoutParams(-1, -1))
+        val arrel = findViewById<FrameLayout>(android.R.id.content)
+        arrel.addView(g, FrameLayout.LayoutParams((resources.displayMetrics.widthPixels * 0.34f).toInt(), -1, Gravity.START))
+        graella = g; scroll = sc
+    }
+    private fun posaLogo(im: android.widget.ImageView, url: String) {
+        synchronized(logos) { logos[url] }?.let { im.setImageBitmap(it); return }
+        feina.execute {
+            try {
+                val c = java.net.URL(url).openConnection() as java.net.HttpURLConnection
+                c.connectTimeout = 8000; c.readTimeout = 8000
+                val b = c.inputStream.use { android.graphics.BitmapFactory.decodeStream(it) }
+                c.disconnect()
+                if (b != null) { synchronized(logos) { logos[url] = b }; runOnUiThread { im.setImageBitmap(b) } }
+            } catch (e: Exception) {}
+        }
+    }
+    private fun marca(i: Int) {
+        sel = i
+        files.forEachIndexed { k, f ->
+            f.background = when {
+                k == sel -> GradientDrawable().apply { setColor(Color.parseColor("#EA5B2A")); cornerRadius = dp(8).toFloat() }
+                k == idx -> GradientDrawable().apply { setColor(Color.parseColor("#33FFFFFF")); cornerRadius = dp(8).toFloat() }
+                else -> null
+            }
+        }
+        val f = files.getOrNull(sel) ?: return
+        val sc = scroll ?: return
+        sc.post { sc.smoothScrollTo(0, Math.max(0, f.top - sc.height / 2 + f.height / 2)) }
     }
 
     override fun onStop() { super.onStop(); player?.pause() }
 
     override fun onDestroy() {
         player?.release(); player = null
+        feina.shutdownNow()
         Musica.tornaSiCal(this, musicaAbans)
         super.onDestroy()
     }
