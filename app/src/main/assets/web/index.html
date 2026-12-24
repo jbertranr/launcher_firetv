@@ -250,7 +250,7 @@ body.nou .marca-inici{position:fixed;right:-2vw;bottom:-3vw;z-index:0}
 .rec-pant .ac svg{fill:rgba(255,255,255,.85)}
 
 /* El cor de les receptes que m'agraden: sempre visible, buit o vermell */
-:root{--cor:#e5484d}body.proves{--cor:#e07a80}
+:root{--cor:#e5484d}body.nou{--cor:#e07a80}
 .ct .orig{position:absolute;left:.6vw;bottom:.6vw;z-index:2;display:flex;align-items:center;gap:.35vw;padding:.2vw .6vw .2vw .45vw;border-radius:1vw;background:rgba(8,16,40,.62);font-size:.85vw;font-weight:600;color:#fff;line-height:1.2}
 .ct .orig svg{width:1vw;height:1vw;fill:#fff}
 .ct.tv .im{position:relative}
@@ -741,7 +741,7 @@ var TIPUS = {proves:"En desenvolupament", webs:"Les teves adreces", tele:"Canals
 var REAL = typeof window.Llancador !== "undefined";
 var PROVES = /[?&]proves=1/.test(location.search);
 /* NOU: el disseny nou (el que va començar a Proves) ja és el de la pantalla principal. Per provar canvis
-   només a Proves, cal posar-los darrere de PROVES i no de NOU. Les principals antigues són a les branques claude/arxiu-principal-antiga-0.46 i -0.65. */
+   només a Proves, cal posar-los darrere de PROVES i no de NOU. Les principals antigues són a les branques claude/arxiu-principal-antiga-0.46, -0.65 i -0.70. */
 var NOU = true;
 if (PROVES) document.body.classList.add("proves");
 if (NOU) document.body.classList.add("nou");
@@ -850,7 +850,7 @@ function carregaConfig(cb){
 var CFG, RAJ=[];
 function pinta(cfg){
   CFG=cfg;
-  if (PROVES) { pintaInici2(cfg); return; }
+  if (NOU) { pintaInici2(cfg); return; }
   $("titol").textContent = cfg.titol || "maite TV";
   var g=$("graella"); g.style.setProperty("--col", cfg.columnes || 4); g.innerHTML="";
   RAJ = (cfg.rajoles || []).filter(function(r){ return r.tipus !== "proves"; });
@@ -892,7 +892,7 @@ function pintaInici2(cfg){
   });
   var cfgI = (cfg.rajoles || []).filter(function(r){ return r.tipus === "ajustos"; })[0] || {id:"configuracio", nom:"Configuració", tipus:"ajustos"};
   RAJ.push(Object.assign({}, cfgI, {i2:"cfg"}));
-  RAJ.push({id:"surt-proves", nom:"Principal", tipus:"proves", icona:"proves", i2:"surt"});
+  RAJ.push(PROVES ? {id:"surt-proves", nom:"Principal", tipus:"proves", icona:"proves", i2:"surt"} : {id:"proves", nom:"Proves", tipus:"proves", icona:"proves", i2:"surt"});
   var t = document.createElement("div"); t.className = "i2-tit"; t.textContent = "L'últim que has fet"; g.appendChild(t);
   var up = document.createElement("div"); up.className = "i2-up"; g.appendChild(up);
   up.appendChild(targetaDarreraRecepta());
@@ -903,13 +903,13 @@ function pintaInici2(cfg){
   RAJ.forEach(function(r, i){
     var el = document.createElement("div"); el.tabIndex = 0;
     if (r.i2 === "cfg") { el.className = "raj i2-eina"; el.innerHTML = IC.configuracio + '<span>Configuració</span>'; baix.appendChild(el); }
-    else if (r.i2 === "surt") { el.className = "raj i2-eina"; el.innerHTML = IC.proves + '<span>Principal</span>'; baix.appendChild(el); }
+    else if (r.i2 === "surt") { el.className = "raj i2-eina"; el.innerHTML = IC.proves + '<span>' + (PROVES ? 'Principal' : 'Proves') + '</span>'; baix.appendChild(el); }
     else {
       el.className = "raj i2-b"; el.style.setProperty("--c", r.color || "#555");
       el.innerHTML = '<span class="i">' + (IC[r.icona] || IC[r.tipus] || IC.app) + '</span><b>' + esc(r.nom) + '</b><small>' + esc(r.descripcio || "") + '</small>';
       sec.appendChild(el);
     }
-    el.addEventListener("click", function(){ posa(el); var k = indexInici(el); obre(i); localStorage.setItem("ultima-proves", k); });
+    el.addEventListener("click", function(){ posa(el); var k = indexInici(el); obre(i); localStorage.setItem(PROVES ? "ultima-proves" : "ultima", k); });
   });
   var o={}; try{ o=JSON.parse(L.origenConfig()); }catch(e){}
   $("versio").textContent = "Versió " + (o.versio || "?");
@@ -917,7 +917,7 @@ function pintaInici2(cfg){
 }
 // Torna a pintar l'inici (dades noves, tornada d'una altra pantalla) sense moure el focus
 function refaInici(){
-  if (!PROVES || !CFG || !$("graella").classList.contains("i2")) return;
+  if (!NOU || !CFG || !$("graella").classList.contains("i2")) return;
   if (document.querySelector(".panell.obert") || $("pcar").classList.contains("obert") || (FIN && FIN.obert)) return;
   var k = ACT && ACT.closest && ACT.closest("#graella") ? indexInici(ACT) : -1;
   pintaInici2(CFG);
@@ -926,7 +926,7 @@ function refaInici(){
 function indexInici(el){ return Array.prototype.indexOf.call($("graella").querySelectorAll(".raj"), el); }
 function targetaInici(cls, html, fer){
   var el = document.createElement("div"); el.className = "raj " + cls; el.tabIndex = 0; el.innerHTML = html;
-  el.addEventListener("click", function(){ posa(el); localStorage.setItem("ultima-proves", indexInici(el)); fer(); });
+  el.addEventListener("click", function(){ posa(el); localStorage.setItem(PROVES ? "ultima-proves" : "ultima", indexInici(el)); fer(); });
   return el;
 }
 function targetaDarreraRecepta(){
@@ -1762,7 +1762,7 @@ function alFocus(el){
   $("car-llum").style.setProperty("--lc", col);
   var xips = (u.t ? '<span>' + IC.rellotge + 'Oberta ' + esc(quanFa(u.t)) + '</span>' : '<span>' + IC.rellotge + 'Encara no l\'has oberta des de maite TV</span>') +
     (u.n ? '<span>' + IC.grafic + u.n + (u.n === 1 ? ' vegada' : ' vegades') + '</span>' : '') +
-    (fav ? (PROVES ? '<span class="cor-si">' + IC.cor + 'Preferida</span>' : '<span class="pref">' + IC.estrella + 'Preferida</span>') : '');
+    (fav ? (NOU ? '<span class="cor-si">' + IC.cor + 'Preferida</span>' : '<span class="pref">' + IC.estrella + 'Preferida</span>') : '');
   h.innerHTML = '<div class="hr-ic hr-anim" style="--c:' + col + '"><span>' + esc((w.nom || d || "?").trim().charAt(0).toUpperCase()) + '</span>' +
     '<img alt="" src="https://www.google.com/s2/favicons?sz=256&domain_url=' + encodeURIComponent(w.url) + '" onload="if(this.naturalWidth>32){this.style.display=\'block\'}"></div>' +
     '<div class="hr-tx hr-anim"><div class="hr-nm">' + esc(w.nom || d) + '</div><div class="hr-dm">' + esc(d) + '</div><div class="hr-xips">' + xips + '</div></div>' + aj;
@@ -1815,9 +1815,9 @@ function pintaCar(){
   var darreres = amb.slice().sort(function(a, b){ return (us[b].t||0) - (us[a].t||0); }).slice(0, 12).map(function(k){ return per[k]; });
   var mes = amb.slice().sort(function(a, b){ return (us[b].n||0) - (us[a].n||0) || (us[b].t||0) - (us[a].t||0); }).slice(0, 12).map(function(k){ return per[k]; });
   var files = CAR === "canals" ? filesCanals(tots, fav, darreres, mes) : CAR === "fons" ? filesFons(tots) : CAR === "receptes" ? filesReceptes(tots, fav, darreres) : CAR === "config" ? filesConfig(tots) : [
-    {id:"fav", ic: PROVES ? "cor" : "estrella", c: PROVES ? "var(--cor)" : "#f2a93b", tit: CAR === "webs" && PROVES ? "Webs favorites" : "Preferides", sub: fav.length ? "les que tries tu" : "", el: fav,
+    {id:"fav", ic: NOU ? "cor" : "estrella", c: NOU ? "var(--cor)" : "#f2a93b", tit: CAR === "webs" && NOU ? "Webs favorites" : "Preferides", sub: fav.length ? "les que tries tu" : "", el: fav,
      buit: "Encara no n'hi ha. Ves a qualsevol " + (CAR === "apps" ? "aplicació" : "web") + " d'aquí sota i prem ☰ (el botó de les tres ratlles) per posar-la aquí."},
-    {id:"dar", ic:"rellotge", c:"#3e9bf0", tit: CAR === "webs" && PROVES ? "Consultades darrerament" : "Fetes servir darrerament", el: darreres, buit: "Quan n'obris alguna des de maite TV, sortirà aquí."},
+    {id:"dar", ic:"rellotge", c:"#3e9bf0", tit: CAR === "webs" && NOU ? "Consultades darrerament" : "Fetes servir darrerament", el: darreres, buit: "Quan n'obris alguna des de maite TV, sortirà aquí."},
     {id:"mes", ic:"grafic", c:"#46a758", tit:"Les més utilitzades", el: mes, buit: "maite TV va comptant les vegades que obres cada una."},
     {id:"tot", ic:"apps", c:"#9b6cf0", tit: CAR === "apps" ? "Totes les aplicacions" : "Totes les meves webs", sub: tots.length + "", el: tots}
   ];
@@ -1828,7 +1828,7 @@ function pintaCar(){
     if (lloc.firstChild !== CAMP_REC || !CAMP_REC) { lloc.innerHTML = ""; lloc.appendChild(campReceptes()); }
     xipsReceptes();
   } else if (CAR === "receptes") cos.appendChild(campReceptes());
-  else if (CAR === "webs" && PROVES) {
+  else if (CAR === "webs" && NOU) {
     var ll = $("car-cerca-lloc");
     if (!ll) { ll = document.createElement("div"); ll.id = "car-cerca-lloc"; $("car-heroi").parentNode.insertBefore(ll, $("car-cos")); }
     if (ll.firstChild !== CAMP_INT || !CAMP_INT) { ll.innerHTML = ""; ll.appendChild(campInternet()); }
@@ -1858,7 +1858,7 @@ function pintaCar(){
   }
   dest = dest || cos.querySelector(".ct");
   if (CAR === "receptes" && (!focus || !focus.clau) && !PRIMER_RESULTAT) dest = $("car-text");
-  if (CAR === "webs" && PROVES && (!focus || !focus.clau) && $("int-text")) dest = $("int-text");
+  if (CAR === "webs" && NOU && (!focus || !focus.clau) && $("int-text")) dest = $("int-text");
   if (PRIMER_RESULTAT) { dest = cos.querySelector('.ct[data-fila="res"]') || dest; PRIMER_RESULTAT = false; }
   ENTRADA = false;
   if (FIN.obert) { refaCorsFinestra(); return; }
@@ -1866,7 +1866,7 @@ function pintaCar(){
 }
 function obreCar(tipus){
   CAR = tipus; ACT = null; CAR_ACT = null; HEROI = null; ENTRADA = true;
-  $("car-titol").textContent = tipus === "apps" ? "Aplicacions" : tipus === "canals" ? "TeleMaite" : tipus === "fons" ? "Fons de pantalla" : tipus === "receptes" ? "Receptes" : tipus === "config" ? "Configuració" : PROVES ? "Internet" : "Les meves webs";
+  $("car-titol").textContent = tipus === "apps" ? "Aplicacions" : tipus === "canals" ? "TeleMaite" : tipus === "fons" ? "Fons de pantalla" : tipus === "receptes" ? "Receptes" : tipus === "config" ? "Configuració" : NOU ? "Internet" : "Les meves webs";
   if (tipus === "canals") obreCanalsProves();
   if (tipus === "receptes" && NOU) setTimeout(completaFotos, 1500);
   var pp = $("pcar").querySelector(".pc-peu span");
@@ -1876,13 +1876,13 @@ function obreCar(tipus){
   // Totes les pantalles de carrusels fan servir el disseny de la Tele (vista gran a dalt i targetes 16:9)
   $("pcar").classList.remove("webs");
   $("pcar").classList.add("tele");
-  $("pcar").classList.toggle("recp", (tipus === "receptes" && NOU) || (tipus === "webs" && PROVES)); xipsReceptes();
+  $("pcar").classList.toggle("recp", (tipus === "receptes" && NOU) || (tipus === "webs" && NOU)); xipsReceptes();
   $("pcar").classList.add("obert"); $("car-cos").scrollTop = 0; pintaCar();
 }
 function tancaCar(){
   if (!$("pcar").classList.contains("obert")) return false;
   $("pcar").classList.remove("obert", "tele"); CAR = null; aturaPrevia(); aturaMiniatura();
-  if (PROVES) refaInici();
+  if (NOU) refaInici();
   var els=$("graella").querySelectorAll(".raj"); posa(els[ultima()]||els[0]); return true;
 }
 function menuCar(el){
@@ -1901,7 +1901,7 @@ function menuCar(el){
   var w = mevesWebs(), i = -1; w.forEach(function(x, j){ if (x.url === clau) i = j; }); if (i < 0) return;
   var fav = preferides("webs").indexOf(clau) >= 0;
   var d = segona(w[i].nom || domini(w[i].url), domini(w[i].url));
-  d.appendChild(rajolaAccio(fav ? "Treu-la de preferides" : "Posa-la a preferides", PROVES ? "cor" : "estrella", PROVES ? "var(--cor)" : "#f2a93b", function(){
+  d.appendChild(rajolaAccio(fav ? "Treu-la de preferides" : "Posa-la a preferides", NOU ? "cor" : "estrella", NOU ? "var(--cor)" : "#f2a93b", function(){
     avisa(canviaPreferida("webs", clau) ? "Posada a les preferides" : "Treta de les preferides"); tancaWebs();
   }));
   d.appendChild(rajolaAccio("Canvia el nom", "teclat", "#9b6cf0", function(){ formulari(i); }));
@@ -1993,7 +1993,7 @@ function filesCanals(tots, fav, darrers, mes){
     sub: TELE_OK ? "la tele no té canals sintonitzats" : "connectant amb la tele"});
   // 2. Els darrers que has mirat (l'últim, al davant), els preferits i els més vistos
   f.push({id:"dar", ic:"rellotge", c:"#3e9bf0", tit:"Vistos darrerament", el: darrers, buit:"Quan miris algun canal des de maite TV, sortirà aquí."});
-  f.push({id:"fav", ic: PROVES ? "cor" : "polze", c: PROVES ? "var(--cor)" : "#f2a93b", tit:"Preferits", sub: fav.length ? "els que tries tu" : "", el: perRecents(fav),
+  f.push({id:"fav", ic: NOU ? "cor" : "polze", c: NOU ? "var(--cor)" : "#f2a93b", tit:"Preferits", sub: fav.length ? "els que tries tu" : "", el: perRecents(fav),
      buit:"Encara no n'hi ha. Ves a qualsevol canal d'aquí sota i prem ☰ (el botó de les tres ratlles) per posar-lo aquí."});
   f.push({id:"mes", ic:"grafic", c:"#46a758", tit:"Els més vistos", el: mes, buit:"maite TV va comptant les vegades que mires cada canal."});
   // 3. Els grups de canals
@@ -2029,9 +2029,9 @@ function targetaCanal(x, fila){
   el.innerHTML = '<div class="im' + (x.tipus === "acc" ? ' amb' : '') + (cp ? ' tv-fot' : '') + (fl ? ' plena' + (fl.indexOf("gradient") >= 0 ? ' degr' : '') : '') + '">' + (cp ? '<img class="fr" alt="" src="' + cp.d + '">' : '') +
     '<span class="lt">' + esc(x.nom) + '</span>' + cos + (cp ? '<span class="nm2">' + esc(x.nom) + '</span>' : '') +
     (x.tipus === "ant" ? '<span class="nu">' + esc(x.n) + '</span>' : '') +
-    (PROVES && x.tipus !== "acc" ? '<span class="orig">' + (x.tipus === "ant" ? IC.antena + 'Antena' : x.tipus === "app" ? IC.apps + 'Aplicació' : IC.globus + 'Internet') + '</span>' : '') + '</div>' +
-    '<div class="tx"><div class="nm">' + esc(x.nom) + '</div></div><span class="es">' + (PROVES ? (el.classList.contains("fav") ? IC.cor : IC.corbuit) : IC.polze) + '</span>';
-  if (PROVES && x.tipus !== "acc") el.classList.add("amb-cor");
+    (NOU && x.tipus !== "acc" ? '<span class="orig">' + (x.tipus === "ant" ? IC.antena + 'Antena' : x.tipus === "app" ? IC.apps + 'Aplicació' : IC.globus + 'Internet') + '</span>' : '') + '</div>' +
+    '<div class="tx"><div class="nm">' + esc(x.nom) + '</div></div><span class="es">' + (NOU ? (el.classList.contains("fav") ? IC.cor : IC.corbuit) : IC.polze) + '</span>';
+  if (NOU && x.tipus !== "acc") el.classList.add("amb-cor");
   el.addEventListener("click", function(){
     posa(el);
     if (x.tipus === "web" && ampliaPantalla(function(){ obreCanalWeb(x); })) return;
@@ -2087,7 +2087,7 @@ function alFocusCanal(el){
   var xips = (x.tipus === "web" ? '<span class="dir"><i></i>En directe</span>' : '') +
     (x.tipus !== "acc" ? (u.t ? '<span>' + IC.rellotge + 'Vist ' + esc(quanFa(u.t)) + '</span>' : '<span>' + IC.rellotge + 'Encara no l\'has mirat des de maite TV</span>') : '') +
     (u.n ? '<span>' + IC.grafic + u.n + (u.n === 1 ? ' vegada' : ' vegades') + '</span>' : '') +
-    (fav ? (PROVES ? '<span class="cor-si">' + IC.cor + 'Preferit</span>' : '<span class="pref">' + IC.polze + 'Preferit</span>') : '');
+    (fav ? (NOU ? '<span class="cor-si">' + IC.cor + 'Preferit</span>' : '<span class="pref">' + IC.polze + 'Preferit</span>') : '');
   var desc = x.tipus === "acc" ? "Canvia la tele LG a l'antena. Amunt i avall canvien de canal i Enrere torna a maite TV." :
     x.tipus === "app" ? "S'obre l'aplicació al Fire TV." : x.tipus === "ant" ? "Es veu per l'antena de la LG; maite TV fa de comandament." : esc(x.grup || "");
   var pant = x.tipus === "app" && ICONES[x.paquet] ? '<img class="ap" alt="" src="' + ICONES[x.paquet] + '" onload="this.parentNode.classList.add(\'amb\')">' :
@@ -2273,9 +2273,9 @@ function targetaTv(x, fila){
   var g = dadesTv(x);
   el.style.setProperty("--f", g.fons);
   el.innerHTML = '<div class="im plena' + (g.amb ? ' amb' : '') + '"><span class="lt">' + esc(x.nom) + '</span>' + g.cos + '</div>' +
-    '<div class="tx"><div class="nm">' + esc(x.nom) + '</div></div><span class="es">' + (PROVES ? (el.classList.contains("fav") ? IC.cor : IC.corbuit) : IC.estrella) + '</span>';
+    '<div class="tx"><div class="nm">' + esc(x.nom) + '</div></div><span class="es">' + (NOU ? (el.classList.contains("fav") ? IC.cor : IC.corbuit) : IC.estrella) + '</span>';
   if (x.clau === "+afegeix") return el;
-  if (PROVES) el.classList.add("amb-cor");
+  if (NOU) el.classList.add("amb-cor");
   el.addEventListener("click", function(){
     posa(el); anota(CAR, x.clau, x.nom);
     if (CAR === "apps") L.obreApp(JSON.stringify([x.clau])); else obreUrl(x.clau);
@@ -2290,7 +2290,7 @@ function alFocusTv(el){
   }, 0);
   var clau = el.dataset ? el.dataset.clau || "" : ""; if (clau === HEROI) return; HEROI = clau;
   var h = $("car-heroi"), x = null;
-  if (PROVES && CAR === "webs" && (el.id === "int-text" || clau.indexOf("int:") === 0)) {
+  if (NOU && CAR === "webs" && (el.id === "int-text" || clau.indexOf("int:") === 0)) {
     $("car-llum").style.setProperty("--lc", "#4f6bd8");
     var nav = clau === "int:nav";
     h.innerHTML = '<div class="tv-hr hr-anim"><div class="hr-tx"><div class="tv-gr">Internet</div><div class="hr-nm">' + (nav ? "Navegador" : "Busca a internet") + '</div>' +
@@ -2308,7 +2308,7 @@ function alFocusTv(el){
   var desc = af ? "Tria-les de la llista o escriu l'adreça." : app ? "S'obre al Fire TV." : "S'obre dins de maite TV, amb el punter i el teclat propi.";
   var xips = af ? "" : (u.t ? '<span>' + IC.rellotge + (app ? 'Oberta ' : 'Oberta ') + esc(quanFa(u.t)) + '</span>' : '<span>' + IC.rellotge + 'Encara no l\'has oberta des de maite TV</span>') +
     (u.n ? '<span>' + IC.grafic + u.n + (u.n === 1 ? ' vegada' : ' vegades') + '</span>' : '') +
-    (fav ? (PROVES ? '<span class="cor-si">' + IC.cor + 'Preferida</span>' : '<span class="pref">' + IC.estrella + 'Preferida</span>') : '');
+    (fav ? (NOU ? '<span class="cor-si">' + IC.cor + 'Preferida</span>' : '<span class="pref">' + IC.estrella + 'Preferida</span>') : '');
   h.innerHTML = '<div class="tv-hr hr-anim">' +
     '<div class="hr-tx"><div class="tv-gr">' + gr + '</div><div class="hr-nm">' + esc(x.nom) + '</div><div class="hr-dm">' + desc + '</div><div class="hr-xips">' + xips + '</div></div>' +
     '<div class="tv-pant"><div class="tv-lg tv-gen plena' + (g.amb ? ' amb' : '') + '" style="--f:' + g.fons + '"><span class="lt">' + esc(x.nom) + '</span>' + g.cos + '</div></div>' +
