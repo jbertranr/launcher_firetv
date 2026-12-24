@@ -278,6 +278,16 @@ body.proves #pcar #car-cerca-lloc{display:none}
 .car-lupa.focus{border-color:#fff;transform:scale(1.06)}
 /* Proves: finestra de cerca amb el teclat de maite TV */
 #fin.f2 .fin-caixa{inset:1.6vw 2.6vw}
+#cmob{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;background:rgba(5,10,24,.78)}
+#cmob.obert{display:flex}
+#cmob .cm-caixa{display:flex;gap:3vw;align-items:center;padding:3vw 3.4vw;border-radius:1.6vw;background:#16234a;border:.15vw solid rgba(255,255,255,.18);box-shadow:0 2vw 5vw rgba(0,0,0,.5);max-width:72vw}
+#cmob .cm-tx{flex:1;min-width:0;font-size:1.4vw;color:#d5dbe7}
+#cmob .cm-tit{font-size:2.6vw;font-weight:700;color:#fff;margin:.4vw 0 1.2vw}
+#cmob ol{margin:0 0 1.2vw;padding-left:1.6vw;line-height:1.6}
+#cmob .cm-url{font-size:1.1vw;color:var(--suau);margin-bottom:1vw}
+#cmob .cm-pista{font-size:1.15vw;color:var(--suau)}#cmob .cm-pista b{color:#fff}
+#cmob .cm-msg{margin-top:1vw;font-size:1.5vw;font-weight:600;color:#7fd6a0}
+#cmob .cm-qr{width:20vw;height:20vw;border-radius:1vw;background:#fff;padding:1vw;image-rendering:pixelated;flex:none}
 #fin.f2.web .fin-cap2,#fin.f2.web .fin-det,#fin.f2.web .fin-gr{display:none!important}
 #fin.f2 .fin-sg svg{width:1.1vw;height:1.1vw;fill:currentColor;margin-right:.45vw;opacity:.8}
 #fin.f2 .fin-sg.dar svg{width:1.1vw;height:1.1vw;fill:currentColor;margin-right:.45vw;opacity:.8}
@@ -871,6 +881,8 @@ var L = REAL ? window.Llancador : {
   teleIp: function(){ return ""; },
   teleConnectaIp: function(ip){ setTimeout(function(){ window.teleAvis("connectada", {ip:ip}); }, 800); },
   websPendents: function(){ return "[]"; },
+  copiaEngega: function(){ return JSON.stringify({url:"http://192.168.1.50:8765/vistaPrevia", qr:""}); },
+  copiaAtura: function(){},
   cercaYoutube: function(t){ avisa("A la tele es buscaria a YouTube: " + t); return true; },
   comprovaVersio: function(){ if (/avis=1/.test(location.search + (parent !== window ? parent.location.search : ""))) setTimeout(function(){ window.versioRemota(JSON.stringify({versio:"0.9", codi:99})); }, 300); },
   actualitza: function(){ var pc=0, t=setInterval(function(){ pc+=20; window.progresActualitzacio(pc); if(pc>=100){ clearInterval(t); avisa("A la tele s'obriria l'instal·lador"); } }, 300); }
@@ -895,6 +907,18 @@ var L = REAL ? window.Llancador : {
     try { L.desaPrefs(JSON.stringify(o)); } catch(e){}
   };
   // Quan s'acaba de donar el permís: primer recupera la còpia (si n'hi ha) i després desa
+  // Còpia al mòbil: les dades que es baixen i la recuperació d'una còpia enviada des del mòbil
+  window.dadesCopia = function(){ var o = {}; CLAUS.forEach(function(k){ var v = localStorage.getItem(k); if (v != null) o[k] = v; }); return JSON.stringify(o); };
+  window.copiaRebuda = function(text){
+    var o = null; try { o = JSON.parse(text); } catch(e){}
+    var w = o && (o.web || o); var n = 0;
+    if (w && typeof w === "object") CLAUS.forEach(function(k){ if (typeof w[k] === "string") { localStorage.setItem(k, w[k]); n++; } });
+    var m = document.getElementById("cm-msg");
+    if (!n) { if (m) m.textContent = "Aquest fitxer no porta res de maite TV."; return; }
+    window.desaPrefs();
+    if (m) m.textContent = "Còpia recuperada. maite TV es torna a obrir...";
+    setTimeout(function(){ if (L.copiaAtura) L.copiaAtura(); location.reload(); }, 2500);
+  };
   window.prefsPermis = function(){ var c = recupera(); window.desaPrefs(); if (c) location.reload(); };
   try {
     var orig = Storage.prototype.setItem;
@@ -2439,6 +2463,22 @@ function alFocusTv(el){
 }
 
 
+/* ---------- Proves: còpia al mòbil amb un codi QR (servidor només dins de la wifi de casa) ---------- */
+function obreCopiaMobil(){
+  var o = $("cmob");
+  if (!o) { o = document.createElement("div"); o.id = "cmob"; document.body.appendChild(o); }
+  var d = {}; try { d = JSON.parse(L.copiaEngega ? L.copiaEngega(window.dadesCopia ? window.dadesCopia() : "{}") || "{}" : "{}"); } catch(e){}
+  o.innerHTML = '<div class="cm-caixa"><div class="cm-tx"><div class="tv-gr">Còpia al mòbil</div><div class="cm-tit">Escaneja el codi amb el mòbil</div>' +
+    (d.url ? '<ol><li>El mòbil ha d\'estar a la mateixa wifi que la tele.</li><li>Obre la càmera i apunta al codi.</li><li>A la pàgina que s\'obre, prem «Baixa la còpia» per guardar-la, o tria un fitxer per recuperar-lo aquí.</li></ol>' +
+      '<div class="cm-url">' + esc(d.url.replace(/\/[^\/]+$/, "/...")) + '</div>' : '<p>La tele no és a cap wifi, o no s\'ha pogut obrir la connexió. Comprova la wifi i torna-ho a provar.</p>') +
+    '<div class="cm-pista"><b>Enrere</b> per tancar. En tancar, el codi deixa de funcionar.</div><div class="cm-msg" id="cm-msg"></div></div>' +
+    (d.qr ? '<img class="cm-qr" alt="" src="' + d.qr + '">' : '') + '</div>';
+  o.classList.add("obert");
+}
+function tancaCopiaMobil(){
+  var o = $("cmob"); if (!o || !o.classList.contains("obert")) return false;
+  o.classList.remove("obert"); if (L.copiaAtura) L.copiaAtura(); return true;
+}
 /* ---------- Proves: Configuració amb el disseny de la Tele ---------- */
 function versioInstallada(){ var c = 0; try { c = L.codiVersio(); } catch(e){} return c; }
 function elementsConfig(){
@@ -2455,6 +2495,9 @@ function elementsConfig(){
     {clau:"cf:copia", fila:"cuina", nom:"Còpia de seguretat", ic:"llista", c:"#12a594", gr:"maite TV",
       desc:"Webs, preferits, fons i historial es desen a la carpeta Cuina del Fire TV i es recuperen si es reinstal·la.",
       xips:["OK la torna a desar ara"]},
+    PROVES ? {clau:"cf:mobil", fila:"cuina", nom:"Còpia al mòbil", ic:"llista", c:"#d6409f", gr:"maite TV",
+      desc:"Guarda les teves coses al mòbil escanejant un codi, i recupera-les en un Fire TV nou. Només funciona dins de la wifi de casa i mentre el codi és a la pantalla.",
+      xips:["Receptes amb cor, webs, canals i historial"]} : null,
     {clau:"cf:fons", fila:"cuina", nom:"Fons de pantalla", ic:"fons", c:"#2fa3a0", gr:"maite TV",
       desc:"Blau, una foto de Vilassar de Mar o totes alhora, que van canviant.", xips:[]},
     {clau:"cf:tele", fila:"tele", nom: TELE_OK ? "La tele està connectada" : "Connexió a la tele", ic:"antena", c:"#ea5b2a", gr:"Tele LG",
@@ -2464,10 +2507,10 @@ function elementsConfig(){
       desc:"Surt de la zona de proves i torna a la pantalla principal.", xips:[]}
     : {clau:"cf:proves", fila:"proves", nom:"Obre la zona de proves", ic:"proves", c:"#f2a93b", gr:"Proves",
       desc:"Una còpia de maite TV on es proven els canvis nous abans de passar-los a la pantalla principal.", xips:[]}
-  ];
+  ].filter(Boolean);
 }
 function filesConfig(tots){
-  function de(f){ return tots.filter(function(x){ return x.fila === f; }); }
+  function de(f){ return tots.filter(function(x){ return x && x.fila === f; }); }
   return [
     {id:"fire", ic:"configuracio", c:"#5b5bd6", tit:"Aquest Fire TV", el: de("fire")},
     {id:"cuina", ic:"app", c:"#46a758", tit:"maite TV", el: de("cuina")},
@@ -2487,6 +2530,7 @@ function targetaConfig(x, fila){
     }
     else if (x.clau === "cf:encesa") { var on = !L.obreEnEncendre || L.obreEnEncendre(); if (L.posaObreEnEncendre) L.posaObreEnEncendre(!on); avisa(on ? "maite TV ja no s'obrirà sola en encendre" : "maite TV s'obrirà sola en encendre la tele"); HEROI = null; pintaCar(); posa(document.querySelector('#pcar .ct[data-clau="cf:encesa"]')); }
     else if (x.clau === "cf:copia") { if (window.desaPrefs) window.desaPrefs(); avisa("Preferències desades a la memòria del Fire TV"); }
+    else if (x.clau === "cf:mobil") obreCopiaMobil();
     else if (x.clau === "cf:fons") obreCar("fons");
     else if (x.clau === "cf:tele") { if (L.teleConnecta) { L.teleConnecta(true); avisa("Buscant la tele..."); } setTimeout(function(){ if (CAR === "config") { HEROI = null; pintaCar(); } }, 5000); }
     else if (x.clau === "cf:principal") surtProves();
@@ -3492,7 +3536,7 @@ function pintaSpotify(){
   b.querySelector(".sp-tx").textContent = s ? "Atura la música" : "Spotify";
 }
 function surtProves(){ if (!PROVES) return false; location.href = location.pathname; return true; }
-window.enrere=function(){ return surtAntena() || tancaFinestra() || tancaCerca() || tancaReceptes() || tancaFons() || tancaTele() || tancaWebs() || tancaCar() || tancaPanell() || surtProves(); };
+window.enrere=function(){ return tancaCopiaMobil() || surtAntena() || tancaFinestra() || tancaCerca() || tancaReceptes() || tancaFons() || tancaTele() || tancaWebs() || tancaCar() || tancaPanell() || surtProves(); };
 window.enTornar=function(){
   rellotge(); comprovaVersio(); recullPendents(); refaInici(); if (PROVES) pintaSpotify();
   if (FORA) { FORA = false; if (CAR === "canals") { HEROI = null; aturaPrevia(); var pa = document.querySelector(".tv-pant.amplia"); if (pa) pa.remove(); pintaCar(); } }

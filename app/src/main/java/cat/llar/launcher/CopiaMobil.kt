@@ -1,0 +1,145 @@
+package cat.llar.launcher
+
+import android.graphics.Bitmap
+import android.graphics.Color
+import android.util.Base64
+import com.google.zxing.BarcodeFormat
+import com.google.zxing.EncodeHintType
+import com.google.zxing.qrcode.QRCodeWriter
+import org.json.JSONObject
+import java.io.ByteArrayOutputStream
+import java.net.Inet4Address
+import java.net.NetworkInterface
+import java.net.ServerSocket
+import java.net.Socket
+import java.security.SecureRandom
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
+
+/**
+ * Còpia de seguretat al mòbil: mentre la pantalla del codi és oberta, maite TV fa de petit
+ * servidor només dins de la wifi de casa. El codi QR porta l'adreça de la tele amb una clau
+ * que canvia cada vegada; sense la clau no es pot baixar ni enviar res. En tancar la pantalla
+ * (o al cap de 15 minuts) el servidor s'atura.
+ */
+class CopiaMobil(private val copia: () -> String, private val rebuda: (String) -> Unit) {
+    private var servidor: ServerSocket? = null
+    private var clau = ""
+    @Volatile private var fins = 0L
+
+    /** Engega el servidor i torna {"url", "qr"} en JSON, o "" si la tele no és a cap wifi. */
+    fun engega(): String {
+        atura()
+        val ip = ipLocal() ?: return ""
+        val bytes = ByteArray(9); SecureRandom().nextBytes(bytes)
+        clau = Base64.encodeToString(bytes, Base64.URL_SAFE or Base64.NO_WRAP or Base64.NO_PADDING)
+        val s = try { ServerSocket(8765) } catch (e: Exception) { try { ServerSocket(0) } catch (e2: Exception) { return "" } }
+        servidor = s
+        fins = System.currentTimeMillis() + 15 * 60 * 1000
+        Thread {
+            while (!s.isClosed) {
+                try {
+                    val c = s.accept()
+                    if (System.currentTimeMillis() > fins) { c.close(); atura(); break }
+                    Thread { atén(c) }.start()
+                } catch (e: Exception) { break }
+            }
+        }.start()
+        val url = "http://$ip:${s.localPort}/$clau"
+        return JSONObject().put("url", url).put("qr", qr(url)).toString()
+    }
+
+    fun atura() {
+        try { servidor?.close() } catch (e: Exception) { }
+        servidor = null
+    }
+
+    private fun atén(c: Socket) {
+        try {
+            c.soTimeout = 15000
+            val ent = c.getInputStream().buffered()
+            val linia = llegeixLinia(ent) ?: return
+            var llarg = 0
+            while (true) {
+                val h = llegeixLinia(ent) ?: break
+                if (h.isEmpty()) break
+                if (h.lowercase(Locale.ROOT).startsWith("content-length:")) llarg = h.substringAfter(":").trim().toIntOrNull() ?: 0
+            }
+            val parts = linia.split(" ")
+            val metode = parts.getOrElse(0) { "" }
+            val cami = parts.getOrElse(1) { "" }
+            when {
+                metode == "GET" && cami == "/$clau" -> respon(c, 200, "text/html; charset=utf-8", PAGINA.toByteArray())
+                metode == "GET" && cami == "/$clau/copia.json" -> {
+                    val nom = "maite-tv-copia-" + SimpleDateFormat("yyyy-MM-dd", Locale.ROOT).format(Date()) + ".json"
+                    respon(c, 200, "application/json; charset=utf-8", copia().toByteArray(), "Content-Disposition: attachment; filename=\"$nom\"\r\n")
+                }
+                metode == "POST" && cami == "/$clau/recupera" && llarg in 1..2_000_000 -> {
+                    val cos = ByteArray(llarg); var llegit = 0
+                    while (llegit < llarg) { val n = ent.read(cos, llegit, llarg - llegit); if (n < 0) break; llegit += n }
+                    val text = String(cos, 0, llegit, Charsets.UTF_8)
+                    val ok = try { JSONObject(text); true } catch (e: Exception) { false }
+                    if (ok) rebuda(text)
+                    respon(c, if (ok) 200 else 400, "application/json", (if (ok) "{\"ok\":true}" else "{\"ok\":false}").toByteArray())
+                }
+                else -> respon(c, 404, "text/plain; charset=utf-8", "No hi ha res aquí.".toByteArray())
+            }
+        } catch (e: Exception) {
+        } finally { try { c.close() } catch (e: Exception) { } }
+    }
+
+    private fun llegeixLinia(e: java.io.InputStream): String? {
+        val b = StringBuilder()
+        while (true) {
+            val x = e.read()
+            if (x < 0) return if (b.isEmpty()) null else b.toString()
+            if (x == '\n'.code) return b.toString().trimEnd('\r')
+            b.append(x.toChar())
+            if (b.length > 8000) return null
+        }
+    }
+
+    private fun respon(c: Socket, codi: Int, tipus: String, cos: ByteArray, extra: String = "") {
+        val cap = "HTTP/1.1 $codi OK\r\nContent-Type: $tipus\r\nContent-Length: ${cos.size}\r\nCache-Control: no-store\r\n${extra}Connection: close\r\n\r\n"
+        val o = c.getOutputStream(); o.write(cap.toByteArray()); o.write(cos); o.flush()
+    }
+
+    private fun ipLocal(): String? {
+        return try {
+            NetworkInterface.getNetworkInterfaces().toList().filter { it.isUp && !it.isLoopback }
+                .flatMap { it.inetAddresses.toList() }
+                .firstOrNull { it is Inet4Address && it.isSiteLocalAddress }?.hostAddress
+        } catch (e: Exception) { null }
+    }
+
+    private fun qr(text: String): String {
+        val m = QRCodeWriter().encode(text, BarcodeFormat.QR_CODE, 360, 360, mapOf(EncodeHintType.MARGIN to 1))
+        val bmp = Bitmap.createBitmap(m.width, m.height, Bitmap.Config.ARGB_8888)
+        for (x in 0 until m.width) for (y in 0 until m.height) bmp.setPixel(x, y, if (m[x, y]) Color.BLACK else Color.WHITE)
+        val out = ByteArrayOutputStream(); bmp.compress(Bitmap.CompressFormat.PNG, 100, out)
+        return "data:image/png;base64," + Base64.encodeToString(out.toByteArray(), Base64.NO_WRAP)
+    }
+
+    companion object {
+        private val PAGINA = """<!DOCTYPE html><html lang="ca"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Còpia de maite TV</title><style>
+body{margin:0;font-family:system-ui,-apple-system,sans-serif;background:#0f1a33;color:#fff;padding:28px 22px;line-height:1.45}
+h1{font-size:26px;margin:0 0 6px}h1 b{color:#ea5b2a}p{color:#c7cfdd;margin:0 0 18px}
+.c{background:#1b2a4d;border-radius:16px;padding:20px;margin-bottom:18px}
+h2{font-size:19px;margin:0 0 8px}a.b,button{display:block;width:100%;box-sizing:border-box;text-align:center;border:0;border-radius:12px;padding:15px;font-size:17px;font-weight:600;color:#fff;background:#ea5b2a;text-decoration:none;margin-top:12px}
+button{background:#4f6bd8}input{width:100%;color:#c7cfdd;margin-top:6px}#m{margin-top:12px;font-weight:600}
+</style></head><body><h1><b>m</b>aite TV</h1><p>Còpia de les teves coses: receptes amb cor, webs, canals i el que has mirat.</p>
+<div class="c"><h2>Guarda la còpia al mòbil</h2><p>Es baixa un fitxer que pots guardar on vulguis.</p><a class="b" href="copia.json" id="baixa">Baixa la còpia</a></div>
+<div class="c"><h2>Recupera una còpia a la tele</h2><p>Tria el fitxer que havies guardat. El que hi ha ara a la tele se substituirà per la còpia.</p>
+<input type="file" id="f" accept=".json,application/json"><button id="r">Recupera-la a la tele</button><div id="m"></div></div>
+<script>
+var k=location.pathname.split('/')[1];document.getElementById('baixa').href='/'+k+'/copia.json';
+document.getElementById('r').onclick=function(){var f=document.getElementById('f').files[0],m=document.getElementById('m');
+if(!f){m.textContent='Primer tria el fitxer de la còpia.';return;}
+f.text().then(function(t){try{JSON.parse(t);}catch(e){m.textContent='Aquest fitxer no és una còpia de maite TV.';return;}
+m.textContent='Enviant...';fetch('/'+k+'/recupera',{method:'POST',headers:{'Content-Type':'application/json'},body:t})
+.then(function(r){m.textContent=r.ok?'Fet. Mira la tele.':'La tele no ha acceptat el fitxer.';}).catch(function(){m.textContent='No arribo a la tele. Torna a escanejar el codi.';});});};
+</script></body></html>"""
+    }
+}

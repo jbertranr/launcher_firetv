@@ -57,4 +57,6 @@ android {
 dependencies {
     // WebSocket per parlar amb la tele LG (rajola Antena)
     implementation("com.squareup.okhttp3:okhttp:4.12.0")
+    // Codi QR de la còpia al mòbil
+    implementation("com.google.zxing:core:3.5.3")
 }

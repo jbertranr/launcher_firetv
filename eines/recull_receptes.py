@@ -270,7 +270,8 @@ def main():
         max_web = max(maxim, tope_web - len(velles)) if web["llengua"] == "ca" else max_web
         # Receptes velles sense ingredients nets complets: se'n tornen a llegir unes quantes
         refes = int(sys.argv[sys.argv.index("--reprocessa") + 1]) if "--reprocessa" in sys.argv else 0
-        if refes and not web.get("meta"):
+        # (només les webs en català: les castellanes es queden amb la llista que ja tenien)
+        if refes and not web.get("meta") and web["llengua"] == "ca":
             fetes = 0
             for i, v in enumerate(velles):
                 if fetes >= refes:

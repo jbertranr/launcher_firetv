@@ -49,6 +49,10 @@ class MainActivity : Activity() {
     }
 
     private lateinit var web: WebView
+    @Volatile private var copiaDades = ""
+    private val copiaMobil by lazy {
+        CopiaMobil({ copiaDades }, { t -> runOnUiThread { if (::web.isInitialized) web.evaluateJavascript("window.copiaRebuda && window.copiaRebuda(" + JSONObject.quote(t) + ")", null) } })
+    }
 
     @SuppressLint("SetJavaScriptEnabled")
     private fun fitxerPrefs() = File(Environment.getExternalStorageDirectory(), "Cuina/preferencies.json")
@@ -104,6 +108,7 @@ class MainActivity : Activity() {
     // si no, el directe petit continuava sonant al darrere i es disputava el descodificador amb el canal obert.
     override fun onPause() {
         davant = false
+        copiaMobil.atura()
         if (::web.isInitialized) {
             web.evaluateJavascript("window.enMarxar && window.enMarxar()", null)
             web.onPause()
@@ -166,6 +171,19 @@ class MainActivity : Activity() {
     }
 
     inner class Pont {
+        /** Còpia al mòbil: engega el servidor de casa amb les dades i torna l'adreça i el codi QR. */
+        @JavascriptInterface
+        fun copiaEngega(json: String): String {
+            copiaDades = try {
+                JSONObject().put("app", "maite TV").put("data", java.text.SimpleDateFormat("yyyy-MM-dd HH:mm", java.util.Locale.ROOT).format(java.util.Date()))
+                    .put("web", JSONObject(json)).toString(2)
+            } catch (e: Exception) { return "" }
+            return copiaMobil.engega()
+        }
+
+        @JavascriptInterface
+        fun copiaAtura() { copiaMobil.atura() }
+
         /** Tele LG: connecta (i busca-la si cal). */
         @JavascriptInterface
         fun teleConnecta(cerca: Boolean) { tele.connecta(cerca) }
