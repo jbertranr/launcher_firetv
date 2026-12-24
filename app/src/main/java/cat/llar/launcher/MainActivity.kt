@@ -267,6 +267,10 @@ class MainActivity : Activity() {
         @JavascriptInterface
         fun musicaSona(): Boolean = Musica.sona(this@MainActivity)
 
+        /** Proves: to de prova per la tele encara que hi hagi un altaveu Bluetooth. */
+        @JavascriptInterface
+        fun provaSoTele(): String = try { ProvaSo.toTele(this@MainActivity) } catch (e: Exception) { "Error: " + e.message }
+
         /** La música acaba de rebre l'ordre de tornar a sonar (encara pot no sonar). */
         @JavascriptInterface
         fun musicaRecent(): Boolean = Musica.recent()

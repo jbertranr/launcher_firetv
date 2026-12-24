@@ -976,8 +976,8 @@ function posa(el){ if(!el) return; if(ACT) ACT.classList.remove("focus"); ACT=el
   else el.focus();
   alFocus(el); }
 var tAvis;
-function avisa(t){ var a=$("avis"); a.textContent=t; a.classList.add("vist");
-  clearTimeout(tAvis); tAvis=setTimeout(function(){ a.classList.remove("vist"); }, 2600); }
+function avisa(t, ms){ var a=$("avis"); a.textContent=t; a.classList.add("vist");
+  clearTimeout(tAvis); tAvis=setTimeout(function(){ a.classList.remove("vist"); }, ms || 2600); }
 function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];}); }
 
 /* ---------- Rellotge en català ---------- */
@@ -2538,6 +2538,9 @@ function elementsConfig(){
       xips:["Receptes amb cor, webs, canals i historial"]} : null,
     {clau:"cf:fons", fila:"cuina", nom:"Fons de pantalla", ic:"fons", c:"#2fa3a0", gr:"maite TV",
       desc:"Blau, una foto de Vilassar de Mar o totes alhora, que van canviant.", xips:[]},
+    PROVES ? {clau:"cf:so", fila:"tele", nom:"Prova del so per la tele", ic:"antena", c:"#4f6bd8", gr:"Altaveu Bluetooth",
+      desc:"Engega l'altaveu Bluetooth i prem OK: sona un to de 3 segons que hauria de sortir per la tele i no per l'altaveu. Si surt per la tele, els canals podran sonar sempre per la tele.",
+      xips:["Només és una prova"]} : null,
     {clau:"cf:tele", fila:"tele", nom: TELE_OK ? "La tele està connectada" : "Connexió a la tele", ic:"antena", c:"#ea5b2a", gr:"Tele LG",
       desc: TELE_OK ? "maite TV pot posar l'antena i canviar de canal a la tele. Prem OK per tornar a connectar-hi." : "Prem OK per buscar la tele. El Fire TV i la tele han d'estar a la mateixa wifi.",
       xips:[L.teleIp && L.teleIp() ? "Adreça " + L.teleIp() : "Encara sense adreça"]},
@@ -2569,6 +2572,7 @@ function targetaConfig(x, fila){
     else if (x.clau === "cf:encesa") { var on = !L.obreEnEncendre || L.obreEnEncendre(); if (L.posaObreEnEncendre) L.posaObreEnEncendre(!on); avisa(on ? "maite TV ja no s'obrirà sola en encendre" : "maite TV s'obrirà sola en encendre la tele"); HEROI = null; pintaCar(); posa(document.querySelector('#pcar .ct[data-clau="cf:encesa"]')); }
     else if (x.clau === "cf:copia") { if (window.desaPrefs) window.desaPrefs(); avisa("Preferències desades a la memòria del Fire TV"); }
     else if (x.clau === "cf:mobil") obreCopiaMobil();
+    else if (x.clau === "cf:so") { var r = L.provaSoTele ? L.provaSoTele() : "Aquesta versió no ho pot provar"; avisa("Escolta: on sona el to? " + r, 15000); }
     else if (x.clau === "cf:fons") obreCar("fons");
     else if (x.clau === "cf:tele") { if (L.teleConnecta) { L.teleConnecta(true); avisa("Buscant la tele..."); } setTimeout(function(){ if (CAR === "config") { HEROI = null; pintaCar(); } }, 5000); }
     else if (x.clau === "cf:principal") surtProves();
