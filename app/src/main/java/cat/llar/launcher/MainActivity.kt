@@ -267,9 +267,12 @@ class MainActivity : Activity() {
         @JavascriptInterface
         fun musicaSona(): Boolean = Musica.sona(this@MainActivity)
 
-        /** Proves: to de prova per la tele encara que hi hagi un altaveu Bluetooth. */
+        /** Proves: obre un canal en directe amb el reproductor propi (el so demana sortir per la tele). */
         @JavascriptInterface
-        fun provaSoTele(): String = try { ProvaSo.toTele(this@MainActivity) } catch (e: Exception) { "Error: " + e.message }
+        fun obreCanalNatiu(url: String, nom: String): Boolean = try {
+            startActivity(Intent(this@MainActivity, ReproductorActivity::class.java)
+                .putExtra(ReproductorActivity.EXTRA_URL, url).putExtra(ReproductorActivity.EXTRA_NOM, nom)); true
+        } catch (e: Exception) { false }
 
         /** La música acaba de rebre l'ordre de tornar a sonar (encara pot no sonar). */
         @JavascriptInterface

@@ -57,6 +57,13 @@
             android:screenOrientation="landscape"
             android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|uiMode" />
 
+        <activity
+            android:name=".ReproductorActivity"
+            android:exported="false"
+            android:screenOrientation="landscape"
+            android:theme="@android:style/Theme.NoTitleBar.Fullscreen"
+            android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|uiMode" />
+
         <!-- Obre Cuina quan el Fire TV es desperta o arrenca (es pot apagar a Configuració) -->
         <service
             android:name=".ServeiEncesa"
