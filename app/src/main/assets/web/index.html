@@ -3634,7 +3634,7 @@ function iniciaSpotify(){
     posa(b);
     if (sonaMusica()) { if (L.musicaPausa) L.musicaPausa(); avisa("Música aturada"); setTimeout(pintaSpotify, 700); return; }
     // Només obre Spotify: la cançó la tries tu. En tornar a maite TV, el mateix botó l'atura.
-    L.obreApp(JSON.stringify([SPOT_PQ]));
+    if (L.spotifyObre) { L.spotifyObre(); avisa("Tria la cançó: quan soni, tornaràs aquí sol"); } else L.obreApp(JSON.stringify([SPOT_PQ]));
   });
   pintaSpotify(); setInterval(pintaSpotify, 4000);
 }

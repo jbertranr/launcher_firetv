@@ -273,6 +273,14 @@ class MainActivity : Activity() {
         @JavascriptInterface
         fun musicaPlay() { Musica.tecla(this@MainActivity, KeyEvent.KEYCODE_MEDIA_PLAY) }
 
+        /** Obre Spotify perquè hi triïs la cançó; quan ja sona, maite TV torna sola al davant. */
+        @JavascriptInterface
+        fun spotifyObre(): Boolean {
+            val pq = Musica.paquet(this@MainActivity) ?: run { avisa("Spotify no està instal·lat"); return false }
+            if (!obrePaquet(pq)) return false
+            Musica.vigilaITorna(this@MainActivity); return true
+        }
+
         /** Si la música ha de tornar a sonar en sortir d'un canal o d'un vídeo. */
         @JavascriptInterface
         fun posaReprenMusica(si: Boolean) {

@@ -30,6 +30,27 @@ object Musica {
         } catch (e: Exception) {}
     }
 
+    private var vigilaFins = 0L
+
+    /** Després d'obrir Spotify des de maite TV: quan la cançó que has triat fa 4 s que sona, maite TV torna al davant
+     *  (així no cal sortir d'Spotify amb Enrere, que pregunta si el vols tancar i atura la música). Vigila 10 minuts. */
+    fun vigilaITorna(ctx: Context) {
+        val app = ctx.applicationContext
+        val h = Handler(Looper.getMainLooper())
+        val ara = System.currentTimeMillis(); vigilaFins = ara + 600_000L
+        val meu = vigilaFins
+        var seguits = 0
+        lateinit var pas: Runnable
+        pas = Runnable {
+            if (meu != vigilaFins || System.currentTimeMillis() > meu) return@Runnable
+            if (MainActivity.davant && System.currentTimeMillis() - ara > 3000) return@Runnable
+            seguits = if (sona(app)) seguits + 1 else 0
+            if (seguits >= 4 && !MainActivity.davant) { tornaAMaite(app); vigilaFins = 0L; return@Runnable }
+            h.postDelayed(pas, 1000)
+        }
+        h.postDelayed(pas, 1500)
+    }
+
     fun repren(ctx: Context): Boolean =
         ctx.getSharedPreferences("ajustos", Context.MODE_PRIVATE).getBoolean("musica_repren", false)
 
