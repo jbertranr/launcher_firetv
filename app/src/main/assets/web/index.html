@@ -2469,7 +2469,7 @@ function obreCopiaMobil(){
   var o = $("cmob");
   if (!o) { o = document.createElement("div"); o.id = "cmob"; document.body.appendChild(o); }
   var d = {}; try { d = JSON.parse(L.copiaEngega ? L.copiaEngega(window.dadesCopia ? window.dadesCopia() : "{}") || "{}" : "{}"); } catch(e){}
-  o.innerHTML = '<div class="cm-caixa"><div class="cm-tx"><div class="tv-gr">Còpia al mòbil</div><div class="cm-tit">Escaneja el codi amb el mòbil</div>' +
+  o.innerHTML = '<div class="cm-caixa"><div class="cm-tx"><div class="tv-gr">Desa o recupera una còpia</div><div class="cm-tit">Escaneja el codi amb el mòbil</div>' +
     (d.url ? '<ol><li>El mòbil ha d\'estar a la mateixa wifi que la tele.</li><li>Obre la càmera i apunta al codi.</li><li>A la pàgina que s\'obre, prem «Baixa la còpia» per guardar-la, o tria un fitxer per recuperar-lo aquí.</li></ol>' +
       '<div class="cm-url">' + esc(d.url.replace(/\/[^\/]+$/, "/...")) + '</div>' : '<p>La tele no és a cap wifi, o no s\'ha pogut obrir la connexió. Comprova la wifi i torna-ho a provar.</p>') +
     '<div class="cm-pista"><b>Enrere</b> per tancar. En tancar, el codi deixa de funcionar.</div><div class="cm-msg" id="cm-msg"></div></div>' +
@@ -2493,11 +2493,11 @@ function elementsConfig(){
     (function(){ var on = !L.obreEnEncendre || L.obreEnEncendre(); return {clau:"cf:encesa", fila:"cuina", nom: on ? "Surt en encendre" : "No surt en encendre", ic:"app", c: on ? "#46a758" : "#8b95a1", gr:"maite TV",
       desc: on ? "Quan el Fire TV es desperta o arrenca, maite TV surt sola. Prem OK per apagar-ho." : "En encendre la tele surt la pantalla d'Amazon. Prem OK perquè maite TV s'obri sola.",
       xips:[on ? "Activat" : "Apagat"]}; })(),
-    {clau:"cf:copia", fila:"cuina", nom:"Còpia de seguretat", ic:"llista", c:"#12a594", gr:"maite TV",
-      desc:"Webs, preferits, fons i historial es desen a la carpeta Cuina del Fire TV i es recuperen si es reinstal·la.",
+    {clau:"cf:copia", fila:"cuina", nom:PROVES ? "Còpia dins la tele" : "Còpia de seguretat", ic:"llista", c:"#12a594", gr:"maite TV",
+      desc:PROVES ? "Es desa sola a la carpeta Cuina d'aquest Fire TV i serveix si reinstal·les maite TV. Si perds el Fire TV, la perds: per tenir-la fora, fes servir la de sota." : "Webs, preferits, fons i historial es desen a la carpeta Cuina del Fire TV i es recuperen si es reinstal·la.",
       xips:["OK la torna a desar ara"]},
-    PROVES ? {clau:"cf:mobil", fila:"cuina", nom:"Còpia al mòbil", ic:"llista", c:"#d6409f", gr:"maite TV",
-      desc:"Guarda les teves coses al mòbil escanejant un codi, i recupera-les en un Fire TV nou. Només funciona dins de la wifi de casa i mentre el codi és a la pantalla.",
+    PROVES ? {clau:"cf:mobil", fila:"cuina", nom:"Desa o recupera una còpia", ic:"llista", c:"#d6409f", gr:"maite TV",
+      desc:"Amb el mòbil: escaneja el codi per guardar-te una còpia fora de la tele, o per tornar-la a posar en aquest Fire TV o en un de nou. Només funciona dins de la wifi de casa i mentre el codi és a la pantalla.",
       xips:["Receptes amb cor, webs, canals i historial"]} : null,
     {clau:"cf:fons", fila:"cuina", nom:"Fons de pantalla", ic:"fons", c:"#2fa3a0", gr:"maite TV",
       desc:"Blau, una foto de Vilassar de Mar o totes alhora, que van canviant.", xips:[]},

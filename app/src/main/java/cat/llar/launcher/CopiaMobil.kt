@@ -130,11 +130,15 @@ h1{font-size:26px;margin:0 0 6px}h1 b{color:#ea5b2a}p{color:#c7cfdd;margin:0 0 1
 h2{font-size:19px;margin:0 0 8px}a.b,button{display:block;width:100%;box-sizing:border-box;text-align:center;border:0;border-radius:12px;padding:15px;font-size:17px;font-weight:600;color:#fff;background:#ea5b2a;text-decoration:none;margin-top:12px}
 button{background:#4f6bd8}input{width:100%;color:#c7cfdd;margin-top:6px}#m{margin-top:12px;font-weight:600}
 </style></head><body><h1><b>m</b>aite TV</h1><p>Còpia de les teves coses: receptes amb cor, webs, canals i el que has mirat.</p>
-<div class="c"><h2>Guarda la còpia al mòbil</h2><p>Es baixa un fitxer que pots guardar on vulguis.</p><a class="b" href="copia.json" id="baixa">Baixa la còpia</a></div>
+<div class="c"><h2>Guarda la còpia al mòbil</h2><p>Es baixa un fitxer que pots guardar on vulguis.</p><a class="b" href="copia.json" id="baixa">Baixa la còpia</a><button id="sh" style="display:none">Envia-la per correu</button><p id="ajc">Per enviar-te-la per correu: obre el fitxer baixat a l'aplicació Fitxers (o Descàrregues), prem Comparteix i tria el correu.</p></div>
 <div class="c"><h2>Recupera una còpia a la tele</h2><p>Tria el fitxer que havies guardat. El que hi ha ara a la tele se substituirà per la còpia.</p>
 <input type="file" id="f" accept=".json,application/json"><button id="r">Recupera-la a la tele</button><div id="m"></div></div>
 <script>
 var k=location.pathname.split('/')[1];document.getElementById('baixa').href='/'+k+'/copia.json';
+(function(){var b=document.getElementById('sh');try{var f0=new File(['{}'],'c.json',{type:'application/json'});
+if(navigator.share&&navigator.canShare&&navigator.canShare({files:[f0]})){b.style.display='';document.getElementById('ajc').style.display='none';
+b.onclick=function(){fetch('/'+k+'/copia.json').then(function(r){return r.blob();}).then(function(bl){var f=new File([bl],'maite-tv-copia.json',{type:'application/json'});
+return navigator.share({files:[f],title:'Còpia de maite TV'});}).catch(function(){});};}}catch(e){}})();
 document.getElementById('r').onclick=function(){var f=document.getElementById('f').files[0],m=document.getElementById('m');
 if(!f){m.textContent='Primer tria el fitxer de la còpia.';return;}
 f.text().then(function(t){try{JSON.parse(t);}catch(e){m.textContent='Aquest fitxer no és una còpia de maite TV.';return;}
