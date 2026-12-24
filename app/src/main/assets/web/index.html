@@ -67,6 +67,7 @@ body{display:flex;flex-direction:column;padding:4.2vw 5vw 3vw;position:relative}
 .raj.peu-cfg svg{width:1.4vw;height:1.4vw;fill:var(--suau);display:block}
 .raj.peu-cfg.focus,.raj.peu-cfg:focus{background:#fff;box-shadow:0 0 0 .2vw #fff;transform:scale(1.15)}
 .raj.peu-cfg.focus svg{fill:#101418}
+.raj.peu-cfg{position:relative;overflow:visible!important}.raj.peu-cfg.punt::after{content:"";position:absolute;top:-.1vw;right:-.1vw;width:.75vw;height:.75vw;border-radius:50%;background:#ea5b2a;box-shadow:0 0 0 .15vw #16234a}
 
 /* Avís de versió nova */
 .nova{align-self:center;margin-top:1.5vw;display:flex;align-items:center;gap:1.4vw;background:#f2a93b;color:#101418;
@@ -1024,7 +1025,7 @@ function pintaInici2(cfg){
   RAJ.forEach(function(r, i){
     var el = document.createElement("div"); el.tabIndex = 0;
     if (r.id === "apps" && PROVES) { el.className = "raj peu-cfg"; el.title = "Aplicacions"; el.innerHTML = IC.apps; $("versio").parentNode.appendChild(el); }
-    else if (r.i2 === "cfg" && PROVES) { el.className = "raj peu-cfg"; el.title = "Configuració"; el.innerHTML = IC.configuracio; $("versio").parentNode.appendChild(el); }
+    else if (r.i2 === "cfg" && PROVES) { el.className = "raj peu-cfg"; el.title = "Configuració"; el.innerHTML = IC.configuracio; if (REMOTA) el.classList.add("punt"); $("versio").parentNode.appendChild(el); }
     else if (r.i2 === "cfg") { el.className = "raj i2-eina"; el.innerHTML = IC.configuracio + '<span>Configuració</span>'; baix.appendChild(el); }
     else if (r.i2 === "surt") { el.className = "raj i2-eina"; el.innerHTML = IC.proves + '<span>' + (PROVES ? 'Principal' : 'Proves') + '</span>'; baix.appendChild(el); }
     else {
@@ -3469,6 +3470,8 @@ window.versioRemota = function(text){
   var actual = 0; try { actual = L.codiVersio(); } catch(e) {}
   if (!r.codi || r.codi <= actual) { $("nova").hidden = true; avisPanells(""); return; }
   REMOTA = r;
+  // Proves: la versió nova només es veu a Configuració; a fora, un puntet a l'engranatge
+  if (PROVES) { $("nova").hidden = true; marcaEngranatge(); if (CAR === "config" && $("pcar").classList.contains("obert")) { HEROI = null; pintaCar(); } return; }
   avisPanells("Versió nova " + r.versio + ": torna a l'inici per actualitzar");
   $("nova-text").textContent = "Hi ha una versió nova (" + r.versio + "). Prem OK per actualitzar.";
   $("nova").hidden = false;
@@ -3480,6 +3483,7 @@ $("nova").addEventListener("click", function(){
   $("nova-text").textContent = "Baixant la versió " + REMOTA.versio + "...";
   L.actualitza(REMOTA.apk || "https://jbertranr.github.io/launcher_firetv/cuina.apk");
 });
+function marcaEngranatge(){ Array.prototype.forEach.call(document.querySelectorAll('.peu-cfg[title="Configuració"]'), function(e){ e.classList.toggle("punt", !!REMOTA); }); }
 /* A Proves, l'avís de versió nova també surt al peu de cada pantalla (el botó taronja només és a l'inici) */
 function avisPanells(t){
   Array.prototype.forEach.call(document.querySelectorAll(".pc-peu"), function(p){
@@ -3490,6 +3494,7 @@ function avisPanells(t){
   });
 }
 window.progresActualitzacio = function(pc){
+  if (PROVES && pc >= 100) { BAIXANT = false; avisa("Accepta la instal·lació a la pantalla del Fire TV"); }
   $("nova-barra").style.width = pc + "%";
   if (pc >= 100) {
     BAIXANT = false; $("nova").classList.remove("baixant");
@@ -3497,6 +3502,7 @@ window.progresActualitzacio = function(pc){
   }
 };
 window.errorActualitzacio = function(t){
+  if (PROVES) avisa(t + ". Torna-ho a provar des de Configuració.");
   BAIXANT = false; $("nova").classList.remove("baixant");
   $("nova-text").textContent = t + ". Prem OK per tornar-ho a provar.";
 };
