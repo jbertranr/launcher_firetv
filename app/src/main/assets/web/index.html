@@ -519,6 +519,7 @@ body.nou .i2-baix:empty{display:none}
 .ct.tv.rec2 .im .nq svg{width:1vw;height:1vw;fill:var(--nq);flex:none}
 .hr-xips .xq{font-weight:700}
 .hr-xips .xq svg{fill:var(--nq)}
+.hr-xips .xo svg.band{width:1.8vw;height:1.2vw;fill:initial;border-radius:.18vw;box-shadow:0 0 0 .06vw rgba(255,255,255,.35);flex:none}
 .hr-qm{margin-top:.7vw;font-size:1.05vw;color:var(--suau);display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
 .rec-pant{background:var(--c,#ea5b2a);display:grid;place-items:center}
 .rec-pant .ac svg{width:6vw;height:6vw;fill:rgba(255,255,255,.6)}
@@ -3122,7 +3123,7 @@ function dadesRecepta(clau){
 function detallFinestra(clau){
   var r = dadesRecepta(clau); if (!r) return;
   var w = REC._webs[r.web] || {nom:r.web || domini(r.url || clau), c:"#46a758"}, fav = agrada(clau);
-  var xips = xipNota(r) + (r.minuts ? '<span>' + IC.rellotge + tempsRecepta(r.minuts) + '</span>' : '') +
+  var xips = xipNota(r) + xipOrigen(r) + (r.minuts ? '<span>' + IC.rellotge + tempsRecepta(r.minuts) + '</span>' : '') +
     (r.racions && r.racions.length < 18 ? '<span>' + esc(racionsText(r.racions)) + '</span>' : '');
   var cor = fav ? '<span class="nm-cor cor-si">' + IC.cor + 'T\'agrada</span>' : '<span class="nm-cor">' + IC.corbuit + '☰ si t\'agrada</span>';
   $("fin-det").innerHTML = '<div class="fin-foto" style="--c:' + w.c + '">' + senseFoto() + (r.foto ? '<img alt="" src="' + esc(r.foto) + '" onerror="this.remove()">' : '') + '</div>' +
@@ -3347,6 +3348,39 @@ function textNota(q){ return q.toFixed(1).replace(".", ","); }
 function notaBaixa(r){ var q = notaRec(r); return q !== null && q < 5 ? 1 : 0; }
 function insigniaNota(r){ var q = notaRec(r); return q === null ? "" : '<span class="nq" style="--nq:' + colorNota(q) + '">' + IC.estrella + textNota(q) + '</span>'; }
 function xipNota(r){ var q = notaRec(r); return q === null ? "" : '<span class="xq" style="--nq:' + colorNota(q) + '">' + IC.estrella + 'Puntuació ' + textNota(q) + ' de 10</span>'; }
+// Procedència de la recepta: primer pel nom del plat (paraules típiques de cada cuina, també en castellà, francès i italià);
+// si el nom no en diu res, per la web d'on surt (català: Catalunya, castellà: Espanya, francès: França, italià: Itàlia)
+var ORIGENS = [
+  ["Catalunya", "escudella|calcots?|crema catalana|pa amb tomaquet|pan con tomate|fricando|samfaina|escalivada|suquet|xato|romesco|coca de sant joan|coca de recapte|panellets?|mar i muntanya|esqueixada|trinxat|carquinyolis|mel i mato|botifarra amb mongetes|faves a la catalana|espinacs a la catalana|a la catalana|catalan[ae]?s?|cap i pota|allioli|bunyols de l empordà|bunyols de quaresma|tortell|menjar blanc|calderada"],
+  ["Espanya", "paella|gazpacho|gaspatxo|salmorejo|fabada|cocido|pisto|churros?|pulpo a la gallega|pop a la gallega|a la gallega|migas|torrijas?|padron|bravas|marmitako|pote gallego|ajoblanco|porrusalda|lacon|morteruelo|caldereta|filloas|a la riojana|a la vizcaina|andaluz[a]?|madrileno|tortilla de patatas?|tortilla espanola|truita de patates|empanada gallega|tarta de santiago|leche frita|flan de huevo|pestinos|ensaimada|sobrasada|tumbet|arroz a banda|arros a banda|fideua|all i pebre|michirones|zarangollo|cachopo|pimientos rellenos de bacalao"],
+  ["França", "quiche|crep[ea]?s?|ratatouille|bouillabaisse|croissants?|souffle|sufle|clafoutis|tatin|brioix|brioche|magret|croque|vichyssoise|creme brulee|profiteroles|eclairs?|macarons?|coq au vin|bourguignon|cassoulet|galettes?|madeleines?|tartiflette|raclette|fondue|gratin dauphinois|blanquette|pot au feu|choucroute|financiers?|far breton|kouign|quenelles?|rillettes|parmentier|beurre blanc|nicoise|a la provencal|provencal[e]?|normand[e]?|lyonnais[e]?|bretonn?[e]?|alsacien|savoyard"],
+  ["Itàlia", "risotto|pizzas?|lasa[gn]+[ae]s?|lasanya|carbonara|tiramisu|pesto|gnocchis?|nyoquis|nhoquis|ossobuco|focaccia|panna cotta|minestrone|bolo[gn]+[ae]s[ae]|bolonyesa|ravioli|raviolis|tortellini|tortelli|polenta|bruschett?a|caprese|arancini|cannoli|parmigiana|saltimbocca|carpaccio|vitello tonnato|amatriciana|puttanesca|cacio e pepe|pasta e fagioli|frittata|calzone|piadina|panettone|pandoro|zabaione|semifreddo|cantucci|ricciarelli|amaretti|crostata|zeppole|sfogliatell[ae]|struffoli|orecchiette|tagliatell[ae]|pappardell[ae]|trofie|cannelloni|paccheri|ragu|alla romana|alla genovese|alla milanese|siciliana|napoletana|fiorentina|veneziana|alla norma|caponata|gelato|ciabatta|grissini|taralli|supplì|suppli|tortelli|fregola|burrata"],
+  ["Mèxic", "tacos?|burritos?|quesadillas?|guacamole|nachos|fajitas?|enchiladas?|chili con carne|mole poblano|tamales|pozole|cochinita|totopos|pico de gallo|mexican[ao]?|tex mex"],
+  ["Índia", "curry|samosas?|tandoori|masala|dhal|naan|biryani|chutney|tikka|korma|pakoras?|chapati|lassi|indi[ao]s?|india"],
+  ["Japó", "sushi|ramen|tempura|teriyaki|gyozas?|miso|yakitori|onigiri|mochis?|udon|okonomiyaki|japones[a]?|japonais[e]?"],
+  ["Xina", "chow mein|dim sum|kung pao|tres delicies|tres delicias|rotllets de primavera|rollitos de primavera|wantun|wonton|chino|xines[a]?|chinois[e]?|cantones[a]?"],
+  ["Estats Units", "brownies?|cheesecake|cookies?|pancakes?|tortitas americanas|muffins?|mug cake|bagels?|hot dog|coleslaw|cupcakes?|donuts?|pulled pork|mac and cheese|banana bread|red velvet"],
+  ["Grècia", "musaka|moussaka|tzatziki|souvlaki|gyros|spanakopita|griega|griego|grega|grec"],
+  ["Marroc", "cuscus|couscous|tajine|tagine|harira|pastela|marroqui|marocain[e]?"],
+  ["Orient Mitjà", "hummus|humus|falafel|tabule|taboule|tabbouleh|baba ganoush|shawarma|kebab|libanes[a]?|libanais[e]?"],
+  ["Regne Unit", "scones?|fish and chips|crumble|shortbread|roast beef|pudding|ingles[a]?|anglais[e]?"],
+  ["Alemanya", "strudel|chucrut|bretzel|pretzel|alemany?[a]?|alemana"],
+  ["Portugal", "bacalhau|pasteis de nata|pasteles de nata|caldo verde|portugues[a]?|portugais[e]?"],
+  ["Perú", "ceviche|cebiche|lomo saltado|causa limena|peruan[ao]"],
+  ["Argentina", "chimichurri|alfajores?|argentin[ao]"]
+].map(function(o){ return [o[0], new RegExp("(^| )(" + o[1] + ")( |$)")]; });
+// Banderes dibuixades (sense emojis); a Catalunya, l'estelada blava
+var BANDERES = {"Catalunya":'<svg class="band" viewBox="0 0 30 20" preserveAspectRatio="none"><rect y="0.000" width="30" height="2.272" fill="#fcdd09"/><rect y="2.222" width="30" height="2.272" fill="#da121a"/><rect y="4.444" width="30" height="2.272" fill="#fcdd09"/><rect y="6.667" width="30" height="2.272" fill="#da121a"/><rect y="8.889" width="30" height="2.272" fill="#fcdd09"/><rect y="11.111" width="30" height="2.272" fill="#da121a"/><rect y="13.333" width="30" height="2.272" fill="#fcdd09"/><rect y="15.556" width="30" height="2.272" fill="#da121a"/><rect y="17.778" width="30" height="2.272" fill="#fcdd09"/><path fill="#0f47af" d="M0,0 L13,10 L0,20Z"/><path fill="#fff" d="M4.60,6.60 L5.40,8.90 L7.83,8.95 L5.89,10.42 L6.60,12.75 L4.60,11.36 L2.60,12.75 L3.31,10.42 L1.37,8.95 L3.80,8.90Z"/></svg>',"Espanya":'<svg class="band" viewBox="0 0 30 20" preserveAspectRatio="none"><rect width="30" height="20" fill="#aa151b"/><rect y="5" width="30" height="10" fill="#f1bf00"/></svg>',"França":'<svg class="band" viewBox="0 0 30 20" preserveAspectRatio="none"><rect x="0.000" width="10.050" height="20" fill="#0055a4"/><rect x="10.000" width="10.050" height="20" fill="#fff"/><rect x="20.000" width="10.050" height="20" fill="#ef4135"/></svg>',"Itàlia":'<svg class="band" viewBox="0 0 30 20" preserveAspectRatio="none"><rect x="0.000" width="10.050" height="20" fill="#009246"/><rect x="10.000" width="10.050" height="20" fill="#fff"/><rect x="20.000" width="10.050" height="20" fill="#ce2b37"/></svg>',"Mèxic":'<svg class="band" viewBox="0 0 30 20" preserveAspectRatio="none"><rect x="0.000" width="10.050" height="20" fill="#006847"/><rect x="10.000" width="10.050" height="20" fill="#fff"/><rect x="20.000" width="10.050" height="20" fill="#ce1126"/><circle cx="15" cy="10" r="2.4" fill="#8c5a2b"/></svg>',"Índia":'<svg class="band" viewBox="0 0 30 20" preserveAspectRatio="none"><rect y="0.000" width="30" height="6.717" fill="#ff9933"/><rect y="6.667" width="30" height="6.717" fill="#fff"/><rect y="13.333" width="30" height="6.717" fill="#138808"/><circle cx="15" cy="10" r="2.6" fill="none" stroke="#000080" stroke-width=".8"/></svg>',"Japó":'<svg class="band" viewBox="0 0 30 20" preserveAspectRatio="none"><rect width="30" height="20" fill="#fff"/><circle cx="15" cy="10" r="6" fill="#bc002d"/></svg>',"Xina":'<svg class="band" viewBox="0 0 30 20" preserveAspectRatio="none"><rect width="30" height="20" fill="#de2910"/><path fill="#ffde00" d="M5.50,1.90 L6.35,4.34 L8.92,4.39 L6.87,5.94 L7.62,8.41 L5.50,6.94 L3.38,8.41 L4.13,5.94 L2.08,4.39 L4.65,4.34Z"/></svg>',"Estats Units":'<svg class="band" viewBox="0 0 30 20" preserveAspectRatio="none"><rect y="0.000" width="30" height="2.907" fill="#b22234"/><rect y="2.857" width="30" height="2.907" fill="#fff"/><rect y="5.714" width="30" height="2.907" fill="#b22234"/><rect y="8.571" width="30" height="2.907" fill="#fff"/><rect y="11.429" width="30" height="2.907" fill="#b22234"/><rect y="14.286" width="30" height="2.907" fill="#fff"/><rect y="17.143" width="30" height="2.907" fill="#b22234"/><rect width="13" height="11.43" fill="#3c3b6e"/></svg>',"Grècia":'<svg class="band" viewBox="0 0 30 20" preserveAspectRatio="none"><rect y="0.000" width="30" height="2.272" fill="#0d5eaf"/><rect y="2.222" width="30" height="2.272" fill="#fff"/><rect y="4.444" width="30" height="2.272" fill="#0d5eaf"/><rect y="6.667" width="30" height="2.272" fill="#fff"/><rect y="8.889" width="30" height="2.272" fill="#0d5eaf"/><rect y="11.111" width="30" height="2.272" fill="#fff"/><rect y="13.333" width="30" height="2.272" fill="#0d5eaf"/><rect y="15.556" width="30" height="2.272" fill="#fff"/><rect y="17.778" width="30" height="2.272" fill="#0d5eaf"/><rect width="11.1" height="11.1" fill="#0d5eaf"/><rect x="4.44" width="2.22" height="11.1" fill="#fff"/><rect y="4.44" width="11.1" height="2.22" fill="#fff"/></svg>',"Marroc":'<svg class="band" viewBox="0 0 30 20" preserveAspectRatio="none"><rect width="30" height="20" fill="#c1272d"/><path fill="#006233" d="M15.00,5.40 L16.18,8.78 L19.76,8.85 L16.90,11.02 L17.94,14.45 L15.00,12.40 L12.06,14.45 L13.10,11.02 L10.24,8.85 L13.82,8.78Z"/></svg>',"Regne Unit":'<svg class="band" viewBox="0 0 30 20" preserveAspectRatio="none"><rect width="30" height="20" fill="#012169"/><path d="M0,0 L30,20 M30,0 L0,20" stroke="#fff" stroke-width="4"/><path d="M0,0 L30,20 M30,0 L0,20" stroke="#c8102e" stroke-width="1.4"/><path d="M15,0 V20 M0,10 H30" stroke="#fff" stroke-width="6"/><path d="M15,0 V20 M0,10 H30" stroke="#c8102e" stroke-width="3.4"/></svg>',"Alemanya":'<svg class="band" viewBox="0 0 30 20" preserveAspectRatio="none"><rect y="0.000" width="30" height="6.717" fill="#000"/><rect y="6.667" width="30" height="6.717" fill="#dd0000"/><rect y="13.333" width="30" height="6.717" fill="#ffce00"/></svg>',"Portugal":'<svg class="band" viewBox="0 0 30 20" preserveAspectRatio="none"><rect width="30" height="20" fill="#da291c"/><rect width="12" height="20" fill="#046a38"/><circle cx="12" cy="10" r="3.6" fill="#ffe900"/></svg>',"Perú":'<svg class="band" viewBox="0 0 30 20" preserveAspectRatio="none"><rect x="0.000" width="10.050" height="20" fill="#d91023"/><rect x="10.000" width="10.050" height="20" fill="#fff"/><rect x="20.000" width="10.050" height="20" fill="#d91023"/></svg>',"Argentina":'<svg class="band" viewBox="0 0 30 20" preserveAspectRatio="none"><rect y="0.000" width="30" height="6.717" fill="#74acdf"/><rect y="6.667" width="30" height="6.717" fill="#fff"/><rect y="13.333" width="30" height="6.717" fill="#74acdf"/><circle cx="15" cy="10" r="2" fill="#f6b40e"/></svg>'};
+var ORIGEN_LLENGUA = {ca:"Catalunya", es:"Espanya", fr:"França", it:"Itàlia"};
+function origenRecepta(r){
+  if (!r) return "";
+  if (r._or !== undefined) return r._or;
+  var t = " " + norm((r.nom || "") + " " + (r.nom_or || "")).replace(/\s+/g, " ") + " ", o = "";
+  for (var i = 0; i < ORIGENS.length && !o; i++) if (ORIGENS[i][1].test(t)) o = ORIGENS[i][0];
+  if (!o && REC && REC._webs && REC._webs[r.web]) o = ORIGEN_LLENGUA[llenguaRecepta(r)] || "";
+  r._or = o; return o;
+}
+function xipOrigen(r){ var o = origenRecepta(r); return o ? '<span class="xo">' + (BANDERES[o] || IC.globus) + esc(o) + '</span>' : ""; }
 function motiusNota(r){ return r && r.qm && r.qm.length ? '<div class="hr-qm">' + esc(r.qm.join(" · ")) + '</div>' : ""; }
 function tempsRecepta(m){ return m >= 60 ? Math.floor(m/60) + " h" + (m%60 ? " " + (m%60) + " min" : "") : m + " min"; }
 function targetaRecepta(x, fila){
@@ -3405,7 +3439,7 @@ function alFocusRecepta(el){
   if (!r) REC.receptes.forEach(function(x){ if (x.url === clau) r = x; }); if (!r) return;
   var w = REC._webs[r.web] || {nom:r.web || domini(r.url || ""), c:"#46a758"}, u = llegeix("us-receptes", {})[clau] || {}, fav = preferides("receptes").indexOf(clau) >= 0;
   $("car-llum").style.setProperty("--lc", w.c);
-  var xips = xipNota(r) + (r.minuts ? '<span>' + IC.rellotge + tempsRecepta(r.minuts) + '</span>' : '') +
+  var xips = xipNota(r) + xipOrigen(r) + (r.minuts ? '<span>' + IC.rellotge + tempsRecepta(r.minuts) + '</span>' : '') +
     (r.racions && r.racions.length < 18 ? '<span>' + esc(racionsText(r.racions)) + '</span>' : '') +
     (u.t ? '<span>' + IC.grafic + 'Mirada ' + esc(quanFa(u.t)) + '</span>' : '') +
     (NOU ? '' : (fav ? '<span class="pref">' + IC.estrella + 'Preferida</span>' : ''));
@@ -3813,7 +3847,7 @@ function pintaCarrusel(){
     var fs = c.querySelectorAll(".cr-f"), nova = fs[CRR.capa], vella = fs[1 - CRR.capa]; CRR.capa = 1 - CRR.capa;
     nova.style.backgroundImage = 'url("' + String(r.foto).replace(/"/g, "%22") + '")';
     nova.classList.remove("vista"); void nova.offsetWidth; nova.classList.add("vista"); vella.classList.remove("vista");
-    var xips = xipNota(r) + (r.minuts ? '<span>' + IC.rellotge + tempsRecepta(r.minuts) + '</span>' : '') +
+    var xips = xipNota(r) + xipOrigen(r) + (r.minuts ? '<span>' + IC.rellotge + tempsRecepta(r.minuts) + '</span>' : '') +
       (r.racions && r.racions.length < 18 ? '<span>' + esc(racionsText(r.racions)) + '</span>' : '');
     c.querySelector(".cr-tx").innerHTML = '<div class="cr-gr">' + esc(w.nom) + (r.categoria ? ' · ' + esc(netejaText(r.categoria)) : '') + '</div>' +
       '<div class="cr-nm">' + esc(r.nom) + '</div>' + (r.resum ? '<div class="cr-dm">' + esc(netejaText(r.resum)) + '</div>' : '') +
