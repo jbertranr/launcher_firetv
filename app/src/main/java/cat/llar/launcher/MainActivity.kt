@@ -186,6 +186,16 @@ class MainActivity : Activity() {
         @JavascriptInterface
         fun copiaAtura() { copiaMobil.atura() }
 
+        /** Carrusel de receptes: mentre és obert, la pantalla no s'apaga (ni estalvi de pantalla del Fire TV,
+         *  ni repòs, i per tant tampoc s'apaga la tele per l'HDMI). */
+        @JavascriptInterface
+        fun despert(si: Boolean) {
+            runOnUiThread {
+                if (si) window.addFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+                else window.clearFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+            }
+        }
+
         /** Tele LG: connecta (i busca-la si cal). */
         @JavascriptInterface
         fun teleConnecta(cerca: Boolean) { tele.connecta(cerca) }
