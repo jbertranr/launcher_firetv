@@ -1,5 +1,6 @@
 {
- "_nota": "Receptes franceses i italianes de maite TV (24/12/2026). Nom i resum en català fets a mà; els plats amb \"cua\" entren de 5 en 5 per llengua a cada recull de dilluns (el resum es tradueix automàticament). Per afegir-ne: posa'n més al final amb \"cua\": true.",
+ "_nota": "Receptes franceses i italianes de maite TV (24/12/2026). Nom i resum en català fets a mà; els plats amb \"cua\" entren de 5 en 5 per llengua a cada recull de dilluns (el resum es tradueix automàticament). Per afegir-ne: posa'n més al final amb \"cua\": true. Des del 25/12/2026: \"massiu\" busca receptes als sitemaps (meitat franceses, meitat italianes) fins que el receptari arriba a objectiu_total; el nom i el resum es tradueixen automàticament.",
+ "objectiu_total": 5000,
  "webs": [
   {
    "id": "marmiton",
@@ -18,6 +19,34 @@
    "nom": "Misya",
    "domini": "www.misya.info",
    "llengua": "it"
+  }
+ ],
+ "massiu": [
+  {
+   "web": "marmiton",
+   "llengua": "fr",
+   "patro": "marmiton\\.org/recettes/recette_[a-z0-9-]+_\\d+\\.aspx$",
+   "vots_min": 10,
+   "sitemaps": [
+    "https://www.marmiton.org/wsitemap_recipes_1.xml",
+    "https://www.marmiton.org/wsitemap_recipes_2.xml",
+    "https://www.marmiton.org/wsitemap_recipes_3.xml",
+    "https://www.marmiton.org/wsitemap_recipes_4.xml",
+    "https://www.marmiton.org/wsitemap_recipes_5.xml",
+    "https://www.marmiton.org/wsitemap_recipes_6.xml",
+    "https://www.marmiton.org/wsitemap_recipes_7.xml",
+    "https://www.marmiton.org/wsitemap_recipes_8.xml",
+    "https://www.marmiton.org/wsitemap_recipes_9.xml"
+   ]
+  },
+  {
+   "web": "giallozafferano",
+   "llengua": "it",
+   "patro": "ricette\\.giallozafferano\\.it/[A-Za-z0-9-]+\\.html$",
+   "vots_min": 0,
+   "sitemaps": [
+    "https://ricette.giallozafferano.it/sitemap/ricette.xml"
+   ]
   }
  ],
  "plats": [

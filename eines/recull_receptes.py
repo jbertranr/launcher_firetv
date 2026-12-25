@@ -66,7 +66,9 @@ CATALA = 400       # receptes per web en català (les de castellà van amb --max
 # tanda entra de cop; dels plats marcats "cua" n'entren CUA_SETMANA per llengua a cada recull.
 MON = "receptes_mon.json"
 CUA_SETMANA = 5
-TRAD_MAX = 4000    # caràcters que es poden enviar al traductor gratuït en un recull
+TRAD_MAX = 4000    # caràcters que es poden enviar al traductor gratuït en un recull (un a un)
+MASSIU_PER_TANDA = int(__import__("os").environ.get("MASSIU", "900"))   # receptes noves per llengua en cada recull, fins a arribar a l'objectiu
+TRAD_PER_TANDA = 2000    # receptes per llengua que es tradueixen en cada recull
 _trad = {"usats": 0}
 CATEGORIES = {"plat principal": "Plat principal", "plats principaux": "Plat principal", "dessert": "Postres", "desserts": "Postres",
               "entrée": "Entrant", "entree": "Entrant", "accompagnement": "Acompanyament", "amuse-gueule": "Aperitiu",
@@ -186,7 +188,15 @@ def busca_recepta(obj):
     return None
 
 
-def llegeix_recepta(url, web):
+def vots_de(r):
+    ag = r.get("aggregateRating") or {}
+    try:
+        return int(float(ag.get("ratingCount") or ag.get("reviewCount") or 0))
+    except (TypeError, ValueError):
+        return 0
+
+
+def llegeix_recepta(url, web, vots=False):
     pag = baixa(url, web["domini"])
     if not pag:
         return None
@@ -224,6 +234,7 @@ def llegeix_recepta(url, web):
             "categoria": text_net(cat, 40) or None,
             "ingredients": ingr,
             **({"ing": ing, "ingc": True} if ing is not None else {}),
+            **({"vots": vots_de(r), "passos": bool(r.get("recipeInstructions"))} if vots else {}),
         }
     if web.get("meta"):
         # Web sense dades de recepta: només títol, resum i foto de la pàgina
@@ -265,6 +276,105 @@ def tradueix(text, de):
     return None
 
 
+def tradueix_lots(textos, de):
+    """Tradueix molts textos curts alhora (una línia cadascun, fins a 1.400 caràcters per petició).
+    Torna una llista amb el text traduït o None on no s'ha pogut."""
+    out, i, errors = [None] * len(textos), 0, 0
+    while i < len(textos) and errors < 6:
+        lot = []
+        while i < len(textos) and (not lot or sum(len(textos[j]) + 1 for j in lot) + len(textos[i]) < 1400):
+            lot.append(i); i += 1
+        q = "\n".join(re.sub(r"\s+", " ", textos[j])[:450] for j in lot)
+        u = "https://translate.googleapis.com/translate_a/single?" + urllib.parse.urlencode(
+            {"client": "gtx", "sl": de, "tl": "ca", "dt": "t", "q": q})
+        try:
+            d = json.loads(baixa(u, "translate.googleapis.com") or "")
+            ls = "".join(x[0] for x in d[0] if x and x[0]).split("\n")
+        except (ValueError, TypeError, IndexError):
+            ls = []
+        if len(ls) == len(lot):
+            for j, t in zip(lot, ls):
+                out[j] = t.strip() or None
+            errors = 0
+        else:
+            errors += 1
+            time.sleep(20 * errors)
+    return out
+
+
+def recull_massiu(mon, velles, ja, receptes_altres, noves):
+    """Receptes franceses i italianes trobades als sitemaps fins a arribar a objectiu_total
+    (decisió de l'usuari del 25/12/2026: 5.000 receptes en total). Nom i resum es tradueixen
+    automàticament; si la traducció falla es queden en l'original i es reprova al recull següent."""
+    objectiu = int(mon.get("objectiu_total") or 0)
+    ara = receptes_altres + sum(len(v) for v in velles.values()) + sum(len(v) for v in noves.values())
+    falten = objectiu - ara
+    fonts = mon.get("massiu") or []
+    if falten <= 0 or not fonts:
+        return
+    per_llengua = {}
+    for f in fonts:
+        per_llengua.setdefault(f["llengua"], []).append(f)
+    quota = -(-falten // len(per_llengua))
+    for ll, llista in per_llengua.items():
+        quota_ll = min(quota, MASSIU_PER_TANDA)
+        for f in llista:
+            if quota_ll <= 0:
+                break
+            web = next(w for w in mon["webs"] if w["id"] == f["web"])
+            rob = baixa(f"https://{web['domini']}/robots.txt", web["domini"])
+            rp = urllib.robotparser.RobotFileParser(); rp.parse((rob or "").splitlines())
+            if rob is None or not senyal_cerca(rob):
+                continue
+            patro, urls = re.compile(f["patro"]), []
+            for sm in f["sitemaps"]:
+                xml = baixa(sm, web["domini"]) or ""
+                urls += [u for u in llocs(xml) if patro.search(u) and u not in ja and rp.can_fetch(UA, u)]
+            random.Random("massiu" + web["id"]).shuffle(urls)
+            print(f"   {web['nom']}: {len(urls)} adreces candidates, en calen {quota_ll}", file=sys.stderr)
+            trobades, intents = [], 0
+            for u in urls:
+                if len(trobades) >= quota_ll or intents >= quota_ll * 4:
+                    break
+                intents += 1
+                r = llegeix_recepta(u, web, vots=True)
+                if not r or not r.get("foto") or not r.get("passos") or (r.get("vots") or 0) < f.get("vots_min", 0):
+                    continue
+                r.pop("passos", None); r.pop("vots", None)
+                r["nom_or"] = netja_nom(r["nom"])
+                r["categoria"] = CATEGORIES.get((r.get("categoria") or "").strip().lower())
+                if re.match(r"\s*Recette de .*meilleure recette", r.get("resum") or "", re.I):
+                    r["resum"] = ""  # Marmiton hi posa sempre el mateix text de propaganda
+                r["ingredients"] = []  # per estalviar espai a la tele: el filtre fa servir "ing"
+                r["web"] = web["id"]; r["tp"] = True
+                ja.add(u); trobades.append(r)
+            quota_ll -= len(trobades)
+            noves[web["id"]].extend(trobades)
+            print(f"   {web['nom']}: {len(trobades)} receptes noves (de {intents} provades)", file=sys.stderr)
+
+
+def tradueix_pendents(receptes_mon, llengua_web):
+    """Tradueix nom i resum de les receptes marcades "tp" (traducció pendent)."""
+    for ll in set(llengua_web.values()):
+        rs = [r for r in receptes_mon if r.get("tp") and llengua_web.get(r["web"]) == ll][:TRAD_PER_TANDA]
+        if not rs:
+            continue
+        tr = tradueix_lots([r["nom_or"] for r in rs] + [r.get("resum") or "-" for r in rs], ll)
+        n, fetes = len(rs), 0
+        for k, r in enumerate(rs):
+            nom, resum = tr[k], tr[n + k]
+            if nom and (resum or not r.get("resum")):
+                r["nom"] = text_net(nom[:1].upper() + nom[1:], 120)
+                if r.get("resum"):
+                    r["resum"] = text_net(resum, 220)
+                r.pop("tp", None); fetes += 1
+        print(f"   traduïdes {fetes} de {n} receptes ({ll})", file=sys.stderr)
+
+
+def netja_nom(nom):
+    return re.sub(r"\s*[:|-]\s*(la )?(meilleure|vraie|ricetta|recette).*$", "", nom, flags=re.I)[:80]
+
+
 def recull_mon(anterior, receptes, webs):
     """Afegeix les receptes franceses i italianes de la llista MON."""
     import os
@@ -300,7 +410,7 @@ def recull_mon(anterior, receptes, webs):
         if not r:
             print(f"   no s'ha pogut llegir {p['url']}", file=sys.stderr)
             continue
-        r["nom_or"] = re.sub(r"\s*[:|-]\s*(la )?(meilleure|vraie|ricetta|recette).*$", "", r["nom"], flags=re.I)[:80]
+        r["nom_or"] = netja_nom(r["nom"])
         r["categoria"] = CATEGORIES.get((r.get("categoria") or "").strip().lower())
         r["nom"] = p["nom"]
         if p.get("resum"):
@@ -313,6 +423,10 @@ def recull_mon(anterior, receptes, webs):
                 r["resum_or"] = True  # es tornarà a provar de traduir en el proper recull
         r["web"] = web["id"]
         noves[web["id"]].append(r)
+    if "--sense-massiu" not in sys.argv:
+        recull_massiu(mon, velles, ja, len(receptes), noves)
+    llengua_web = {w["id"]: w["llengua"] for w in mon["webs"]}
+    tradueix_pendents([r for v in list(noves.values()) + list(velles.values()) for r in v], llengua_web)
     # Resums que no es van poder traduir: es torna a provar
     for v in velles.values():
         for r in v:
