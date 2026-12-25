@@ -66,6 +66,8 @@ jobs:
           fi
           # Ingredients nets per al filtre (també quan es reaprofita el recull publicat)
           python3 eines/ingredients.py sortida/receptes.json
+          # Puntuació de qualitat (0 a 10) de les receptes que no en tenen: al recull, fins a 170 min; a cada versió, 8 min
+          (cd eines && python3 valora_receptes.py ../sortida/receptes.json --minuts ${{ env.NOMES_RECEPTES == 'true' && '170' || '8' }}) || echo "avís: la puntuació de receptes ha fallat"
           python3 -c "import json;d=json.load(open('sortida/receptes.json'));print(len(d['receptes']),'receptes', d['actualitzat'])"
       - name: Recupera l'APK publicat (només receptes; just abans de publicar, per agafar la darrera versió)
         if: env.NOMES_RECEPTES == 'true'
