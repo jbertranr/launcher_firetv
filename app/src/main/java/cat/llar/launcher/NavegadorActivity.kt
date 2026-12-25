@@ -282,6 +282,19 @@ class NavegadorActivity : Activity() {
         web.requestFocus()
     }
 
+    // Proves: botó dret del ratolí = Enrere; en moure'l surt el botó «Enrere» flotant
+    private val ratoli = Ratoli.Vigilant { enrere() }
+    private var botoEnrere: Ratoli.BotoEnrere? = null
+    override fun dispatchTouchEvent(ev: MotionEvent): Boolean = ratoli.tracta(ev) || super.dispatchTouchEvent(ev)
+    override fun dispatchGenericMotionEvent(ev: MotionEvent): Boolean {
+        if (ratoli.tracta(ev)) return true
+        if (ev.actionMasked == MotionEvent.ACTION_HOVER_MOVE) {
+            if (botoEnrere == null && Ratoli.actiu) botoEnrere = Ratoli.BotoEnrere(this, arrel) { enrere() }
+            botoEnrere?.mou(ev)
+        }
+        return super.dispatchGenericMotionEvent(ev)
+    }
+
     // Avançar i retrocedir ràpid del comandament: una pàgina avall o amunt
     override fun dispatchKeyEvent(event: KeyEvent): Boolean {
         if (quadre.visibility == View.VISIBLE) {
@@ -528,7 +541,13 @@ class NavegadorActivity : Activity() {
 
     @Deprecated("Deprecated in Java")
     override fun onBackPressed() {
+        if (Ratoli.enrereRecent()) return
+        enrere()
+    }
+
+    private fun enrere() {
         when {
+            quadre.visibility == View.VISIBLE -> tancaQuadre()
             pantallaCompleta != null -> clientCrom.onHideCustomView()
             (web.url ?: "").startsWith("file:") ->
                 // Pàgina pròpia (tele): primer tanca el que tingui obert (la graella)

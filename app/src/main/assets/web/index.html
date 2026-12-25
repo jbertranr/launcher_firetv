@@ -795,6 +795,24 @@ body.nou .avis{z-index:70}
 #mcu .mc-ajuda{margin-left:auto;font-size:1.2vw;color:#9fb0d6;text-align:right}
 #mcu .mc-carrega{flex:1;display:flex;align-items:center;justify-content:center;font-size:2vw;color:#9fb0d6}
 #mcu .mc-trad{font-size:1vw;color:#9fb0d6;margin-top:auto;padding-top:1vw}
+/* Proves: ratolí. Quan es mou, el peu mostra botons (Enrere, Opcions, Inici); amb el comandament torna a l'ajuda de sempre */
+.pc-bts{display:none;align-items:center;gap:.9vw}
+body.ratoli .pc-bts{display:flex}
+body.ratoli .pc-peu > span:first-child{display:none}
+.pc-bt{display:inline-flex;align-items:center;gap:.55vw;height:2.6vw;padding:0 1.3vw 0 1vw;border-radius:1.3vw;background:rgba(255,255,255,.1);color:var(--text);font-size:1.15vw;font-weight:500;cursor:pointer;border:.15vw solid transparent}
+.pc-bt svg{width:1.3vw;height:1.3vw;fill:currentColor;flex:none}
+.pc-bt:hover{background:#ea5b2a;color:#fff;border-color:#fff}
+.rt-fl{position:fixed;z-index:58;display:none;width:3.6vw;height:3.6vw;border-radius:50%;background:rgba(16,20,24,.85);border:.15vw solid rgba(255,255,255,.35);align-items:center;justify-content:center;cursor:pointer;transform:translateY(-50%)}
+.rt-fl svg{width:2vw;height:2vw;fill:#fff}
+.rt-fl:hover{background:#ea5b2a;border-color:#fff}
+body.ratoli .rt-fl.vist{display:flex}
+body.ratoli #mcu .mc-bt,body.ratoli #mcu .mc-crono{cursor:pointer}
+body.ratoli #mcu .mc-ajuda{display:flex;align-items:center;padding:1vw 2.2vw;border-radius:3vw;background:rgba(255,255,255,.09);font-size:1.55vw;cursor:pointer;border:.2vw solid transparent}
+body.ratoli #mcu .mc-ajuda:hover{background:#ea5b2a;border-color:#fff}
+#crr .cr-bts{display:none;gap:.9vw;margin-left:auto}
+body.ratoli #crr .cr-bts{display:flex}
+body.ratoli #crr .cr-peu > span:first-child{display:none}
+body.ratoli #crr{cursor:pointer}
 </style>
 </head>
 <body>
@@ -1036,10 +1054,13 @@ var L = REAL ? window.Llancador : {
 
 var $ = function(id){ return document.getElementById(id); };
 var ACT = null;
+// Proves: el focus l'ha posat el ratolí en passar per sobre; aleshores res no es desplaça (la fila no puja a dalt)
+var RATOLI_FOC = 0;
+function ratoliRecent(){ return Date.now() - RATOLI_FOC < 400; }
 function posa(el){ if(!el) return; if(ACT) ACT.classList.remove("focus"); ACT=el; el.classList.add("focus");
   // Un camp de text només es marca: el teclat surt quan es prem OK a sobre (si no, el Fire TV l'obre sol)
   if (NOU && el.tagName === "INPUT") { var a = document.activeElement; if (a && a !== document.body && a.blur) { var eraCamp = a.tagName === "INPUT"; SENSE_CANVI = true; a.blur(); setTimeout(function(){ SENSE_CANVI = false; }, 0); if (eraCamp && L.amagaTeclat) L.amagaTeclat(); } }
-  else el.focus();
+  else if (ratoliRecent()) el.focus({preventScroll: true}); else el.focus();
   alFocus(el); }
 var tAvis;
 function avisa(t, ms){ var a=$("avis"); a.textContent=t; a.classList.add("vist");
@@ -2131,6 +2152,7 @@ function obreCar(tipus){
   if (tipus === "receptes" && NOU) setTimeout(completaFotos, 1500);
   var pp = $("pcar").querySelector(".pc-peu span");
   if (pp) pp.innerHTML = '<b>Fletxes</b> per moure\'t · <b>OK</b> per obrir · <b>☰</b> ' + (tipus === "receptes" && NOU ? "m'agrada" : "opcions") + ' · <b>Enrere</b> per tornar';
+  var bo = $("pcar").querySelector('.pc-bt[data-r="menu"] span'); if (bo) bo.textContent = tipus === "receptes" && NOU ? "M'agrada" : "Opcions";
   $("car-ajuda").innerHTML = 'OK obre. Prem <b>☰</b> (el botó de les tres ratlles) per posar-la o treure-la de les preferides' + (tipus === "webs" ? ", o per canviar-li el nom o esborrar-la." : ".");
   if (tipus === "receptes" && NOU) $("car-ajuda").innerHTML = 'OK obre la recepta. Prem <b>☰</b> (el botó de les tres ratlles) per omplir o buidar-ne el cor.';
   // Totes les pantalles de carrusels fan servir el disseny de la Tele (vista gran a dalt i targetes 16:9)
@@ -2347,7 +2369,7 @@ function alFocusCanal(el){
   // La fila triada puja just sota la vista gran, amb el seu títol, com a Google TV
   setTimeout(function(){
     var fila = el.parentNode, tit = fila && fila.previousElementSibling, cos = $("car-cos");
-    if (tit && tit.classList.contains("car-tit") && cos.contains(tit)) cos.scrollTo({top: Math.max(0, tit.offsetTop - 4), behavior: "smooth"});
+    if (tit && tit.classList.contains("car-tit") && cos.contains(tit) && !ratoliRecent()) cos.scrollTo({top: Math.max(0, tit.offsetTop - 4), behavior: "smooth"});
   }, 0);
   var clau = el.dataset ? el.dataset.clau || "" : ""; if (clau === HEROI) return; HEROI = clau;
   aturaPrevia();
@@ -2561,7 +2583,7 @@ function targetaTv(x, fila){
 function alFocusTv(el){
   setTimeout(function(){
     var fila = el.parentNode, tit = fila && fila.previousElementSibling, cos = $("car-cos");
-    if (tit && tit.classList.contains("car-tit") && cos.contains(tit)) cos.scrollTo({top: Math.max(0, tit.offsetTop - 4), behavior: "smooth"});
+    if (tit && tit.classList.contains("car-tit") && cos.contains(tit) && !ratoliRecent()) cos.scrollTo({top: Math.max(0, tit.offsetTop - 4), behavior: "smooth"});
   }, 0);
   var clau = el.dataset ? el.dataset.clau || "" : ""; if (clau === HEROI) return; HEROI = clau;
   var h = $("car-heroi"), x = null;
@@ -2669,7 +2691,7 @@ function targetaConfig(x, fila){
 function alFocusConfig(el){
   setTimeout(function(){
     var fila = el.parentNode, tit = fila && fila.previousElementSibling, cos = $("car-cos");
-    if (tit && tit.classList.contains("car-tit") && cos.contains(tit)) cos.scrollTo({top: Math.max(0, tit.offsetTop - 4), behavior: "smooth"});
+    if (tit && tit.classList.contains("car-tit") && cos.contains(tit) && !ratoliRecent()) cos.scrollTo({top: Math.max(0, tit.offsetTop - 4), behavior: "smooth"});
   }, 0);
   var clau = el.dataset ? el.dataset.clau || "" : ""; if (clau === HEROI) return; HEROI = clau;
   var x = null; elementsConfig().forEach(function(e){ if (e.clau === clau) x = e; }); if (!x) return;
@@ -3412,8 +3434,8 @@ function alFocusRecepta(el){
   if (el.id !== "car-text" && el.id !== "car-int" && el.id !== "car-rec") setTimeout(function(){
     var fila = el.parentNode, tit = fila && fila.previousElementSibling, cos = $("car-cos");
     if (tit && tit.previousElementSibling && tit.previousElementSibling.classList.contains("car-bloc")) tit = tit.previousElementSibling;
-    if (tit && (tit.classList.contains("car-tit") || tit.classList.contains("car-bloc")) && cos.contains(tit)) cos.scrollTo({top: Math.max(0, tit.offsetTop - 4), behavior: "smooth"});
-  }, 0); else $("car-cos").scrollTo({top: 0, behavior: "smooth"});
+    if (tit && (tit.classList.contains("car-tit") || tit.classList.contains("car-bloc")) && cos.contains(tit) && !ratoliRecent()) cos.scrollTo({top: Math.max(0, tit.offsetTop - 4), behavior: "smooth"});
+  }, 0); else if (!ratoliRecent()) $("car-cos").scrollTo({top: 0, behavior: "smooth"});
   var clau = el.id === "car-text" ? "#cerca" : el.dataset ? el.dataset.clau || "" : ""; if (clau === HEROI) return; HEROI = clau;
   var h = $("car-heroi");
   if (clau === "acc:internet") clau = "acc:google";
@@ -3486,7 +3508,7 @@ function targetaFons(x, fila){
 function alFocusFons(el){
   setTimeout(function(){
     var fila = el.parentNode, tit = fila && fila.previousElementSibling, cos = $("car-cos");
-    if (tit && tit.classList.contains("car-tit") && cos.contains(tit)) cos.scrollTo({top: Math.max(0, tit.offsetTop - 4), behavior: "smooth"});
+    if (tit && tit.classList.contains("car-tit") && cos.contains(tit) && !ratoliRecent()) cos.scrollTo({top: Math.max(0, tit.offsetTop - 4), behavior: "smooth"});
   }, 0);
   var clau = el.dataset ? el.dataset.clau || "" : ""; if (clau === HEROI) return; HEROI = clau;
   var x = null; elementsFons().forEach(function(e){ if (e.clau === clau) x = e; }); if (!x) return;
@@ -3538,6 +3560,7 @@ function vesteixPanells(){
     p.insertBefore(cap, p.firstChild);
     var peu = document.createElement("div"); peu.className = "pc-peu";
     peu.innerHTML = '<span><b>Fletxes</b> per moure\'t · <b>OK</b> per obrir · <b>☰</b> opcions · <b>Enrere</b> per tornar</span><span>' + (PROVES ? "Proves" : "") + '</span>';
+    if (PROVES) botonsPeu(peu);
     p.appendChild(peu);
     var ft = document.createElement("div"); ft.className = "pc-foto"; ft.innerHTML = "<i></i>"; p.insertBefore(ft, p.firstChild);
     new MutationObserver(function(){ if (p.classList.contains("obert")) fotoPanell(ft); }).observe(p, {attributes:true, attributeFilter:["class"]});
@@ -3829,7 +3852,7 @@ function obreCarrusel(){
   var c = $("crr"); c.className = "obert";
   c.innerHTML = '<div class="cr-f"></div><div class="cr-f"></div><div class="cr-vel"></div>' +
     '<div class="cr-cap"><span class="cr-lg">' + LOGO_NOU + '</span><span class="cr-t">Carrusel de receptes</span><span class="cr-h"></span></div>' +
-    '<div class="cr-tx"></div><div class="cr-peu"><span><b>OK</b> obre la recepta · <b>Esquerra</b> i <b>Dreta</b> canvien · <b>Enrere</b> surt</span><span class="cr-bar"><i></i></span></div>';
+    '<div class="cr-tx"></div><div class="cr-peu"><span><b>OK</b> obre la recepta · <b>Esquerra</b> i <b>Dreta</b> canvien · <b>Enrere</b> surt</span><span class="cr-bts"><span class="pc-bt" data-c="-1">' + IC_R.ant + '<span>Anterior</span></span><span class="pc-bt" data-c="1"><span>Següent</span>' + IC_R.seg + '</span><span class="pc-bt" data-c="0">' + IC_R.enrere + '<span>Surt</span></span></span><span class="cr-bar"><i></i></span></div>';
   despert(true);
   horaCarrusel(); CRR.rel = setInterval(horaCarrusel, 15000);
   pintaCarrusel();
@@ -4118,6 +4141,94 @@ window.menu=function(){
   avisa("Configuració: " + (o.existeix ? o.ruta : "la de l'APK (es pot canviar a " + o.ruta + ")"));
 };
 
+
+/* ---------- Proves: ús amb ratolí ----------
+   Botó dret = Enrere (ho fa l'aplicació, a totes les pantalles). Aquí: en moure el ratolí, el peu mostra botons;
+   passar per sobre d'una targeta hi posa el focus (com les fletxes); fletxes rodones als costats de cada fila;
+   clics al mode cuina i al carrusel. Amb qualsevol tecla del comandament tot torna a ser com sempre. */
+var IC_R = {
+  enrere: '<svg viewBox="0 0 24 24"><path d="M20 11H7.8l5.6-5.6L12 4l-8 8 8 8 1.4-1.4L7.8 13H20z"/></svg>',
+  menu: '<svg viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>',
+  inici: '<svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>',
+  ant: '<svg viewBox="0 0 24 24"><path d="M15.4 7.4 14 6l-6 6 6 6 1.4-1.4-4.6-4.6z"/></svg>',
+  seg: '<svg viewBox="0 0 24 24"><path d="M8.6 16.6 10 18l6-6-6-6-1.4 1.4 4.6 4.6z"/></svg>'
+};
+function anaInici(){
+  for (var n = 0; n < 12; n++) {
+    if (!(tancaCuina() || tancaCarrusel() || tancaCopiaMobil() || plegaFiltresEnrere() || tancaFinestra() || tancaCerca() || tancaReceptes() || tancaFons() || tancaTele() || tancaWebs() || tancaCar() || tancaPanell())) break;
+  }
+}
+function botonsPeu(peu){
+  var b = document.createElement("span"); b.className = "pc-bts";
+  b.innerHTML = '<span class="pc-bt" data-r="enrere">' + IC_R.enrere + '<span>Enrere</span></span>' +
+    '<span class="pc-bt" data-r="menu">' + IC_R.menu + '<span>Opcions</span></span>' +
+    '<span class="pc-bt" data-r="inici">' + IC_R.inici + '<span>Inici</span></span>';
+  b.addEventListener("click", function(ev){
+    var t = ev.target.closest(".pc-bt"); if (!t) return; ev.stopPropagation();
+    var r = t.dataset.r;
+    if (r === "enrere") window.enrere(); else if (r === "menu") window.menu(); else anaInici();
+  });
+  peu.insertBefore(b, peu.firstChild.nextSibling);
+}
+if (!PROVES && L.modeRatoli) try { L.modeRatoli(false); } catch(e){}
+if (PROVES) (function(){
+  if (L.modeRatoli) try { L.modeRatoli(true); } catch(e){}
+  var lx = -1, ly = -1, tFoc = 0, FILA = null;
+  var fe = document.createElement("div"), fd = document.createElement("div");
+  fe.className = "rt-fl"; fe.innerHTML = IC_R.ant; fd.className = "rt-fl"; fd.innerHTML = IC_R.seg;
+  document.body.appendChild(fe); document.body.appendChild(fd);
+  function desplaca(d){ if (FILA) { FILA.scrollBy({left: d * FILA.clientWidth * 0.8, behavior: "smooth"}); setTimeout(posaFletxes, 450); } }
+  fe.addEventListener("click", function(ev){ ev.stopPropagation(); desplaca(-1); });
+  fd.addEventListener("click", function(ev){ ev.stopPropagation(); desplaca(1); });
+  function posaFletxes(){
+    if (!FILA || !FILA.offsetParent) { fe.classList.remove("vist"); fd.classList.remove("vist"); return; }
+    var r = FILA.getBoundingClientRect(), y = (r.top + r.bottom) / 2 + "px";
+    fe.style.left = (r.left + 4) + "px"; fe.style.top = y;
+    fd.style.left = (r.right - fd.offsetWidth - 4) + "px"; fd.style.top = y;
+    fe.classList.toggle("vist", FILA.scrollLeft > 2);
+    fd.classList.toggle("vist", FILA.scrollLeft + FILA.clientWidth < FILA.scrollWidth - 2);
+    if (fd.classList.contains("vist")) fd.style.left = (r.right - fd.offsetWidth - 4) + "px";
+  }
+  document.addEventListener("mousemove", function(ev){
+    if (ev.clientX === lx && ev.clientY === ly) return; // el contingut s'ha mogut sota el ratolí, no el ratolí
+    lx = ev.clientX; ly = ev.clientY;
+    document.body.classList.add("ratoli");
+    var t = ev.target;
+    if (t.closest && !t.closest(".rt-fl")) { var f = t.closest(".car-fila"); if (f !== FILA) { FILA = f; } posaFletxes(); }
+    if (MCU.obert) { var mb = t.closest && t.closest(".mc-bt"); if (mb && +mb.dataset.b !== MCU.bt) { MCU.bt = +mb.dataset.b; marcaBotoCuina(); } return; }
+    if (CRR.obert) return;
+    var ara = Date.now(); if (ara - tFoc < 60) return; tFoc = ara;
+    var els = focusables(), e = t;
+    while (e && e !== document.body) {
+      if (els.indexOf(e) >= 0) { if (e !== ACT && e.tagName !== "INPUT") { RATOLI_FOC = Date.now(); posa(e); } return; }
+      e = e.parentNode;
+    }
+  }, true);
+  document.addEventListener("keydown", function(){ if (document.body.classList.contains("ratoli")) { document.body.classList.remove("ratoli"); FILA = null; posaFletxes(); } }, true);
+  document.addEventListener("scroll", function(){ if (FILA) posaFletxes(); }, true);
+  // Mode cuina: clics als botons, al cronòmetre i a «Enrere per sortir»; la rodeta passa els passos
+  $("mcu").addEventListener("click", function(ev){
+    if (!MCU.obert) return;
+    var t = ev.target;
+    if (t.closest(".mc-ajuda")) { tancaCuina(); return; }
+    if (t.closest(".mc-crono")) { cronoCuina(); return; }
+    var b = t.closest(".mc-bt"); if (!b || !MCU.passos.length) return;
+    MCU.bt = +b.dataset.b; marcaBotoCuina();
+    if (MCU.bt === 0) pasCuina(-1); else if (MCU.bt === 1) pasCuina(1);
+    else { var u = MCU.r.url; tancaCuina(); obreUrl(u); }
+  });
+  var tRoda = 0;
+  function roda(ev, fn){ ev.preventDefault(); var ara = Date.now(); if (ara - tRoda < 350 || !ev.deltaY) return; tRoda = ara; fn(ev.deltaY > 0 ? 1 : -1); }
+  $("mcu").addEventListener("wheel", function(ev){ if (MCU.obert && MCU.passos.length) roda(ev, function(d){ if (d < 0 && MCU.i === 0) return; if (d > 0 && MCU.i >= MCU.passos.length - 1) return; pasCuina(d); }); }, {passive:false});
+  // Carrusel: clic obre la recepta; els botons del peu canvien o surten; la rodeta canvia de recepta
+  $("crr").addEventListener("click", function(ev){
+    if (!CRR.obert) return;
+    var b = ev.target.closest(".pc-bt");
+    if (b) { var d = +b.dataset.c; if (d) mouCarrusel(d); else tancaCarrusel(); return; }
+    var r = CRR.llista[CRR.i % CRR.llista.length]; tancaCarrusel(); anota("receptes", r.url, r.nom); obreRecepta(r);
+  });
+  $("crr").addEventListener("wheel", function(ev){ if (CRR.obert) roda(ev, mouCarrusel); }, {passive:false});
+})();
 rellotge(); vesteixPanells(); carregaTemps(); setInterval(carregaTemps, 30*60*1000); setInterval(function(){ rellotge(); horaPanells(); }, 10000);
 carregaConfig(function(c){ pinta(c); rellotge(); comprovaVersio(); carregaReceptes(true); });
 setInterval(comprovaVersio, (PROVES ? 30*60 : 6*60*60)*1000);

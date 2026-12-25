@@ -64,6 +64,9 @@ class ReproductorActivity : Activity() {
         arrel.addView(et, FrameLayout.LayoutParams(-2, -2, Gravity.TOP or Gravity.START).apply { setMargins(48, 40, 0, 0) })
 
         setContentView(arrel)
+        // Ratolí (Proves): un clic obre o tanca la graella de canals; el botó «Enrere» flotant surt en moure'l
+        arrel.setOnClickListener { if (graella?.visibility == android.view.View.VISIBLE) tancaGraella() else obreGraella() }
+        botoEnrere = Ratoli.BotoEnrere(this, findViewById(android.R.id.content)) { enrere() }
 
         // Llista de canals (amb tota la llista, amunt i avall hi canvien); si no n'hi ha, només aquest canal
         try {
@@ -165,6 +168,26 @@ class ReproductorActivity : Activity() {
     }
 
 
+    // Ratolí: botó dret = Enrere (primer tanca la graella), la rodeta canvia de canal (amb la graella oberta, la fa córrer)
+    private val ratoli = Ratoli.Vigilant { enrere() }
+    private var botoEnrere: Ratoli.BotoEnrere? = null
+    private var rodaT = 0L
+    private fun enrere() { if (graella?.visibility == android.view.View.VISIBLE) tancaGraella() else finish() }
+    override fun dispatchTouchEvent(ev: android.view.MotionEvent): Boolean = ratoli.tracta(ev) || super.dispatchTouchEvent(ev)
+    override fun dispatchGenericMotionEvent(ev: android.view.MotionEvent): Boolean {
+        if (ratoli.tracta(ev)) return true
+        when (ev.actionMasked) {
+            android.view.MotionEvent.ACTION_HOVER_MOVE -> botoEnrere?.mou(ev)
+            android.view.MotionEvent.ACTION_SCROLL -> if (graella?.visibility != android.view.View.VISIBLE) {
+                val v = ev.getAxisValue(android.view.MotionEvent.AXIS_VSCROLL)
+                val t = android.os.SystemClock.uptimeMillis()
+                if (v != 0f && t - rodaT > 350) { rodaT = t; canvia(if (v > 0) -1 else 1) }
+                return true
+            }
+        }
+        return super.dispatchGenericMotionEvent(ev)
+    }
+
     override fun onKeyDown(keyCode: Int, event: KeyEvent?): Boolean {
         if (graella?.visibility == android.view.View.VISIBLE) {
             when (keyCode) {
@@ -175,12 +198,13 @@ class ReproductorActivity : Activity() {
                     if (sel != idx) { canvia(sel - idx) }
                     return true
                 }
-                KeyEvent.KEYCODE_BACK, KeyEvent.KEYCODE_ESCAPE, KeyEvent.KEYCODE_DPAD_RIGHT -> { tancaGraella(); return true }
+                KeyEvent.KEYCODE_BACK, KeyEvent.KEYCODE_ESCAPE -> { if (!Ratoli.enrereRecent()) tancaGraella(); return true }
+                KeyEvent.KEYCODE_DPAD_RIGHT -> { tancaGraella(); return true }
                 KeyEvent.KEYCODE_DPAD_LEFT -> return true
             }
         }
         when (keyCode) {
-            KeyEvent.KEYCODE_BACK, KeyEvent.KEYCODE_ESCAPE -> { finish(); return true }
+            KeyEvent.KEYCODE_BACK, KeyEvent.KEYCODE_ESCAPE -> { if (!Ratoli.enrereRecent()) finish(); return true }
             KeyEvent.KEYCODE_DPAD_UP, KeyEvent.KEYCODE_CHANNEL_UP -> { canvia(-1); return true }
             KeyEvent.KEYCODE_DPAD_DOWN, KeyEvent.KEYCODE_CHANNEL_DOWN -> { canvia(1); return true }
             KeyEvent.KEYCODE_DPAD_LEFT, KeyEvent.KEYCODE_DPAD_RIGHT -> return true // el volum, amb els botons de volum
@@ -204,7 +228,7 @@ class ReproductorActivity : Activity() {
             intArrayOf(Color.parseColor("#F0101418"), Color.parseColor("#D8101418"), Color.parseColor("#00101418")))
         val sc = android.widget.ScrollView(this); sc.isVerticalScrollBarEnabled = false; sc.isFocusable = false
         val col = LinearLayout(this); col.orientation = LinearLayout.VERTICAL; col.setPadding(dp(24), dp(20), dp(16), dp(40))
-        val cap = TextView(this); cap.text = "Canals · OK canvia · Enrere tanca"; cap.setTextColor(Color.parseColor("#AAB4C0")); cap.textSize = 13f
+        val cap = TextView(this); cap.text = "Canals · OK o clic canvia · Enrere tanca"; cap.setTextColor(Color.parseColor("#AAB4C0")); cap.textSize = 13f
         cap.setPadding(dp(8), 0, 0, dp(10)); col.addView(cap)
         var grup = ""
         files.clear()
@@ -224,6 +248,9 @@ class ReproductorActivity : Activity() {
             f.addView(t, LinearLayout.LayoutParams(-1, -2))
             col.addView(f, LinearLayout.LayoutParams(-1, -2))
             files.add(f)
+            // Ratolí: clic al canal per anar-hi; passar-hi per sobre el marca
+            f.setOnClickListener { tancaGraella(); if (i != idx) canvia(i - idx) }
+            f.setOnHoverListener { _, e -> if (e.actionMasked == android.view.MotionEvent.ACTION_HOVER_ENTER) marcaSenseMoure(i); false }
             if (c.logo.isNotEmpty()) posaLogo(im, c.logo)
         }
         sc.addView(col)
@@ -244,7 +271,7 @@ class ReproductorActivity : Activity() {
             } catch (e: Exception) {}
         }
     }
-    private fun marca(i: Int) {
+    private fun marcaSenseMoure(i: Int) {
         sel = i
         files.forEachIndexed { k, f ->
             f.background = when {
@@ -253,6 +280,9 @@ class ReproductorActivity : Activity() {
                 else -> null
             }
         }
+    }
+    private fun marca(i: Int) {
+        marcaSenseMoure(i)
         val f = files.getOrNull(sel) ?: return
         val sc = scroll ?: return
         sc.post { sc.smoothScrollTo(0, Math.max(0, f.top - sc.height / 2 + f.height / 2)) }
