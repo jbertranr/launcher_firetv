@@ -168,7 +168,10 @@ class NavegadorActivity : Activity() {
         }
         galetes.flush()
 
-        web = WebView(this)
+        web = object : WebView(this) {
+            override fun onResolvePointerIcon(event: MotionEvent, pointerIndex: Int): android.view.PointerIcon? =
+                Ratoli.punter(context) ?: super.onResolvePointerIcon(event, pointerIndex)
+        }
         web.settings.javaScriptEnabled = true
         web.settings.mediaPlaybackRequiresUserGesture = false
         if (modeTv) web.settings.userAgentString = UA_TV

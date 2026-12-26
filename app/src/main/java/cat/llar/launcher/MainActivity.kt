@@ -73,7 +73,11 @@ class MainActivity : Activity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        web = WebView(this)
+        web = object : WebView(this) {
+            // Proves: el punter del ratolí és el modern de maite TV
+            override fun onResolvePointerIcon(event: android.view.MotionEvent, pointerIndex: Int): android.view.PointerIcon? =
+                Ratoli.punter(context) ?: super.onResolvePointerIcon(event, pointerIndex)
+        }
         web.setBackgroundColor(Color.parseColor("#0b1e46"))
         web.settings.javaScriptEnabled = true
         web.settings.textZoom = 100 // la mida del text del sistema no ha de desquadrar les rajoles
