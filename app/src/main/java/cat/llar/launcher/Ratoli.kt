@@ -62,6 +62,44 @@ object Ratoli {
         }
     }
 
+    private var icona: android.view.PointerIcon? = null
+
+    /** Punter modern (Proves): fletxa blanca de puntes arrodonides, vora fosca fina i una ombra suau.
+     *  Substitueix el punter del sistema, que a la tele es veu antiquat. */
+    fun punter(ctx: Context): android.view.PointerIcon? {
+        if (!actiu || Build.VERSION.SDK_INT < 24) return null
+        icona?.let { return it }
+        val d = ctx.resources.displayMetrics.density.coerceAtLeast(1.5f)
+        val k = d * 0.95f
+        val w = (26 * k).toInt(); val h = (34 * k).toInt()
+        val bmp = android.graphics.Bitmap.createBitmap(w, h, android.graphics.Bitmap.Config.ARGB_8888)
+        val c = Canvas(bmp)
+        val ox = 3 * k; val oy = 2 * k
+        val cami = Path().apply {
+            moveTo(ox, oy)
+            lineTo(ox, oy + 21 * k)
+            lineTo(ox + 5.2f * k, oy + 16.4f * k)
+            lineTo(ox + 8.6f * k, oy + 24.4f * k)
+            lineTo(ox + 12.2f * k, oy + 22.9f * k)
+            lineTo(ox + 8.9f * k, oy + 15.2f * k)
+            lineTo(ox + 15.6f * k, oy + 15.2f * k)
+            close()
+        }
+        val ombra = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            color = Color.argb(90, 0, 0, 0); style = Paint.Style.FILL
+            maskFilter = android.graphics.BlurMaskFilter(2.4f * k, android.graphics.BlurMaskFilter.Blur.NORMAL)
+        }
+        c.save(); c.translate(0.6f * k, 1.6f * k); c.drawPath(cami, ombra); c.restore()
+        val ple = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.WHITE; style = Paint.Style.FILL; pathEffect = android.graphics.CornerPathEffect(1.6f * k) }
+        val vora = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            color = Color.parseColor("#1B2230"); style = Paint.Style.STROKE; strokeWidth = 1.4f * k
+            strokeJoin = Paint.Join.ROUND; pathEffect = android.graphics.CornerPathEffect(1.6f * k)
+        }
+        c.drawPath(cami, ple); c.drawPath(cami, vora)
+        icona = android.view.PointerIcon.create(bmp, ox, oy)
+        return icona
+    }
+
     /** Fletxa cap a l'esquerra, dibuixada (sense imatges ni lletres especials). */
     private class Fletxa(ctx: Context) : View(ctx) {
         private val p = Paint(Paint.ANTI_ALIAS_FLAG).apply {
