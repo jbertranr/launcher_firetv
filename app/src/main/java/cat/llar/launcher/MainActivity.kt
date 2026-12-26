@@ -536,6 +536,49 @@ class MainActivity : Activity() {
         }
 
         /**
+         * Receptes amb memòria cau en un fitxer de l'aplicació (la memòria del navegador no hi cap):
+         * primer torna de seguida la còpia guardada i després pregunta a GitHub si n'hi ha de noves
+         * (If-None-Match / If-Modified-Since). Només les torna a enviar si han canviat.
+         * Les rep window.textRemot("receptes", text); text = null si no n'hi ha cap ni s'han pogut baixar.
+         */
+        @JavascriptInterface
+        fun baixaReceptes(url: String) {
+            Thread {
+                val fit = File(filesDir, "receptes.json")
+                val marca = File(filesDir, "receptes.marca")
+                val cau = try { if (fit.exists()) fit.readText(Charsets.UTF_8) else null } catch (e: Exception) { null }
+                if (cau != null) enviaText("receptes", cau)
+                try {
+                    val c = URL(url).openConnection() as HttpURLConnection
+                    c.connectTimeout = 10000; c.readTimeout = 30000; c.useCaches = false
+                    if (cau != null && marca.exists()) {
+                        val m = marca.readText().split("\n")
+                        if (m.isNotEmpty() && m[0].isNotBlank()) c.setRequestProperty("If-None-Match", m[0])
+                        if (m.size > 1 && m[1].isNotBlank()) c.setRequestProperty("If-Modified-Since", m[1])
+                    }
+                    val codi = c.responseCode
+                    if (codi == 200) {
+                        val text = c.inputStream.bufferedReader(Charsets.UTF_8).use { it.readText() }
+                        if (text.trimStart().startsWith("{") && text != cau) {
+                            val tmp = File(filesDir, "receptes.json.tmp")
+                            tmp.writeText(text, Charsets.UTF_8)
+                            if (!tmp.renameTo(fit)) { fit.writeText(text, Charsets.UTF_8); tmp.delete() }
+                            enviaText("receptes", text)
+                        }
+                        marca.writeText((c.getHeaderField("ETag") ?: "") + "\n" + (c.getHeaderField("Last-Modified") ?: ""))
+                    } else if (codi != 304 && cau == null) enviaText("receptes", null)
+                    c.disconnect()
+                } catch (e: Exception) { if (cau == null) enviaText("receptes", null) }
+            }.start()
+        }
+
+        private fun enviaText(clau: String, text: String?) {
+            val arg = if (text != null) JSONObject.quote(text) else "null"
+            val cl = JSONObject.quote(clau)
+            runOnUiThread { web.evaluateJavascript("window.textRemot && window.textRemot($cl, $arg)", null) }
+        }
+
+        /**
          * Baixa un text (per exemple el recull de receptes) i el torna amb
          * window.textRemot(clau, text); text = null si no s'ha pogut baixar.
          */
