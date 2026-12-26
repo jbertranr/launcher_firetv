@@ -69,8 +69,11 @@ function falla(){
 var PRIMER = true;
 function anota(c){
   if (PRIMER) { PRIMER = false; return; } // el primer ja l'ha comptat Cuina en obrir-lo
-  try { var u = JSON.parse(localStorage.getItem("us-canals") || "{}"), x = u[c.nom] || {n:0};
-    x.n = (x.n || 0) + 1; x.t = Date.now(); x.nom = c.nom; u[c.nom] = x; localStorage.setItem("us-canals", JSON.stringify(u)); } catch(e){}
+  // Cada persona té el seu historial (sessions de maite TV): la Maite fa servir la clau de sempre
+  var ses = "maite"; try { ses = localStorage.getItem("sessio-activa") || "maite"; } catch(e){}
+  var k = ses === "maite" ? "us-canals" : "s." + ses + ".us-canals";
+  try { var u = JSON.parse(localStorage.getItem(k) || "{}"), x = u[c.nom] || {n:0};
+    x.n = (x.n || 0) + 1; x.t = Date.now(); x.nom = c.nom; u[c.nom] = x; localStorage.setItem(k, JSON.stringify(u)); } catch(e){}
 }
 function posa(){
   var c = LLISTA[I]; if (!c) { estat("No hi ha canals."); return; }
