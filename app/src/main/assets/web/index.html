@@ -931,7 +931,6 @@ body.ratoli #crr{cursor:pointer}
 
 <script src="fons/fons.js"></script>
 <script src="tele/hls.min.js"></script>
-<script src="batuts/batuts.js"></script>
 <script>
 (function(){
 "use strict";
@@ -1206,7 +1205,7 @@ function darrer(tipus){
 function pintaInici2(cfg){
   var g = $("graella"); g.className = "graella i2"; g.innerHTML = "";
   var per = {}; (cfg.rajoles || []).forEach(function(r){ per[r.id] = r; });
-  if (BATUTS_ON) per.batuts = {id:"batuts", nom:"Batuts", tipus:"batuts", icona:"batut", color:"#d6409f", descripcio:"Per endur-te'l a la feina"};
+  if (BATUTS_ON) per.batuts = {id:"batuts", nom:"Batuts", tipus:"batuts", icona:"batut", color:"#d6409f", descripcio:"De les webs de receptes"};
   RAJ = (BATUTS_ON ? ["receptes", "batuts"].concat(INICI2_IDS.slice(1)) : INICI2_IDS).filter(function(id){ return id !== "receptes" || teSeccio("receptes"); }).map(function(id){ return per[id]; }).filter(Boolean).map(function(r){
     if (r.id === "webs") return Object.assign({}, r, {nom:"Internet", descripcio:"Busca i les teves webs", icona:"navegador", color:"#4f6bd8"});
     if (r.id === "receptes") return Object.assign({}, r, {descripcio:"Cerca i les del cor"});
@@ -1435,76 +1434,52 @@ function termes(q){
   });
 }
 function prepara(d){
-  afegeixBatuts(d);
   var webs = {}; (d.webs||[]).forEach(function(w, i){ w.c = COLORS[i % COLORS.length]; webs[w.id] = w; });
   // Els textos normalitzats per a la cerca es fan a poc a poc després (indexaFons), i no en carregar
   var url = {}; (d.receptes||[]).forEach(function(r){ url[r.url] = r; });
   // Les receptes amb puntuació menor de 5 van cap al final de totes les llistes (es mostren igualment)
   if (d.receptes) d.receptes = d.receptes.map(function(r, i){ return {r:r, i:i}; })
     .sort(function(a, b){ return notaBaixa(a.r) - notaBaixa(b.r) || a.i - b.i; }).map(function(x){ return x.r; });
-  if (webs.batuts) webs.batuts.c = "#d6409f";
   d._webs = webs; d._url = url; return d;
 }
-/* ---------- Proves: Batuts (els batuts propis de maite TV, de batuts/batuts.js; es fan amb eines/batuts.py) ----------
-   Surten a l'apartat Batuts de l'inici i, com una web més, també a Receptes (cerca, filtres i mode cuina amb els passos). */
-var BATUTS_ON = !!(PROVES && window.BATUTS && BATUTS.receptes && BATUTS.receptes.length), MODE_BAT = false;
-var RE_BATUT = /(^| )(batut|batuts|batido|batidos|smoothie|smoothies|frullato|frullati|milkshake|milkshakes|lassi|frappe|granissat|granizado)( |$)/;
-function afegeixBatuts(d){
-  if (!BATUTS_ON || !d || !d.receptes || d._bat) return;
-  d._bat = true;
-  d.webs = (d.webs || []).filter(function(w){ return w.id !== "batuts"; }).concat([{id:"batuts", nom:"Batuts de maite TV", llengua:"ca", estat:"ok", receptes: BATUTS.receptes.length}]);
-  BATUTS.receptes.forEach(function(r){ if (!r.foto) r.foto = gotSvg(r); r._or = ""; d.receptes.push(r); });
+/* ---------- Proves: Batuts ----------
+   Batuts, granissats i batuts de fruita de les webs de receptes (amb la seva foto i la seva pàgina).
+   Són receptes normals de receptes.json (eines/batuts_webs.json els hi afegeix a cada versió); aquí només es filtren i s'agrupen. */
+var BATUTS_ON = PROVES, MODE_BAT = false;
+var RE_BATUT = /(^| )(batut|batuts|batuda|batido|batidos|batida|smoothie|smoothies|frullato|frullati|milkshake|milkshakes|milk shake|lassi|frappe|frappelatte|granissat|granissats|granizado|granizados|licuado)( |$)/;
+var RE_NO_BATUT = /(^| )(muffins?|cookies|recetas|receptes|truita|vitello|queso fresco|dalgona|bizcocho|tarta|pastis)( |$)/;
+function esBatut(x){ if (!x || !x.r) return false; var n = " " + norm(x.r.nom || x.nom) + " " + norm(x.r.nom_or || "") + " "; return RE_BATUT.test(n) && !RE_NO_BATUT.test(n); }
+var GRUPS_BAT = [
+  {id:"esm", c:"#3e9bf0", tit:"Per esmorzar i endur-te'l a la feina", re:/(civada|avena|avoine|avena|proteina|proteine|esmorzar|desayuno|energ|quinoa|cereal|matin|colazione|petit dejeuner|entrehores)/},
+  {id:"ver", c:"#46a758", tit:"Verds", re:/(verd|verde|vert|espinac|epinard|spinaci|kale|pepino|cogombre|concombre|cetriolo|apio|api |celeri|lechuga|enciam|detox|aguacate|alvocat|avocat|avocado|matcha)/},
+  {id:"ver2", c:"#e5484d", tit:"Fruits vermells i del bosc", re:/(maduix|fresa|fraise|fragol|gerd|frambues|framboise|lampone|arand|nabiu|myrtille|mirtill|mora|mores|frutos rojos|fruites vermelles|fruits rouges|frutti di bosco|frutti rossi|cirer|cereza|cerise|cilieg)/},
+  {id:"tro", c:"#f2a93b", tit:"Tropicals", re:/(mango|mangue|pinya|pina|ananas|coco|papaia|papaya|maracu|passion|banan|platan|kiwi)/},
+  {id:"llet", c:"#d6409f", tit:"De llet, xocolata i galetes", re:/(xocolata|chocolate|chocolat|cioccolat|cacao|cacau|vainilla|vanille|vaniglia|oreo|galet|biscuit|turron|torro|nutella|caramel|milkshake|milk shake|donuts)/},
+  {id:"caf", c:"#8d6e63", tit:"Amb cafè", re:/(cafe|caffe|frappe|frappelatte|espresso|capuccino|cappuccino|latte)/},
+  {id:"gra", c:"#12a594", tit:"Granissats i refrescants", re:/(granizado|granissat|sandia|sindria|pasteque|anguria|melon|melo |llimona|limon|citron|limone|naranja|taronja|orange|arancia|refresc|refrescant|refrescante|rafraich)/},
+  {id:"ioc", c:"#9b6cf0", tit:"Lassi i de iogurt", re:/(lassi|yogur|iogurt|yaourt|yogurt|kefir|quefir)/}
+];
+function obreBatuts(){ obreCar("receptes", true); }
+function totsBatuts(tots){
+  return tots.filter(esBatut).map(function(x, i){ return {x:x, i:i}; })
+    .sort(function(a, b){ return (notaRec(b.x.r) || 0) - (notaRec(a.x.r) || 0) || (b.x.r.foto ? 1 : 0) - (a.x.r.foto ? 1 : 0) || a.i - b.i; }).map(function(o){ return o.x; });
 }
-// Dibuix del got (o del bol) amb els colors del batut: fa de foto a les targetes i al mode cuina
-function gotSvg(r){
-  var a = r.col[0], b = r.col[1], h = 0, i;
-  for (i = 0; i < r.nom.length; i++) h = (h * 31 + r.nom.charCodeAt(i)) % 100003;
-  function rnd(){ h = (h * 1103515245 + 12345) % 2147483648; return h / 2147483648; }
-  var s = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180"><defs>' +
-    '<linearGradient id="f" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="' + a + '" stop-opacity=".5"/><stop offset="1" stop-color="' + b + '" stop-opacity=".28"/></linearGradient>' +
-    '<linearGradient id="l" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + a + '"/><stop offset="1" stop-color="' + b + '"/></linearGradient></defs>' +
-    '<rect width="320" height="180" fill="#fbf6ef"/><rect width="320" height="180" fill="url(#f)"/>';
-  // Rodanxes de fruita escampades pel fons
-  for (i = 0; i < 6; i++) {
-    var x = i < 3 ? 18 + rnd() * 80 : 222 + rnd() * 80, y = 18 + rnd() * 144, rr = 9 + rnd() * 13;
-    s += '<circle cx="' + x.toFixed(0) + '" cy="' + y.toFixed(0) + '" r="' + rr.toFixed(0) + '" fill="' + b + '" opacity=".55"/>' +
-      '<circle cx="' + x.toFixed(0) + '" cy="' + y.toFixed(0) + '" r="' + (rr * .62).toFixed(0) + '" fill="#fff" opacity=".35"/>';
-  }
-  if (r.cat === "bo") {
-    s += '<ellipse cx="160" cy="98" rx="66" ry="12" fill="' + a + '"/>' +
-      '<path d="M94 98H226Q222 156 160 158Q98 156 94 98Z" fill="#fff" opacity=".92"/><path d="M94 98H226Q225 110 222 120H98Q95 110 94 98Z" fill="' + b + '" opacity=".25"/>';
-    for (i = 0; i < 7; i++) s += '<circle cx="' + (112 + i * 16 + rnd() * 6).toFixed(0) + '" cy="' + (94 + rnd() * 6).toFixed(0) + '" r="' + (5 + rnd() * 3).toFixed(0) + '" fill="' + (i % 2 ? b : "#fff") + '"/>';
-  } else {
-    s += '<path d="M172 14 186 6" stroke="' + b + '" stroke-width="7" stroke-linecap="round"/><path d="M172 14 160 88" stroke="' + b + '" stroke-width="7" stroke-linecap="round"/>' +
-      '<path d="M126 50H194L186 158Q185 166 177 166H143Q135 166 134 158Z" fill="url(#l)"/>' +
-      '<ellipse cx="160" cy="51" rx="34" ry="6" fill="#fff" opacity=".45"/>' +
-      '<path d="M135 60 141 150" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".4"/>' +
-      '<path d="M126 50H194" stroke="#fff" stroke-width="2" opacity=".6"/>' +
-      '<circle cx="196" cy="50" r="13" fill="' + b + '"/><circle cx="196" cy="50" r="8" fill="#fff" opacity=".4"/>';
-  }
-  return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(s + '</svg>');
+function filesBatuts(tots, darreres){
+  var bt = totsBatuts(tots), meves = mevesReceptes(tots).filter(esBatut), dar = darreres.filter(esBatut);
+  var f = [{id:"bmev", ic:"cor", c:"#e5484d", tit:"Batuts que m'agraden", sub: meves.length ? meves.length + "" : "", el: meves, buit:"Prem ☰ sobre qualsevol batut per omplir-ne el cor, i sortirà aquí."},
+    {id:"bdar", ic:"rellotge", c:"#3e9bf0", tit:"Fets darrerament", el: dar, buit:"Quan obris un batut, sortirà aquí."}];
+  GRUPS_BAT.forEach(function(g){
+    var el = bt.filter(function(x){ return g.re.test(" " + norm((x.r.nom || "") + " " + (x.r.nom_or || "") + " " + (x.r.ing || []).join(" ")) + " "); });
+    if (el.length) f.push({id:"bg-" + g.id, ic:"batut", c:g.c, tit:g.tit, sub: el.length + "", el: barrejaDia(el)});
+  });
+  f.push({id:"btot", ic:"batut", c:"#5b5bd6", tit:"Tots els batuts", sub: bt.length + " de " + websDeBatuts(bt) + " webs", el: bt});
+  return f;
 }
-function esBatut(x){ return !!(x && x.r && (x.r.web === "batuts" || RE_BATUT.test(" " + norm(x.nom) + " "))); }
-function batutsDeWebs(tots){ return tots.filter(function(x){ return x.r && x.r.web !== "batuts" && !x.extra && esBatut(x); }); }
+function websDeBatuts(bt){ var w = {}; bt.forEach(function(x){ w[x.r.web] = 1; }); return Object.keys(w).length; }
 function barrejaDia(el){
   var a = el.slice(), h = idDia();
   for (var i = a.length - 1; i > 0; i--) { h = (h * 1103515245 + 12345) % 2147483648; var j = h % (i + 1), t = a[i]; a[i] = a[j]; a[j] = t; }
   return a;
-}
-function obreBatuts(){ obreCar("receptes", true); }
-function filesBatuts(tots, darreres){
-  var propis = tots.filter(function(x){ return x.r && x.r.web === "batuts"; }), meves = mevesReceptes(tots).filter(esBatut), dar = darreres.filter(esBatut);
-  var f = [{id:"bfe", ic:"batut", c:"#3e9bf0", tit:"Per endur-te'l a la feina", sub:"aguanten a la nevera fins a l'endemà · cada dia en surten primer uns altres", el: barrejaDia(propis.filter(function(x){ return x.r.feina; }))},
-    {id:"bmev", ic:"cor", c:"#e5484d", tit:"Batuts que m'agraden", sub: meves.length ? meves.length + "" : "", el: meves, buit:"Prem ☰ sobre qualsevol batut per omplir-ne el cor, i sortirà aquí."},
-    {id:"bdar", ic:"rellotge", c:"#3e9bf0", tit:"Fets darrerament", el: dar, buit:"Quan obris un batut, sortirà aquí."}];
-  (BATUTS.categories || []).forEach(function(c){
-    var el = propis.filter(function(x){ return x.r.cat === c.id; });
-    if (el.length) f.push({id:"bc-" + c.id, ic:"batut", c:c.c, tit:c.nom, sub: el.length + " batuts", el: el});
-  });
-  f.push({id:"bsl", ic:"batut", c:"#12a594", tit:"Sense lactosa", sub:"amb begudes vegetals, aigua o sucs", el: propis.filter(function(x){ return x.r.sl; })});
-  var w = batutsDeWebs(tots);
-  if (w.length) f.push({id:"bweb", ic:"web", c:"#ea5b2a", tit:"Dels webs de receptes", sub: w.length + " receptes d'altres webs", el: w});
-  return f;
 }
 
 /* Índex de cerca de cada recepta: paraules del nom i de la resta, també com a diccionaris per consultar-les de cop */
@@ -3080,7 +3055,7 @@ function xipsReceptes(){
   }
   if (!(CAR === "receptes" && NOU && REC)) { x.innerHTML = ""; return; }
   var n = REC.receptes.length, nw = (REC.webs || []).filter(function(w){ return w.receptes && w.id !== "batuts"; }).length;
-  if (MODE_BAT) { x.innerHTML = '<span>' + IC.batut + '<b>' + BATUTS.receptes.length + '</b> batuts de maite TV</span><i></i><span>' + IC.receptes + '<b>' + batutsDeWebs(elementsReceptes()).length + '</b> dels webs de receptes</span>'; return; }
+  if (MODE_BAT) { var bt = totsBatuts(elementsReceptes()); x.innerHTML = '<span>' + IC.batut + '<b>' + bt.length + '</b> batuts</span><i></i><span>' + IC.globus + '<b>' + websDeBatuts(bt) + '</b> webs</span>'; return; }
   x.innerHTML = '<span>' + IC.receptes + '<b>' + n + '</b> receptes</span><i></i><span>' + IC.globus + '<b>' + nw + '</b> webs</span>';
 }
 

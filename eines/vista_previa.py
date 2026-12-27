@@ -83,7 +83,7 @@ dest.mkdir(parents=True, exist_ok=True)
 (dest / "index.html").write_text(sortida, encoding="utf-8")
 (dest / "tv.html").write_text(pantalla, encoding="utf-8")
 import shutil
-for carpeta in ("fons", "tele", "batuts"):
+for carpeta in ("fons", "tele"):
     if (web / carpeta).is_dir():
         shutil.copytree(web / carpeta, dest / carpeta, dirs_exist_ok=True)
 print("Vista prèvia escrita a", dest)

@@ -64,6 +64,8 @@ jobs:
           elif [ "$NOMES_RECEPTES" = "true" ] || ! curl -fsSL "$WEB/receptes.json" -o sortida/receptes.json; then
             python3 eines/recull_receptes.py sortida/receptes.json --max 60 --tope 300 --anterior "$WEB/receptes.json" --reprocessa 400
           fi
+          # Batuts de webs de receptes per a l'apartat Batuts (eines/batuts_webs.json)
+          python3 eines/afegeix_batuts.py sortida/receptes.json
           # Ingredients nets per al filtre (també quan es reaprofita el recull publicat)
           python3 eines/ingredients.py sortida/receptes.json
           # Puntuació de qualitat (0 a 10) de les receptes que no en tenen: al recull, fins a 170 min; a cada versió, 8 min

@@ -1,0 +1,6078 @@
+{
+"_nota": "Batuts de webs de receptes (llegits el 27/12/2026 amb el mateix robot del recull, respectant robots.txt). Els noms francesos i italians són traduïts al català. eines/afegeix_batuts.py els afegeix a receptes.json a cada versió. Els passos no es desen mai.",
+"receptes": [
+{
+"nom": "Batida de manga",
+"resum": "mango aigua sucre",
+"url": "https://www.3cat.cat/tv3/cuines/recepta/batida-de-manga-batut-de-mango-minas-gerais-brasil/16182/",
+"foto": "https://img.3cat.cat/multimedia/jpg/2/7/1649320212572.jpg",
+"minuts": null,
+"racions": "4",
+"categoria": null,
+"ingredients": [
+"mango aigua sucre"
+],
+"ing": [
+"mango",
+"sucre"
+],
+"ingc": true,
+"web": "tv3cuines",
+"nom_or": "Batida de manga (Batut de mango) - Minas Gerais, Brasil"
+},
+{
+"nom": "Batut de caramel machiatto",
+"resum": "PER AL BATUT: 225 ml de llet 25 g de sucre 35 ml de cafè exprés de màquina 0,5 unitats de vainilla 75 g de xocolata blanca caramel·litzada   PER A L'ESCUMA: 250 ml de llet 50 g de sucre 1,5 unitats de gelatina…",
+"url": "https://www.3cat.cat/tv3/cuines/recepta/batut-de-caramel-machiatto/50196/",
+"foto": "https://img.3cat.cat/multimedia/jpg/3/0/1749553040703_670x378.jpg",
+"minuts": null,
+"racions": "4",
+"categoria": "Postres i dolços",
+"ingredients": [
+"PER AL BATUT: 225 ml de llet 25 g de sucre 35 ml de cafè…"
+],
+"ing": [
+"gelatina",
+"llet",
+"sucre",
+"vainilla",
+"xocolata"
+],
+"ingc": true,
+"web": "tv3cuines"
+},
+{
+"nom": "Batut de coco i papaia",
+"resum": "El coco és una fruita molt rica en greixos saturats. Per això, n'hem de fer un consum moderat i ocasional.",
+"url": "https://www.3cat.cat/tv3/cuines/recepta/batut-de-coco-i-papaia/43538/",
+"foto": "https://img.3cat.cat/multimedia/jpg/1/0/1716795514601_670x378.jpg",
+"minuts": 30,
+"racions": "4",
+"categoria": "Esmorzar",
+"ingredients": [
+"240 ml aigua de coco 75 g coco fresc 75 g papaia 20 g sucre…"
+],
+"ing": [
+"coco",
+"menta",
+"pebre",
+"sucre"
+],
+"ingc": true,
+"web": "tv3cuines"
+},
+{
+"nom": "Batut de figues i xirivia",
+"resum": "Les figues són una fruita de finals d'estiu especialment rica en sucres, vitamines, minerals i fibra, que ajuda al trànsit intestinal.",
+"url": "https://www.3cat.cat/tv3/cuines/recepta/batut-de-figues-i-xirivia/43976/",
+"foto": "https://img.3cat.cat/multimedia/jpg/3/3/1720426312433_670x378.jpg",
+"minuts": 55,
+"racions": "4",
+"categoria": "Postres i dolços",
+"ingredients": [
+"350 g de gla&ccedil;ons petits 300 g de figues&nbsp; 250 ml…"
+],
+"ing": [
+"ametlles",
+"coco",
+"figues",
+"llet",
+"sucre",
+"xocolata"
+],
+"ingc": true,
+"web": "tv3cuines"
+},
+{
+"nom": "Batut de fruites vermelles",
+"resum": "Els fruits vermells com els gerds i les groselles són molt riques en vitamina C, flavonoides i folats; tots tenen un gran poder antioxidant.",
+"url": "https://www.3cat.cat/tv3/cuines/recepta/batut-de-fruites-vermelles/41317/",
+"foto": "https://img.3cat.cat/multimedia/jpg/5/9/1685534868295_670x378.jpg",
+"minuts": 10,
+"racions": "4",
+"categoria": "Begudes",
+"ingredients": [
+"200 g mix de fruites vermelles&nbsp; &nbsp; 150 g gel petit…"
+],
+"ing": [
+"iogurt",
+"llet",
+"llimona",
+"menta",
+"sucre"
+],
+"ingc": true,
+"web": "tv3cuines"
+},
+{
+"nom": "Batut de kiwi",
+"resum": "4 kiwis2 copes de cava200 g gel60 g sucre",
+"url": "https://www.3cat.cat/tv3/cuines/recepta/batut-de-kiwi/4634/",
+"foto": "https://img.3cat.cat/multimedia/jpg/2/7/1649320212572.jpg",
+"minuts": 90,
+"racions": "4",
+"categoria": "Primer Plat",
+"ingredients": [
+"4 kiwis2 copes de cava200 g gel60 g sucre"
+],
+"ing": [
+"sucre",
+"vi"
+],
+"ingc": true,
+"web": "tv3cuines"
+},
+{
+"nom": "Batut de pera",
+"resum": "1 kg de peres 1/2 llimona 150 dl de nata líquida 100 g sucre moreno",
+"url": "https://www.3cat.cat/tv3/cuines/recepta/batut-de-pera/5247/",
+"foto": "https://img.3cat.cat/multimedia/jpg/3/1/1462345300913_670x378.jpg",
+"minuts": 30,
+"racions": "4",
+"categoria": null,
+"ingredients": [
+"1 kg de peres 1/2 llimona 150 dl de nata líquida 100 g…"
+],
+"ing": [
+"llimona",
+"nata",
+"pera",
+"sucre"
+],
+"ingc": true,
+"web": "tv3cuines"
+},
+{
+"nom": "Batut de xocolata i nous",
+"resum": "La xocolata d'alt percentatge en cacau és rica en potassi, un mineral que participa en la correcta funció muscular i neurològica.",
+"url": "https://www.3cat.cat/tv3/cuines/recepta/batut-de-xocolata-i-nous/40518/",
+"foto": "https://img.3cat.cat/multimedia/jpg/6/4/1680193423146_670x378.jpg",
+"minuts": 10,
+"racions": "4",
+"categoria": "Begudes",
+"ingredients": [
+"1 l beguda de nous 50 g nous en gra 50 g cacau pur en pols…"
+],
+"ing": [
+"canyella",
+"nous",
+"pebre",
+"sucre",
+"xocolata"
+],
+"ingc": true,
+"web": "tv3cuines"
+},
+{
+"nom": "Batut d'entrehores",
+"resum": "Batut d'entrehores1 iogurt descremat1 plàtanfulles de mentaxarop d'erableaigua freda",
+"url": "https://www.3cat.cat/tv3/cuines/recepta/batut-dentrehores/677/",
+"foto": "https://img.3cat.cat/multimedia/jpg/2/7/1649320212572.jpg",
+"minuts": 55,
+"racions": "4",
+"categoria": null,
+"ingredients": [
+"Batut d&#39;entrehores1 iogurt descremat1 plàtanfulles de…"
+],
+"ing": [
+"iogurt",
+"plàtan"
+],
+"ingc": true,
+"web": "tv3cuines"
+},
+{
+"nom": "Batut energètic",
+"resum": "2 taronges 1 iogurt natural1 culleradeta de pol·len i unes gotes de preparat de gelea reial, etc.ALTRES INGREDIENTS: 1 cullerada de mel per endolcir",
+"url": "https://www.3cat.cat/tv3/cuines/recepta/batut-energetic/31/",
+"foto": "https://img.3cat.cat/multimedia/jpg/2/7/1649320212572.jpg",
+"minuts": 55,
+"racions": "4",
+"categoria": null,
+"ingredients": [
+"2 taronges 1 iogurt natural1 culleradeta de pol·len i unes…"
+],
+"ing": [
+"iogurt",
+"mel"
+],
+"ingc": true,
+"web": "tv3cuines"
+},
+{
+"nom": "Batut per esmorzar",
+"resum": "iogurtmelllimonaprèssecsègol de blataiguafulles alfàbregaplàtan",
+"url": "https://www.3cat.cat/tv3/cuines/recepta/batut-per-esmorzar/3673/",
+"foto": "https://img.3cat.cat/multimedia/jpg/2/7/1649320212572.jpg",
+"minuts": 30,
+"racions": "4",
+"categoria": "Begudes",
+"ingredients": [
+"iogurtmelllimonaprèssecsègol de blataiguafulles…"
+],
+"ing": [
+"alfàbrega",
+"iogurt"
+],
+"ingc": true,
+"web": "tv3cuines"
+},
+{
+"nom": "Batut",
+"resum": "Batut(per compartir)suc d'aranja papaiamangoplàtan iogurt fulles de menta",
+"url": "https://www.3cat.cat/tv3/cuines/recepta/batut/527/",
+"foto": "https://img.3cat.cat/multimedia/jpg/2/7/1649320212572.jpg",
+"minuts": 55,
+"racions": "4",
+"categoria": null,
+"ingredients": [
+"Batut(per compartir)suc d&#39;aranja papaiamangoplàtan…"
+],
+"ing": [
+"iogurt",
+"menta"
+],
+"ingc": true,
+"web": "tv3cuines"
+},
+{
+"nom": "Batuts de fruita amb gelat",
+"resum": "1 terrina de gelat de iogurt 2 iogurts natural 1 grapat de maduixes unes fulles de menta pinya natural 1 terrina de gelat de llimona 1 terrina petita de formatge fresc per escampar 1 coca de vidre",
+"url": "https://www.3cat.cat/tv3/cuines/recepta/batuts-de-fruita-amb-gelat/263/",
+"foto": "https://img.3cat.cat/multimedia/jpg/4/6/1528799045764_670x378.jpg",
+"minuts": 55,
+"racions": "4",
+"categoria": null,
+"ingredients": [
+"1 terrina de gelat de iogurt 2 iogurts natural 1 grapat de…"
+],
+"ing": [
+"formatge",
+"iogurt",
+"llimona",
+"maduixes",
+"menta",
+"pinya"
+],
+"ingc": true,
+"web": "tv3cuines"
+},
+{
+"nom": "Batuts verds",
+"resum": "Els batuts aporten més nutrients que els sucs, ja que en triturar els aliments es conserva tota la polpa de la fruita o de la verdura. Els batuts frescos, és a dir els acabats de fer, són una beguda amb moltes vitamines…",
+"url": "https://www.3cat.cat/tv3/cuines/recepta/batuts-verds/18735/",
+"foto": "https://img.3cat.cat/multimedia/jpg/3/0/1781242419803_670x378.jpg",
+"minuts": 30,
+"racions": "4",
+"categoria": "Begudes",
+"ingredients": [
+"GREEN&nbsp;ENERGY 1 plàtan&#8232; 1 poma granny&#8232; dos…"
+],
+"ing": [
+"ametlles",
+"coco",
+"cogombre",
+"espinacs",
+"llet",
+"llimona",
+"mango",
+"pastanaga",
+"plàtan",
+"poma",
+"remolatxa",
+"taronja"
+],
+"ingc": true,
+"web": "tv3cuines"
+},
+{
+"nom": "Frappé",
+"resum": "cafè soluble sucre al gust aigua gel llet (opcional)",
+"url": "https://www.3cat.cat/tv3/cuines/recepta/frappe-cafe-escumos-salogravenica-gregravecia/16207/",
+"foto": "https://img.3cat.cat/multimedia/jpg/2/7/1649320212572.jpg",
+"minuts": null,
+"racions": "4",
+"categoria": null,
+"ingredients": [
+"caf&egrave; soluble sucre al gust aigua gel llet (opcional)"
+],
+"ing": [
+"llet",
+"sal",
+"sucre"
+],
+"ingc": true,
+"web": "tv3cuines",
+"nom_or": "Frappé (Cafè escumós) - Salònica, Grècia"
+},
+{
+"nom": "Lassi",
+"resum": "2 iogurts cremosos sucre morè aigua sal glaçons mango, banana (opcional)",
+"url": "https://www.3cat.cat/tv3/cuines/recepta/lassi-refresc-de-iogurt-iacutendia/15244/",
+"foto": "https://img.3cat.cat/multimedia/jpg/2/7/1649320212572.jpg",
+"minuts": null,
+"racions": "4",
+"categoria": null,
+"ingredients": [
+"2 iogurts cremosos sucre mor&egrave; aigua sal…"
+],
+"ing": [
+"iogurt",
+"mango",
+"sal",
+"sucre"
+],
+"ingc": true,
+"web": "tv3cuines",
+"nom_or": "Lassi (Refresc de iogurt) - Índia"
+},
+{
+"nom": "Paw-paw & mango smoothie",
+"resum": "2 mangos 1/2 papaia suc de poma",
+"url": "https://www.3cat.cat/tv3/cuines/recepta/paw-paw-mango-smoothie-batut-de-mango-i-papaia-pretoria-sud-africa/16121/",
+"foto": "https://img.3cat.cat/multimedia/jpg/2/7/1649320212572.jpg",
+"minuts": 10,
+"racions": "4",
+"categoria": "Begudes",
+"ingredients": [
+"2 mangos 1/2 papaia suc de poma"
+],
+"ing": [
+"mango",
+"poma"
+],
+"ingc": true,
+"web": "tv3cuines",
+"nom_or": "Paw-paw & mango smoothie (Batut de mango i papaia) - Pretòria, Sud-àfrica"
+},
+{
+"nom": "Batut de plàtan amb kiwi",
+"resum": "La meva passió pels batuts, liquats i smoothies va començar un estiu durant un viatge a Tailàndia. En aquest país asiàtic els batuts de fruites tropicals són molt comuns i es venen a tot arreu. Tots els dies prenia 2 o…",
+"url": "https://receptes.novachef.cat/receptes/batut-platan-kiwi",
+"foto": "https://receptes.novachef.cat/media/images/batut-platan-kiwi.png",
+"minuts": 10,
+"racions": "1 porcions",
+"categoria": "begudes",
+"ingredients": [
+"1 plàtan madur",
+"1 kiwi groc o verd",
+"100 ml de llet",
+"4 -5 glaçons de gel",
+"Sucre o mel al gust (opcional)",
+"Un raig de llimona",
+"Una mica de canyella"
+],
+"ing": [
+"canyella",
+"llet",
+"llimona",
+"mel",
+"plàtan",
+"sucre"
+],
+"ingc": true,
+"web": "novachef"
+},
+{
+"nom": "Batut de préssec",
+"resum": "L'altre dia vam provar el batut de pera i préssec. Avui només teniem préssecs a la nevera amb la qual cosa he decidit preparar un batut de préssec ben fresquet per al blog de cuina. El préssec és una fruita de temporada…",
+"url": "https://receptes.novachef.cat/receptes/batut-pressec",
+"foto": "https://receptes.novachef.cat/media/images/batut-pressec.png",
+"minuts": 10,
+"racions": "3 porcions",
+"categoria": "begudes",
+"ingredients": [
+"3 préssecs",
+"200 ml de llet",
+"50 g de gel",
+"1 fulla de menta (opcional)"
+],
+"ing": [
+"llet",
+"menta",
+"préssec"
+],
+"ingc": true,
+"web": "novachef",
+"nom_or": "Batut de préssec, el batut perfecte per lluitar contra la calor de l’estiu"
+},
+{
+"nom": "Batut de préssec i pera",
+"resum": "Avui porto al blog de receptes un batut exquisit i refrescant no gaire popular: el batut de préssec i pera. En un altre article tenimla recepta de batut de préssec(sense pera). Aquestes darreres setmanes d'estiu he…",
+"url": "https://receptes.novachef.cat/receptes/batut-pressec-pera",
+"foto": "https://receptes.novachef.cat/media/images/batut-pressec-pera.png",
+"minuts": 10,
+"racions": "2 porcions",
+"categoria": "begudes",
+"ingredients": [
+"2 peres",
+"1 préssec groc",
+"100 ml de llet de vaca",
+"50 g de gel",
+"Una mica de canyella (opcional)"
+],
+"ing": [
+"canyella",
+"llet",
+"pera",
+"préssec",
+"vedella"
+],
+"ingc": true,
+"web": "novachef"
+},
+{
+"nom": "Batut de prunes",
+"resum": "Durant aquest estiu hi ha hagut moments de molta calor. En aquests moments és important refrescar-se i hidratar-se de forma constant per alleujar els efectes d'una calor excessiva. És per aquesta raó queels batuts o els…",
+"url": "https://receptes.novachef.cat/receptes/batut-prunes",
+"foto": "https://receptes.novachef.cat/media/images/batut-prunes.png",
+"minuts": 10,
+"racions": "1 porcions",
+"categoria": "begudes",
+"ingredients": [
+"2 prunes vermelles madures",
+"100 ml de llet",
+"50 g de gel",
+"Sucre al gust (opcional)",
+"Mel (opcional)"
+],
+"ing": [
+"llet",
+"mel",
+"sucre"
+],
+"ingc": true,
+"web": "novachef"
+},
+{
+"nom": "Lassi de Mango",
+"resum": "El lassi és una beguda tradicional de l'Índia preparada amb iogurt i fruites. És molt refrescant, perfecta per suportar la potent calor del país hindú. Jo vaig tenir l'oportunitat de provar el lassi en un popular local…",
+"url": "https://receptes.novachef.cat/receptes/lassi-mango",
+"foto": "https://receptes.novachef.cat/media/images/lassi-mango.png",
+"minuts": 15,
+"racions": "4 porcions",
+"categoria": "begudes",
+"ingredients": [
+"1 mango",
+"2 iogurts o quefir",
+"400 ml de llet sencera",
+"2 llavors de cardamom",
+"Un pessic de cúrcuma",
+"Sucre al gust (opcional)"
+],
+"ing": [
+"iogurt",
+"llet",
+"mango",
+"sucre"
+],
+"ingc": true,
+"web": "novachef"
+},
+{
+"nom": "Batido de avena con cacao y plátano",
+"resum": "Este batido de avena, con cacao y plátano, es una elección perfecta para la temporada de verano. Una bebida que combina los beneficios nutricionales del...",
+"url": "https://www.directoalpaladar.com/recetas-vegetarianas/batido-avena-cacao-platano-impulso-energizarte-para-tu-manana",
+"foto": "https://i.blogs.es/a8adbd/dap2-7/650_1200.jpg",
+"minuts": 10,
+"racions": "1",
+"categoria": "Vegui",
+"ingredients": [
+"85 Avena",
+"30g Cacao en polvo",
+"1 Plátano",
+"200ml Leche o bebida de avena",
+"15ml Esencia de vainilla",
+"Canela molida",
+"Miel",
+"Hielo"
+],
+"ing": [
+"canyella",
+"civada",
+"llet",
+"mel",
+"plàtan",
+"vainilla",
+"xocolata"
+],
+"ingc": true,
+"web": "directo",
+"nom_or": "Batido de avena con cacao y plátano, el impulso energizante para tu mañana"
+},
+{
+"nom": "Batido de avena",
+"resum": "Este batido es increíblemente fácil de preparar, sino que también es versátil y adaptable a tus gustos. A este batido de avena no le hace falta azúcar ya que...",
+"url": "https://www.directoalpaladar.com/recetas-vegetarianas/batido-avena-desayuno-nutritivo-pocos-minutos",
+"foto": "https://i.blogs.es/8e0b12/4/650_1200.jpg",
+"minuts": 8,
+"racions": "1",
+"categoria": "Vegui",
+"ingredients": [
+"40g Copos de avena",
+"1count Plátano",
+"200ml Leche o bebida de avena",
+"5g Canela molida",
+"5ml Esencia de vainilla"
+],
+"ing": [
+"canyella",
+"civada",
+"llet",
+"plàtan",
+"vainilla"
+],
+"ingc": true,
+"web": "directo",
+"nom_or": "Batido de avena, un desayuno nutritivo que está listo en pocos minutos"
+},
+{
+"nom": "Batido de cacao y manzana",
+"resum": "A base de manzanas, plátano, leche (o bebida vegetal), cacao en polvo y canela molida, en menos de 5 minutos está listo. Un batido perfecto para el desayuno,...",
+"url": "https://www.directoalpaladar.com/recetas-vegetarianas/batido-cacao-manzana-receta-para-desayunar-otono",
+"foto": "https://i.blogs.es/279336/batido-de-cacao-y-manzana/650_1200.jpg",
+"minuts": 5,
+"racions": "2",
+"categoria": "Vegui",
+"ingredients": [
+"1 Manzana",
+"1 Plátano",
+"220ml Leche o bebida de soja",
+"20g Cacao en polvo",
+"5g Canela molida"
+],
+"ing": [
+"canyella",
+"llet",
+"plàtan",
+"poma",
+"salsa de soja",
+"xocolata"
+],
+"ingc": true,
+"web": "directo",
+"nom_or": "Batido de cacao y manzana, una receta súper fácil ideal para desayunar en otoño"
+},
+{
+"nom": "Cómo hacer el mejor batido de cereza",
+"resum": "En tres pasos y con solo tres ingredientes, este batido de cereza es ideal tanto para mañanas más movidas como para meriendas relajadas. Es...",
+"url": "https://www.directoalpaladar.com/recetas-vegetarianas/batido-cereza-bebida-refrescante-solo-tres-ingredientes",
+"foto": "https://i.blogs.es/e65c51/dap2-14/650_1200.jpeg",
+"minuts": 5,
+"racions": "2",
+"categoria": "Vegui",
+"ingredients": [
+"140g Cerezas",
+"120ml Leche",
+"1 Plátano"
+],
+"ing": [
+"cireres",
+"llet",
+"plàtan"
+],
+"ingc": true,
+"web": "directo",
+"nom_or": "Cómo hacer el mejor batido de cereza: el trago más fresco del verano en cinco minutos con solo tres ingredientes"
+},
+{
+"nom": "Batido de coco",
+"resum": "El batido de coco es una bebida tropical especial para la temporada de calor. Se logra combinando la intensidad de la leche de coco con la suavidad del yogur...",
+"url": "https://www.directoalpaladar.com/recetas-vegetarianas/batido-coco-receta-tropical-dulce-refrescante",
+"foto": "https://i.blogs.es/89b88d/dap2/650_1200.jpg",
+"minuts": 10,
+"racions": "2",
+"categoria": "Vegui",
+"ingredients": [
+"1 yogur de coco",
+"Leche de coco",
+"20g Coco rallado",
+"Cubitos de hielo"
+],
+"ing": [
+"coco",
+"iogurt",
+"llet"
+],
+"ingc": true,
+"web": "directo",
+"nom_or": "Batido de coco, una receta de aroma tropical, fácil dulce y refrescante"
+},
+{
+"nom": "Batido de café, maca y plátano",
+"resum": "Este un batido especial para empezar bien la mañana. Rico en hidratos y proteína, es sinónimo de energía, especialmente cuando se va a practicar deporte. Su...",
+"url": "https://www.directoalpaladar.com/recetas-vegetarianas/batido-energetico-cafe-maca-platano-rico-hidratos-proteina-para-comenzar-dia-energia",
+"foto": "https://i.blogs.es/f5cda3/dap/650_1200.jpg",
+"minuts": 10,
+"racions": "1",
+"categoria": "Vegui",
+"ingredients": [
+"0.5count Plátano",
+"10g Café",
+"10g Maca en polvo",
+"5g Canela molida",
+"5g Azúcar moreno",
+"120ml Leche"
+],
+"ing": [
+"canyella",
+"llet",
+"plàtan",
+"sucre"
+],
+"ingc": true,
+"web": "directo",
+"nom_or": "Batido de café, maca y plátano: rico en hidratos y proteína, para comenzar el día con un plus de energía"
+},
+{
+"nom": "Batido de limón",
+"resum": "Cuando el verano se intensifica, no hay nada como un batido de limón para combatir el calor, aunque también apetece el resto del año, sobre todo cuando los...",
+"url": "https://www.directoalpaladar.com/recetas-vegetarianas/batido-limon-bebida-ideal-para-dia-caluroso",
+"foto": "https://i.blogs.es/2307e6/2/650_1200.jpg",
+"minuts": 5,
+"racions": "2",
+"categoria": "Vegui",
+"ingredients": [
+"2count Limón",
+"100g Yogur natural",
+"300ml Leche",
+"15g Azúcar",
+"Cubitos de hielo"
+],
+"ing": [
+"iogurt",
+"llet",
+"llimona",
+"sucre"
+],
+"ingc": true,
+"web": "directo",
+"nom_or": "Batido de limón, una bebida fresca, cremosa y fácil de hacer para disfrutar todo el año"
+},
+{
+"nom": "Batido de piña",
+"resum": "Un batido, sea del sabor que sea, es una bebida apta para cualquier momento del día, ya sea para un desayuno rápido y nutritivo, un aperitivo refrescante a...",
+"url": "https://www.directoalpaladar.com/recetas-vegetarianas/batido-pina-bebida-sabor-a-vacaciones",
+"foto": "https://i.blogs.es/afe20f/dap2-2/650_1200.jpg",
+"minuts": 10,
+"racions": "2",
+"categoria": "Vegui",
+"ingredients": [
+"200g Piña natural",
+"120ml Yogur natural",
+"60ml Leche de coco",
+"5ml Miel",
+"Cubitos de hielo",
+"Jengibre fresco"
+],
+"ing": [
+"coco",
+"gingebre",
+"iogurt",
+"llet",
+"mel",
+"pinya"
+],
+"ingc": true,
+"web": "directo",
+"nom_or": "Batido de piña, una bebida de lo más refrescante con sabor a vacaciones"
+},
+{
+"nom": "Batido de plátano dorado",
+"resum": "La cúrcuma tienen un montón de propiedades nutricionales que no nos podemos perder. Entre ellas, contiene un antioxidante bastante potente (curcumina) al cual...",
+"url": "https://www.directoalpaladar.com/recetas-vegetarianas/batido-platano-dorado-receta-para-empezar-dia-mucha-energia",
+"foto": "https://i.blogs.es/b8baf1/batido-de-platano-dorado/650_1200.jpg",
+"minuts": 10,
+"racions": "2",
+"categoria": "Vegui",
+"ingredients": [
+"1count Plátano",
+"300ml Leche o bebida de soja",
+"2 Raíz de cúrcuma",
+"8g Canela molida",
+"10g Miel"
+],
+"ing": [
+"canyella",
+"llet",
+"mel",
+"plàtan",
+"salsa de soja"
+],
+"ingc": true,
+"web": "directo",
+"nom_or": "Batido de plátano dorado, una receta para empezar el día con mucha energía"
+},
+{
+"nom": "Batido de plátano y naranja",
+"resum": "Al igual que el batido de plátano, esta receta con el agregado de zumo de naranja es un buen ejemplo de bebida tropical. Preparado con frutas frescas, resulta...",
+"url": "https://www.directoalpaladar.com/recetas-vegetarianas/batido-platano-naranja-bebida-tropical-ideal-para-calurosos-meses-verano",
+"foto": "https://i.blogs.es/91de04/dap2/650_1200.jpg",
+"minuts": 10,
+"racions": "1",
+"categoria": "Vegui",
+"ingredients": [
+"1 Plátano",
+"2 Naranja",
+"10g Miel"
+],
+"ing": [
+"mel",
+"plàtan",
+"taronja"
+],
+"ingc": true,
+"web": "directo",
+"nom_or": "Batido de plátano y naranja, una bebida tropical ideal para los calurosos meses de verano"
+},
+{
+"nom": "Batido de plátano",
+"resum": "Esta receta de batido de plátano es un buen ejemplo para desayunar. El plátano tiene un montón de propiedades interesantes para la salud. Como el potasio,...",
+"url": "https://www.directoalpaladar.com/recetas-vegetarianas/batido-platano-receta-perfecta-para-empezar-dia-mucha-energia",
+"foto": "https://i.blogs.es/110d16/batido_platano/650_1200.jpg",
+"minuts": 10,
+"racions": "2",
+"categoria": "Vegui",
+"ingredients": [
+"2 Plátano",
+"300ml Leche",
+"8g Canela molida",
+"Miel"
+],
+"ing": [
+"canyella",
+"llet",
+"mel",
+"plàtan"
+],
+"ingc": true,
+"web": "directo",
+"nom_or": "Batido de plátano, la receta perfecta para empezar el día con mucha energía"
+},
+{
+"nom": "Batido de quinoa, plátano y cacao",
+"resum": "A base de quinoa, plátano, leche (o bebida vegetal) y cacao en polvo, en menos de 10 minutos está listo. Un batido perfecto para el desayuno, una bebida...",
+"url": "https://www.directoalpaladar.com/recetas-vegetarianas/batido-quinoa-platano-cacao-receta-rapida-nutritiva-para-bebida-post-entrenamiento-maravilla",
+"foto": "https://i.blogs.es/914c2d/dap2/650_1200.jpg",
+"minuts": 10,
+"racions": "1",
+"categoria": "Vegui",
+"ingredients": [
+"50g Quinoa",
+"1count Plátano",
+"30g Cacao en polvo",
+"200ml Leche o bebida de avena"
+],
+"ing": [
+"civada",
+"llet",
+"plàtan",
+"quinoa",
+"xocolata"
+],
+"ingc": true,
+"web": "directo",
+"nom_or": "Batido de quinoa, plátano y cacao, una receta rápida y nutritiva para una bebida post entreno estupenda"
+},
+{
+"nom": "Batido de remolacha con plátano",
+"resum": "El batido de remolacha con plátano es una opción deliciosa que combina lo mejor de ambos ingredientes. Propone una mezcla que puede parecer atípica pero que...",
+"url": "https://www.directoalpaladar.com/recetas-vegetarianas/batido-remolacha-platano-sabor-energia-nutricion-vaso",
+"foto": "https://i.blogs.es/5256dd/dap2/650_1200.jpg",
+"minuts": 10,
+"racions": "2",
+"categoria": "Vegui",
+"ingredients": [
+"1 Remolacha cocida",
+"1 Plátano",
+"250ml Leche",
+"65g Yogur natural",
+"1 Miel"
+],
+"ing": [
+"iogurt",
+"llet",
+"mel",
+"plàtan",
+"remolatxa"
+],
+"ingc": true,
+"web": "directo",
+"nom_or": "Batido de remolacha con plátano: sabor, energía y nutrición en un vaso"
+},
+{
+"nom": "Batido de verano de melón",
+"resum": "Este batido es una deliciosa combinación de melón, plátano, yogur, leche y un toque de miel. Esta refrescante opción es perfecta para calmar la sed en un día...",
+"url": "https://www.directoalpaladar.com/recetas-vegetarianas/batido-verano-melon-receta-facil-fresca-rapida",
+"foto": "https://i.blogs.es/317a15/dap2/650_1200.jpg",
+"minuts": 10,
+"racions": "2",
+"categoria": "Vegui",
+"ingredients": [
+"0.5 Melón",
+"1 Plátano",
+"Leche",
+"Yogur de soja natural",
+"Miel"
+],
+"ing": [
+"iogurt",
+"llet",
+"mel",
+"meló",
+"plàtan",
+"salsa de soja"
+],
+"ingc": true,
+"web": "directo",
+"nom_or": "Batido de verano de melón: receta fácil, fresca y rápida"
+},
+{
+"nom": "Granizado de almendra",
+"resum": "El granizado de almendra es una bebida con raíces en el Mediterráneo. Se asocia de manera particular con las Islas Baleares, y más concretamente con Mallorca,...",
+"url": "https://www.directoalpaladar.com/recetas-vegetarianas/granizado-almendra-receta-facil-para-verano-que-tiene-identidad",
+"foto": "https://i.blogs.es/d5ea37/4/650_1200.jpg",
+"minuts": 20,
+"racions": "2",
+"categoria": "Vegui",
+"ingredients": [
+"100g Almendras",
+"100g Azúcar",
+"Canela molida",
+"Cubitos de hielo",
+"500ml Agua"
+],
+"ing": [
+"ametlles",
+"canyella",
+"sucre"
+],
+"ingc": true,
+"web": "directo",
+"nom_or": "Granizado de almendra, receta fácil de la bebida más querida de Mallorca"
+},
+{
+"nom": "Granizado de fresa",
+"resum": "Por su sabor dulce y natural, el granizado de fresa, es una opción para refrescarse en cualquier momento, y especialmente en temporada de verano cuando el...",
+"url": "https://www.directoalpaladar.com/recetas-vegetarianas/granizado-fresa-bebida-refrescante-para-hacer-casa",
+"foto": "https://i.blogs.es/94fa72/dap2-2/650_1200.jpg",
+"minuts": 5,
+"racions": "1",
+"categoria": "Vegui",
+"ingredients": [
+"100g Fresa",
+"1 Azúcar",
+"1 Zumo de limón",
+"Agua"
+],
+"ing": [
+"llimona",
+"maduixes",
+"sucre"
+],
+"ingc": true,
+"web": "directo",
+"nom_or": "Granizado de fresa: una bebida refrescante para hacer en casa"
+},
+{
+"nom": "Granizado de kiwi",
+"resum": "Este refrescante granizado de kiwi es perfecto para los días de calor. La combinación dulce y ácida del kiwi junto con el toque cítrico del limón la hace...",
+"url": "https://www.directoalpaladar.com/recetas-vegetarianas/granizado-kiwi-bebida-refrescante-deliciosa-para-temporada-calor",
+"foto": "https://i.blogs.es/1d2fe0/dap2/650_1200.jpg",
+"minuts": 10,
+"racions": "2",
+"categoria": "Vegui",
+"ingredients": [
+"4count Kiwis",
+"30g Azúcar",
+"1 Zumo de limón",
+"Hielo"
+],
+"ing": [
+"llimona",
+"sucre"
+],
+"ingc": true,
+"web": "directo",
+"nom_or": "Granizado de kiwi, una bebida refrescante y deliciosa para la temporada de calor"
+},
+{
+"nom": "Granizado de melón",
+"resum": "Este granizado de melón es una opción dulce y refrescante para disfrutar cuando el calor no da tregua. Conocido por su alto contenido de agua, el melón es una...",
+"url": "https://www.directoalpaladar.com/recetas-vegetarianas/granizado-melon-receta-verano-que-explota-frescura",
+"foto": "https://i.blogs.es/4dd6bb/dap2-3/650_1200.jpg",
+"minuts": 10,
+"racions": "2",
+"categoria": "Vegui",
+"ingredients": [
+"1 Melón",
+"30g Azúcar",
+"1 Limón",
+"Hielo"
+],
+"ing": [
+"llimona",
+"meló",
+"sucre"
+],
+"ingc": true,
+"web": "directo",
+"nom_or": "Granizado de melón, una receta de verano que explota de frescura"
+},
+{
+"nom": "Granizado de naranja",
+"resum": "El granizado de naranja es una deliciosa y refrescante bebida perfecta para los días calurosos. Por su sabor cítrico y dulce, es una opción popular para...",
+"url": "https://www.directoalpaladar.com/recetas-vegetarianas/granizado-naranja-bebida-verano-natural-refrescante-riquisima",
+"foto": "https://i.blogs.es/10192b/3/650_1200.jpg",
+"minuts": 15,
+"racions": "2",
+"categoria": "Vegui",
+"ingredients": [
+"4count Naranja",
+"100g Azúcar",
+"Agua",
+"Cubitos de hielo"
+],
+"ing": [
+"sucre",
+"taronja"
+],
+"ingc": true,
+"web": "directo",
+"nom_or": "Granizado de naranja: una bebida para el verano natural, refrescante y riquísima"
+},
+{
+"nom": "Granizado de plátano",
+"resum": "El granizado de plátano es una opción deliciosa y refrescante para disfrutar en los días de primavera y de verano. Con su sabor dulce y cremoso, este batido...",
+"url": "https://www.directoalpaladar.com/recetas-vegetarianas/granizado-platano-bebida-refrescante-nutritiva-deliciosa-para-calor",
+"foto": "https://i.blogs.es/0b2f69/2/650_1200.jpg",
+"minuts": 10,
+"racions": "1",
+"categoria": "Vegui",
+"ingredients": [
+"1count Plátano",
+"Hielo"
+],
+"ing": [
+"plàtan"
+],
+"ingc": true,
+"web": "directo",
+"nom_or": "Granizado de plátano, una bebida refrescante, nutritiva y deliciosa para combatir el calor"
+},
+{
+"nom": "Batido vegano de arándanos y queso crema",
+"resum": "Este batido de arándanos y queso crema vegetal es una deliciosa y saludable opción para empezar el día con energía. Si usamos queso crema vegetal, esta receta...",
+"url": "https://www.directoalpaladar.com/recetas-vegetarianas/junio-batido-arandanos-queso-crema-vegetal-receta-super-desayuno-bebible",
+"foto": "https://i.blogs.es/e436de/dap2/650_1200.jpg",
+"minuts": 10,
+"racions": "1",
+"categoria": "Vegui",
+"ingredients": [
+"40g Arándanos",
+"100 Leche o bebida de soja",
+"Queso crema",
+"Plátano"
+],
+"ing": [
+"formatge",
+"llet",
+"plàtan",
+"salsa de soja"
+],
+"ingc": true,
+"web": "directo",
+"nom_or": "Batido vegano de arándanos y queso crema, una receta fácil, ideal para el desayuno o la merienda"
+},
+{
+"nom": "Lassi de plátano",
+"resum": "El lassi es una especie de batido espeso elaborado a base de yogur originario de la India. Una bebida sabrosa y refrescante, gusta más en épocas de verano. A...",
+"url": "https://www.directoalpaladar.com/recetas-vegetarianas/lassi-platano-batido-muy-sencillo-rico-nutritivo",
+"foto": "https://i.blogs.es/672ef0/lassi-de-platano/650_1200.jpg",
+"minuts": 10,
+"racions": "2",
+"categoria": "Vegui",
+"ingredients": [
+"1 Plátano",
+"Yogur natural",
+"Leche",
+"1 Ralladura de naranja",
+"Cubitos de hielo"
+],
+"ing": [
+"iogurt",
+"llet",
+"plàtan",
+"taronja"
+],
+"ingc": true,
+"web": "directo",
+"nom_or": "Lassi de plátano: el batido indio más fácil, rico y nutritivo"
+},
+{
+"nom": "Licuado de fresa y coco",
+"resum": "Este es un licuado especial para empezar la mañana, ya que lo tiene todo: frescura, saciedad y dulzor. Listo en solo 10 minutos, la combinación de fresas y...",
+"url": "https://www.directoalpaladar.com/recetas-vegetarianas/licuado-fresa-coco-opcion-saludable-nutritiva-para-desayuno-pocos-ingredientes",
+"foto": "https://i.blogs.es/b438a3/dap-2/650_1200.jpg",
+"minuts": 10,
+"racions": "2",
+"categoria": "Vegui",
+"ingredients": [
+"200g Fresa",
+"250ml Leche de coco",
+"10g Coco rallado",
+"5g Jengibre molido",
+"Hojas de menta fresca"
+],
+"ing": [
+"coco",
+"gingebre",
+"llet",
+"maduixes",
+"menta"
+],
+"ingc": true,
+"web": "directo",
+"nom_or": "Licuado de fresa y coco, una opción saludable y nutritiva para un desayuno de pocos ingredientes"
+},
+{
+"nom": "Batido de piña y té matcha",
+"resum": "Una de mis bebidas preferidas para combatir los días de calor intenso es este batido que combina piña y té matcha. A primera vista puede...",
+"url": "https://www.directoalpaladar.com/recetas-vegetarianas/pina-te-matcha-combinan-a-perfeccion-este-refrescante-batido-verano-azucar-anadido",
+"foto": "https://i.blogs.es/b1b743/3/650_1200.jpeg",
+"minuts": 10,
+"racions": "1",
+"categoria": "Vegui",
+"ingredients": [
+"170kg Piña",
+"2g Té matcha",
+"15ml Semillas de chía",
+"30 Nueces",
+"180ml Leche",
+"2teaspoon Esencia de vainilla"
+],
+"ing": [
+"llet",
+"nous",
+"pinya",
+"sucre",
+"vainilla"
+],
+"ingc": true,
+"web": "directo",
+"nom_or": "La piña y el té matcha combinan a la perfección en este refrescante batido de verano, sin azúcar añadido"
+},
+{
+"nom": "Smoothie de coco",
+"resum": "El coco es un ingrediente interesante dentro de la cocina, además del toque exótico, está su valor nutricional. A diferencia de otras...",
+"url": "https://www.directoalpaladar.com/recetas-vegetarianas/smoothie-coco-receta-ideal-para-amantes-fruto-tropical",
+"foto": "https://i.blogs.es/750409/4/650_1200.jpeg",
+"minuts": 5,
+"racions": "1",
+"categoria": "Vegui",
+"ingredients": [
+"125g yogur de coco",
+"50ml Leche de coco",
+"1 Plátano",
+"30g Coco rallado"
+],
+"ing": [
+"coco",
+"iogurt",
+"llet",
+"plàtan"
+],
+"ingc": true,
+"web": "directo",
+"nom_or": "Smoothie de coco, una receta ideal para los amantes del fruto tropical"
+},
+{
+"nom": "Smoothie de cúrcuma, plátano y cacao en polvo",
+"resum": "Este smoothie de cúrcuma, plátano y cacao en polvo es mucho más que una bebida refrescante. Esta mezcla única de ingredientes aporta un impulso energético...",
+"url": "https://www.directoalpaladar.com/recetas-vegetarianas/smoothie-curcuma-platano-cacao-polvo-bebida-excepcionalmente-rica-antioxidantes",
+"foto": "https://i.blogs.es/851bfb/2/650_1200.jpg",
+"minuts": 15,
+"racions": "2",
+"categoria": "Vegui",
+"ingredients": [
+"1count Plátano",
+"10g Cúrcuma molida",
+"15g Cacao en polvo",
+"220ml Leche",
+"5ml Esencia de vainilla"
+],
+"ing": [
+"llet",
+"plàtan",
+"vainilla",
+"xocolata"
+],
+"ingc": true,
+"web": "directo",
+"nom_or": "Smoothie de cúrcuma, plátano y cacao en polvo, una bebida excepcionalmente rica en antioxidantes"
+},
+{
+"nom": "Smoothie de mandarina y zanahoria",
+"resum": "Esta receta es una opción ideal tanto para empezar la mañana con energía como para disfrutar de una bebida a media tarde. La combinación de...",
+"url": "https://www.directoalpaladar.com/recetas-vegetarianas/smoothie-mandarina-zanahoria-receta-que-concentra-mucha-vitamina-c-pocos-minutos",
+"foto": "https://i.blogs.es/090502/13/650_1200.jpeg",
+"minuts": 5,
+"racions": "1",
+"categoria": "Vegui",
+"ingredients": [
+"2 Mandarina",
+"1 Zanahoria",
+"50ml Zumo de naranja",
+"1teaspoon Jengibre molido"
+],
+"ing": [
+"gingebre",
+"pastanaga",
+"taronja"
+],
+"ingc": true,
+"web": "directo",
+"nom_or": "Smoothie de mandarina y zanahoria, una receta que concentra mucha vitamina C en pocos minutos"
+},
+{
+"nom": "Smoothie primaveral de queso crema y frutas",
+"resum": "Esta receta de smoothie es un buen ejemplo para desayunar en temporada de primavera. Con pocos ingredientes, solo lleva bebida vegetal, frutas y el...",
+"url": "https://www.directoalpaladar.com/recetas-vegetarianas/smoothie-primaveral-queso-crema-vegetal-frutas-curiosa-combinacion-que-funciona",
+"foto": "https://i.blogs.es/ed2192/dap2/650_1200.jpg",
+"minuts": 10,
+"racions": "2",
+"categoria": "Vegui",
+"ingredients": [
+"1 Plátano",
+"1 Mandarina",
+"Leche o bebida de soja",
+"50 Queso crema",
+"Sirope de ágave"
+],
+"ing": [
+"formatge",
+"llet",
+"plàtan",
+"salsa de soja"
+],
+"ingc": true,
+"web": "directo",
+"nom_or": "Smoothie primaveral de queso crema y frutas, una curiosa combinación que funciona"
+},
+{
+"nom": "Smoothie de sandia",
+"resum": "Compuesta por casi un 92% de agua, la sandía sacia la sed de forma inmediata. Para transformar esta fruta en un aliado diario, este...",
+"url": "https://www.directoalpaladar.com/recetas-vegetarianas/smoothie-sandia-opcion-fresca-adictiva",
+"foto": "https://i.blogs.es/3aea52/5/650_1200.jpeg",
+"minuts": 5,
+"racions": "1",
+"categoria": "Vegui",
+"ingredients": [
+"500 Sandía",
+"10ml Vinagre de manzana",
+"2teaspoon Miel"
+],
+"ing": [
+"mel",
+"poma",
+"síndria",
+"vinagre"
+],
+"ingc": true,
+"web": "directo",
+"nom_or": "Smoothie de sandia, una deliciosa bebida refrescante"
+},
+{
+"nom": "Batido de aguacate, plátano y piña",
+"resum": "Presentamos en Cocina Abierta un riquísimo y saludable batido de aguacate, plátano y piña ¡en pocos minutos tendremos preparada una deliciosa bebida para disfrutar y cuidarse!",
+"url": "https://www.hogarmania.com/cocina/recetas/aperitivos/batido-aguacate-platano-pina-receta-arguinano.html",
+"foto": "https://static.bainet.es/clip/7537e9bf-b7bc-4ff7-9d48-7733525fc595_source-aspect-ratio_1600w_0.jpg",
+"minuts": 30,
+"racions": "4",
+"categoria": "Bebidas",
+"ingredients": [
+"1 aguacate",
+"1 plátano",
+"1 rodaja gruesa de piña",
+"4-6 cubitos de hielo",
+"1 cucharada de azúcar panela",
+"600 ml de agua",
+"hojas de menta"
+],
+"ing": [
+"alvocat",
+"menta",
+"pinya",
+"plàtan",
+"sucre"
+],
+"ingc": true,
+"web": "hogarmania",
+"nom_or": "Batido de aguacate, plátano y piña por Karlos Arguiñano ¡una bebida fresca y nutritiva!"
+},
+{
+"nom": "Batido de lechuga, manzana y lima",
+"resum": "Aprende a preparar de forma fácil y rápida este saludable y ligero batido de lechuga, manzana y lima siguiendo el paso a paso de Karlos Arguiñano.",
+"url": "https://www.hogarmania.com/cocina/recetas/aperitivos/batido-de-lechuga.html",
+"foto": "https://static.bainet.es/clip/21e9907a-f77f-4c99-b46c-3138fddb0e7d_source-aspect-ratio_1600w_0.jpg",
+"minuts": 30,
+"racions": "4",
+"categoria": "Bebidas",
+"ingredients": [
+"1 lechuga",
+"1 manzana (Granny Smith)",
+"2 limas",
+"1 cucharada de miel",
+"1 litro de agua",
+"sal",
+"4-6 cubitos de hielos",
+"hojas de menta"
+],
+"ing": [
+"enciam",
+"llimona",
+"mel",
+"menta",
+"poma",
+"sal"
+],
+"ingc": true,
+"web": "hogarmania",
+"nom_or": "Batido de lechuga, manzana y lima por Karlos Arguiñano: una receta detox"
+},
+{
+"nom": "Batido de proteína con plátano y avena",
+"resum": "Prepara un batido de proteína con plátano y avena perfecto para tomar antes o después de hacer ejercicio. ¡Sigue esta receta rápida y saludable!",
+"url": "https://www.hogarmania.com/cocina/recetas/aperitivos/batido-proteinas-platano-avena-36611.html",
+"foto": "https://static.bainet.es/clip/5b666a89-29af-48fe-9fa4-053be12f5be3_source-aspect-ratio_1600w_0.jpg",
+"minuts": 10,
+"racions": "2",
+"categoria": "Bebidas",
+"ingredients": [
+"1 l de leche desnatada",
+"3 cucharadas de avena",
+"3 claras de huevo",
+"1 plátano"
+],
+"ing": [
+"civada",
+"llet",
+"ous",
+"plàtan"
+],
+"ingc": true,
+"web": "hogarmania",
+"nom_or": "Batido de proteína con plátano y avena, receta fácil y nutritiva"
+},
+{
+"nom": "Batido de remolacha, granada y naranja",
+"resum": "Elaboramos un saludable y nutritivo batido de remolacha, granada y naranja, una opción beneficiosa para la salud, con el paso a paso de Karlos Arguiñano.",
+"url": "https://www.hogarmania.com/cocina/recetas/aperitivos/batido-remolacha-granada-naranja.html",
+"foto": "https://static.bainet.es/clip/60816438-f955-4bf2-b894-aa4f97f1ed5b_source-aspect-ratio_1600w_0.jpg",
+"minuts": 30,
+"racions": "6",
+"categoria": "Aperitivos",
+"ingredients": [
+"1 remolacha cocida",
+"2 granadas",
+"2 naranjas",
+"2 cucharadas de miel",
+"700 ml de agua fría",
+"hojas de menta"
+],
+"ing": [
+"mel",
+"menta",
+"remolatxa",
+"taronja"
+],
+"ingc": true,
+"web": "hogarmania",
+"nom_or": "Batido de remolacha, granada y naranja por Karlos Arguiñano"
+},
+{
+"nom": "Batido de tomate, zanahoria y sandía",
+"resum": "Esta bebida de tomate, zanahoria y sandía además de alegrar tu cocina con su bonito color esconde propiedades muy saludables que podrás disfrutar con el mínimo esfuerzo.",
+"url": "https://www.hogarmania.com/cocina/recetas/aperitivos/batido-tomate-zanahoria-sandia.html",
+"foto": "https://static.bainet.es/clip/eb5fe625-5dc9-4a27-aa7f-369034a13665_source-aspect-ratio_1600w_0.jpg",
+"minuts": 5,
+"racions": "4",
+"categoria": "Aperitivos",
+"ingredients": [
+"4 tomates de rama (maduros)",
+"2 zanahorias",
+"1/2 kg de sandía",
+"1 cucharada de miel",
+"8 cubitos de hielo",
+"10 g de pistachos pelados",
+"unas hojas de menta"
+],
+"ing": [
+"mel",
+"menta",
+"pastanaga",
+"síndria",
+"tomàquet"
+],
+"ingc": true,
+"web": "hogarmania",
+"nom_or": "Batido de tomate, zanahoria y sandía, la bebida que alimenta"
+},
+{
+"nom": "Cómo hacer deliciosos batidos détox caseros",
+"resum": "A continuación te presentamos una selección de batidos détox (desintoxicantes) elaborados con frutas y verduras ¡toca cuidarse y hacer limpieza!",
+"url": "https://www.hogarmania.com/cocina/recetas/aperitivos/batidos-detox.html",
+"foto": "https://static.bainet.es/clip/1e956314-b856-49de-9305-49e8dba4b0cd_source-aspect-ratio_1600w_0.jpg",
+"minuts": 30,
+"racions": "4",
+"categoria": "Aperitivos",
+"ingredients": [],
+"web": "hogarmania"
+},
+{
+"nom": "Batido de chocolate",
+"resum": "Prepara el batido de chocolate de Eva Arguiñano. Una receta casera con helado, cacao y nata que estará lista en apenas unos minutos.",
+"url": "https://www.hogarmania.com/cocina/recetas/batido-de-chocolate_23_1158602.html",
+"foto": "https://static.bainet.es/clip/146b38cd-c340-4db7-b4bf-80743714e961_source-aspect-ratio_1600w_0.jpg",
+"minuts": 10,
+"racions": "4",
+"categoria": "Bebidas",
+"ingredients": [
+"1/2 litro de helado de chocolate",
+"200 mililitros de leche",
+"2 cucharadas de cacao molido",
+"6 cucharadas de nata",
+"1 pizca de canela",
+"chocolate blanco",
+"grosellas",
+"hojas de menta"
+],
+"ing": [
+"canyella",
+"llet",
+"menta",
+"nata",
+"xocolata"
+],
+"ingc": true,
+"web": "hogarmania",
+"nom_or": "Batido de chocolate, receta de Eva Arguiñano"
+},
+{
+"nom": "Batido de espinacas y aguacate",
+"resum": "Batido de espinacas y aguacate de Karlos Arguiñano, una bebida fría tipo gazpacho con pepino y limón. Pruébalo paso a paso.",
+"url": "https://www.hogarmania.com/cocina/recetas/batido-de-espinacas-y-aguacate_23_1155475.html",
+"foto": "https://static.bainet.es/clip/2c516bc4-06d0-4bf0-9167-d4c61b41b6b4_source-aspect-ratio_1600w_0.jpg",
+"minuts": 25,
+"racions": "4",
+"categoria": "Aperitivos",
+"ingredients": [
+"80 gramos de espinacas",
+"2 aguacates",
+"1/2 pepino",
+"1 huevo",
+"1 loncha gruesa de jamón serrano (60 g)",
+"1/2 limón",
+"600 mililitros de agua fría",
+"2-3 nueces",
+"aceite de oliva virgen extra",
+"sal",
+"perejil"
+],
+"ing": [
+"alvocat",
+"cogombre",
+"espinacs",
+"julivert",
+"llimona",
+"nous",
+"oli d'oliva",
+"ous",
+"pernil",
+"sal"
+],
+"ingc": true,
+"web": "hogarmania",
+"nom_or": "Batido de espinacas y aguacate, receta de Karlos Arguiñano"
+},
+{
+"nom": "Batido de manzana, zanahoria y apio",
+"resum": "Prepara el batido de manzana, zanahoria y apio de Karlos Arguiñano, una bebida suave y refrescante perfecta para empezar el día.",
+"url": "https://www.hogarmania.com/cocina/recetas/batido-de-manzana-zanahoria-y-apio_23_1151964.html",
+"foto": "https://static.bainet.es/clip/810c0786-967a-458f-b11f-4b031f95b23e_source-aspect-ratio_1600w_0.jpg",
+"minuts": 10,
+"racions": "4",
+"categoria": "Bebidas",
+"ingredients": [
+"1 manzana Granny Smith",
+"1 zanahoria grande",
+"2-3 pencas de apio (con hojas)",
+"2 naranjas",
+"500 mililitros de agua con gas",
+"1 cucharada de miel"
+],
+"ing": [
+"api",
+"mel",
+"pastanaga",
+"poma",
+"taronja"
+],
+"ingc": true,
+"web": "hogarmania",
+"nom_or": "Batido de manzana, zanahoria y apio, receta de Karlos Arguiñano"
+},
+{
+"nom": "Batido de turrón",
+"resum": "Prepara un batido de turrón blando con leche, nata y caramelo. Una bebida cremosa para los desayunos y meriendas de Navidad, lista en solo 10 minutos.",
+"url": "https://www.hogarmania.com/cocina/recetas/batido-de-turron_23_1163367.html",
+"foto": "https://static.bainet.es/clip/2bb0eb04-e308-46c9-ac6f-cc45ca811b13_source-aspect-ratio_1600w_0_x683y512.jpg",
+"minuts": 10,
+"racions": "3",
+"categoria": "Bebidas",
+"ingredients": [
+"250 gramos de turrón blando",
+"200 mililitros de leche",
+"200 mililitros de nata líquida",
+"1 cucharada de caramelo líquido",
+"1 hoja de menta (para decorar)"
+],
+"ing": [
+"llet",
+"menta",
+"nata"
+],
+"ingc": true,
+"web": "hogarmania",
+"nom_or": "Batido de turrón, una bebida cremosa para Navidad"
+},
+{
+"nom": "Batido de melón",
+"resum": "Prepara un refrescante batido de melón con sorbete de limón y lima en tan solo 5 minutos. Una receta fácil, ligera y perfecta para el verano.",
+"url": "https://www.hogarmania.com/cocina/recetas/batido-melon_23_1157898.html",
+"foto": "https://static.bainet.es/clip/5948f4ae-8cf8-43f7-b680-dc46f1f9a03a_source-aspect-ratio_1600w_0.jpg",
+"minuts": 5,
+"racions": "4",
+"categoria": "Postres fáciles",
+"ingredients": [
+"1/2 melón",
+"1/2 litro de sorbete de limón",
+"1 lima",
+"hoja de menta"
+],
+"ing": [
+"llimona",
+"meló",
+"menta"
+],
+"ingc": true,
+"web": "hogarmania",
+"nom_or": "Batido de melón, receta de Karlos Arguiñano"
+},
+{
+"nom": "Batido de Oreo",
+"resum": "A tus hijos les va a encantar esta receta de batido de Oreo que es rica y fácil de hacer ¡Entra y echa un vistazo para saber más!",
+"url": "https://www.hogarmania.com/cocina/recetas/bebidas/batido-de-oreo.html",
+"foto": "https://static.bainet.es/clip/fad0962e-0504-4db9-97c5-bfab4551e6dc_source-aspect-ratio_1600w_0.jpg",
+"minuts": 20,
+"racions": "4",
+"categoria": "Bebidas",
+"ingredients": [
+"200 g de helado de vainilla (chocolate o nata)",
+"175 ml de leche",
+"12 galletas Oreo",
+"nata montada (opcional)",
+"mini oreos para decorar (opcional)"
+],
+"ing": [
+"llet",
+"nata",
+"vainilla",
+"xocolata"
+],
+"ingc": true,
+"web": "hogarmania",
+"nom_or": "Prepara un delicioso y refrescante batido de Oreo con esta sencilla receta"
+},
+{
+"nom": "Café frappé",
+"resum": "Refresca tus tardes con este café frappé fácil y cremoso: una receta ideal para amantes del café que buscan algo diferente.",
+"url": "https://www.hogarmania.com/cocina/recetas/cafe-frappe_23_1145362.html",
+"foto": "https://static.bainet.es/clip/6aec7671-cab6-4ddb-8797-b8dd3e08a942_source-aspect-ratio_1600w_0_x650y326.jpg",
+"minuts": 10,
+"racions": "2",
+"categoria": "Bebidas",
+"ingredients": [
+"100 mililitros de café",
+"100 mililitros de nata para montar muy fría",
+"20 gramos de azúcar blanco",
+"100 gramos de hielo picado",
+"canela molida (para decorar)",
+"caramelo líquido (opcional)"
+],
+"ing": [
+"canyella",
+"nata",
+"sucre"
+],
+"ingc": true,
+"web": "hogarmania"
+},
+{
+"nom": "Batido de coco natural",
+"resum": "Prepara un batido casero de coco natural con leche, un nutritivo licuado con sabor tropical, rico en proteínas y grasas saludables.",
+"url": "https://www.hogarmania.com/cocina/recetas/postres/batido-coco-natural-30083.html",
+"foto": "https://static.bainet.es/clip/9c2dcd3e-4bcc-41fa-9fbc-a3cc1da0b074_source-aspect-ratio_1600w_0.jpg",
+"minuts": null,
+"racions": "1",
+"categoria": "Postres fáciles",
+"ingredients": [
+"50 g de coco pelado",
+"200 ml de leche (1 vaso)",
+"2 plátanos (u otra fruta)",
+"Azúcar (opcional)"
+],
+"ing": [
+"coco",
+"llet",
+"plàtan",
+"sucre"
+],
+"ingc": true,
+"web": "hogarmania",
+"nom_or": "Batido de coco natural, receta fácil y refrescante"
+},
+{
+"nom": "Batido de melocotón y yogur especiado",
+"resum": "Karlos Arguiñano nos enseña cómo preparar un batido de melocotón especiado con leche y yogur, con un toque de cardamomo. Para una bebida aún más refrescante añadimos unos cubitos de hielo y trituramos. Una receta fácil…",
+"url": "https://www.hogarmania.com/cocina/recetas/postres/batido-de-melocoton-y-yogur-especiado-karlos-arguinano.html",
+"foto": "https://static.bainet.es/clip/52f0a15d-50c5-4bd0-83b5-46d4d4853108_source-aspect-ratio_1600w_0.jpg",
+"minuts": null,
+"racions": "1",
+"categoria": "Bebidas",
+"ingredients": [
+"3 melocotones (700 g)",
+"3 yogures naturales (375 g)",
+"125 ml de leche",
+"60 g de azúcar",
+"1/2 cucharadita de cardamomo en polvo",
+"3 cubitos de hielo",
+"Hojas de menta"
+],
+"ing": [
+"iogurt",
+"llet",
+"menta",
+"préssec",
+"sucre"
+],
+"ingc": true,
+"web": "hogarmania",
+"nom_or": "Batido de melocotón y yogur especiado por Karlos Arguiñano: ¡el lassi dulce o bebida típica de la India!"
+},
+{
+"nom": "Batido de sandía",
+"resum": "Preparamos paso a paso una bebida saludable y refrescante: batido de sandía ¡en 5 minutos y utilizando solamente 3 ingredientes!",
+"url": "https://www.hogarmania.com/cocina/recetas/postres/batido-de-sandia.html",
+"foto": "https://static.bainet.es/clip/7c0b12e8-a5f1-4aa2-818b-ffe7ac4c654b_source-aspect-ratio_1600w_0.jpg",
+"minuts": 20,
+"racions": "1",
+"categoria": "Postres fáciles",
+"ingredients": [
+"1k de sandía",
+"1l y 1/2 de leche",
+"hojas de menta (opcional)",
+"zumo de lima o limón (opcional)"
+],
+"ing": [
+"llet",
+"llimona",
+"menta",
+"síndria"
+],
+"ingc": true,
+"web": "hogarmania",
+"nom_or": "Batido de sandía: receta refrescante, sana y muy fácil de hacer"
+},
+{
+"nom": "Batido detox de pepino y aguacate",
+"resum": "",
+"url": "https://www.hogarmania.com/cocina/recetas/postres/batido-detox-pepino-aguacate-36143.html",
+"foto": "https://static.bainet.es/clip/5b5874e9-5335-4587-a4b1-a84143fe3dd2_source-aspect-ratio_1600w_0.jpg",
+"minuts": null,
+"racions": "2",
+"categoria": "Bebidas",
+"ingredients": [
+"1 pera",
+"1 aguacate",
+"1 pepino",
+"1/2 ramita de apio",
+"1 limón",
+"ralladura de limón",
+"perejil",
+"tomillo fresco"
+],
+"ing": [
+"alvocat",
+"api",
+"cogombre",
+"farigola",
+"julivert",
+"llimona",
+"pera"
+],
+"ingc": true,
+"web": "hogarmania"
+},
+{
+"nom": "Batido de espinacas, manzana y plátano",
+"resum": "¿Te apetece un batido verde saludable? Prueba la receta fácil y rápida con espinacas, manzana y plátano enriquecida con nueces y semillas de chía para hacer el batido más completo y nutritivo.",
+"url": "https://www.hogarmania.com/cocina/recetas/postres/batido-espinacas-manzana-karlos-arguinano.html",
+"foto": "https://static.bainet.es/clip/a8d9fa8e-2009-4687-a15b-ff99b7da7441_source-aspect-ratio_1600w_0.jpg",
+"minuts": 15,
+"racions": "4",
+"categoria": "Bebidas",
+"ingredients": [
+"2 plátanos",
+"1 manzana",
+"70 g de espinacas",
+"50 g de nueces peladas",
+"1 cucharadita de semillas de chía",
+"500 ml de agua",
+"sal",
+"Hojas de menta"
+],
+"ing": [
+"espinacs",
+"menta",
+"nous",
+"plàtan",
+"poma",
+"sal"
+],
+"ingc": true,
+"web": "hogarmania"
+},
+{
+"nom": "Batido de fresa y plátano",
+"resum": "Prepara en 5 minutos un batido de fresa y plátano con leche de almendra, una bebida con fruta refrescante y saludable perfecta para tomar a cualquier hora del día.",
+"url": "https://www.hogarmania.com/cocina/recetas/postres/batido-fresa-platano-virutas-chocolate-34093.html",
+"foto": "https://static.bainet.es/clip/81ad2a54-263c-472c-8221-ff46a0ff41db_source-aspect-ratio_1600w_0.jpg",
+"minuts": 5,
+"racions": "1",
+"categoria": "Bebidas",
+"ingredients": [
+"1 plátano",
+"5 fresas maduras",
+"1 vaso de leche de almendras",
+"1 cucharada de azúcar (opcional)"
+],
+"ing": [
+"ametlles",
+"llet",
+"maduixes",
+"plàtan",
+"sucre"
+],
+"ingc": true,
+"web": "hogarmania",
+"nom_or": "Batido de fresa y plátano, receta muy fácil"
+},
+{
+"nom": "Batido de higos frescos y leche de avena",
+"resum": "Disfruta de un batido de higos frescos con leche de avena, una receta saludable y energética. ¡Lista en unos minutos!",
+"url": "https://www.hogarmania.com/cocina/recetas/postres/batido-higos-frescos-33617.html",
+"foto": "https://static.bainet.es/clip/bb29018d-03db-4b29-b315-a74366e6dbc2_source-aspect-ratio_1600w_0.jpg",
+"minuts": 10,
+"racions": "1",
+"categoria": "Bebidas",
+"ingredients": [
+"500 ml de leche de avena",
+"6 higos frescos",
+"1 cucharada de azúcar (opcional)"
+],
+"ing": [
+"civada",
+"figues",
+"llet",
+"sucre"
+],
+"ingc": true,
+"web": "hogarmania"
+},
+{
+"nom": "Batido de mango y plátano",
+"resum": "Aprende a elaborar un nutritivo y sabroso batido de mango y plátano, con el paso a paso de Karlos Arguiñano.",
+"url": "https://www.hogarmania.com/cocina/recetas/postres/batido-mango-platano.html",
+"foto": "https://static.bainet.es/clip/316dd02d-9a42-4b9c-8921-112fb9cd95d7_source-aspect-ratio_1600w_0.jpg",
+"minuts": 30,
+"racions": "4",
+"categoria": "Bebidas",
+"ingredients": [
+"2 plátanos",
+"2 mangos",
+"1 limón",
+"1 cucharada de miel",
+"1 trozo de jengibre (4 cm.)",
+"1 l de agua fría",
+"hojas de menta"
+],
+"ing": [
+"gingebre",
+"llimona",
+"mango",
+"mel",
+"menta",
+"plàtan"
+],
+"ingc": true,
+"web": "hogarmania",
+"nom_or": "Batido de mango y plátano por Karlos Arguiñano"
+},
+{
+"nom": "Batido de manzana, kiwi y plátano",
+"resum": "Compartimos cómo preparar un fácil y rápido batido detox de manzana, kiwi y plátano elaborado paso a paso por Karlos Arguiñano.",
+"url": "https://www.hogarmania.com/cocina/recetas/postres/batido-manzana-kiwi-platano.html",
+"foto": "https://static.bainet.es/clip/03a97884-d524-4caa-81d9-e57ed28c03b4_source-aspect-ratio_1600w_0.jpg",
+"minuts": 30,
+"racions": "4",
+"categoria": "Bebidas",
+"ingredients": [
+"2 manzanas (Granny Smith)",
+"2 kiwis",
+"1 plátano",
+"1 limón",
+"700 ml de agua fría",
+"1 cucharada de miel",
+"hojas de menta"
+],
+"ing": [
+"llimona",
+"mel",
+"menta",
+"plàtan",
+"poma"
+],
+"ingc": true,
+"web": "hogarmania",
+"nom_or": "Batido de manzana, kiwi y plátano, una saludable propuesta de Karlos Arguiñano"
+},
+{
+"nom": "Batido de plátano apto para diabéticos",
+"resum": "",
+"url": "https://www.hogarmania.com/cocina/recetas/postres/batido-platano-765.html",
+"foto": "https://static.bainet.es/clip/8d7854b8-7228-45b4-8759-6c5f7f0bd2dc_source-aspect-ratio_1600w_0_x603y778.jpg",
+"minuts": null,
+"racions": "4",
+"categoria": "Postres fáciles",
+"ingredients": [
+"1/2 litro de leche descremada",
+"4 plátanos",
+"edulcorante equivalente a 2 cucharadas de azúcar",
+"canela en polvo",
+"sal",
+"hielo picado"
+],
+"ing": [
+"canyella",
+"llet",
+"plàtan",
+"sal",
+"sucre"
+],
+"ingc": true,
+"web": "hogarmania"
+},
+{
+"nom": "Batido de plátano",
+"resum": "Descubre cómo preparar un delicioso batido de plátano casero con leche, canela y cacao. Una receta fácil, cremosa y lista en solo 5 minutos.",
+"url": "https://www.hogarmania.com/cocina/recetas/postres/batido-platano-8694.html",
+"foto": "https://static.bainet.es/clip/9e7ab834-6a8d-42ac-a622-64d26ebe24b5_source-aspect-ratio_1600w_0.jpg",
+"minuts": 5,
+"racions": "2",
+"categoria": "Postres fáciles",
+"ingredients": [
+"3 plátanos",
+"1/2 litro de leche",
+"1 cucharada de azúcar",
+"1/2 cucharadita de canela molida",
+"1/2 cucharadita de cacao en polvo",
+"hojas de menta"
+],
+"ing": [
+"canyella",
+"llet",
+"menta",
+"plàtan",
+"sucre",
+"xocolata"
+],
+"ingc": true,
+"web": "hogarmania"
+},
+{
+"nom": "Batido de vainilla",
+"resum": "",
+"url": "https://www.hogarmania.com/cocina/recetas/postres/batido-vainilla-2092.html",
+"foto": "https://static.bainet.es/clip/1b785cc2-4ae3-4c6e-b39a-551aa7d58039_source-aspect-ratio_1600w_0_x526y787.jpg",
+"minuts": null,
+"racions": "2",
+"categoria": "Bebidas",
+"ingredients": [
+"400 ml. de leche",
+"1 vaina de vainilla",
+"1 yogur natural",
+"1 cucharada de azúcar",
+"unas grosellas",
+"unas hojas de menta"
+],
+"ing": [
+"iogurt",
+"llet",
+"menta",
+"sucre",
+"vainilla"
+],
+"ingc": true,
+"web": "hogarmania"
+},
+{
+"nom": "Granizado de fresas",
+"resum": "Prepara un granizado de fresas con la batidora de vaso Jata. ¡Una receta fácil y deliciosa para combatir el calor en familia!",
+"url": "https://www.hogarmania.com/cocina/recetas/postres/granizado-de-fresas.html",
+"foto": "https://static.bainet.es/clip/4d489e74-bbf0-44a4-9510-c881fc41126c_source-aspect-ratio_1600w_0.jpg",
+"minuts": 10,
+"racions": "4",
+"categoria": "Postres fáciles",
+"ingredients": [
+"500 g de fresas",
+"100 g de azúcar",
+"200 ml de agua",
+"1/2 limón en zumo",
+"1 pizca de sal",
+"hojas de menta para decorar"
+],
+"ing": [
+"llimona",
+"maduixes",
+"menta",
+"sal",
+"sucre"
+],
+"ingc": true,
+"web": "hogarmania"
+},
+{
+"nom": "Granizado de limón",
+"resum": "Disfruta del verano con nuestra receta casera de granizado de limón, ¡refrescante y delicioso! Perfecto para combatir el calor.",
+"url": "https://www.hogarmania.com/cocina/recetas/postres/granizado-de-limon.html",
+"foto": "https://static.bainet.es/clip/dd30a100-0483-46c2-851e-6d667811aad1_source-aspect-ratio_1600w_0.jpg",
+"minuts": 17,
+"racions": "4",
+"categoria": "Postres fáciles",
+"ingredients": [
+"4 limones",
+"50 g de azúcar",
+"500 ml de agua",
+"15 cubitos de hielo"
+],
+"ing": [
+"llimona",
+"sucre"
+],
+"ingc": true,
+"web": "hogarmania",
+"nom_or": "Granizado de limón, receta casera, fácil y rápida para el verano"
+},
+{
+"nom": "Granizado de yogur y naranja",
+"resum": "Descubre la receta de Karlos Arguiñano para hacer un granizado de yogur y naranja. Un postre digestivo y fácil de preparar.",
+"url": "https://www.hogarmania.com/cocina/recetas/postres/granizado-de-yogur-y-naranja.html",
+"foto": "https://static.bainet.es/clip/13c24f8b-86b7-4794-8a7f-182b6e3d31c1_source-aspect-ratio_1600w_0.jpg",
+"minuts": 20,
+"racions": "4",
+"categoria": "Postres fáciles",
+"ingredients": [
+"4 naranjas (de mesa)",
+"200 gramos de queso mascarpone",
+"100 gramos de yogures griegos",
+"3 cucharadas de miel",
+"hojas de menta"
+],
+"ing": [
+"formatge",
+"iogurt",
+"mel",
+"menta",
+"taronja"
+],
+"ingc": true,
+"web": "hogarmania",
+"nom_or": "Granizado de yogur y naranja, el postre fácil de Karlos Arguiñano"
+},
+{
+"nom": "Granizado de kiwi",
+"resum": "",
+"url": "https://www.hogarmania.com/cocina/recetas/postres/granizado-kiwi-743.html",
+"foto": "https://static.bainet.es/clip/0ca03e96-a7c7-4f46-b9a9-140f2ea60cb8_source-aspect-ratio_1600w_0_x350y525.jpg",
+"minuts": null,
+"racions": "5",
+"categoria": "Postres fáciles",
+"ingredients": [
+"5-6 kiwis",
+"9 cucharadas de azúcar",
+"1 limon",
+"300 gr de frutas rojas (grosellas, arandanos, frambuesas)",
+"1/2 vasito zumo de granadina",
+"500 gr. de hielo"
+],
+"ing": [
+"llimona",
+"sucre"
+],
+"ingc": true,
+"web": "hogarmania"
+},
+{
+"nom": "Granizado de sandía",
+"resum": "¡Y en sólo 2 sencillos pasos! Arguiñano nos desvela unos trucos para preparar un delicioso granizado de sandía que gustará a niños, mayores ¡y a todos!",
+"url": "https://www.hogarmania.com/cocina/recetas/postres/granizado-sandia-37221.html",
+"foto": "https://static.bainet.es/clip/22352d34-53f4-4a36-b31e-f5483b431bfb_source-aspect-ratio_1600w_0.jpg",
+"minuts": 10,
+"racions": "4",
+"categoria": "Postres fáciles",
+"ingredients": [
+"800 gr. de sandía",
+"30 gr. de azúcar",
+"25 ml. de zumo de limón",
+"250 gr. de hielo (tipo cóctel, cubos pequeños)",
+"hojas de menta"
+],
+"ing": [
+"llimona",
+"menta",
+"sucre",
+"síndria"
+],
+"ingc": true,
+"web": "hogarmania",
+"nom_or": "Cómo hacer un refrescante granizado de sandía en 2 sencillos pasos"
+},
+{
+"nom": "Granizado de verano",
+"resum": "",
+"url": "https://www.hogarmania.com/cocina/recetas/postres/granizado-verano-1841.html",
+"foto": "https://static.bainet.es/clip/f90f5467-788a-455e-9ad6-456e4dc4cdf1_source-aspect-ratio_1600w_0_x350y526.jpg",
+"minuts": null,
+"racions": "6",
+"categoria": "Postres fáciles",
+"ingredients": [
+"1 melón",
+"1 trozo grande de sandía",
+"1 limón",
+"una pizca de canela en polvo",
+"2 cucharadas de azúcar blanco",
+"2 cucharadas de azúcar moreno",
+"hielo picado",
+"hojas de menta",
+"un poco de granadina",
+"un poco de licor de kiwi",
+"azúcar"
+],
+"ing": [
+"canyella",
+"llimona",
+"meló",
+"menta",
+"sucre",
+"síndria"
+],
+"ingc": true,
+"web": "hogarmania"
+},
+{
+"nom": "Lassi de mango",
+"resum": "Prepara un delicioso lassi de mango, una refrescante bebida india con yogur. Sigue esta receta sencilla y sorprende a tus invitados. ¡Hazlo ahora!",
+"url": "https://www.hogarmania.com/cocina/recetas/postres/lassi-mango-bebida-tradicional-india-28909.html",
+"foto": "https://static.bainet.es/clip/3ee4583b-bf23-494c-8084-ccc3be4cf994_source-aspect-ratio_1600w_0.jpg",
+"minuts": 10,
+"racions": "2",
+"categoria": "Postres fáciles",
+"ingredients": [
+"1/2 mango",
+"1 yogur o kéfir (125 gr)",
+"1/4 l de leche de vaca",
+"una cucharada de azúcar",
+"sal",
+"1 cardamomo",
+"una pizca de cúrcuma"
+],
+"ing": [
+"iogurt",
+"llet",
+"mango",
+"sal",
+"sucre",
+"vedella"
+],
+"ingc": true,
+"web": "hogarmania",
+"nom_or": "Lassi de mango, la receta de la bebida tradicional de la India"
+},
+{
+"nom": "Smoothie de mango y melón",
+"resum": "",
+"url": "https://www.hogarmania.com/cocina/recetas/postres/smoothie-mango-melon-39694.html",
+"foto": "https://static.bainet.es/clip/f7430098-e25a-4df2-8f8d-119a492d48dd_source-aspect-ratio_1600w_0.jpg",
+"minuts": null,
+"racions": "2",
+"categoria": "Postres fáciles",
+"ingredients": [
+"200 g. de melón",
+"120 g. leche desnatada",
+"1 yogur griego",
+"1 mango",
+"4 trozos de hielo",
+"1 cucharada de sirope de agave"
+],
+"ing": [
+"iogurt",
+"llet",
+"mango",
+"meló"
+],
+"ingc": true,
+"web": "hogarmania"
+},
+{
+"nom": "Batido de fresa y plátano",
+"resum": "Un batido de fresa y plátano saludable y fácil de hacer. Dentro de los batidos de frutas, el batido de plátano y fresa es de los más populares por su sabor.",
+"url": "https://www.pequerecetas.com/receta/batido-de-fresa-y-platano/",
+"foto": "https://www.pequerecetas.com/wp-content/uploads/2012/03/batido-de-fresa-y-platano-receta-saludable.jpeg",
+"minuts": 10,
+"racions": "4",
+"categoria": "Recetas de Bebidas, Recetas de Desayunos",
+"ingredients": [
+"2 plátanos maduros",
+"2 tazas de fresas frescas",
+"1 taza de leche desnatada o leche de almendras",
+"1/2 taza de yogur griego natural",
+"1 cucharada de miel",
+"1/2 cucharadita de extracto de vainilla",
+"Cubitos de hielo (opcional)"
+],
+"ing": [
+"ametlles",
+"iogurt",
+"llet",
+"maduixes",
+"mel",
+"plàtan",
+"vainilla"
+],
+"ingc": true,
+"web": "peque",
+"nom_or": "Batido de fresa y plátano (receta saludable y fácil)"
+},
+{
+"nom": "Batido de kiwi y manzana verde",
+"resum": "Fresco, ligero y lleno de vitamina C: aprende a preparar el batido de kiwi y manzana, una receta saludable y muy fácil de hacer.",
+"url": "https://www.pequerecetas.com/receta/batido-de-kiwi-y-manzana/",
+"foto": "https://www.pequerecetas.com/wp-content/uploads/2025/11/batido-de-kiwi-y-manzana-receta.jpg",
+"minuts": 5,
+"racions": "2",
+"categoria": null,
+"ingredients": [
+"2 kiwis maduros (unos 200 g)",
+"1 manzana verde",
+"100 ml de agua fría (½ vaso)",
+"Zumo de ½ limón (opcional, para realzar el sabor y evitar…",
+"1 cucharadita de miel o sirope de agave (opcional)",
+"Hielo al gusto"
+],
+"ing": [
+"llimona",
+"mel",
+"poma"
+],
+"ingc": true,
+"web": "peque"
+},
+{
+"nom": "Batido de kiwi y plátano",
+"resum": "Este batido de kiwi y plátano con avena es fácil, saludable y delicioso. Perfecto para empezar el día con energía. ¡Se hace en 5 minutos!",
+"url": "https://www.pequerecetas.com/receta/batido-de-kiwi-y-platano-con-avena/",
+"foto": "https://www.pequerecetas.com/wp-content/uploads/2025/01/batido-de-kiwi-y-platano-con-avena-1.jpg",
+"minuts": null,
+"racions": null,
+"categoria": null,
+"ingredients": [],
+"web": "peque"
+},
+{
+"nom": "Batido de mango casero",
+"resum": "Prepara un batido de mango cremoso y refrescante en minutos. Ideal para desayunos, meriendas o como postre saludable.",
+"url": "https://www.pequerecetas.com/receta/batido-de-mango-casero/",
+"foto": "https://www.pequerecetas.com/wp-content/uploads/2025/08/batido-de-mango-receta.jpg",
+"minuts": 10,
+"racions": "2",
+"categoria": null,
+"ingredients": [
+"2 mangos maduros (unos 400 g de pulpa)",
+"250 ml de leche fría (1 taza) – puede ser entera,…",
+"1 yogur natural o griego (125 g) – ½ taza",
+"1 cucharada de miel o azúcar (opcional) – 15 ml",
+"4 o 5 cubitos de hielo (opcional)"
+],
+"ing": [
+"iogurt",
+"llet",
+"mango",
+"mel",
+"sucre"
+],
+"ingc": true,
+"web": "peque"
+},
+{
+"nom": "Batido de mango y plátano",
+"resum": "¡El batido de mango y plátano con cúrcuma y jengibre es un chute de energía y sabor! Perfecto para empezar el día o recargar pilas.",
+"url": "https://www.pequerecetas.com/receta/batido-de-mango-y-platano/",
+"foto": "https://www.pequerecetas.com/wp-content/uploads/2025/01/batido-de-mango-y-platano-receta.jpg",
+"minuts": null,
+"racions": null,
+"categoria": null,
+"ingredients": [],
+"web": "peque"
+},
+{
+"nom": "Batido de fresa casero",
+"resum": "Un batido de fresa sano y refrescante, ideal para los niños, ya que las fresas aportan vitamina C, y además está riquísimo. El batido de fresa es una fuente de vitaminas",
+"url": "https://www.pequerecetas.com/receta/batido-fresa/",
+"foto": "https://www.pequerecetas.com/wp-content/uploads/2021/04/batido-de-fresa-casero.jpeg",
+"minuts": 10,
+"racions": "4",
+"categoria": "Recetas de Bebidas, Recetas de Desayunos",
+"ingredients": [
+"400 g de fresas",
+"1 litro de leche",
+"100 g de azúcar"
+],
+"ing": [
+"llet",
+"maduixes",
+"sucre"
+],
+"ingc": true,
+"web": "peque",
+"nom_or": "Batido de fresa casero (saludable y fácil)"
+},
+{
+"nom": "Batido de Oreo casero",
+"resum": "Este batido de Oreo casero no tiene rival. Lo hacemos con sirope de chocolate, galletas Oreo y nata montada ¡imposible superar esta receta!",
+"url": "https://www.pequerecetas.com/receta/batido-galletas-oreo/",
+"foto": "https://www.pequerecetas.com/wp-content/uploads/2021/04/batido-oreo-casero.jpg",
+"minuts": 25,
+"racions": "4",
+"categoria": "Recetas de Bebidas, Recetas de Postres…",
+"ingredients": [],
+"web": "peque",
+"nom_or": "Batido de Oreo casero, la receta más golosa"
+},
+{
+"nom": "Batido de limón y leche",
+"resum": "Si eres fanático de los batidos de fruta saludables, es posible que hayas escuchado hablar de una técnica para hacer un batido de limón utilizando leche y",
+"url": "https://www.pequerecetas.com/receta/batido-limon/",
+"foto": "https://www.pequerecetas.com/wp-content/uploads/2011/09/batido-de-limon-receta.jpeg",
+"minuts": 10,
+"racions": "4",
+"categoria": "Recetas de Bebidas, Recetas de Desayunos",
+"ingredients": [],
+"web": "peque",
+"nom_or": "Batido de limón y leche (batido de suero de leche)"
+},
+{
+"nom": "Batido de plátano",
+"resum": "Preparar un batido de plátano para nuestros hijos es una idea estupenda para las meriendas estivales.",
+"url": "https://www.pequerecetas.com/receta/batido-platano/",
+"foto": "https://www.pequerecetas.com/wp-content/uploads/2011/08/batido-platano.jpg",
+"minuts": 10,
+"racions": "2",
+"categoria": "Recetas de Bebidas",
+"ingredients": [],
+"web": "peque"
+},
+{
+"nom": "Batidos detox caseros",
+"resum": "¿Te animas a preparar alguna de estas recetas de batidos detox? Experimenta con tus ingredientes favoritos en estos zumos verdes.",
+"url": "https://www.pequerecetas.com/receta/batidos-detox-zumos-verdes/",
+"foto": "https://www.pequerecetas.com/wp-content/uploads/2019/03/batidos-detox-o-zumos-verdes-recetas.jpg",
+"minuts": null,
+"racions": null,
+"categoria": "Recetas de Bebidas",
+"ingredients": [],
+"web": "peque",
+"nom_or": "Batidos detox caseros (10 zumos verdes saludables y ricos)"
+},
+{
+"nom": "7 batidos con kiwi",
+"resum": "Descubre cómo preparar batidos con kiwi llenos de vitamina C: fáciles, frescos y perfectos para cualquier momento del día.",
+"url": "https://www.pequerecetas.com/receta/batidos-kiwi/",
+"foto": "https://www.pequerecetas.com/wp-content/uploads/2025/11/batido-de-kiwi-recetas.jpg",
+"minuts": null,
+"racions": null,
+"categoria": null,
+"ingredients": [],
+"web": "peque",
+"nom_or": "7 batidos con kiwi saludables y llenos de vitamina C"
+},
+{
+"nom": "Café frappé o frappelatte",
+"resum": "Café frappé, frapuccino; frappelatte... ¿Has probado alguna de estas recetas de frappé? Un café helado muy popular en Grecia ¡mira cómo se hace!",
+"url": "https://www.pequerecetas.com/receta/cafe-frappe/",
+"foto": "https://www.pequerecetas.com/wp-content/uploads/2020/08/como-hacer-cafe-frappe.jpg",
+"minuts": 5,
+"racions": "1",
+"categoria": "Recetas de Bebidas",
+"ingredients": [],
+"web": "peque",
+"nom_or": "CAFÉ FRAPPÉ o FRAPPELATTE (la receta del café griego más popular del verano)"
+},
+{
+"nom": "Granizado de naranja casero",
+"resum": "El granizado de naranja es una bebida refrescante ideal para los días de calor, y su preparación es muy sencilla. Lo mejor de todo es que es fácil de preparar",
+"url": "https://www.pequerecetas.com/receta/granizado-de-naranja-casero/",
+"foto": "https://www.pequerecetas.com/wp-content/uploads/2023/02/granizado-de-naranja-receta.jpeg",
+"minuts": 15,
+"racions": "4",
+"categoria": "Recetas de Bebidas",
+"ingredients": [
+"4 naranjas",
+"1 taza de agua",
+"½ taza de azúcar",
+"2 tazas de hielo picado"
+],
+"ing": [
+"sucre",
+"taronja"
+],
+"ingc": true,
+"web": "peque",
+"nom_or": "Granizado de naranja casero para una bebida fresca y saludable"
+},
+{
+"nom": "Granizado de sandía casero",
+"resum": "¿Quieres saber cómo se hace el granizado de sandía? Te explicamos la receta tradicional, una versión sin hielo, y granizado de sandía sin azúcar.",
+"url": "https://www.pequerecetas.com/receta/granizado-de-sandia/",
+"foto": "https://www.pequerecetas.com/wp-content/uploads/2022/08/granizado-de-sandia-receta.jpeg",
+"minuts": 5,
+"racions": null,
+"categoria": "Recetas de Bebidas, Recetas de Postres…",
+"ingredients": [
+"1/2 sandía grande, sin semillas y cortada en trozos",
+"1/4 de taza de azúcar (ajusta la cantidad según tu…",
+"El jugo de medio limón o lima",
+"Hielo picado",
+"Hojas de menta para decorar"
+],
+"ing": [
+"llimona",
+"menta",
+"sucre",
+"síndria"
+],
+"ingc": true,
+"web": "peque",
+"nom_or": "Granizado de sandía casero (+ versión ligera sin azúcar)"
+},
+{
+"nom": "Cómo hacer granizado de fresa casero",
+"resum": "Vasos de chocolate con granizado de limón y fresas. Os enseñamos una receta fácil para hacer granizado de limón y fresas en vasos de chocolate.",
+"url": "https://www.pequerecetas.com/receta/granizado-fresa-casero/",
+"foto": "https://www.pequerecetas.com/wp-content/uploads/2014/06/granizado-de-fresa-casero.jpg",
+"minuts": 10,
+"racions": null,
+"categoria": "Recetas de Bebidas, Recetas de Postres…",
+"ingredients": [],
+"web": "peque"
+},
+{
+"nom": "Mango Lassi",
+"resum": "El Mango Lassi es una bebida típica de la India, un batido de yogur y leche con mango y especias como el cardamomo. Ingredientes y cómo hacer lassi de mango",
+"url": "https://www.pequerecetas.com/receta/mango-lassi-india/",
+"foto": "https://www.pequerecetas.com/wp-content/uploads/2022/07/mango-lassi-indio-receta.jpg",
+"minuts": 10,
+"racions": "2",
+"categoria": "Recetas de Bebidas",
+"ingredients": [],
+"web": "peque",
+"nom_or": "Mango Lassi (cómo hacer un lassi de mango tradicional de la India)"
+},
+{
+"nom": "Smoothie o batido de melón",
+"resum": "Si buscáis una manera sana de desayunar o merendar, una buena opción es preparando un smoothie o batido de frutas natural en casa, como este batido de melón",
+"url": "https://www.pequerecetas.com/receta/smoothie-batido-melon/",
+"foto": "https://www.pequerecetas.com/wp-content/uploads/2011/07/smoothie-o-batido-de-melon-receta.jpeg",
+"minuts": 15,
+"racions": null,
+"categoria": "Recetas de Bebidas, Recetas de Desayunos",
+"ingredients": [],
+"web": "peque"
+},
+{
+"nom": "Smoothie de fresas",
+"resum": "Smoothie de fresas. Estamos en época de fresas y hoy vamos a preparar un smoothie de fresas con yogur griego. Es fácil y rico, y muy saludable...",
+"url": "https://www.pequerecetas.com/receta/smoothie-de-fresas/",
+"foto": "https://www.pequerecetas.com/wp-content/uploads/2013/04/Smoothie-de-Fresa-11_1.jpg",
+"minuts": 5,
+"racions": null,
+"categoria": "Recetas de Bebidas, Recetas de Desayunos",
+"ingredients": [],
+"web": "peque",
+"nom_or": "Smoothie de fresas, ¡rico y saludable!"
+},
+{
+"nom": "Batido verde de manzana",
+"resum": "1.- Corta la manzana y la pera en cuartos, quítales el corazón y córtalas en trozos medianos (De forma opcional también puedes pelarlas). No hace falta que sean muy regulares, ya que los introduciremos en la batidora y…",
+"url": "https://www.annarecetasfaciles.com/batido-verde-de-manzana.html",
+"foto": "https://www.annarecetasfaciles.com/files/receta-batido-verde-manzana-espinacas.jpg",
+"minuts": null,
+"racions": null,
+"categoria": null,
+"ingredients": [
+"1 manzana.",
+"1 plátano.",
+"1 pera.",
+"1 tallo de apio.",
+"160 gramos de espinaca u otro tipo de hoja verde.",
+"Varios cubitos de hielo."
+],
+"ing": [
+"api",
+"espinacs",
+"pera",
+"plàtan",
+"poma"
+],
+"ingc": true,
+"web": "anna"
+},
+{
+"nom": "Batido de Arándanos, Moras y Frambuesas",
+"resum": "Los batidos son perfectos para ingerir fruta de una manera diferente y rápida. Llenos de nutrientes, vitaminas y minerales y además, muy versátiles ya que admiten infinidad de ingredientes, como es el caso del vídeo de…",
+"url": "https://cocina-casera.com/batido-de-arandanos-y-moras/",
+"foto": "https://cocina-casera.com/wp-content/uploads/2016/12/batido-arandanos.jpg",
+"minuts": 10,
+"racions": "2",
+"categoria": "Recetas de Bebidas",
+"ingredients": [
+"Arándanos - 200 gramos",
+"Moras - 200 gramos",
+"Frambuesas - 100 gramos",
+"Leche Vegetal - 400 mililitros",
+"Una cucharada de azúcar"
+],
+"ing": [
+"llet",
+"sucre"
+],
+"ingc": true,
+"web": "casera"
+},
+{
+"nom": "Batido de arándanos",
+"resum": "¡Hola Cocinacas! Si buscas cómo hacer un batido fácil y rápido, has dado con la receta adecuada. El batido de arándanos que vamos a enseñarte a preparar hoy no tiene ninguna complicación, es perfecto para complementar…",
+"url": "https://cocina-casera.com/batido-de-arandanos/",
+"foto": "https://cocina-casera.com/wp-content/uploads/2020/11/Batido-de-arandanos-Portada-YT-1024x576.jpg",
+"minuts": 5,
+"racions": "1",
+"categoria": "Recetas de Bebidas",
+"ingredients": [
+"Arándanos - 150 gr.",
+"Plátano - 1 unidad",
+"Leche - 400 ml."
+],
+"ing": [
+"llet",
+"plàtan"
+],
+"ingc": true,
+"web": "casera"
+},
+{
+"nom": "Batido de Espinacas, Plátano y Chía",
+"resum": "Te presentamos una deliciosa y nutritiva receta: el batido de espinacas, plátano y chía. Este batido, originario de los estilos de vida saludables de la costa oeste de los Estados Unidos, es famoso no sólo por su sabor…",
+"url": "https://cocina-casera.com/batido-de-espinacas-platano-y-chia-2/",
+"foto": "https://cocina-casera.com/wp-content/uploads/2023/06/espinacas-platano-chia.jpeg",
+"minuts": 10,
+"racions": "2",
+"categoria": "Recetas de Bebidas",
+"ingredients": [
+"2 plátanos maduros",
+"2 tazas de espinacas frescas",
+"2 cucharadas de semillas de chía",
+"1 taza de leche de almendras (puedes sustituirla por…",
+"1 cucharadita de miel (opcional)"
+],
+"ing": [
+"ametlles",
+"espinacs",
+"llet",
+"mel",
+"plàtan"
+],
+"ingc": true,
+"web": "casera"
+},
+{
+"nom": "Batido de Espinacas y Plátano",
+"resum": "Entra en el maravilloso mundo de los batidos verdes con este refrescante y nutritivo Batido de Espinacas y Plátano. Este batido, que ha cobrado fama en los últimos años por sus impresionantes beneficios para la salud,…",
+"url": "https://cocina-casera.com/batido-de-espinacas-y-platano/",
+"foto": "https://cocina-casera.com/wp-content/uploads/2023/07/batido-espinacas-platano.jpeg",
+"minuts": 12,
+"racions": "2",
+"categoria": "Sin categorizar",
+"ingredients": [
+"2 plátanos maduros",
+"2 tazas de espinacas frescas",
+"1 taza de leche de almendras. Puedes sustituirla por tu…",
+"1 cucharada de miel o agave. Opcional",
+"Hielo al gusto"
+],
+"ing": [
+"ametlles",
+"espinacs",
+"llet",
+"mel",
+"plàtan"
+],
+"ingc": true,
+"web": "casera"
+},
+{
+"nom": "Batido de Fresas con estevia",
+"resum": "Batido de Fresas con estevia Es prácticamente imposible con la llegada del calor resistirse a un buen batido fresquito. Este batido que te proponemos tan solo tiene 100 calorías por lo que es ideal para tomar un snack…",
+"url": "https://cocina-casera.com/batido-de-fresas/",
+"foto": "https://cocina-casera.com/wp-content/uploads/2014/06/batido-fresas.jpg",
+"minuts": 10,
+"racions": "1",
+"categoria": "Recetas de Bebidas",
+"ingredients": [
+"Fresas - 10 unidades",
+"Leche desnatada - 1 vaso",
+"Edulcorante de estevia o azúcar moreno - Al gusto"
+],
+"ing": [
+"llet",
+"maduixes",
+"sucre"
+],
+"ingc": true,
+"web": "casera"
+},
+{
+"nom": "Batido o Milkshake de Café y Donuts",
+"resum": "Los Milkshake son batidos en inglés, Lo importante del batido es que contenga leche ya que es el ingrediente básico y después, a libre imaginación y gusto de cada uno. En este caso, hemos preparado un Batido o Milkshake…",
+"url": "https://cocina-casera.com/batido-milkshake-cafe-donuts/",
+"foto": "https://cocina-casera.com/wp-content/uploads/2017/01/batido_milkshake_cafe_donuts.jpg",
+"minuts": 10,
+"racions": "2",
+"categoria": "Recetas de Postres",
+"ingredients": [
+"Helado de cafe (o helado de nata congelado) - 3 cucharadas",
+"Leche (puedes sustituir la de vaca por la de arroz) - 1 taza",
+"Donuts Pequeño (o rosquillas) - 1 unidad",
+"Café espresso frío - 1 taza",
+"Canela - para decorar",
+"Donuts que más te guste - para decorar",
+"Nata montada - Para decorar",
+"Unos cubitos de hielo",
+"Almendra picada - para decorar"
+],
+"ing": [
+"ametlles",
+"arròs",
+"canyella",
+"llet",
+"nata",
+"vedella"
+],
+"ingc": true,
+"web": "casera"
+},
+{
+"nom": "Batido de piña y yogur",
+"resum": "¡Comienza la mañana con este batido de piña y yogur y recarga energías! Una receta recomendada para la dieta de la piña. Esta fruta aporta pocas calorías y es beneficiosa para reducir la inflamación debido a su…",
+"url": "https://cocina-casera.com/batido-pina-yogur/",
+"foto": "https://cocina-casera.com/wp-content/uploads/2017/11/Batido-de-piña-y-yogur.jpg",
+"minuts": 10,
+"racions": "2",
+"categoria": "Recetas para Dietas",
+"ingredients": [
+"Rodajas de piña – 3 unidades (pueden ser de lata), pero…",
+"Yogur desnatado cremoso – 2 unidades",
+"Agua de coco – 250 ml",
+"Edulcorante vegetal Stevia - al gusto"
+],
+"ing": [
+"coco",
+"iogurt",
+"pinya"
+],
+"ingc": true,
+"web": "casera"
+},
+{
+"nom": "Batido Verde Dietético y Antioxidante",
+"resum": "Nuestro Batido Verde Dietético y Antioxidante os encantará. Se trata de un batido con muchísimas propiedades. Entre ellas, es antioxidante y depurativo, lo cual significa que es perfecto para tomar después de un día de…",
+"url": "https://cocina-casera.com/batido-verde-dietetico-antioxidante/",
+"foto": "https://cocina-casera.com/wp-content/uploads/2016/12/batido-verde.jpg",
+"minuts": 6,
+"racions": "2",
+"categoria": "Recetas de Bebidas",
+"ingredients": [
+"Espinacas",
+"Pepino",
+"Un tallo de apio",
+"Manzanas - 2 Unidades",
+"Zumo de un limón",
+"Media taza de agua"
+],
+"ing": [
+"api",
+"cogombre",
+"espinacs",
+"llimona",
+"poma"
+],
+"ingc": true,
+"web": "casera"
+},
+{
+"nom": "Bowl de Smoothie de Plátano y Chocolate",
+"resum": "¡Hola Cocinacas! Hoy vamos a preparar: Bowl de Smoothie de plátano y chocolate. Además, son una super tendencia y seguro que lo has visto por todas partes. Vamos a preparar un smoothie delicioso y sobretodo saludable.…",
+"url": "https://cocina-casera.com/bowl-smoothie-platano-chocolate/",
+"foto": "https://cocina-casera.com/wp-content/uploads/2018/10/bowl-chocolate.jpg",
+"minuts": 25,
+"racions": "1",
+"categoria": "Recetas de Postres",
+"ingredients": [
+"Leche de almendras - 1 taza",
+"Plátano - 1 pieza",
+"Hielo - 1 taza",
+"Mantequilla de cacahuate - 2 cucharadas grandes",
+"Cacao en polvo sin azúcar - 1 cucharada",
+"Extracto de vainilla - 1 cucharada pequeña",
+"Miel - 2 cucharadas grandes",
+"Semillas de chía - 1 cucharada",
+"Semillas de lino - 1 cucharada",
+"Copos de avena - 1 cucharada",
+"Chocolate - 3 onzas"
+],
+"ing": [
+"ametlles",
+"civada",
+"llet",
+"mantega",
+"mel",
+"plàtan",
+"sucre",
+"vainilla",
+"xocolata"
+],
+"ingc": true,
+"web": "casera"
+},
+{
+"nom": "Granizado de Sandía en thermomix y batidora",
+"resum": "Llega el verano y con él, los refrescantes granizados y también los sorbetes de limón. Nada mejor para combatir esta ola de calor que un buen y refrescante Granizado de Sandía que os aportará las vitaminas y los…",
+"url": "https://cocina-casera.com/granizado-de-sandia/",
+"foto": "https://cocina-casera.com/wp-content/uploads/2012/06/granizado-sandia.jpg",
+"minuts": 12,
+"racions": "4",
+"categoria": "Recetas de Bebidas",
+"ingredients": [
+"Sandía – 500 gramos",
+"Azúcar moreno – 3 cucharadas pequeñas",
+"Cubitos de hielo – 4 vasos",
+"Zumo de naranja natural – de 2 naranjas",
+"Hojas de menta fresca – 2 hojas"
+],
+"ing": [
+"menta",
+"sucre",
+"síndria",
+"taronja"
+],
+"ingc": true,
+"web": "casera"
+},
+{
+"nom": "Smoothie de Manzana",
+"resum": "En Cocina Casera nos encantan los Smoothies, son recetas muy fácil de preparar, muy saludables y riquísimas! Además, admiten una infinidad de ingredientes, puedes hacerlos de la forma que más te guste y personalizarlos…",
+"url": "https://cocina-casera.com/smoothie-de-manzana/",
+"foto": "https://cocina-casera.com/wp-content/uploads/2017/01/smoothie-de-manzana.jpg",
+"minuts": 10,
+"racions": "2",
+"categoria": "Recetas de Bebidas",
+"ingredients": [
+"Manzana - 1 unidad",
+"Zumo de naranja - 2 unidades",
+"Un yogur de soja - Semicongelado",
+"Canela - al gusto"
+],
+"ing": [
+"canyella",
+"iogurt",
+"poma",
+"salsa de soja",
+"taronja"
+],
+"ingc": true,
+"web": "casera"
+},
+{
+"nom": "Smoothie de piña y mango",
+"resum": "¡Prueba este smoothie de piña y mango cremoso! Una bebida saludable con frutas tropicales muy fácil de preparar. Tanto el mango como la piña son frutas ricas en vitamina C, un eficaz antioxidante que ayuda a nuestro…",
+"url": "https://cocina-casera.com/smoothie-de-pina-y-mango/",
+"foto": "https://cocina-casera.com/wp-content/uploads/2017/12/Smoothie-de-piña-y-mango.jpg",
+"minuts": 10,
+"racions": "2",
+"categoria": "Recetas para Dietas",
+"ingredients": [
+"Rodajas de piña – 4 unidades (puede ser natural o de bote)",
+"Mango – 1 unidad",
+"Zumo de limón – 2 cucharadas",
+"Yogurt desnatado cremoso – 1 unidad",
+"Leche de almendras – 250 ml",
+"Edulcorante vegetal Stevia – 2 cucharaditas"
+],
+"ing": [
+"ametlles",
+"iogurt",
+"llet",
+"llimona",
+"mango",
+"pinya"
+],
+"ingc": true,
+"web": "casera"
+},
+{
+"nom": "Smoothie de frutos rojos",
+"resum": "¿Un batido fácil ? Prueba este smoothie de frutos rojos, sano ligero y tan rico que te sabrá a poco. Las frutas rojas son más ligeras que otras frutas como el plátano o las manzanas. Su tamaño es pequeño y pesan poco,…",
+"url": "https://cocina-casera.com/smoothie-frutos-rojos/",
+"foto": "https://cocina-casera.com/wp-content/uploads/2018/04/Smoothie-de-frutos-rojos.jpg",
+"minuts": 10,
+"racions": "4",
+"categoria": "Recetas de Bebidas",
+"ingredients": [
+"Frutos rojos variados (frambuesas, arándanos, fresas o…",
+"Yogures desnatados cremosos – 2 unidades",
+"Agua – 200 ml",
+"Edulcorante stevia – 2 cucharadas",
+"Zumo de limón – 1 cucharada"
+],
+"ing": [
+"iogurt",
+"llimona",
+"maduixes"
+],
+"ingc": true,
+"web": "casera"
+},
+{
+"nom": "Smoothie de Naranja y Kiwi Antigripal",
+"resum": "Gracias al alto contenido en vitamina C de la naranja y el kiwi este smoothie es perfecto para pasar el invierno libre de constipados y gripes, o al menos intentarlo ya que nada nos garantiza que lo consigamos pero…",
+"url": "https://cocina-casera.com/smoothie-naranja-kiwi-antigripal/",
+"foto": "https://cocina-casera.com/wp-content/uploads/2017/01/smoothie_naranja_kiwi_antigripal.jpg",
+"minuts": 12,
+"racions": "2",
+"categoria": "Recetas de Bebidas",
+"ingredients": [
+"Kiwi - 1 unidad",
+"El zumo de 2 naranjas grandes",
+"Zanahoria pequeña - 1 unidad",
+"Mango - media unidad",
+"Agua de coco - media taza",
+"Hielo - de finas paredes o triturado o picado"
+],
+"ing": [
+"coco",
+"mango",
+"pastanaga",
+"taronja"
+],
+"ingc": true,
+"web": "casera"
+},
+{
+"nom": "Smoothie Super Refrescante",
+"resum": "Smoothie Super Refrescante. Parece mentira el calor que está haciendo estos días en buena parte de España con máximas históricas que nos han obligado a sacar a muchos la ropa de verano. Por eso, pensando en refrescarnos…",
+"url": "https://javirecetas.com/smoothie-super-refrescante/",
+"foto": "https://javirecetas.com/wp-content/uploads/2015/05/smoothie-refrescante.jpg",
+"minuts": null,
+"racions": null,
+"categoria": "Bebidas y Cócteles",
+"ingredients": [
+"ciruelas",
+"hielo",
+"limón",
+"naranja",
+"sandía"
+],
+"ing": [
+"llimona",
+"síndria",
+"taronja"
+],
+"ingc": true,
+"web": "javi"
+},
+{
+"nom": "Base per a batut de llet",
+"resum": "Recepta de Marmiton, en francès: el mode cuina en tradueix els passos al català.",
+"url": "https://www.marmiton.org/recettes/recette_base-pour-milk-shake_37853.aspx",
+"foto": "https://assets.afcdn.com/recipe/20160928/16511_w1024h1024c1cx1492cy2198.jpg",
+"minuts": 5,
+"racions": "2 personnes",
+"categoria": "Boisson",
+"ingredients": [
+"1 cuillère à soupe de glace vanille",
+"1 cuillère à soupe de miel",
+"15 cl de lait",
+"90 g de yaourts",
+"1 banane",
+"biscuit"
+],
+"ing": [
+"iogurt",
+"llet",
+"mel",
+"vainilla"
+],
+"ingc": true,
+"passos": true,
+"web": "marmiton",
+"nom_or": "Base pour milk-shake"
+},
+{
+"nom": "Cafè glaçat amb xocolata",
+"resum": "Recepta de Marmiton, en francès: el mode cuina en tradueix els passos al català.",
+"url": "https://www.marmiton.org/recettes/recette_cafe-frappe-au-chocolat_50195.aspx",
+"foto": "https://assets.afcdn.com/recipe/20170202/63543_w1024h1024c1cx1348cy2022.jpg",
+"minuts": 5,
+"racions": "1 personne",
+"categoria": "Boisson",
+"ingredients": [
+"20 cl de lait demi-écrémé",
+"1.5 cuillères de café de café soluble",
+"1 cuillère à café de chocolat en poudre type Van Houten",
+"vanille en poudre",
+"1 cuillère à café de sucre en poudre selon le goût"
+],
+"ing": [
+"llet",
+"sucre",
+"vainilla",
+"xocolata"
+],
+"ingc": true,
+"passos": true,
+"web": "marmiton",
+"nom_or": "Café frappé au chocolat"
+},
+{
+"nom": "Cafè glaçat escumós",
+"resum": "Recepta de Marmiton, en francès: el mode cuina en tradueix els passos al català.",
+"url": "https://www.marmiton.org/recettes/recette_cafe-frappe_23997.aspx",
+"foto": "https://assets.afcdn.com/recipe/20130813/1763_w1024h1024c1cx3080cy2996.jpg",
+"minuts": 2,
+"racions": "1 personne",
+"categoria": "Boisson",
+"ingredients": [
+"4 cuillères à soupe de lait en boîte (genre Gloria)",
+"1 cuillère de café café instantané",
+"sucre à goût",
+"eau froide (environs 1/2 verre)",
+"3 glaçons"
+],
+"ing": [
+"llet",
+"sucre"
+],
+"ingc": true,
+"passos": true,
+"web": "marmiton",
+"nom_or": "Café Frappé"
+},
+{
+"nom": "Cafè amb llet glaçat",
+"resum": "Recepta de Marmiton, en francès: el mode cuina en tradueix els passos al català.",
+"url": "https://www.marmiton.org/recettes/recette_cafe-latte-frappe_49234.aspx",
+"foto": "https://assets.afcdn.com/recipe/20210520/120404_w1024h1024c1cx1466cy990cxt0cyt0cxb2121cyb1414.jpg",
+"minuts": 2,
+"racions": "2 personnes",
+"categoria": "Boisson",
+"ingredients": [
+"2 cuillères de café de café soluble",
+"3 cuillères de sucre en poudre",
+"25 cl de lait",
+"1 poignée de glace pilée"
+],
+"ing": [
+"llet",
+"sucre"
+],
+"ingc": true,
+"passos": true,
+"web": "marmiton",
+"nom_or": "Café latte frappé"
+},
+{
+"nom": "Xocolata glaçada",
+"resum": "Recepta de Marmiton, en francès: el mode cuina en tradueix els passos al català.",
+"url": "https://www.marmiton.org/recettes/recette_frappe-au-chocolat_311161.aspx",
+"foto": "https://assets.afcdn.com/recipe/20130830/17272_w1024h1024c1cx320cy240.jpg",
+"minuts": 5,
+"racions": "4 personnes",
+"categoria": "Boisson",
+"ingredients": [
+"0.5 l de lait",
+"4 cuillères à soupe de cacao maigre",
+"4 cuillères à soupe de sucre glace",
+"4 glaçons",
+"20 cl de crème chantilly"
+],
+"ing": [
+"llet",
+"sucre",
+"xocolata"
+],
+"ingc": true,
+"passos": true,
+"web": "marmiton",
+"nom_or": "Chocolat frappé facile"
+},
+{
+"nom": "Cafè moca glaçat",
+"resum": "Recepta de Marmiton, en francès: el mode cuina en tradueix els passos al català.",
+"url": "https://www.marmiton.org/recettes/recette_frappuccino-mocha_345479.aspx",
+"foto": "https://assets.afcdn.com/recipe/20160812/30680_w1024h1024c1cx2000cy3000.jpg",
+"minuts": 10,
+"racions": "1 personne",
+"categoria": "Boisson",
+"ingredients": [
+"10 cl de lait",
+"10 cl de café",
+"3 cuillères à soupe de sucre",
+"12 glaçons",
+"crème chantilly",
+"sauce chocolat"
+],
+"ing": [
+"llet",
+"sucre",
+"xocolata"
+],
+"ingc": true,
+"passos": true,
+"web": "marmiton",
+"nom_or": "Frappuccino mocha"
+},
+{
+"nom": "Batut verd energètic",
+"resum": "Recepta de Marmiton, en francès: el mode cuina en tradueix els passos al català.",
+"url": "https://www.marmiton.org/recettes/recette_green-smoothie-energetique_224200.aspx",
+"foto": "https://assets.afcdn.com/recipe/20170216/26690_w1024h1024c1cx1872cy2808.jpg",
+"minuts": 5,
+"racions": "2 personnes",
+"categoria": "Boisson",
+"ingredients": [
+"2 kiwis",
+"1 gingembre frais ou 1/2 cuillère à café de gingembre en…",
+"0.5 concombre",
+"2 pommes",
+"3 feuilles de salades"
+],
+"ing": [
+"ous",
+"poma"
+],
+"ingc": true,
+"passos": true,
+"web": "marmiton",
+"nom_or": "Green smoothie énergétique"
+},
+{
+"nom": "Lassi de plàtan",
+"resum": "Recepta de Marmiton, en francès: el mode cuina en tradueix els passos al català.",
+"url": "https://www.marmiton.org/recettes/recette_lassi-a-la-banane_20805.aspx",
+"foto": "https://assets.afcdn.com/recipe/20150811/1774_w1024h1024c1cx2808cy1872.jpg",
+"minuts": 5,
+"racions": "2 personnes",
+"categoria": "Boisson",
+"ingredients": [
+"1 banane",
+"1 yaourt nature type velouté",
+"1 pot de yaourt d'eau",
+"1 cuillère à café de sucre en poudre"
+],
+"ing": [
+"iogurt",
+"sucre"
+],
+"ingc": true,
+"passos": true,
+"web": "marmiton",
+"nom_or": "Lassi à la banane"
+},
+{
+"nom": "Lassi de menta",
+"resum": "Recepta de Marmiton, en francès: el mode cuina en tradueix els passos al català.",
+"url": "https://www.marmiton.org/recettes/recette_lassi-a-la-menthe_58105.aspx",
+"foto": "https://assets.afcdn.com/recipe/20130726/313_w1024h1024c1cx968cy1296.jpg",
+"minuts": 5,
+"racions": "3 personnes",
+"categoria": "Boisson",
+"ingredients": [
+"1 pot de yaourt nature",
+"1.5 pots de yaourts de lait demi-écrémé",
+"1.5 pots de yaourts d'eau",
+"2 feuilles de menthe fraîche",
+"gingembre",
+"cardamome",
+"muscade (1 à 3 cuillères à café)",
+"sucre"
+],
+"ing": [
+"iogurt",
+"llet",
+"menta",
+"sucre"
+],
+"ingc": true,
+"passos": true,
+"web": "marmiton",
+"nom_or": "Lassi à la menthe"
+},
+{
+"nom": "Lassi indi de rosa",
+"resum": "Recepta de Marmiton, en francès: el mode cuina en tradueix els passos al català.",
+"url": "https://www.marmiton.org/recettes/recette_lassi-indien-a-la-rose_22932.aspx",
+"foto": "https://assets.afcdn.com/recipe/20160203/36202_w1024h1024c1cx1000cy1500.jpg",
+"minuts": 5,
+"racions": "4 personnes",
+"categoria": "Boisson",
+"ingredients": [
+"75 cl de yaourts natures bien froid",
+"sucre (selon les goûts)",
+"40 cl d'eau glacée",
+"cardamome grillés à sec dans une poêle antiadhésive et…",
+"1 cuillère à soupe de fleur d'oranger",
+"1 cuillère à soupe d'eau de rose"
+],
+"ing": [
+"iogurt",
+"sucre"
+],
+"ingc": true,
+"passos": true,
+"web": "marmiton",
+"nom_or": "Lassi indien à la rose"
+},
+{
+"nom": "Lassi",
+"resum": "Recepta de Marmiton, en francès: el mode cuina en tradueix els passos al català.",
+"url": "https://www.marmiton.org/recettes/recette_lassi_14936.aspx",
+"foto": "https://assets.afcdn.com/recipe/20131024/13915_w1024h1024c1cx2808cy1872.jpg",
+"minuts": 5,
+"racions": "4 personnes",
+"categoria": "Boisson",
+"ingredients": [
+"4 pots de yaourts natures",
+"0.5 pot de lait demi-écrémé",
+"1 pincée de sel",
+"0.25 cuillère à café de cardamome verte pilée",
+"3 gouttes d'eau de rose"
+],
+"ing": [
+"iogurt",
+"llet",
+"sal"
+],
+"ingc": true,
+"passos": true,
+"web": "marmiton",
+"nom_or": "Lassi"
+},
+{
+"nom": "Lassi de mango autèntic (Índia)",
+"resum": "Recepta de Marmiton, en francès: el mode cuina en tradueix els passos al català.",
+"url": "https://www.marmiton.org/recettes/recette_le-vrai-lassi-a-la-mangue-inde_39153.aspx",
+"foto": "https://assets.afcdn.com/recipe/20130304/55207_w1024h1024c1cx750cy777.jpg",
+"minuts": 2,
+"racions": "4 personnes",
+"categoria": "Boisson",
+"ingredients": [
+"2 yaourts brassés",
+"1 verre de mangue",
+"1 verre de lait",
+"2 cuillères à soupe de sucre"
+],
+"ing": [
+"iogurt",
+"llet",
+"sucre"
+],
+"ingc": true,
+"passos": true,
+"web": "marmiton",
+"nom_or": "Le vrai lassi à la mangue (Inde)"
+},
+{
+"nom": "Lassi de mango",
+"resum": "Recepta de Marmiton, en francès: el mode cuina en tradueix els passos al català.",
+"url": "https://www.marmiton.org/recettes/recette_mango-lassi_96029.aspx",
+"foto": "https://assets.afcdn.com/recipe/20130924/11388_w1024h1024c1cx2045cy2725.jpg",
+"minuts": 10,
+"racions": "6 personnes",
+"categoria": "Boisson",
+"ingredients": [
+"1.5 mangues",
+"2 yaourts",
+"100 g de sucre",
+"1 verre d'eau"
+],
+"ing": [
+"iogurt",
+"mango",
+"sucre"
+],
+"ingc": true,
+"passos": true,
+"web": "marmiton",
+"nom_or": "Mango lassi"
+},
+{
+"nom": "Batut de plàtan i formatge fresc",
+"resum": "Recepta de Marmiton, en francès: el mode cuina en tradueix els passos al català.",
+"url": "https://www.marmiton.org/recettes/recette_milk-shake-a-la-banane-et-au-fromage-blanc_50259.aspx",
+"foto": "https://assets.afcdn.com/recipe/20130813/34962_w1024h1024c1cx1872cy2808.jpg",
+"minuts": 5,
+"racions": "1 personnes",
+"categoria": "Boisson",
+"ingredients": [
+"1 banane bien mûre",
+"6 glaçons",
+"2 cuillères à soupe de fromage blanc battu à 0%",
+"1 cuillère à café de sucre en poudre",
+"1 trait de jus de citron"
+],
+"ing": [
+"formatge",
+"llimona",
+"sucre"
+],
+"ingc": true,
+"passos": true,
+"web": "marmiton",
+"nom_or": "Milk shake à la banane et au fromage blanc"
+},
+{
+"nom": "Batut de plàtan glaçat",
+"resum": "Recepta de Marmiton, en francès: el mode cuina en tradueix els passos al català.",
+"url": "https://www.marmiton.org/recettes/recette_milk-shake-a-la-banane_13498.aspx",
+"foto": "https://assets.afcdn.com/recipe/20130813/41160_w1024h1024c1cx1872cy2384.jpg",
+"minuts": 5,
+"racions": "1 personne",
+"categoria": "Boisson",
+"ingredients": [
+"1 banane",
+"40 cl de lait",
+"1 boule de glace vanille"
+],
+"ing": [
+"llet",
+"vainilla"
+],
+"ingc": true,
+"passos": true,
+"web": "marmiton",
+"nom_or": "Milkshake glacé à la banane"
+},
+{
+"nom": "Batut de llet de plàtan",
+"resum": "Recepta de Marmiton, en francès: el mode cuina en tradueix els passos al català.",
+"url": "https://www.marmiton.org/recettes/recette_milk-shake-a-la-banane_21606.aspx",
+"foto": "https://assets.afcdn.com/recipe/20121113/40973_w1024h1024c1cx256cy192.jpg",
+"minuts": 10,
+"racions": "4 personnes",
+"categoria": "Boisson",
+"ingredients": [
+"3 bananes",
+"1 boule de glace vanille",
+"500 ml de lait"
+],
+"ing": [
+"llet",
+"vainilla"
+],
+"ingc": true,
+"passos": true,
+"web": "marmiton",
+"nom_or": "Milk shake à la banane"
+},
+{
+"nom": "Batut de llet amb melmelada",
+"resum": "Recepta de Marmiton, en francès: el mode cuina en tradueix els passos al català.",
+"url": "https://www.marmiton.org/recettes/recette_milk-shake-a-la-confiture_36759.aspx",
+"foto": "https://assets.afcdn.com/recipe/20140609/7986_w1024h1024c1cx240cy320.jpg",
+"minuts": 5,
+"racions": "6 personnes",
+"categoria": "Boisson",
+"ingredients": [
+"0.5 pot de confiture (goût à votre choix, fraise cerise…",
+"75 cl de lait",
+"0.5 citron ou 1 orange"
+],
+"ing": [
+"cireres",
+"llet",
+"llimona",
+"maduixes",
+"ous",
+"préssec",
+"taronja"
+],
+"ingc": true,
+"passos": true,
+"web": "marmiton",
+"nom_or": "Milk shake à la confiture"
+},
+{
+"nom": "Batut de llet de gerds",
+"resum": "Recepta de Marmiton, en francès: el mode cuina en tradueix els passos al català.",
+"url": "https://www.marmiton.org/recettes/recette_milk-shake-a-la-framboise_22004.aspx",
+"foto": "https://assets.afcdn.com/recipe/20130813/236_w1024h1024c1cx1872cy1872.jpg",
+"minuts": 10,
+"racions": "2 personnes",
+"categoria": "Boisson",
+"ingredients": [
+"100 g de framboises surgelées",
+"25 cl de lait",
+"1 cuillère à soupe de sucre glace",
+"5 glaçons"
+],
+"ing": [
+"llet",
+"sucre"
+],
+"ingc": true,
+"passos": true,
+"web": "marmiton",
+"nom_or": "Milk shake à la framboise"
+},
+{
+"nom": "Batut de llet de mango",
+"resum": "Recepta de Marmiton, en francès: el mode cuina en tradueix els passos al català.",
+"url": "https://www.marmiton.org/recettes/recette_milk-shake-a-la-mangue_42941.aspx",
+"foto": "https://assets.afcdn.com/recipe/20120817/27467_w1024h1024c1cx256cy192.jpg",
+"minuts": 5,
+"racions": "1 personnes",
+"categoria": "Boisson",
+"ingredients": [
+"1 cuillère à soupe de miel",
+"2 cuillères à soupe de glace vanille",
+"15 cl de lait",
+"0.5 mangue"
+],
+"ing": [
+"llet",
+"mel",
+"vainilla"
+],
+"ingc": true,
+"passos": true,
+"web": "marmiton",
+"nom_or": "Milk shake à la mangue"
+},
+{
+"nom": "Batut de galetes speculoos",
+"resum": "Recepta de Marmiton, en francès: el mode cuina en tradueix els passos al català.",
+"url": "https://www.marmiton.org/recettes/recette_milk-shake-a-la-pate-de-speculoos_167729.aspx",
+"foto": "https://assets.afcdn.com/recipe/20160120/9132_w1024h1024c1cx768cy1280.jpg",
+"minuts": 5,
+"racions": "2 personnes",
+"categoria": "Boisson",
+"ingredients": [
+"20 cl de lait",
+"de glace vanille",
+"de pâte de spéculoos"
+],
+"ing": [
+"llet",
+"vainilla"
+],
+"ingc": true,
+"passos": true,
+"web": "marmiton",
+"nom_or": "Milk-Shake à la pâte de speculoos"
+},
+{
+"nom": "Batut de llet de préssec",
+"resum": "Recepta de Marmiton, en francès: el mode cuina en tradueix els passos al català.",
+"url": "https://www.marmiton.org/recettes/recette_milk-shake-a-la-peche_17420.aspx",
+"foto": "https://assets.afcdn.com/recipe/20160922/61619_w1024h1024c1cx2850cy1900.jpg",
+"minuts": 5,
+"racions": "2 personnes",
+"categoria": "Boisson",
+"ingredients": [
+"2 pêches",
+"2 yaourts",
+"15 g de sucre vanillé",
+"lait"
+],
+"ing": [
+"iogurt",
+"llet",
+"préssec",
+"sucre",
+"vainilla"
+],
+"ingc": true,
+"passos": true,
+"web": "marmiton",
+"nom_or": "Milk shake à la pêche"
+},
+{
+"nom": "Batut de vainilla",
+"resum": "Recepta de Marmiton, en francès: el mode cuina en tradueix els passos al català.",
+"url": "https://www.marmiton.org/recettes/recette_milk-shake-a-la-vanille_45416.aspx",
+"foto": "https://assets.afcdn.com/recipe/20130722/11177_w1024h1024c1cx1720cy2404.jpg",
+"minuts": 10,
+"racions": "4 personnes",
+"categoria": "Boisson",
+"ingredients": [
+"50 cl de lait entier",
+"3 gouttes de vanille liquide",
+"1 l de glace vanille",
+"crème chantilly",
+"de chocolat"
+],
+"ing": [
+"llet",
+"vainilla",
+"xocolata"
+],
+"ingc": true,
+"passos": true,
+"web": "marmiton",
+"nom_or": "Milk shake à la vanille"
+},
+{
+"nom": "Batut de llet lleuger",
+"resum": "Recepta de Marmiton, en francès: el mode cuina en tradueix els passos al català.",
+"url": "https://www.marmiton.org/recettes/recette_milk-shake-allege_17168.aspx",
+"foto": "https://assets.afcdn.com/recipe/20160928/55556_w1024h1024c1cx2427cy1649.jpg",
+"minuts": 10,
+"racions": "4 personnes",
+"categoria": "Dessert",
+"ingredients": [
+"6 glaçons",
+"1.5 pêches (et/ou poire fraîches ou en conserve)",
+"3 cuillères de sucre glace (je ne dis pas quelle sorte de…",
+"lait bien froid (la quantité dépend du nombre de personnes)",
+"crème fraîche pour épaissir(facultatif)",
+"2 cuillères à soupe de chocolat chaud"
+],
+"ing": [
+"llet",
+"nata",
+"ous",
+"pa",
+"pera",
+"préssec",
+"sucre",
+"xocolata"
+],
+"ingc": true,
+"passos": true,
+"web": "marmiton",
+"nom_or": "Milk shake allégé"
+},
+{
+"nom": "Batut de Nutella",
+"resum": "Recepta de Marmiton, en francès: el mode cuina en tradueix els passos al català.",
+"url": "https://www.marmiton.org/recettes/recette_milk-shake-au-nutella_38485.aspx",
+"foto": "https://assets.afcdn.com/recipe/20160203/41362_w1024h1024c1cx1500cy1000.jpg",
+"minuts": 10,
+"racions": "4 personnes",
+"categoria": "Boisson",
+"ingredients": [
+"5 cuillères à soupe de glace vanille",
+"6 cuillères à soupe de Nutella",
+"glaçons",
+"10 cl de lait"
+],
+"ing": [
+"llet",
+"vainilla"
+],
+"ingc": true,
+"passos": true,
+"web": "marmiton",
+"nom_or": "milk shake au nutella"
+},
+{
+"nom": "Batut de galetes",
+"resum": "Recepta de Marmiton, en francès: el mode cuina en tradueix els passos al català.",
+"url": "https://www.marmiton.org/recettes/recette_milk-shake-aux-cookies_41562.aspx",
+"foto": "https://assets.afcdn.com/recipe/20170529/9806_w1024h1024c1cx2000cy3000.jpg",
+"minuts": 10,
+"racions": "2 personnes",
+"categoria": "Boisson",
+"ingredients": [
+"0.5 l de lait très froid",
+"4 cookies au chocolat",
+"1 banane (facultatif)",
+"30 g de sucre en poudre"
+],
+"ing": [
+"llet",
+"sucre",
+"xocolata"
+],
+"ingc": true,
+"passos": true,
+"web": "marmiton",
+"nom_or": "Milk-shake aux cookies"
+},
+{
+"nom": "Batut de maduixes i plàtan",
+"resum": "Recepta de Marmiton, en francès: el mode cuina en tradueix els passos al català.",
+"url": "https://www.marmiton.org/recettes/recette_milk-shake-aux-fraises-et-a-la-banane_309227.aspx",
+"foto": "https://assets.afcdn.com/recipe/20130616/57393_w1024h1024c1cx1310cy1997.jpg",
+"minuts": 5,
+"racions": "1 personne",
+"categoria": "Boisson",
+"ingredients": [
+"1 boule de glace vanille",
+"0.5 banane",
+"5 fraises",
+"8 cl de lait froid",
+"0.5 sachet de sucre vanillé (facultatif)"
+],
+"ing": [
+"llet",
+"maduixes",
+"sucre",
+"vainilla"
+],
+"ingc": true,
+"passos": true,
+"web": "marmiton",
+"nom_or": "Milk-shake aux fraises et à la banane"
+},
+{
+"nom": "Batut de maduixes lleuger",
+"resum": "Recepta de Marmiton, en francès: el mode cuina en tradueix els passos al català.",
+"url": "https://www.marmiton.org/recettes/recette_milk-shake-aux-fraises-light_22206.aspx",
+"foto": "https://assets.afcdn.com/recipe/20130813/55048_w1024h1024c1cx1456cy2184.jpg",
+"minuts": 10,
+"racions": "2 personnes",
+"categoria": "Boisson",
+"ingredients": [
+"200 g de fromage blanc zero pour cent de matiere grasse",
+"150 g de fraises (ou de framboises, myrtilles, cassis etc)",
+"2 biscuits à la cuillère d'édulcorant (aspartam)",
+"8 glaçons"
+],
+"ing": [
+"formatge",
+"maduixes",
+"ous"
+],
+"ingc": true,
+"passos": true,
+"web": "marmiton",
+"nom_or": "milk shake aux fraises light"
+},
+{
+"nom": "Batut de plàtan i xocolata",
+"resum": "Recepta de Marmiton, en francès: el mode cuina en tradueix els passos al català.",
+"url": "https://www.marmiton.org/recettes/recette_milk-shake-banane-et-chocolat_31575.aspx",
+"foto": "https://assets.afcdn.com/recipe/20100120/2142_w1024h1024c1cx256cy192.jpg",
+"minuts": 2,
+"racions": "2 personnes",
+"categoria": "Boisson",
+"ingredients": [
+"350 ml de lait",
+"1 yaourt",
+"1 sachet de sucre vanillé",
+"1 banane",
+"3 cuillères à soupe de chocolat en poudre"
+],
+"ing": [
+"iogurt",
+"llet",
+"sucre",
+"vainilla",
+"xocolata"
+],
+"ingc": true,
+"passos": true,
+"web": "marmiton",
+"nom_or": "Milk-shake banane et chocolat"
+},
+{
+"nom": "Batut de plàtan, kiwi i mandarina",
+"resum": "Recepta de Marmiton, en francès: el mode cuina en tradueix els passos al català.",
+"url": "https://www.marmiton.org/recettes/recette_milk-shake-banane-kiwi-et-mandarine_20153.aspx",
+"foto": "https://assets.afcdn.com/recipe/20120511/6598_w1024h1024c1cx1162cy1750.jpg",
+"minuts": 5,
+"racions": "2 personnes",
+"categoria": "Boisson",
+"ingredients": [
+"1 banane",
+"1 kiwi",
+"1 mandarine",
+"1 verre de lait (moyen)",
+"15 glaçons",
+"sucre"
+],
+"ing": [
+"llet",
+"sucre"
+],
+"ingc": true,
+"passos": true,
+"web": "marmiton",
+"nom_or": "milk shake banane, kiwi et mandarine"
+},
+{
+"nom": "Batut de plàtan i Nutella",
+"resum": "Recepta de Marmiton, en francès: el mode cuina en tradueix els passos al català.",
+"url": "https://www.marmiton.org/recettes/recette_milk-shake-banane-nutella_50869.aspx",
+"foto": "https://assets.afcdn.com/recipe/20150128/46730_w1024h1024c1cx274cy205.jpg",
+"minuts": 5,
+"racions": "2 personnes",
+"categoria": "Boisson",
+"ingredients": [
+"2 bananes",
+"4 boules de glace vanille",
+"30 cl de lait voir plus",
+"1 yaourt nature ou sucré",
+"5 cuillères de chocolat en poudre",
+"1 cuillère à soupe de Nutella ou autre pâte à tartiner",
+"4 glaçons"
+],
+"ing": [
+"iogurt",
+"llet",
+"ous",
+"sucre",
+"vainilla",
+"xocolata"
+],
+"ingc": true,
+"passos": true,
+"web": "marmiton",
+"nom_or": "Milk-Shake Banane Nutella"
+},
+{
+"nom": "Batut de plàtan i iogurt",
+"resum": "Recepta de Marmiton, en francès: el mode cuina en tradueix els passos al català.",
+"url": "https://www.marmiton.org/recettes/recette_milk-shake-banane-yaourt_72822.aspx",
+"foto": "https://assets.afcdn.com/recipe/20150304/35969_w1024h1024c1cx968cy1296.jpg",
+"minuts": 20,
+"racions": "4 personnes",
+"categoria": "Boisson",
+"ingredients": [
+"2 bananes",
+"50 cl de lait",
+"1 yaourt nature",
+"4 glaçons",
+"50 g de sucre",
+"crème chantilly",
+"de chocolat"
+],
+"ing": [
+"iogurt",
+"llet",
+"sucre",
+"xocolata"
+],
+"ingc": true,
+"passos": true,
+"web": "marmiton",
+"nom_or": "Milk shake banane yaourt"
+},
+{
+"nom": "Batut de núvols de sucre",
+"resum": "Recepta de Marmiton, en francès: el mode cuina en tradueix els passos al català.",
+"url": "https://www.marmiton.org/recettes/recette_milk-shake-chamallows_72036.aspx",
+"foto": "https://assets.afcdn.com/recipe/20110629/56289_w1024h1024c1cx256cy192.jpg",
+"minuts": 15,
+"racions": "1 personnes",
+"categoria": "Boisson",
+"ingredients": [
+"8 chamallows",
+"20 cl de lait"
+],
+"ing": [
+"llet"
+],
+"ingc": true,
+"passos": true,
+"web": "marmiton",
+"nom_or": "Milk Shake chamallows"
+},
+{
+"nom": "Batut lleuger de gerds",
+"resum": "Recepta de Marmiton, en francès: el mode cuina en tradueix els passos al català.",
+"url": "https://www.marmiton.org/recettes/recette_milk-shake-leger-aux-framboises_23391.aspx",
+"foto": "https://assets.afcdn.com/recipe/20161116/1375_w1024h1024c1cx1788cy2682.jpg",
+"minuts": 5,
+"racions": "1 personne",
+"categoria": "Boisson",
+"ingredients": [
+"20 cl de lait",
+"framboises surgelées",
+"4 feuilles de menthe",
+"1 cuillère à soupe de sucre en poudre (rase)"
+],
+"ing": [
+"llet",
+"menta",
+"sucre"
+],
+"ingc": true,
+"passos": true,
+"web": "marmiton",
+"nom_or": "Milk-shake léger aux framboises"
+},
+{
+"nom": "Batut lleuger de fruits vermells",
+"resum": "Recepta de Marmiton, en francès: el mode cuina en tradueix els passos al català.",
+"url": "https://www.marmiton.org/recettes/recette_milk-shake-leger-aux-fruits-rouges_36408.aspx",
+"foto": "https://assets.afcdn.com/recipe/20100120/42648_w1024h1024c1cx256cy192.jpg",
+"minuts": 1,
+"racions": "2 personnes",
+"categoria": "Boisson",
+"ingredients": [
+"1 grand verre de lait (40 cl)",
+"de fruits rouges congelés (framboise, myrtille)",
+"2 cuillères à soupe de sucre ou d'édulcorant (selon les…"
+],
+"ing": [
+"llet",
+"ous",
+"sucre"
+],
+"ingc": true,
+"passos": true,
+"web": "marmiton",
+"nom_or": "Milk shake léger aux fruits rouges"
+},
+{
+"nom": "Batut de plàtan lleuger",
+"resum": "Recepta de Marmiton, en francès: el mode cuina en tradueix els passos al català.",
+"url": "https://www.marmiton.org/recettes/recette_milk-shake-light-a-la-banane_26916.aspx",
+"foto": "https://assets.afcdn.com/recipe/20100120/33234_w1024h1024c1cx192cy256.jpg",
+"minuts": 3,
+"racions": "1 personne",
+"categoria": "Boisson",
+"ingredients": [
+"1 banane",
+"20 cl de lait",
+"3 glaçons",
+"édulcorant en poudre",
+"1 cuillère à soupe d'extrait de vanille liquide (ou un…"
+],
+"ing": [
+"llet",
+"ous",
+"sucre",
+"vainilla"
+],
+"ingc": true,
+"passos": true,
+"web": "marmiton",
+"nom_or": "Milk-shake light à la banane"
+},
+{
+"nom": "Batut de meló i plàtan",
+"resum": "Recepta de Marmiton, en francès: el mode cuina en tradueix els passos al català.",
+"url": "https://www.marmiton.org/recettes/recette_milk-shake-melon-et-banane_229695.aspx",
+"foto": "https://assets.afcdn.com/recipe/20260626/168386_w1024h1024c1cx2736cy1824cxt0cyt0cxb5472cyb3648.jpg",
+"minuts": 2,
+"racions": "4 personnes",
+"categoria": "Boisson",
+"ingredients": [
+"1 melon",
+"4 bananes",
+"sucre (selon le goût de chacun)",
+"lait (selon le goût de chacun)"
+],
+"ing": [
+"llet",
+"meló",
+"sucre"
+],
+"ingc": true,
+"passos": true,
+"web": "marmiton",
+"nom_or": "Milk-shake melon et banane"
+},
+{
+"nom": "Batut de Nutella i vainilla",
+"resum": "Recepta de Marmiton, en francès: el mode cuina en tradueix els passos al català.",
+"url": "https://www.marmiton.org/recettes/recette_milk-shake-nutella-et-vanille_73536.aspx",
+"foto": "https://assets.afcdn.com/recipe/20140403/53715_w1024h1024c1cx1632cy1224.jpg",
+"minuts": 10,
+"racions": "3 personnes",
+"categoria": "Boisson",
+"ingredients": [
+"50 cl de lait",
+"1 yaourt",
+"2 sachets de sucre vanillé (ou 1 sachet de sucre vanillé et…",
+"3 cuillères à soupe de cacao ou de chocolat en poudre",
+"2 cuillères à soupe de Nutella (ou autre pâte à tartiner)"
+],
+"ing": [
+"iogurt",
+"llet",
+"ous",
+"sucre",
+"vainilla",
+"xocolata"
+],
+"ingc": true,
+"passos": true,
+"web": "marmiton",
+"nom_or": "Milk-shake nutella et vanille"
+},
+{
+"nom": "Batut de fruites variades",
+"resum": "Recepta de Marmiton, en francès: el mode cuina en tradueix els passos al català.",
+"url": "https://www.marmiton.org/recettes/recette_milk-shake-panache-aux-fruits_29473.aspx",
+"foto": "https://assets.afcdn.com/recipe/20160203/34915_w1024h1024c1cx1500cy1000.jpg",
+"minuts": 10,
+"racions": "2 personnes",
+"categoria": "Boisson",
+"ingredients": [
+"1 banane",
+"1 kiwi",
+"0.5 avocat",
+"0.5 pomme",
+"20 cl de lait",
+"1 cuillère à soupe de sucre en poudre"
+],
+"ing": [
+"llet",
+"poma",
+"sucre"
+],
+"ingc": true,
+"passos": true,
+"web": "marmiton",
+"nom_or": "Milk shake panaché aux fruits"
+},
+{
+"nom": "Batut de préssec i gerds",
+"resum": "Recepta de Marmiton, en francès: el mode cuina en tradueix els passos al català.",
+"url": "https://www.marmiton.org/recettes/recette_milk-shake-peche-framboise_80414.aspx",
+"foto": "https://assets.afcdn.com/recipe/20190625/94252_w1024h1024c1cx1226cy1839cxt0cyt0cxb2453cyb3679.jpg",
+"minuts": 10,
+"racions": "2 grands verres",
+"categoria": "Boisson",
+"ingredients": [
+"1 pêche bien mûre (jaune ou blanche selon préférence)",
+"0.5 barquette de framboises",
+"1 grand verre de lait",
+"2 boules de glace vanille",
+"5 glaçons",
+"1 cuillère à soupe de sucre fin",
+"1 poignée d'amandes effilées",
+"4 feuilles de menthe"
+],
+"ing": [
+"ametlles",
+"llet",
+"menta",
+"ous",
+"préssec",
+"sucre",
+"vainilla"
+],
+"ingc": true,
+"passos": true,
+"web": "marmiton",
+"nom_or": "Milk Shake pêche/framboise"
+},
+{
+"nom": "Batut de poma i plàtan",
+"resum": "Recepta de Marmiton, en francès: el mode cuina en tradueix els passos al català.",
+"url": "https://www.marmiton.org/recettes/recette_milk-shake-pomme-banane_218553.aspx",
+"foto": "https://assets.afcdn.com/recipe/20161120/20658_w1024h1024c1cx540cy360.jpg",
+"minuts": 5,
+"racions": "2 personnes",
+"categoria": "Dessert",
+"ingredients": [
+"1 pomme",
+"1 banane",
+"0.5 sachet de sucre vanillé",
+"10 cl de lait"
+],
+"ing": [
+"llet",
+"poma",
+"sucre",
+"vainilla"
+],
+"ingc": true,
+"passos": true,
+"web": "marmiton",
+"nom_or": "Milk-shake pomme-banane"
+},
+{
+"nom": "Batut de iogurt i xocolata",
+"resum": "Recepta de Marmiton, en francès: el mode cuina en tradueix els passos al català.",
+"url": "https://www.marmiton.org/recettes/recette_milk-shake-yaourt-chocolat_50994.aspx",
+"foto": "https://assets.afcdn.com/recipe/20250501/160006_w1024h1024c1cx1296cy1296cxt0cyt0cxb2592cyb2592.jpeg",
+"minuts": 5,
+"racions": "1 verre",
+"categoria": "Boisson",
+"ingredients": [
+"2 cuillères à soupe de glace au chocolat",
+"1 cuillère à soupe de chocolat en poudre sucré",
+"1 cuillère à soupe de yaourt vanille ou nature sucré",
+"10 cl de lait entier ou demi écrémé"
+],
+"ing": [
+"iogurt",
+"llet",
+"ous",
+"sucre",
+"vainilla",
+"xocolata"
+],
+"ingc": true,
+"passos": true,
+"web": "marmiton",
+"nom_or": "Milk-shake yaourt chocolat"
+},
+{
+"nom": "Batut de plàtan",
+"resum": "Recepta de Marmiton, en francès: el mode cuina en tradueix els passos al català.",
+"url": "https://www.marmiton.org/recettes/recette_milkshake-a-la-banane_86226.aspx",
+"foto": "https://assets.afcdn.com/recipe/20220426/131516_w1024h1024c1cx2120cy1416cxt0cyt0cxb4240cyb2832.jpeg",
+"minuts": 10,
+"racions": "4 personnes",
+"categoria": "Boisson",
+"ingredients": [
+"1 banane",
+"2 cuillères à soupe de sucre en poudre",
+"0.5 l de lait",
+"2 glaçons",
+"1 sachet de sucre vanillé"
+],
+"ing": [
+"llet",
+"sucre",
+"vainilla"
+],
+"ingc": true,
+"passos": true,
+"web": "marmiton",
+"nom_or": "Milkshake à la banane"
+},
+{
+"nom": "Batut de xocolata",
+"resum": "Recepta de Marmiton, en francès: el mode cuina en tradueix els passos al català.",
+"url": "https://www.marmiton.org/recettes/recette_milkshake-au-chocolat_530523.aspx",
+"foto": "https://assets.afcdn.com/recipe/20210331/118977_w1024h1024c1cx707cy1060cxt0cyt0cxb1414cyb2121.jpg",
+"minuts": 5,
+"racions": "1 verre",
+"categoria": "Boisson",
+"ingredients": [
+"6 carrés de chocolat noir ou au lait",
+"1 boule de glace au chocolat",
+"250 lait",
+"1 pincée de sucre",
+"crème chantilly"
+],
+"ing": [
+"llet",
+"ous",
+"sucre",
+"xocolata"
+],
+"ingc": true,
+"passos": true,
+"web": "marmiton",
+"nom_or": "Milk-shake au chocolat"
+},
+{
+"nom": "Batut d'speculoos",
+"resum": "Recepta de Marmiton, en francès: el mode cuina en tradueix els passos al català.",
+"url": "https://www.marmiton.org/recettes/recette_milkshake-au-speculoos_322512.aspx",
+"foto": "https://assets.afcdn.com/recipe/20140604/28722_w1024h1024c1cx200cy160.jpg",
+"minuts": 5,
+"racions": "1 Personne",
+"categoria": "Boisson",
+"ingredients": [
+"250 g de spéculoos",
+"4 glaçons",
+"6.5 cl de lait"
+],
+"ing": [
+"llet"
+],
+"ingc": true,
+"passos": true,
+"web": "marmiton",
+"nom_or": "Milkshake au spéculoos"
+},
+{
+"nom": "Batut de iogurt i mel",
+"resum": "Recepta de Marmiton, en francès: el mode cuina en tradueix els passos al català.",
+"url": "https://www.marmiton.org/recettes/recette_milkshake-au-yaourt-et-au-miel_73648.aspx",
+"foto": "https://assets.afcdn.com/recipe/20160614/42306_w1024h1024c1cx918cy1632.jpg",
+"minuts": 5,
+"racions": "1 personne",
+"categoria": "Boisson",
+"ingredients": [
+"1 yaourt nature",
+"1 cuillère à soupe de miel",
+"1 cuillère à soupe de lait"
+],
+"ing": [
+"iogurt",
+"llet",
+"mel"
+],
+"ingc": true,
+"passos": true,
+"web": "marmiton",
+"nom_or": "Milkshake au yaourt et au miel"
+},
+{
+"nom": "Batut banana split",
+"resum": "Recepta de Marmiton, en francès: el mode cuina en tradueix els passos al català.",
+"url": "https://www.marmiton.org/recettes/recette_milkshake-banana-split_528319.aspx",
+"foto": "https://assets.afcdn.com/recipe/20200821/113227_w1024h1024c1cx4150cy1408cxt0cyt0cxb5656cyb3771.jpg",
+"minuts": 5,
+"racions": "1 grand verre",
+"categoria": "Boisson",
+"ingredients": [
+"3 boules de glace vanille",
+"1 banane",
+"20 cl de lait",
+"15 g de chocolat"
+],
+"ing": [
+"llet",
+"vainilla",
+"xocolata"
+],
+"ingc": true,
+"passos": true,
+"web": "marmiton",
+"nom_or": "Milkshake banana split"
+},
+{
+"nom": "Batut de xocolata i plàtan",
+"resum": "Recepta de Marmiton, en francès: el mode cuina en tradueix els passos al català.",
+"url": "https://www.marmiton.org/recettes/recette_milkshake-choco-banane_165542.aspx",
+"foto": "https://assets.afcdn.com/recipe/20120801/1448_w1024h1024c1cx192cy256.jpg",
+"minuts": 10,
+"racions": "4 personnes",
+"categoria": "Boisson",
+"ingredients": [
+"1 banane",
+"2 cuillères à soupe de sucre en poudre",
+"0.5 l de lait",
+"2 glaçons",
+"1 sachet de sucre vanillé",
+"100 g de crèmes dessert au chocolat",
+"de chocolat en poudre"
+],
+"ing": [
+"llet",
+"sucre",
+"vainilla",
+"xocolata"
+],
+"ingc": true,
+"passos": true,
+"web": "marmiton",
+"nom_or": "milkshake choco-banane"
+},
+{
+"nom": "Batut de maduixes i kiwi",
+"resum": "Recepta de Marmiton, en francès: el mode cuina en tradueix els passos al català.",
+"url": "https://www.marmiton.org/recettes/recette_milkshake-fraises-kiwi_37226.aspx",
+"foto": "https://assets.afcdn.com/recipe/20130401/34959_w1024h1024c1cx256cy192.jpg",
+"minuts": 10,
+"racions": "1 personne",
+"categoria": "Boisson",
+"ingredients": [
+"1 kiwi",
+"5 fraises",
+"0.5 poire au sirop",
+"1 cuillère à café de jus de pomme",
+"15 cl de lait"
+],
+"ing": [
+"llet",
+"maduixes",
+"pera",
+"poma"
+],
+"ingc": true,
+"passos": true,
+"web": "marmiton",
+"nom_or": "Milkshake fraises kiwi"
+},
+{
+"nom": "Batut de gerds fàcil",
+"resum": "Recepta de Marmiton, en francès: el mode cuina en tradueix els passos al català.",
+"url": "https://www.marmiton.org/recettes/recette_milkshake-framboise-facile_313908.aspx",
+"foto": "https://assets.afcdn.com/recipe/20170618/69340_w1024h1024c1cx320cy484.jpg",
+"minuts": 10,
+"racions": "4 Personnes",
+"categoria": "Dessert",
+"ingredients": [
+"300 g de framboises (fraîches ou surgelées)",
+"50 ml de lait",
+"25 g de sucre"
+],
+"ing": [
+"llet",
+"ous",
+"sucre"
+],
+"ingc": true,
+"passos": true,
+"web": "marmiton",
+"nom_or": "Milkshake framboise facile"
+},
+{
+"nom": "Batut de maduixa llaminer",
+"resum": "Recepta de Marmiton, en francès: el mode cuina en tradueix els passos al català.",
+"url": "https://www.marmiton.org/recettes/recette_milkshake-gourmand-a-la-fraise_336399.aspx",
+"foto": "https://assets.afcdn.com/recipe/20150406/45540_w1024h1024c1cx480cy360.jpg",
+"minuts": 10,
+"racions": "3 Personnes",
+"categoria": "Boisson",
+"ingredients": [
+"250 g de fraises",
+"1 demi de banane",
+"4 cuillères à soupe de sucre d'agave (5 cuillères de sucre…",
+"4 cuillères à soupe de crème fraîche épaisse",
+"80 ml de lait"
+],
+"ing": [
+"llet",
+"maduixes",
+"nata",
+"sucre"
+],
+"ingc": true,
+"passos": true,
+"web": "marmiton",
+"nom_or": "Milkshake gourmand à la fraise"
+},
+{
+"nom": "Batut de galetes Oreo",
+"resum": "Recepta de Marmiton, en francès: el mode cuina en tradueix els passos al català.",
+"url": "https://www.marmiton.org/recettes/recette_milkshake-oreo_314975.aspx",
+"foto": "https://assets.afcdn.com/recipe/20140215/37818_w1024h1024c1cx1632cy918.jpg",
+"minuts": 2,
+"racions": "2 Personnes",
+"categoria": "Boisson",
+"ingredients": [
+"20 cl de lait",
+"3 boules de glace vanille",
+"4 Oréo",
+"3 cuillères à soupe de sirop de chocolat (pas…"
+],
+"ing": [
+"llet",
+"pa",
+"vainilla",
+"xocolata"
+],
+"ingc": true,
+"passos": true,
+"web": "marmiton",
+"nom_or": "Milk-shake aux biscuits Oréo"
+},
+{
+"nom": "Batut d'Oreo",
+"resum": "Recepta de Marmiton, en francès: el mode cuina en tradueix els passos al català.",
+"url": "https://www.marmiton.org/recettes/recette_milkshake-oreo_336346.aspx",
+"foto": "https://assets.afcdn.com/recipe/20150718/27988_w1024h1024c1cx300cy450.jpg",
+"minuts": 5,
+"racions": "2 Personnes",
+"categoria": "Boisson",
+"ingredients": [
+"de lait",
+"Oréo",
+"2 cuillères à soupe de glace vanille",
+"2 glaçons",
+"crème chantilly (facultatif)"
+],
+"ing": [
+"llet",
+"vainilla"
+],
+"ingc": true,
+"passos": true,
+"web": "marmiton",
+"nom_or": "Milkshake Oreo"
+},
+{
+"nom": "Batut de vainilla i Nutella",
+"resum": "Recepta de Marmiton, en francès: el mode cuina en tradueix els passos al català.",
+"url": "https://www.marmiton.org/recettes/recette_milkshake-vanille-nutella_391472.aspx",
+"foto": "https://assets.afcdn.com/recipe/20200102/106050_w1024h1024c1cx816cy612cxt0cyt0cxb1632cyb1224.jpg",
+"minuts": 10,
+"racions": "2 personne(s)",
+"categoria": "Boisson",
+"ingredients": [
+"6 carrés de glaçons",
+"4 cuillères à soupe de vanille",
+"4 cuillères à soupe de Nutella",
+"10 cl de lait"
+],
+"ing": [
+"llet",
+"vainilla"
+],
+"ingc": true,
+"passos": true,
+"web": "marmiton",
+"nom_or": "Milkshake vanille-nutella"
+},
+{
+"nom": "Batut vitaminat i lleuger",
+"resum": "Recepta de Marmiton, en francès: el mode cuina en tradueix els passos al català.",
+"url": "https://www.marmiton.org/recettes/recette_milkshake-vitamine-et-light_45004.aspx",
+"foto": "https://assets.afcdn.com/recipe/20160807/25116_w1024h1024c1cx1560cy2080.jpg",
+"minuts": 5,
+"racions": "2 personnes",
+"categoria": "Boisson",
+"ingredients": [
+"1 yaourt nature onctueux",
+"1 yaourt à la vanille onctueux",
+"1 banane",
+"2 kiwis",
+"2 fraises selon le goût",
+"1 pot de yaourt de lait demi écrémé"
+],
+"ing": [
+"iogurt",
+"llet",
+"maduixes",
+"vainilla"
+],
+"ingc": true,
+"passos": true,
+"web": "marmiton",
+"nom_or": "Milkshake vitaminé et light"
+},
+{
+"nom": "El meu batut de San Francisco",
+"resum": "Recepta de Marmiton, en francès: el mode cuina en tradueix els passos al català.",
+"url": "https://www.marmiton.org/recettes/recette_mon-smoothie-a-san-francisco_33770.aspx",
+"foto": "https://assets.afcdn.com/recipe/20131009/30517_w1024h1024c1cx1633cy2450.jpg",
+"minuts": 2,
+"racions": "1 personne",
+"categoria": "Boisson",
+"ingredients": [
+"1 banane",
+"1 orange",
+"1 bol de framboises",
+"myrtilles",
+"fraises ça variait chaque jour)",
+"20 cl de lait de soja sucré ou nature (moi je l'achète…",
+"1 pincée de gingembre en poudre",
+"1 pincée de cannelle en poudre"
+],
+"ing": [
+"canyella",
+"llet",
+"maduixes",
+"ous",
+"salsa de soja",
+"sucre",
+"taronja"
+],
+"ingc": true,
+"passos": true,
+"web": "marmiton",
+"nom_or": "Mon smoothie à San Francisco"
+},
+{
+"nom": "Batut de plàtan i mel",
+"resum": "Recepta de Marmiton, en francès: el mode cuina en tradueix els passos al català.",
+"url": "https://www.marmiton.org/recettes/recette_smoothie-a-la-banane-et-au-miel_48199.aspx",
+"foto": "https://assets.afcdn.com/recipe/20131009/63238_w1024h1024c1cx1872cy2657.jpg",
+"minuts": 5,
+"racions": "1 personne",
+"categoria": "Boisson",
+"ingredients": [
+"1 banane bien mûre",
+"1 cuillère à café de miel",
+"25 cl de lait demi-écrémé",
+"0.5 citron pressé"
+],
+"ing": [
+"llet",
+"llimona",
+"mel"
+],
+"ingc": true,
+"passos": true,
+"web": "marmiton",
+"nom_or": "Smoothie à la banane et au miel"
+},
+{
+"nom": "Batut de plàtan i llet",
+"resum": "Recepta de Marmiton, en francès: el mode cuina en tradueix els passos al català.",
+"url": "https://www.marmiton.org/recettes/recette_smoothie-a-la-banane_73192.aspx",
+"foto": "https://assets.afcdn.com/recipe/20120916/49575_w1024h1024c1cx192cy256.jpg",
+"minuts": 10,
+"racions": "1 personne",
+"categoria": "Boisson",
+"ingredients": [
+"1 banane",
+"lait"
+],
+"ing": [
+"llet"
+],
+"ingc": true,
+"passos": true,
+"web": "marmiton",
+"nom_or": "Smoothie à la banane"
+},
+{
+"nom": "Batut de menta",
+"resum": "Recepta de Marmiton, en francès: el mode cuina en tradueix els passos al català.",
+"url": "https://www.marmiton.org/recettes/recette_smoothie-a-la-menthe_59682.aspx",
+"foto": "https://assets.afcdn.com/recipe/20100120/26542_w1024h1024c1cx256cy192.jpg",
+"minuts": 10,
+"racions": "1 personne",
+"categoria": "Boisson",
+"ingredients": [
+"20 cl de lait",
+"2 branches de menthe",
+"1 cuillère à soupe de miel",
+"3 glaçons",
+"1 bonne pincée de cannelle"
+],
+"ing": [
+"canyella",
+"llet",
+"mel",
+"menta"
+],
+"ingc": true,
+"passos": true,
+"web": "marmiton",
+"nom_or": "Smoothie à la menthe"
+},
+{
+"nom": "Batut de papaia",
+"resum": "Recepta de Marmiton, en francès: el mode cuina en tradueix els passos al català.",
+"url": "https://www.marmiton.org/recettes/recette_smoothie-a-la-papaye_65235.aspx",
+"foto": "https://assets.afcdn.com/recipe/20131009/44396_w1024h1024c1cx1172cy1862.jpg",
+"minuts": 5,
+"racions": "2 personnes",
+"categoria": "Boisson",
+"ingredients": [
+"1 papaye coupée en petits morceaux",
+"1 yaourt nature",
+"sucre selon les goûts",
+"jus d'orange frais si possible",
+"de menthe",
+"de citron",
+"8 glaçons"
+],
+"ing": [
+"iogurt",
+"llimona",
+"menta",
+"sucre",
+"taronja"
+],
+"ingc": true,
+"passos": true,
+"web": "marmiton",
+"nom_or": "Smoothie à la papaye"
+},
+{
+"nom": "Batut àcid",
+"resum": "Recepta de Marmiton, en francès: el mode cuina en tradueix els passos al català.",
+"url": "https://www.marmiton.org/recettes/recette_smoothie-acidule_50791.aspx",
+"foto": "https://assets.afcdn.com/recipe/20131009/49495_w1024h1024c1cx1653cy2480.jpg",
+"minuts": 5,
+"racions": "4 personnes",
+"categoria": "Boisson",
+"ingredients": [
+"300 g de framboises",
+"4 cuillères de glaces de glace au citron (plus ou moins…",
+"fruits aux agrumes",
+"5 glaçons"
+],
+"ing": [
+"llimona",
+"ous"
+],
+"ingc": true,
+"passos": true,
+"web": "marmiton",
+"nom_or": "Smoothie acidulé"
+},
+{
+"nom": "Batut de pinya, plàtan i coco",
+"resum": "Recepta de Marmiton, en francès: el mode cuina en tradueix els passos al català.",
+"url": "https://www.marmiton.org/recettes/recette_smoothie-ananas-banane-coco_315408.aspx",
+"foto": "https://assets.afcdn.com/recipe/20140313/40745_w1024h1024c1cx1280cy960.jpg",
+"minuts": 5,
+"racions": "2 personnes",
+"categoria": "Boisson",
+"ingredients": [
+"1 banane",
+"100 g de fromage blanc",
+"100 g d'ananas surgelé",
+"2 cuillères à soupe de sirop d'érable",
+"20 cl de lait de coco",
+"10 cl de lait"
+],
+"ing": [
+"coco",
+"formatge",
+"llet",
+"pinya"
+],
+"ingc": true,
+"passos": true,
+"web": "marmiton",
+"nom_or": "Smoothie ananas, banane, coco"
+},
+{
+"nom": "Batut de pinya i kiwi",
+"resum": "Recepta de Marmiton, en francès: el mode cuina en tradueix els passos al català.",
+"url": "https://www.marmiton.org/recettes/recette_smoothie-ananas-kiwi_168047.aspx",
+"foto": "https://assets.afcdn.com/recipe/20131009/58159_w1024h1024c1cx1361cy1932.jpg",
+"minuts": 15,
+"racions": "4 personnes",
+"categoria": "Dessert",
+"ingredients": [
+"2 kiwis bien murs",
+"6 tranches d'ananas en boite",
+"1 pomme",
+"400 g de lait concentré non sucré",
+"sucre"
+],
+"ing": [
+"llet",
+"pinya",
+"poma",
+"sucre"
+],
+"ingc": true,
+"passos": true,
+"web": "marmiton",
+"nom_or": "Smoothie Ananas Kiwi"
+},
+{
+"nom": "Batut de cogombre",
+"resum": "Recepta de Marmiton, en francès: el mode cuina en tradueix els passos al català.",
+"url": "https://www.marmiton.org/recettes/recette_smoothie-au-concombre_58824.aspx",
+"foto": "https://assets.afcdn.com/recipe/20120817/24535_w1024h1024c1cx256cy192.jpg",
+"minuts": 10,
+"racions": "6 personnes",
+"categoria": "Entrée",
+"ingredients": [
+"2 concombres",
+"25 cl de fromage blanc 0%",
+"8 carré frais 0%",
+"1 beau bouquet de menthe fraîche",
+"1 cuillère à soupe de piment d'Espelette",
+"2 gousses d'ail",
+"sel",
+"12 queues de crevette rose épluchées"
+],
+"ing": [
+"all",
+"bitxo",
+"formatge",
+"gambes",
+"menta",
+"sal"
+],
+"ingc": true,
+"passos": true,
+"web": "marmiton",
+"nom_or": "Smoothie au concombre"
+},
+{
+"nom": "Batut de kiwi i plàtan",
+"resum": "Recepta de Marmiton, en francès: el mode cuina en tradueix els passos al català.",
+"url": "https://www.marmiton.org/recettes/recette_smoothie-au-kiwi-et-a-la-banane_305221.aspx",
+"foto": "https://assets.afcdn.com/recipe/20160321/13156_w1024h1024c1cx2592cy1728.jpg",
+"minuts": 10,
+"racions": "1 personne",
+"categoria": "Boisson",
+"ingredients": [
+"2 kiwis",
+"1 banane",
+"1 carré de sucre (ou 1 cuillère à café)",
+"0.5 sachet de sucre vanillé",
+"7 cl d'eau",
+"4 glaçons"
+],
+"ing": [
+"ous",
+"sucre",
+"vainilla"
+],
+"ingc": true,
+"passos": true,
+"web": "marmiton",
+"nom_or": "Smoothie au kiwi et à la banane"
+},
+{
+"nom": "Batut de kiwi",
+"resum": "Recepta de Marmiton, en francès: el mode cuina en tradueix els passos al català.",
+"url": "https://www.marmiton.org/recettes/recette_smoothie-au-kiwi_61128.aspx",
+"foto": "https://assets.afcdn.com/recipe/20130813/26394_w1024h1024c1cx1872cy2808.jpg",
+"minuts": 2,
+"racions": "1 personne",
+"categoria": "Boisson",
+"ingredients": [
+"1 kiwi",
+"0.6666667 verre de glaçons",
+"0.3333333 verre d'eau",
+"1 cuillère à soupe de sucre",
+"3 cuillères à soupe de kiwis"
+],
+"ing": [
+"sucre"
+],
+"ingc": true,
+"passos": true,
+"web": "marmiton",
+"nom_or": "Smoothie au kiwi"
+},
+{
+"nom": "Batut de llet de coco",
+"resum": "Recepta de Marmiton, en francès: el mode cuina en tradueix els passos al català.",
+"url": "https://www.marmiton.org/recettes/recette_smoothie-au-lait-de-coco_44427.aspx",
+"foto": "https://assets.afcdn.com/recipe/20131009/5352_w1024h1024c1cx1728cy2592.jpg",
+"minuts": 10,
+"racions": "2 litres",
+"categoria": "Boisson",
+"ingredients": [
+"1 l de jus d'ananas",
+"40 cl de lait de coco",
+"2 bananes bien mûres (mais pas noires quand-même!)"
+],
+"ing": [
+"coco",
+"llet",
+"pa",
+"pinya"
+],
+"ingc": true,
+"passos": true,
+"web": "marmiton",
+"nom_or": "Smoothie au lait de coco"
+},
+{
+"nom": "Batut de iogurt i fruita",
+"resum": "Recepta de Marmiton, en francès: el mode cuina en tradueix els passos al català.",
+"url": "https://www.marmiton.org/recettes/recette_smoothie-au-yaourt-et-aux-fruits_59443.aspx",
+"foto": "https://assets.afcdn.com/recipe/20160419/44387_w1024h1024c1cx1946cy2919.jpg",
+"minuts": 5,
+"racions": "1 personne",
+"categoria": "Boisson",
+"ingredients": [
+"1 yaourt (j'ai pris 0% au Litchi)",
+"1 banane pas trop mûre",
+"1 petite poignée de framboises",
+"fraises ou cerises",
+"1 petit verre de lait écrémé",
+"glaçons"
+],
+"ing": [
+"cireres",
+"iogurt",
+"llet",
+"maduixes",
+"ous",
+"pa"
+],
+"ingc": true,
+"passos": true,
+"web": "marmiton",
+"nom_or": "Smoothie au yaourt et aux fruits"
+},
+{
+"nom": "Batut de baies",
+"resum": "Recepta de Marmiton, en francès: el mode cuina en tradueix els passos al català.",
+"url": "https://www.marmiton.org/recettes/recette_smoothie-aux-baies_347547.aspx",
+"foto": "https://assets.afcdn.com/recipe/20170413/23860_w1024h1024c1cx299cy366.jpg",
+"minuts": 5,
+"racions": "1 personne",
+"categoria": "Boisson",
+"ingredients": [
+"200 g de framboises surgelées",
+"1 banane",
+"1 orange",
+"20 cl de lait de soja",
+"2 centimètres de gingembre",
+"1 cuillère à café d'extrait de vanille"
+],
+"ing": [
+"llet",
+"salsa de soja",
+"taronja",
+"vainilla"
+],
+"ingc": true,
+"passos": true,
+"web": "marmiton",
+"nom_or": "Smoothie aux baies"
+},
+{
+"nom": "Batut de gerds",
+"resum": "Recepta de Marmiton, en francès: el mode cuina en tradueix els passos al català.",
+"url": "https://www.marmiton.org/recettes/recette_smoothie-aux-framboises_354900.aspx",
+"foto": "https://assets.afcdn.com/recipe/20210706/121114_w1024h1024c1cx1060cy707cxt0cyt0cxb2121cyb1414.jpg",
+"minuts": 5,
+"racions": "2 personnes",
+"categoria": "Boisson",
+"ingredients": [
+"250 g de framboises",
+"2 feuilles de menthe",
+"2 cuillères à soupe de lait",
+"1 demi pot de yaourt",
+"1 cuillère à soupe de sucre (facultatif)"
+],
+"ing": [
+"iogurt",
+"llet",
+"menta",
+"sucre"
+],
+"ingc": true,
+"passos": true,
+"web": "marmiton",
+"nom_or": "Smoothie aux Framboises"
+},
+{
+"nom": "Batut de fruits vermells",
+"resum": "Recepta de Marmiton, en francès: el mode cuina en tradueix els passos al català.",
+"url": "https://www.marmiton.org/recettes/recette_smoothie-aux-fruits-rouges_336343.aspx",
+"foto": "https://assets.afcdn.com/recipe/20160321/21168_w1024h1024c1cx2677cy1784.jpg",
+"minuts": 5,
+"racions": "2 personnes",
+"categoria": "Boisson",
+"ingredients": [
+"200 g de fruits rouges (congelés de préférence)",
+"1 yaourt a la vanille ou nature",
+"20 cl de fruits",
+"1 glace vanille (facultatif)"
+],
+"ing": [
+"iogurt",
+"ous",
+"vainilla"
+],
+"ingc": true,
+"passos": true,
+"web": "marmiton",
+"nom_or": "Smoothie aux fruits rouges"
+},
+{
+"nom": "Batut de fruita",
+"resum": "Recepta de Marmiton, en francès: el mode cuina en tradueix els passos al català.",
+"url": "https://www.marmiton.org/recettes/recette_smoothie-aux-fruits_34628.aspx",
+"foto": "https://assets.afcdn.com/recipe/20130524/63305_w1024h1024c1cx192cy256.jpg",
+"minuts": 5,
+"racions": "2 personnes",
+"categoria": "Boisson",
+"ingredients": [
+"1 banane",
+"fruits , selon les goûts et les moyens",
+"1 mangue",
+"2 kiwis",
+"1 poignée de framboises (surgelées en hiver) ou de fruits…",
+"2 abricots",
+"1 pêche /brugnon",
+"1 rondelle d'ananas",
+"3 prunes",
+"0.5 l de lait écrémé",
+"soja",
+"glaçons"
+],
+"ing": [
+"albercoc",
+"llet",
+"maduixes",
+"ous",
+"pinya",
+"préssec",
+"salsa de soja"
+],
+"ingc": true,
+"passos": true,
+"web": "marmiton",
+"nom_or": "Smoothie aux fruits"
+},
+{
+"nom": "Batut de mores i plàtan",
+"resum": "Recepta de Marmiton, en francès: el mode cuina en tradueix els passos al català.",
+"url": "https://www.marmiton.org/recettes/recette_smoothie-aux-mures-et-a-la-banane_61833.aspx",
+"foto": "https://assets.afcdn.com/recipe/20130924/3842_w1024h1024c1cx1872cy2808.jpg",
+"minuts": 15,
+"racions": "8 verres",
+"categoria": "Boisson",
+"ingredients": [
+"700 g de mûres cueillies",
+"1 banane coupée en rondelles",
+"3 yaourts onctueux",
+"12 glaçons pilés"
+],
+"ing": [
+"iogurt"
+],
+"ingc": true,
+"passos": true,
+"web": "marmiton",
+"nom_or": "Smoothie aux mûres et à la banane"
+},
+{
+"nom": "Batut de mores",
+"resum": "Recepta de Marmiton, en francès: el mode cuina en tradueix els passos al català.",
+"url": "https://www.marmiton.org/recettes/recette_smoothie-aux-mures_93276.aspx",
+"foto": "https://assets.afcdn.com/recipe/20160321/11066_w1024h1024c1cx2763cy1842.jpg",
+"minuts": 5,
+"racions": "3 verres",
+"categoria": "Boisson",
+"ingredients": [
+"400 g de mûres",
+"1 yaourt au citron",
+"1 pot de yaourt de lait",
+"2 glaçons"
+],
+"ing": [
+"iogurt",
+"llet",
+"llimona"
+],
+"ingc": true,
+"passos": true,
+"web": "marmiton",
+"nom_or": "Smoothie aux mûres"
+},
+{
+"nom": "Batut de nabius",
+"resum": "Recepta de Marmiton, en francès: el mode cuina en tradueix els passos al català.",
+"url": "https://www.marmiton.org/recettes/recette_smoothie-aux-myrtilles_175138.aspx",
+"foto": "https://assets.afcdn.com/recipe/20160321/33901_w1024h1024c1cx1632cy2464.jpg",
+"minuts": null,
+"racions": "1 personne",
+"categoria": "Boisson",
+"ingredients": [
+"100 g de myrtilles congelées",
+"1 morceau de banane (environ 50 g avec la peau)",
+"10 cl de cerises glacé",
+"10 g de chocolat noir"
+],
+"ing": [
+"cireres",
+"xocolata"
+],
+"ingc": true,
+"passos": true,
+"web": "marmiton",
+"nom_or": "Smoothie aux myrtilles"
+},
+{
+"nom": "Batut de taronja",
+"resum": "Recepta de Marmiton, en francès: el mode cuina en tradueix els passos al català.",
+"url": "https://www.marmiton.org/recettes/recette_smoothie-aux-oranges_49830.aspx",
+"foto": "https://assets.afcdn.com/recipe/20160223/47107_w1024h1024c1cx250cy375.jpg",
+"minuts": 5,
+"racions": "2 personnes",
+"categoria": "Boisson",
+"ingredients": [
+"2 oranges",
+"1 clémentine (facultatif)",
+"1 citron",
+"lait (facultatif))",
+"2 morceaux de sucre",
+"glaçons"
+],
+"ing": [
+"llet",
+"llimona",
+"sucre",
+"taronja"
+],
+"ingc": true,
+"passos": true,
+"web": "marmiton",
+"nom_or": "Smoothie aux oranges"
+},
+{
+"nom": "Batut de plàtan i poma",
+"resum": "Recepta de Marmiton, en francès: el mode cuina en tradueix els passos al català.",
+"url": "https://www.marmiton.org/recettes/recette_smoothie-bananapple_84545.aspx",
+"foto": "https://assets.afcdn.com/recipe/20131009/60349_w1024h1024c1cx1296cy1944.jpg",
+"minuts": 5,
+"racions": "1 personne",
+"categoria": "Boisson",
+"ingredients": [
+"1 banane",
+"1 pomme",
+"1 yaourt onctueux (genre \"Perle de Lait\" à la vanille)"
+],
+"ing": [
+"iogurt",
+"llet",
+"poma",
+"vainilla"
+],
+"ingc": true,
+"passos": true,
+"web": "marmiton",
+"nom_or": "Smoothie bananapple"
+},
+{
+"nom": "Batut de plàtan i cacauets",
+"resum": "Recepta de Marmiton, en francès: el mode cuina en tradueix els passos al català.",
+"url": "https://www.marmiton.org/recettes/recette_smoothie-banane-cacahuetes_309999.aspx",
+"foto": "https://assets.afcdn.com/recipe/20170216/4192_w1024h1024c1cx2934cy1956.jpg",
+"minuts": 5,
+"racions": "2 personnes",
+"categoria": "Boisson",
+"ingredients": [
+"2 bananes",
+"2 cuillères de beurre de cacahuètes",
+"4 cuillères à café de miel",
+"30 cl de lait demi-écrémé"
+],
+"ing": [
+"llet",
+"mantega",
+"mel"
+],
+"ingc": true,
+"passos": true,
+"web": "marmiton",
+"nom_or": "Smoothie banane & cacahuètes"
+},
+{
+"nom": "Batut de plàtan i xocolata a la francesa",
+"resum": "Recepta de Marmiton, en francès: el mode cuina en tradueix els passos al català.",
+"url": "https://www.marmiton.org/recettes/recette_smoothie-banane-chocolat_72513.aspx",
+"foto": "https://assets.afcdn.com/recipe/20100120/22464_w1024h1024c1cx192cy256.jpg",
+"minuts": 5,
+"racions": "1 personne",
+"categoria": "Boisson",
+"ingredients": [
+"1 banane (ou la moitié d'une grosse)",
+"1 demi verre de glaçons",
+"1 demi verre de lait",
+"1 cuillère de chocolat en poudre , selon goût"
+],
+"ing": [
+"llet",
+"ous",
+"xocolata"
+],
+"ingc": true,
+"passos": true,
+"web": "marmiton",
+"nom_or": "Smoothie Banane Chocolat"
+},
+{
+"nom": "Batut de plàtan i beguda de civada",
+"resum": "Recepta de Marmiton, en francès: el mode cuina en tradueix els passos al català.",
+"url": "https://www.marmiton.org/recettes/recette_smoothie-banane-et-lait-d-avoine_310850.aspx",
+"foto": "https://assets.afcdn.com/recipe/20170215/63900_w1024h1024c1cx2931cy1954.jpg",
+"minuts": 10,
+"racions": "2 personnes",
+"categoria": "Boisson",
+"ingredients": [
+"1 banane",
+"4 verres de lait d'avoine",
+"2 cuillères à café de miel"
+],
+"ing": [
+"llet",
+"mel"
+],
+"ingc": true,
+"passos": true,
+"web": "marmiton",
+"nom_or": "Smoothie banane et lait d'avoine"
+},
+{
+"nom": "Batut de plàtan i maduixa",
+"resum": "Recepta de Marmiton, en francès: el mode cuina en tradueix els passos al català.",
+"url": "https://www.marmiton.org/recettes/recette_smoothie-banane-fraise_80171.aspx",
+"foto": "https://assets.afcdn.com/recipe/20131009/64022_w1024h1024c1cx1481cy2290.jpg",
+"minuts": 5,
+"racions": "2 personnes",
+"categoria": "Dessert",
+"ingredients": [
+"2 bananes bien mûres",
+"15 cl de fraises",
+"4 cuillères à soupe de fromage blanc"
+],
+"ing": [
+"formatge",
+"maduixes"
+],
+"ingc": true,
+"passos": true,
+"web": "marmiton",
+"nom_or": "Smoothie banane-fraise"
+},
+{
+"nom": "Batut de plàtan i mango",
+"resum": "Recepta de Marmiton, en francès: el mode cuina en tradueix els passos al català.",
+"url": "https://www.marmiton.org/recettes/recette_smoothie-banane-mangue_336308.aspx",
+"foto": "https://assets.afcdn.com/recipe/20150530/26847_w1024h1024c1cx972cy972.jpg",
+"minuts": 10,
+"racions": "2 personnes",
+"categoria": "Boisson",
+"ingredients": [
+"2 bananes (moyenne ou 1 grosse)",
+"1 mangue",
+"1 yaourt",
+"20 cl de jus d'orange",
+"sucre roux"
+],
+"ing": [
+"iogurt",
+"ous",
+"sucre",
+"taronja"
+],
+"ingc": true,
+"passos": true,
+"web": "marmiton",
+"nom_or": "Smoothie banane mangue"
+},
+{
+"nom": "Batut de plàtan i taronja",
+"resum": "Recepta de Marmiton, en francès: el mode cuina en tradueix els passos al català.",
+"url": "https://www.marmiton.org/recettes/recette_smoothie-banane-orange_217261.aspx",
+"foto": "https://assets.afcdn.com/recipe/20160214/4799_w1024h1024c1cx1512cy2016.jpg",
+"minuts": 5,
+"racions": "2 personnes",
+"categoria": "Boisson",
+"ingredients": [
+"2 bananes",
+"2 oranges",
+"2 cuillères à café de sucre",
+"3 cuillères à café de jus de citron"
+],
+"ing": [
+"llimona",
+"sucre",
+"taronja"
+],
+"ingc": true,
+"passos": true,
+"web": "marmiton",
+"nom_or": "Smoothie banane-orange"
+},
+{
+"nom": "Bol de batut de plàtan i xocolata",
+"resum": "Recepta de Marmiton, en francès: el mode cuina en tradueix els passos al català.",
+"url": "https://www.marmiton.org/recettes/recette_smoothie-bowl-banane-chocolat_528995.aspx",
+"foto": "https://assets.afcdn.com/recipe/20201105/115324_w1024h1024c1cx1503cy721cxt609cyt125cxb2169cyb1381.jpg",
+"minuts": 5,
+"racions": "1 personnes",
+"categoria": "Dessert",
+"ingredients": [
+"2 bananes",
+"2 cuillères à soupe de cacao en poudre",
+"75 ml de lait d'amande",
+"1 bonne poignée de granola",
+"1 poignée de cacahuètes non salées",
+"1 poignée de pépites de chocolat"
+],
+"ing": [
+"ametlles",
+"llet",
+"sal",
+"xocolata"
+],
+"ingc": true,
+"passos": true,
+"web": "marmiton",
+"nom_or": "Smoothie bowl banane chocolat"
+},
+{
+"nom": "Batut fàcil",
+"resum": "Recepta de Marmiton, en francès: el mode cuina en tradueix els passos al català.",
+"url": "https://www.marmiton.org/recettes/recette_smoothie-facile_166892.aspx",
+"foto": "https://assets.afcdn.com/recipe/20160627/17856_w1024h1024c1cx2511cy1674.jpg",
+"minuts": 10,
+"racions": "1 litre",
+"categoria": "Boisson",
+"ingredients": [
+"2 bananes",
+"3 kiwis",
+"1 mangue",
+"4 dl de jus d'ananas (ou pêche, orange, selon vos désirs)",
+"2 cuillères à soupe de miel liquide"
+],
+"ing": [
+"mel",
+"ous",
+"pinya",
+"préssec",
+"taronja"
+],
+"ingc": true,
+"passos": true,
+"web": "marmiton",
+"nom_or": "Smoothie facile"
+},
+{
+"nom": "Batut de maduixa i menta",
+"resum": "Recepta de Marmiton, en francès: el mode cuina en tradueix els passos al català.",
+"url": "https://www.marmiton.org/recettes/recette_smoothie-fraise-menthe_212490.aspx",
+"foto": "https://assets.afcdn.com/recipe/20190625/94250_w1024h1024c1cx2736cy1824cxt0cyt0cxb5472cyb3648.jpg",
+"minuts": 5,
+"racions": "2 personnes",
+"categoria": "Boisson",
+"ingredients": [
+"200 g de fraises",
+"20 g de sucre",
+"20 cl de lait",
+"2 pots de yaourts",
+"de menthe"
+],
+"ing": [
+"iogurt",
+"llet",
+"maduixes",
+"menta",
+"sucre"
+],
+"ingc": true,
+"passos": true,
+"web": "marmiton",
+"nom_or": "Smoothie fraise-menthe"
+},
+{
+"nom": "Batut de maduixes",
+"resum": "Recepta de Marmiton, en francès: el mode cuina en tradueix els passos al català.",
+"url": "https://www.marmiton.org/recettes/recette_smoothie-fraises_72189.aspx",
+"foto": "https://assets.afcdn.com/recipe/20131009/37615_w1024h1024c1cx1872cy2808.jpg",
+"minuts": 5,
+"racions": "4 personnes",
+"categoria": "Dessert",
+"ingredients": [
+"300 g de fraises",
+"1 banane",
+"glaçons (10 environ)",
+"sucre (si nécessaire)"
+],
+"ing": [
+"maduixes",
+"sucre"
+],
+"ingc": true,
+"passos": true,
+"web": "marmiton",
+"nom_or": "Smoothie Fraises"
+},
+{
+"nom": "Batut de gerds, llimona i kiwi",
+"resum": "Recepta de Marmiton, en francès: el mode cuina en tradueix els passos al català.",
+"url": "https://www.marmiton.org/recettes/recette_smoothie-framboise-citron-kiwi_170730.aspx",
+"foto": "https://assets.afcdn.com/recipe/20131009/17091_w1024h1024c1cx1168cy1752.jpg",
+"minuts": 15,
+"racions": "4 personnes",
+"categoria": "Boisson",
+"ingredients": [
+"200 g de framboises",
+"3 kiwis",
+"3 cuillères à soupe de miel",
+"gingembre",
+"1 citron",
+"1 verre de jus d'orange",
+"1 verre d'eau"
+],
+"ing": [
+"llimona",
+"mel",
+"taronja"
+],
+"ingc": true,
+"passos": true,
+"web": "marmiton",
+"nom_or": "Smoothie framboise citron kiwi"
+},
+{
+"nom": "Batut de fruita i cereals",
+"resum": "Recepta de Marmiton, en francès: el mode cuina en tradueix els passos al català.",
+"url": "https://www.marmiton.org/recettes/recette_smoothie-fruits-et-cereales_67018.aspx",
+"foto": "https://assets.afcdn.com/recipe/20111112/25756_w1024h1024c1cx192cy256.jpg",
+"minuts": 5,
+"racions": "1 personne",
+"categoria": "Boisson",
+"ingredients": [
+"0.5 banane",
+"0.5 pomme",
+"1 yaourt nature",
+"1 cuillère à soupe de raisins secs",
+"1 cuillère à soupe de flocons d'avoine sans sucre (ou…",
+"5 cl de lait",
+"2 glaçons"
+],
+"ing": [
+"iogurt",
+"llet",
+"ous",
+"panses",
+"poma",
+"sucre"
+],
+"ingc": true,
+"passos": true,
+"web": "marmiton",
+"nom_or": "Smoothie fruits et céréales"
+},
+{
+"nom": "Batut de suc de taronja i albercoc",
+"resum": "Recepta de Marmiton, en francès: el mode cuina en tradueix els passos al català.",
+"url": "https://www.marmiton.org/recettes/recette_smoothie-jus-d-orange-abricot_338248.aspx",
+"foto": "https://assets.afcdn.com/recipe/20150923/40824_w1024h1024c1cx1801cy2309.jpg",
+"minuts": 5,
+"racions": "2 Personnes",
+"categoria": "Boisson",
+"ingredients": [
+"40 cl de jus d'orange",
+"5 abricots"
+],
+"ing": [
+"albercoc",
+"taronja"
+],
+"ingc": true,
+"passos": true,
+"web": "marmiton",
+"nom_or": "Smoothie Jus d'orange / Abricot"
+},
+{
+"nom": "Batut de kiwi, plàtan i maduixes",
+"resum": "Recepta de Marmiton, en francès: el mode cuina en tradueix els passos al català.",
+"url": "https://www.marmiton.org/recettes/recette_smoothie-kiwi-banane-fraises_337347.aspx",
+"foto": "https://assets.afcdn.com/recipe/20150601/23272_w1024h1024c1cx320cy213.jpg",
+"minuts": 10,
+"racions": "3 grands verres",
+"categoria": "Boisson",
+"ingredients": [
+"5 kiwis",
+"1 banane",
+"10 fraises",
+"5 cl de jus de citron vert en bouteille (ou jus de citron…",
+"1 cuillère à soupe de miel (ou de sucre)"
+],
+"ing": [
+"llimona",
+"maduixes",
+"mel",
+"ous",
+"sucre"
+],
+"ingc": true,
+"passos": true,
+"web": "marmiton",
+"nom_or": "Smoothie kiwi banane fraises"
+},
+{
+"nom": "Batut de kiwi i plàtan ràpid",
+"resum": "Recepta de Marmiton, en francès: el mode cuina en tradueix els passos al català.",
+"url": "https://www.marmiton.org/recettes/recette_smoothie-kiwi-banane_85812.aspx",
+"foto": "https://assets.afcdn.com/recipe/20131009/4480_w1024h1024c1cx1728cy2214.jpg",
+"minuts": 15,
+"racions": "4 personnes",
+"categoria": "Boisson",
+"ingredients": [
+"6 kiwis",
+"4 bananes",
+"10 glaçons"
+],
+"ing": [],
+"ingc": true,
+"passos": true,
+"web": "marmiton",
+"nom_or": "Smoothie kiwi - banane"
+},
+{
+"nom": "Batut de mango, kiwi i plàtan",
+"resum": "Recepta de Marmiton, en francès: el mode cuina en tradueix els passos al català.",
+"url": "https://www.marmiton.org/recettes/recette_smoothie-mangue-kiwi-banane_68473.aspx",
+"foto": "https://assets.afcdn.com/recipe/20110228/42964_w1024h1024c1cx192cy256.jpg",
+"minuts": 15,
+"racions": "4 personnes",
+"categoria": "Boisson",
+"ingredients": [
+"1 mangue",
+"1 banane",
+"2 kiwis",
+"2 oranges",
+"1 yaourt à la vanille",
+"25 cl de fruits orange/banane"
+],
+"ing": [
+"iogurt",
+"taronja",
+"vainilla"
+],
+"ingc": true,
+"passos": true,
+"web": "marmiton",
+"nom_or": "Smoothie Mangue Kiwi Banane"
+},
+{
+"nom": "Batut de mango",
+"resum": "Recepta de Marmiton, en francès: el mode cuina en tradueix els passos al català.",
+"url": "https://www.marmiton.org/recettes/recette_smoothie-mangue_328232.aspx",
+"foto": "https://assets.afcdn.com/recipe/20160321/47912_w1024h1024c1cx2736cy1824.jpg",
+"minuts": 10,
+"racions": "2 Verres",
+"categoria": "Boisson",
+"ingredients": [
+"1 demi de mangue",
+"1 cuillère à café de curcuma",
+"4 tasses de yaourts liquide",
+"1 banane surgelé",
+"8 cl de jus d'orange"
+],
+"ing": [
+"iogurt",
+"taronja"
+],
+"ingc": true,
+"passos": true,
+"web": "marmiton",
+"nom_or": "Smoothie mangue"
+},
+{
+"nom": "Batut de moltes fruites",
+"resum": "Recepta de Marmiton, en francès: el mode cuina en tradueix els passos al català.",
+"url": "https://www.marmiton.org/recettes/recette_smoothie-multifruit_309460.aspx",
+"foto": "https://assets.afcdn.com/recipe/20160321/20534_w1024h1024c1cx2167cy1825.jpg",
+"minuts": 5,
+"racions": "1 personne",
+"categoria": "Dessert",
+"ingredients": [
+"4 abricots",
+"1 banane",
+"15 cl de fruits",
+"4 glaçons"
+],
+"ing": [
+"albercoc"
+],
+"ingc": true,
+"passos": true,
+"web": "marmiton",
+"nom_or": "Smoothie multifruit"
+},
+{
+"nom": "Batut de nectarina",
+"resum": "Recepta de Marmiton, en francès: el mode cuina en tradueix els passos al català.",
+"url": "https://www.marmiton.org/recettes/recette_smoothie-nectarine_73852.aspx",
+"foto": "https://assets.afcdn.com/recipe/20130823/63411_w1024h1024c1cx1872cy2808.jpg",
+"minuts": 6,
+"racions": "1 personne",
+"categoria": "Boisson",
+"ingredients": [
+"1 nectarine",
+"1 yaourt nature",
+"5 cuillères à soupe de lait"
+],
+"ing": [
+"iogurt",
+"llet"
+],
+"ingc": true,
+"passos": true,
+"web": "marmiton",
+"nom_or": "smoothie nectarine"
+},
+{
+"nom": "Batut de taronja i llimona amb iogurt",
+"resum": "Recepta de Marmiton, en francès: el mode cuina en tradueix els passos al català.",
+"url": "https://www.marmiton.org/recettes/recette_smoothie-orange-citron-avec-yaourt-au-sucre-de-canne_83175.aspx",
+"foto": "https://assets.afcdn.com/recipe/20160321/1062_w1024h1024c1cx2272cy1515.jpg",
+"minuts": 15,
+"racions": "1 personne",
+"categoria": "Boisson",
+"ingredients": [
+"2 oranges",
+"0.5 citron",
+"1 yaourt au sucre de cannes gelée",
+"1 cuillère à café de graines de lin (facultatif)"
+],
+"ing": [
+"iogurt",
+"llimona",
+"sucre",
+"taronja"
+],
+"ingc": true,
+"passos": true,
+"web": "marmiton",
+"nom_or": "Smoothie orange-citron avec yaourt au sucre de canne"
+},
+{
+"nom": "Batut de síndria i poma",
+"resum": "Recepta de Marmiton, en francès: el mode cuina en tradueix els passos al català.",
+"url": "https://www.marmiton.org/recettes/recette_smoothie-pasteque-pomme_348134.aspx",
+"foto": "https://assets.afcdn.com/recipe/20170709/70310_w1024h1024c1cx1125cy1500.jpg",
+"minuts": 10,
+"racions": "2 verres",
+"categoria": "Boisson",
+"ingredients": [
+"1 demi de pastèque",
+"1 pomme",
+"3 cuillères à soupe de sucre de canne",
+"1 cuillère à café de jus de citron vert",
+"1 cuillère à café de vanille liquide",
+"2 cuillères à soupe d'eau",
+"de menthe"
+],
+"ing": [
+"llimona",
+"menta",
+"poma",
+"sucre",
+"vainilla"
+],
+"ingc": true,
+"passos": true,
+"web": "marmiton",
+"nom_or": "Smoothie pastèque pomme"
+},
+{
+"nom": "Batut de préssecs i albercocs",
+"resum": "Recepta de Marmiton, en francès: el mode cuina en tradueix els passos al català.",
+"url": "https://www.marmiton.org/recettes/recette_smoothie-peches-et-abricots_170787.aspx",
+"foto": "https://assets.afcdn.com/recipe/20131009/19876_w1024h1024c1cx2150cy1572.jpg",
+"minuts": 15,
+"racions": "2 personnes",
+"categoria": "Dessert",
+"ingredients": [
+"2 pêches",
+"7 abricots",
+"1 demi d'orange",
+"1 feuille de menthe",
+"de citron"
+],
+"ing": [
+"albercoc",
+"llimona",
+"menta",
+"préssec",
+"taronja"
+],
+"ingc": true,
+"passos": true,
+"web": "marmiton",
+"nom_or": "Smoothie pêches et abricots"
+},
+{
+"nom": "Batut de pera i mel",
+"resum": "Recepta de Marmiton, en francès: el mode cuina en tradueix els passos al català.",
+"url": "https://www.marmiton.org/recettes/recette_smoothie-poire-miel_165617.aspx",
+"foto": "https://assets.afcdn.com/recipe/20131009/26944_w1024h1024c1cx1168cy1752.jpg",
+"minuts": 10,
+"racions": "1 personne",
+"categoria": "Boisson",
+"ingredients": [
+"1 poire",
+"2 cuillères à café de miel",
+"0.5 verre de lait",
+"1 glaçons (facultatif)"
+],
+"ing": [
+"llet",
+"mel",
+"pera"
+],
+"ingc": true,
+"passos": true,
+"web": "marmiton",
+"nom_or": "Smoothie poire-miel"
+},
+{
+"nom": "Batut de peres i plàtans",
+"resum": "Recepta de Marmiton, en francès: el mode cuina en tradueix els passos al català.",
+"url": "https://www.marmiton.org/recettes/recette_smoothie-poires-bananes_331223.aspx",
+"foto": "https://assets.afcdn.com/recipe/20141023/7547_w1024h1024c1cx134cy97.jpg",
+"minuts": 10,
+"racions": "2 Portions",
+"categoria": "Boisson",
+"ingredients": [
+"2 poires mûres, dénoyautées et hachées grossièrement",
+"1 cuillère à café de gingembre pelée et hachée grossièrement",
+"1 banane",
+"25 cl de lait écrémé",
+"10 glaçons",
+"cannelle sur le dessus"
+],
+"ing": [
+"canyella",
+"llet",
+"pera"
+],
+"ingc": true,
+"passos": true,
+"web": "marmiton",
+"nom_or": "Smoothie poires & bananes"
+},
+{
+"nom": "Batut de poma, plàtan, coco i vainilla",
+"resum": "Recepta de Marmiton, en francès: el mode cuina en tradueix els passos al català.",
+"url": "https://www.marmiton.org/recettes/recette_smoothie-pomme-banane-coco-vanille_318895.aspx",
+"foto": "https://assets.afcdn.com/recipe/20160321/32178_w1024h1024c1cx2388cy1658.jpg",
+"minuts": 5,
+"racions": "2 personnes",
+"categoria": "Boisson",
+"ingredients": [
+"2 pommes",
+"2 bananes",
+"20 cl de lait de coco",
+"1 cuillère à café d'extrait de vanille",
+"de sucre vanillé",
+"glaçons"
+],
+"ing": [
+"coco",
+"llet",
+"poma",
+"sucre",
+"vainilla"
+],
+"ingc": true,
+"passos": true,
+"web": "marmiton",
+"nom_or": "Smoothie pomme banane coco vanille"
+},
+{
+"nom": "Batut de poma, plàtan i gingebre",
+"resum": "Recepta de Marmiton, en francès: el mode cuina en tradueix els passos al català.",
+"url": "https://www.marmiton.org/recettes/recette_smoothie-pomme-banane-gingembre_330547.aspx",
+"foto": "https://assets.afcdn.com/recipe/20160321/37975_w1024h1024c1cx2464cy1632.jpg",
+"minuts": 10,
+"racions": "4 verres",
+"categoria": "Boisson",
+"ingredients": [
+"3 bananes",
+"2 pommes",
+"3 gingembre frais",
+"40 cl d'eau minérale",
+"0.5 citron",
+"1 céleri branche avec les feuilles"
+],
+"ing": [
+"api",
+"llimona",
+"poma"
+],
+"ingc": true,
+"passos": true,
+"web": "marmiton",
+"nom_or": "Smoothie pomme banane gingembre"
+},
+{
+"nom": "Batut de poma i mel",
+"resum": "Recepta de Marmiton, en francès: el mode cuina en tradueix els passos al català.",
+"url": "https://www.marmiton.org/recettes/recette_smoothie-pomme-miel_165615.aspx",
+"foto": "https://assets.afcdn.com/recipe/20170216/62944_w1024h1024c1cx2808cy1872.jpg",
+"minuts": 5,
+"racions": "1 personnes",
+"categoria": "Boisson",
+"ingredients": [
+"1 pomme",
+"1 cuillère à café de miel",
+"0.5 verre de lait (ou un 1/2 yaourt)",
+"1 glaçons (facultatif)"
+],
+"ing": [
+"iogurt",
+"llet",
+"mel",
+"ous",
+"poma"
+],
+"ingc": true,
+"passos": true,
+"web": "marmiton",
+"nom_or": "Smoothie pomme-miel"
+},
+{
+"nom": "Batut de poma, pera i cereals",
+"resum": "Recepta de Marmiton, en francès: el mode cuina en tradueix els passos al català.",
+"url": "https://www.marmiton.org/recettes/recette_smoothie-pomme-poire-cereales_71935.aspx",
+"foto": "https://assets.afcdn.com/recipe/20131009/33897_w1024h1024c1cx1079cy1541.jpg",
+"minuts": 5,
+"racions": "4 personnes",
+"categoria": "Boisson",
+"ingredients": [
+"4 pommes",
+"4 poires",
+"80 cl de lait de soja nature",
+"10 cuillères à soupe de flocons d'avoine"
+],
+"ing": [
+"llet",
+"pera",
+"poma",
+"salsa de soja"
+],
+"ingc": true,
+"passos": true,
+"web": "marmiton",
+"nom_or": "Smoothie Pomme Poire Céréales"
+},
+{
+"nom": "Batut vermell",
+"resum": "Recepta de Marmiton, en francès: el mode cuina en tradueix els passos al català.",
+"url": "https://www.marmiton.org/recettes/recette_smoothie-rouge_64342.aspx",
+"foto": "https://assets.afcdn.com/recipe/20131009/52829_w1024h1024c1cx1872cy2808.jpg",
+"minuts": 10,
+"racions": "2 personnes",
+"categoria": "Dessert",
+"ingredients": [
+"30 g de fruits rouges (framboises, fraises, groseilles)…",
+"2 yaourts à boire à la framboise (style Yop mini format)",
+"2 cuillères à soupe de sucre"
+],
+"ing": [
+"iogurt",
+"maduixes",
+"sucre"
+],
+"ingc": true,
+"passos": true,
+"web": "marmiton",
+"nom_or": "Smoothie rouge"
+},
+{
+"nom": "Batut de tomàquet, menta i llimona",
+"resum": "Recepta de Marmiton, en francès: el mode cuina en tradueix els passos al català.",
+"url": "https://www.marmiton.org/recettes/recette_smoothie-tomate-menthe-citron_217814.aspx",
+"foto": "https://assets.afcdn.com/recipe/20140918/43379_w1024h1024c1cx350cy232.jpg",
+"minuts": 10,
+"racions": "2 personnes",
+"categoria": "Boisson",
+"ingredients": [
+"5 tomates moyennes bien mûres",
+"1 citron",
+"0.5 citron vert",
+"2 cuillères à soupe de menthe ciselée",
+"1 cuillère à soupe de sucre",
+"1 pincée de gros sel"
+],
+"ing": [
+"llimona",
+"menta",
+"sal",
+"sucre",
+"tomàquet"
+],
+"ingc": true,
+"passos": true,
+"web": "marmiton",
+"nom_or": "Smoothie tomate, menthe, citron"
+},
+{
+"nom": "Batut tropical de mango i plàtan",
+"resum": "Recepta de Marmiton, en francès: el mode cuina en tradueix els passos al català.",
+"url": "https://www.marmiton.org/recettes/recette_smoothie-tropical-mangue-banane_229684.aspx",
+"foto": "https://assets.afcdn.com/recipe/20131009/14404_w1024h1024c1cx1728cy2555.jpg",
+"minuts": 15,
+"racions": "5 personnes",
+"categoria": "Boisson",
+"ingredients": [
+"2 mangues",
+"2 bananes (minimum)",
+"70 g de sucre",
+"15 cl de lait de coco"
+],
+"ing": [
+"coco",
+"llet",
+"sucre"
+],
+"ingc": true,
+"passos": true,
+"web": "marmiton",
+"nom_or": "Smoothie tropical (mangue-banane)"
+},
+{
+"nom": "Batut senzill de plàtan i gerds",
+"resum": "Recepta de Marmiton, en francès: el mode cuina en tradueix els passos al català.",
+"url": "https://www.marmiton.org/recettes/recette_smoothie-ultra-simple-banane-framboise_63970.aspx",
+"foto": "https://assets.afcdn.com/recipe/20131009/41466_w1024h1024c1cx2000cy2000.jpg",
+"minuts": 5,
+"racions": "1 personne",
+"categoria": "Boisson",
+"ingredients": [
+"1 banane",
+"1 poignée de framboises (soit environ 60 g)",
+"1 yaourt velouté nature",
+"2 cl de lait (juste pour rendre la préparation un peu plus…",
+"1 cuillère à café de sucre en poudre (si besoin)"
+],
+"ing": [
+"iogurt",
+"llet",
+"sucre"
+],
+"ingc": true,
+"passos": true,
+"web": "marmiton",
+"nom_or": "Smoothie ultra-simple banane-framboise"
+},
+{
+"nom": "Batut a l'americana",
+"resum": "Recepta de Marmiton, en francès: el mode cuina en tradueix els passos al català.",
+"url": "https://www.marmiton.org/recettes/recette_smoothie-usa_14953.aspx",
+"foto": "https://assets.afcdn.com/recipe/20100120/49307_w1024h1024c1cx192cy256.jpg",
+"minuts": 5,
+"racions": "4 personnes",
+"categoria": "Boisson",
+"ingredients": [
+"300 g de fruits surgelés (fraises, cerises, framboises,…",
+"4 bananes",
+"0.5 l de jus de pomme (ou jus d'orange, jus de raisin,…",
+"kiwi ..."
+],
+"ing": [
+"cireres",
+"maduixes",
+"ous",
+"poma",
+"taronja"
+],
+"ingc": true,
+"passos": true,
+"web": "marmiton",
+"nom_or": "Smoothie (USA)"
+},
+{
+"nom": "Batut verd de kiwi, espinacs i plàtan",
+"resum": "Recepta de Marmiton, en francès: el mode cuina en tradueix els passos al català.",
+"url": "https://www.marmiton.org/recettes/recette_smoothie-vert-kiwi-epinard-banane_224655.aspx",
+"foto": "https://assets.afcdn.com/recipe/20140416/754_w1024h1024c1cx1000cy1321.jpg",
+"minuts": 5,
+"racions": "40 cl",
+"categoria": "Boisson",
+"ingredients": [
+"1 kiwi",
+"1 banane",
+"1 gingembre (1 à 3 cm)",
+"2 poignées d'épinards (peut être remplacé par un mélange de…",
+"5 feuilles de basilic",
+"20 cl de lait d'amande",
+"graines germées (facultatif)"
+],
+"ing": [
+"alfàbrega",
+"ametlles",
+"espinacs",
+"llet"
+],
+"ingc": true,
+"passos": true,
+"web": "marmiton",
+"nom_or": "Smoothie vert kiwi épinard banane"
+},
+{
+"nom": "Batut lila de plàtan, cassis i soja",
+"resum": "Recepta de Marmiton, en francès: el mode cuina en tradueix els passos al català.",
+"url": "https://www.marmiton.org/recettes/recette_smoothie-violet-banane-cassis-et-soja_72818.aspx",
+"foto": "https://assets.afcdn.com/recipe/20120511/1820_w1024h1024c1cx1162cy1750.jpg",
+"minuts": 5,
+"racions": "1 grand verre",
+"categoria": "Boisson",
+"ingredients": [
+"15 cl de lait de soja",
+"1 banane ou la moitié d'une grosse",
+"2 bonnes cuillères à soupe de cassis (ou myrtilles ou mûres)",
+"1 petite pincée de cannelle (facultatif)",
+"1 pincée de sucre (facultatif)"
+],
+"ing": [
+"canyella",
+"llet",
+"ous",
+"salsa de soja",
+"sucre"
+],
+"ingc": true,
+"passos": true,
+"web": "marmiton",
+"nom_or": "Smoothie Violet (Banane, Cassis et Soja)"
+},
+{
+"nom": "Batut vitaminat per esmorzar",
+"resum": "Recepta de Marmiton, en francès: el mode cuina en tradueix els passos al català.",
+"url": "https://www.marmiton.org/recettes/recette_smoothie-vitamine-du-petit-dejeuner_72591.aspx",
+"foto": "https://assets.afcdn.com/recipe/20150204/46028_w1024h1024c1cx1250cy1672.jpg",
+"minuts": 10,
+"racions": "2 personnes",
+"categoria": "Boisson",
+"ingredients": [
+"25 cl de lait de soja",
+"2 bananes",
+"4 kiwis",
+"2 oranges"
+],
+"ing": [
+"llet",
+"salsa de soja",
+"taronja"
+],
+"ingc": true,
+"passos": true,
+"web": "marmiton",
+"nom_or": "Smoothie vitaminé du petit-déjeuner"
+},
+{
+"nom": "Batut ràpid i ben fet",
+"resum": "Recepta de Marmiton, en francès: el mode cuina en tradueix els passos al català.",
+"url": "https://www.marmiton.org/recettes/recette_smoothie-vite-fait-bien-fait_86934.aspx",
+"foto": "https://assets.afcdn.com/recipe/20131009/35690_w1024h1024c1cx1872cy2808.jpg",
+"minuts": 10,
+"racions": "3 personnes",
+"categoria": "Boisson",
+"ingredients": [
+"2 bananes",
+"3 pommes",
+"2 kiwis",
+"1 orange",
+"1 cuillère à soupe de crème fraîche",
+"1 cuillère à soupe d'eau"
+],
+"ing": [
+"nata",
+"poma",
+"taronja"
+],
+"ingc": true,
+"passos": true,
+"web": "marmiton",
+"nom_or": "Smoothie vite fait bien fait"
+},
+{
+"nom": "Batut de iogurt i plàtan",
+"resum": "Recepta de Marmiton, en francès: el mode cuina en tradueix els passos al català.",
+"url": "https://www.marmiton.org/recettes/recette_smoothie-yaourt-banane_65642.aspx",
+"foto": "https://assets.afcdn.com/recipe/20201127/115945_w1024h1024c1cx1450cy3590cxt0cyt0cxb3367cyb4660.jpg",
+"minuts": 5,
+"racions": "2 personnes",
+"categoria": "Dessert",
+"ingredients": [
+"2 yaourts brassés",
+"2 bananes",
+"15 cl de lait écrémé"
+],
+"ing": [
+"iogurt",
+"llet"
+],
+"ingc": true,
+"passos": true,
+"web": "marmiton",
+"nom_or": "Smoothie yaourt banane"
+},
+{
+"nom": "Bols de batut amb Nutella",
+"resum": "Recepta de Marmiton, en francès: el mode cuina en tradueix els passos al català.",
+"url": "https://www.marmiton.org/recettes/recette_smoothies-bowls-au-nutella_371542.aspx",
+"foto": "https://assets.afcdn.com/recipe/20190125/86666_w1024h1024c1cx5137cy2950cxt0cyt0cxb8687cyb5787.jpg",
+"minuts": 10,
+"racions": "2 personnes",
+"categoria": "Dessert",
+"ingredients": [
+"300 g de fraises congelées",
+"1 yaourt",
+"1 cuillère à café de sirop d'érable",
+"3 feuilles de menthe",
+"30 g de Nutella®",
+"muesli",
+"fruits rouges",
+"1 mangue",
+"1 yaourt",
+"50 g de lait de coco",
+"30 g de Nutella®",
+"1 kiwi",
+"fraises",
+"2 bananes",
+"1 yaourt"
+],
+"ing": [
+"coco",
+"iogurt",
+"llet",
+"maduixes",
+"menta"
+],
+"ingc": true,
+"passos": true,
+"web": "marmiton",
+"nom_or": "Smoothies bowls au Nutella®"
+},
+{
+"nom": "Batut de gerds i llimonada",
+"resum": "Recepta de Marmiton, en francès: el mode cuina en tradueix els passos al català.",
+"url": "https://www.marmiton.org/recettes/recette_smoothies-framboise-et-limonade_254301.aspx",
+"foto": "https://assets.afcdn.com/recipe/20130219/16633_w1024h1024c1cx256cy192.jpg",
+"minuts": 2,
+"racions": "2 personnes",
+"categoria": "Dessert",
+"ingredients": [
+"15 cl de limonade",
+"200 g de framboises",
+"15 cl de glaçons"
+],
+"ing": [
+"llimona"
+],
+"ingc": true,
+"passos": true,
+"web": "marmiton",
+"nom_or": "Smoothies framboise et limonade"
+},
+{
+"nom": "Batut de síndria i menta",
+"resum": "Recepta de Marmiton, en francès: el mode cuina en tradueix els passos al català.",
+"url": "https://www.marmiton.org/recettes/recette_smoothies-pasteque-menthe_73487.aspx",
+"foto": "https://assets.afcdn.com/recipe/20210706/121111_w1024h1024c1cx924cy796cxt0cyt0cxb2121cyb1413.jpg",
+"minuts": 10,
+"racions": "2 verres grand format",
+"categoria": "Boisson",
+"ingredients": [
+"0.25 pastèque",
+"menthe fraîche",
+"glace pilée"
+],
+"ing": [
+"menta"
+],
+"ingc": true,
+"passos": true,
+"web": "marmiton",
+"nom_or": "Smoothies pastèque - menthe"
+},
+{
+"nom": "Batut de poma i plàtan amb coulis de gerds",
+"resum": "Recepta de Marmiton, en francès: el mode cuina en tradueix els passos al català.",
+"url": "https://www.marmiton.org/recettes/recette_smoothies-pomme-banane-coulis-de-framboises_73579.aspx",
+"foto": "https://assets.afcdn.com/recipe/20131009/3388_w1024h1024c1cx1872cy2808.jpg",
+"minuts": 5,
+"racions": "4 personnes",
+"categoria": "Boisson",
+"ingredients": [
+"2 pommes golden",
+"2 bananes",
+"1 coulis de framboise"
+],
+"ing": [
+"poma"
+],
+"ingc": true,
+"passos": true,
+"web": "marmiton",
+"nom_or": "Smoothies pomme banane coulis de framboises"
+},
+{
+"nom": "Batut blanc refrescant",
+"resum": "Recepta de Marmiton, en francès: el mode cuina en tradueix els passos al català.",
+"url": "https://www.marmiton.org/recettes/recette_white-smoothie-rafraichissant_62261.aspx",
+"foto": "https://assets.afcdn.com/recipe/20131009/9651_w1024h1024c1cx1780cy1780.jpg",
+"minuts": 2,
+"racions": "3 personnes",
+"categoria": "Boisson",
+"ingredients": [
+"1 banane",
+"1 pêche blanche",
+"1 pomme verte",
+"1 citron vert",
+"glaçons"
+],
+"ing": [
+"llimona",
+"poma",
+"préssec"
+],
+"ingc": true,
+"passos": true,
+"web": "marmiton",
+"nom_or": "White smoothie rafraîchissant"
+},
+{
+"nom": "Batut glaçat de fruits del bosc",
+"resum": "Recepta de GialloZafferano, en italià: el mode cuina en tradueix els passos al català.",
+"url": "https://ricette.giallozafferano.it/Frappe-ai-frutti-di-bosco.html",
+"foto": "https://www.giallozafferano.it/images/8-815/Frappe-ai-frutti-di-bosco_650x433_wm.jpg",
+"minuts": 10,
+"racions": "4",
+"categoria": "Dolci",
+"ingredients": [
+"Mirtilli 80 g",
+"More 80 g",
+"Ribes rosso 80 g",
+"Lamponi 80 g",
+"Ghiaccio 100 g",
+"Latte intero 50 g",
+"Zucchero 10 g",
+"Menta foglia qualche"
+],
+"ing": [
+"llet",
+"menta",
+"sucre"
+],
+"ingc": true,
+"web": "giallozafferano",
+"nom_or": "Frappè ai frutti di bosco"
+},
+{
+"nom": "Cafè glaçat amb beguda d'ametlles",
+"resum": "Recepta de GialloZafferano, en italià: el mode cuina en tradueix els passos al català.",
+"url": "https://ricette.giallozafferano.it/Frappe-al-caffe-con-latte-di-mandorla.html",
+"foto": "https://www.giallozafferano.it/images/235-23515/Frappe-al-caffe-con-latte-di-mandorla_650x433_wm.jpg",
+"minuts": 25,
+"racions": "1",
+"categoria": "Bevande",
+"ingredients": [
+"Latte di mandorle 250 g",
+"Caffè solubile Nescafè Classic 2 cucchiai",
+"Gelato alla vaniglia 300 g",
+"Lamponi 100 g",
+"Zucchero di canna 1 cucchiaio",
+"Panna fresca liquida montata q.b.",
+"Cioccolato fondente q.b.",
+"Cioccolato bianco q.b.",
+"Mandorle in scaglie q.b.",
+"Lamponi 3"
+],
+"ing": [
+"ametlles",
+"llet",
+"nata",
+"sucre",
+"vainilla",
+"xocolata"
+],
+"ingc": true,
+"web": "giallozafferano",
+"nom_or": "Frappè al caffè con latte di mandorla"
+},
+{
+"nom": "Batut glaçat de plàtan",
+"resum": "Recepta de GialloZafferano, en italià: el mode cuina en tradueix els passos al català.",
+"url": "https://ricette.giallozafferano.it/Frappe-alla-banana.html",
+"foto": "https://www.giallozafferano.it/images/ricette/13/1399/foto_hd/hd650x433_wm.jpg",
+"minuts": 10,
+"racions": "4",
+"categoria": "Bevande",
+"ingredients": [
+"Banane 300 g",
+"Ghiaccio 60 g",
+"Cannella in stecche 2 g",
+"Latte intero 150 g"
+],
+"ing": [
+"canyella",
+"llet"
+],
+"ingc": true,
+"web": "giallozafferano",
+"nom_or": "Frappè alla banana"
+},
+{
+"nom": "Batut glaçat de maduixa",
+"resum": "Recepta de GialloZafferano, en italià: el mode cuina en tradueix els passos al català.",
+"url": "https://ricette.giallozafferano.it/Frappe-alla-fragola.html",
+"foto": "https://www.giallozafferano.it/images/ricette/5/535/foto_hd/hd650x433_wm.jpg",
+"minuts": 5,
+"racions": "2",
+"categoria": "Dolci",
+"ingredients": [
+"Fragole 250 g",
+"Latte intero 180 g",
+"Zucchero 5 g",
+"Ghiaccio 50 g"
+],
+"ing": [
+"llet",
+"maduixes",
+"sucre"
+],
+"ingc": true,
+"web": "giallozafferano",
+"nom_or": "Frappè alla fragola"
+},
+{
+"nom": "Batut glaçat de llet amb groselles i nabius",
+"resum": "Recepta de GialloZafferano, en italià: el mode cuina en tradueix els passos al català.",
+"url": "https://ricette.giallozafferano.it/Frappe-fiordilatte-con-ribes-e-mirtilli.html",
+"foto": "https://www.giallozafferano.it/images/187-18765/Frappe-fiordilatte-con-ribes-e-mirtilli_650x433_wm.jpg",
+"minuts": 10,
+"racions": "4",
+"categoria": "Bevande",
+"ingredients": [
+"Yogurt alla frutta da bere, ai frutti rossi 400 g",
+"Gelato al fiordilatte 150 g",
+"Mirtilli congelati 100 g",
+"Ribes congelati 50 g",
+"Panna fresca liquida 100 g",
+"Menta q.b."
+],
+"ing": [
+"iogurt",
+"menta",
+"nata"
+],
+"ingc": true,
+"web": "giallozafferano",
+"nom_or": "Frappè fiordilatte con ribes e mirtilli"
+},
+{
+"nom": "Batut glaçat de mango i xocolata",
+"resum": "Recepta de GialloZafferano, en italià: el mode cuina en tradueix els passos al català.",
+"url": "https://ricette.giallozafferano.it/Frappe-mango-e-cioccolato.html",
+"foto": "https://www.giallozafferano.it/images/ricette/177/17704/foto_hd/hd650x433_wm.jpg",
+"minuts": 22,
+"racions": "4",
+"categoria": "Bevande",
+"ingredients": [
+"Mango 2",
+"Cioccolato fondente 100 g",
+"Latte intero 300 g",
+"Gelato allo yogurt 200 g",
+"Panna fresca liquida 50 g",
+"Zucchero 30 g"
+],
+"ing": [
+"iogurt",
+"llet",
+"mango",
+"nata",
+"sucre",
+"xocolata"
+],
+"ingc": true,
+"web": "giallozafferano",
+"nom_or": "Frappé mango e cioccolato"
+},
+{
+"nom": "Batut de plàtan a la italiana",
+"resum": "Recepta de GialloZafferano, en italià: el mode cuina en tradueix els passos al català.",
+"url": "https://ricette.giallozafferano.it/Frullato-alla-banana.html",
+"foto": "https://www.giallozafferano.it/images/154-15424/Frullato-alla-banana_650x433_wm.jpg",
+"minuts": 10,
+"racions": "4",
+"categoria": "Bevande",
+"ingredients": [
+"Banane 340 g",
+"Succo di limone 25 g",
+"Acqua 200 g"
+],
+"ing": [
+"llimona"
+],
+"ingc": true,
+"web": "giallozafferano",
+"nom_or": "Frullato alla banana"
+},
+{
+"nom": "Batut de fruita a la italiana",
+"resum": "Recepta de GialloZafferano, en italià: el mode cuina en tradueix els passos al català.",
+"url": "https://ricette.giallozafferano.it/Frullato-di-frutta.html",
+"foto": "https://www.giallozafferano.it/images/ricette/13/1385/foto_hd/hd650x433_wm.jpg",
+"minuts": 10,
+"racions": "2",
+"categoria": "Bevande",
+"ingredients": [
+"Pesche 2",
+"Banane 2",
+"Fragole 200 g",
+"Kiwi 2",
+"Latte intero 60 ml"
+],
+"ing": [
+"llet",
+"maduixes",
+"préssec"
+],
+"ingc": true,
+"web": "giallozafferano",
+"nom_or": "Frullato di frutta"
+},
+{
+"nom": "Batut de llet amb safrà",
+"resum": "Recepta de GialloZafferano, en italià: el mode cuina en tradueix els passos al català.",
+"url": "https://ricette.giallozafferano.it/Milkshake-allo-zafferano.html",
+"foto": "https://www.giallozafferano.it/images/293-29329/Milkshake-allo-zafferano_650x433_wm.jpg",
+"minuts": 25,
+"racions": "2",
+"categoria": "Bevande",
+"ingredients": [
+"Gelato al fiordilatte 700 g",
+"Latte di mandorle 140 g",
+"Zafferano (1 bustina) 0,15",
+"Mandorle 50 g",
+"Crema spalmabile alla mandorla 40 g"
+],
+"ing": [
+"ametlles",
+"llet",
+"safrà"
+],
+"ingc": true,
+"web": "giallozafferano",
+"nom_or": "Milkshake allo zafferano"
+},
+{
+"nom": "Batut de poma, pera i canyella",
+"resum": "Recepta de GialloZafferano, en italià: el mode cuina en tradueix els passos al català.",
+"url": "https://ricette.giallozafferano.it/Smoothie-alle-mele-pere-e-cannella.html",
+"foto": "https://www.giallozafferano.it/images/161-16158/Smoothie-alle-mele-pere-e-cannella_650x433_wm.jpg",
+"minuts": 15,
+"racions": "5",
+"categoria": "Bevande",
+"ingredients": [
+"Mele Fujion 470 g",
+"Ghiaccio 170 g",
+"Latte intero 250 g",
+"Cannella in polvere 2 g",
+"Pere abate 260 g",
+"Miele 50 g"
+],
+"ing": [
+"canyella",
+"llet",
+"mel",
+"pera",
+"poma"
+],
+"ingc": true,
+"web": "giallozafferano",
+"nom_or": "Smoothie alle mele, pere e cannella"
+},
+{
+"nom": "Batut de iogurt",
+"resum": "Recepta de GialloZafferano, en italià: el mode cuina en tradueix els passos al català.",
+"url": "https://ricette.giallozafferano.it/Smoothie-allo-yogurt.html",
+"foto": "https://www.giallozafferano.it/images/20-2003/Smoothie-allo-yogurt_650x433_wm.jpg",
+"minuts": 10,
+"racions": "4",
+"categoria": "Dolci",
+"ingredients": [
+"Yogurt 250 g",
+"Succo di lime (circa 1) 13 g",
+"Melone polpa 420",
+"Pesche polpa 350 g"
+],
+"ing": [
+"iogurt",
+"préssec"
+],
+"ingc": true,
+"web": "giallozafferano",
+"nom_or": "Smoothie allo yogurt"
+},
+{
+"nom": "Batut de poma, pastanaga i gingebre",
+"resum": "Recepta de GialloZafferano, en italià: el mode cuina en tradueix els passos al català.",
+"url": "https://ricette.giallozafferano.it/Smoothie-di-mele-carote-e-zenzero.html",
+"foto": "https://www.giallozafferano.it/images/207-20767/Smoothie-di-mele-carote-e-zenzero_650x433_wm.jpg",
+"minuts": 15,
+"racions": "4",
+"categoria": "Dolci",
+"ingredients": [
+"Mele Evelina 300 g",
+"Carote 190 g",
+"Zenzero fresco 30 g",
+"Banane 300 g",
+"Yogurt bianco naturale 30 g",
+"Succo d'arancia 35 g",
+"Miele millefiori 20 g",
+"Mandorle in scaglie 40 g",
+"Semi di chia 20 g",
+"Zucchero muscovado 20 g",
+"Corn flakes 20 g",
+"Mele Evelina 100 g",
+"Succo di limone (per irrorare le mele) 1"
+],
+"ing": [
+"ametlles",
+"iogurt",
+"llimona",
+"mel",
+"pastanaga",
+"poma",
+"sucre",
+"taronja"
+],
+"ingc": true,
+"web": "giallozafferano",
+"nom_or": "Smoothie di mele, carote e zenzero"
+},
+{
+"nom": "Caputxino glaçat",
+"resum": "Recepta de GialloZafferano, en italià: el mode cuina en tradueix els passos al català.",
+"url": "https://ricette.giallozafferano.it/frappe-al-cappuccino-frappe-scaccia-fatica.html",
+"foto": "https://www.giallozafferano.it/images/13-1363/frappe-al-cappuccino-frappe-scaccia-fatica_650x433_wm.jpg",
+"minuts": 10,
+"racions": "4",
+"categoria": "Dolci",
+"ingredients": [
+"Caffè 2 tazze da caffè",
+"Ghiaccio vaschette 2",
+"Latte intero 250 ml",
+"Zucchero 3 cucchiai",
+"Cacao amaro in polvere 2 cucchiaini",
+"Panna fresca liquida q.b.",
+"Chicchi di caffè 8",
+"Cacao amaro in polvere q.b."
+],
+"ing": [
+"llet",
+"nata",
+"sucre",
+"xocolata"
+],
+"ingc": true,
+"web": "giallozafferano",
+"nom_or": "Frappè al cappuccino (frappè scacciafatica)"
+}
+]
+}
