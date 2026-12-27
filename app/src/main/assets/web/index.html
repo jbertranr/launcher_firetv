@@ -1434,7 +1434,7 @@ function termes(q){
   });
 }
 function prepara(d){
-  if (!PROVES && d.receptes) { d.receptes = d.receptes.filter(function(r){ return r.web !== "ninja"; }); d.webs = (d.webs || []).filter(function(w){ return w.id !== "ninja"; }); }
+  if (!PROVES && d.receptes) { d.receptes = d.receptes.filter(function(r){ return r.web !== "ninja" && r.web !== "llibre"; }); d.webs = (d.webs || []).filter(function(w){ return w.id !== "ninja" && w.id !== "llibre"; }); }
   var webs = {}; (d.webs||[]).forEach(function(w, i){ w.c = COLORS[i % COLORS.length]; webs[w.id] = w; });
   // Els textos normalitzats per a la cerca es fan a poc a poc després (indexaFons), i no en carregar
   var url = {}; (d.receptes||[]).forEach(function(r){ url[r.url] = r; });
@@ -1449,7 +1449,7 @@ function prepara(d){
 var BATUTS_ON = NOU, MODE_BAT = false;
 var RE_BATUT = /(^| )(batut|batuts|batuda|batido|batidos|batida|smoothie|smoothies|frullato|frullati|milkshake|milkshakes|milk shake|lassi|frappe|frappelatte|granissat|granissats|granizado|granizados|licuado)( |$)/;
 var RE_NO_BATUT = /(^| )(muffins?|cookies|recetas|receptes|truita|vitello|queso fresco|dalgona|bizcocho|tarta|pastis)( |$)/;
-function esBatut(x){ if (!x || !x.r) return false; if (x.r.web === "ninja") return true; var n = " " + norm(x.r.nom || x.nom) + " " + norm(x.r.nom_or || "") + " "; return RE_BATUT.test(n) && !RE_NO_BATUT.test(n); }
+function esBatut(x){ if (!x || !x.r) return false; if (x.r.web === "ninja" || x.r.web === "llibre") return true; var n = " " + norm(x.r.nom || x.nom) + " " + norm(x.r.nom_or || "") + " "; return RE_BATUT.test(n) && !RE_NO_BATUT.test(n); }
 var GRUPS_BAT = [
   {id:"esm", c:"#3e9bf0", tit:"Per esmorzar i endur-te'l a la feina", re:/(civada|avena|avoine|avena|proteina|proteine|esmorzar|desayuno|energ|quinoa|cereal|matin|colazione|petit dejeuner|entrehores)/},
   {id:"ver", c:"#46a758", tit:"Verds", re:/(verd|verde|vert|espinac|epinard|spinaci|kale|pepino|cogombre|concombre|cetriolo|apio|api |celeri|lechuga|enciam|detox|aguacate|alvocat|avocat|avocado|matcha)/},
@@ -1468,7 +1468,8 @@ function totsBatuts(tots){
 function filesBatuts(tots, darreres){
   var bt = totsBatuts(tots), meves = mevesReceptes(tots).filter(esBatut), dar = darreres.filter(esBatut);
   var nj = bt.filter(function(x){ return x.r.web === "ninja"; });
-  var f = (nj.length ? [{id:"bnin", ic:"batut", c:"#3e9bf0", tit:"Receptes de Ninja", sub: nj.length + " receptes oficials de Ninja, en anglès (el mode cuina les tradueix)", el: nj}] : []).concat([{id:"bmev", ic:"cor", c:"#e5484d", tit:"Batuts que m'agraden", sub: meves.length ? meves.length + "" : "", el: meves, buit:"Prem ☰ sobre qualsevol batut per omplir-ne el cor, i sortirà aquí."},
+  var lb = bt.filter(function(x){ return x.r.web === "llibre"; });
+  var f = (lb.length ? [{id:"blib", ic:"batut", c:"#2fa3a0", tit:"Llibre «Smoothies», de Fern Green", sub: lb.length + " receptes del llibre (Lunwerg), per fer amb liquadora", el: lb}] : []).concat(nj.length ? [{id:"bnin", ic:"batut", c:"#3e9bf0", tit:"Receptes de Ninja", sub: nj.length + " receptes oficials de Ninja, en anglès (el mode cuina les tradueix)", el: nj}] : []).concat([{id:"bmev", ic:"cor", c:"#e5484d", tit:"Batuts que m'agraden", sub: meves.length ? meves.length + "" : "", el: meves, buit:"Prem ☰ sobre qualsevol batut per omplir-ne el cor, i sortirà aquí."},
     {id:"bdar", ic:"rellotge", c:"#3e9bf0", tit:"Fets darrerament", el: dar, buit:"Quan obris un batut, sortirà aquí."}]);
   GRUPS_BAT.forEach(function(g){
     var el = bt.filter(function(x){ return g.re.test(" " + norm((x.r.nom || "") + " " + (x.r.nom_or || "") + " " + (x.r.ing || []).join(" ")) + " "); });
@@ -3644,6 +3645,7 @@ var ORIGEN_LLENGUA = {ca:"Catalunya", es:"Espanya", fr:"França", it:"Itàlia"};
 function origenRecepta(r){
   if (!r) return "";
   if (r._or !== undefined) return r._or;
+  if (r.web === "llibre") return (r._or = "");
   var t = " " + norm((r.nom || "") + " " + (r.nom_or || "")).replace(/\s+/g, " ") + " ", o = "";
   for (var i = 0; i < ORIGENS.length && !o; i++) if (ORIGENS[i][1].test(t)) o = ORIGENS[i][0];
   if (!o && REC && REC._webs && REC._webs[r.web]) o = ORIGEN_LLENGUA[llenguaRecepta(r)] || "";

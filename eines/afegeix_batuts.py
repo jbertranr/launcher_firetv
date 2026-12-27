@@ -13,7 +13,7 @@ aqui = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(aqui))
 import ingredients as ING  # noqa: E402
 
-NOMS = {"ninja": ("Receptes de Ninja", "sharkninja.com.au", "en"), "marmiton": ("Marmiton", "www.marmiton.org", "fr"), "giallozafferano": ("GialloZafferano", "ricette.giallozafferano.it", "it")}
+NOMS = {"llibre": ("Llibre «Smoothies» de Fern Green", "", "ca"), "ninja": ("Receptes de Ninja", "sharkninja.com.au", "en"), "marmiton": ("Marmiton", "www.marmiton.org", "fr"), "giallozafferano": ("GialloZafferano", "ricette.giallozafferano.it", "it")}
 
 
 def main():
