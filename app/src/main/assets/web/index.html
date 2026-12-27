@@ -2316,10 +2316,10 @@ function pintaCar(){
       var e = document.createElement("div"); e.className = "ct tv car-lupa2"; if (b[0] === "int:cerca") e.id = "int-lupa"; e.tabIndex = 0; e.dataset.clau = b[0]; e.dataset.fila = pw.dataset.id;
       e.innerHTML = '<div class="im">' + b[2] + '<span>' + b[1] + '</span></div>'; e.addEventListener("click", b[3]); pw.insertBefore(e, pw.firstChild); });
   }
-  if (CAR === "receptes" && NOU && !MODE_BAT) {
+  if (CAR === "receptes" && NOU) {
     var pf = cos.querySelector(".car-fila");
     if (pf) { var lu = document.createElement("div"); lu.className = "ct tv rec2 car-lupa2"; lu.id = "car-lupa"; lu.tabIndex = 0; lu.dataset.clau = "acc:lupa"; lu.dataset.fila = pf.dataset.id;
-      lu.innerHTML = '<div class="im">' + IC.cerca + '<span>Cerca una recepta</span></div>';
+      lu.innerHTML = '<div class="im">' + IC.cerca + '<span>' + (MODE_BAT ? 'Cerca un batut' : 'Cerca una recepta') + '</span></div>';
       lu.addEventListener("click", function(){ obreFinestra(""); }); pf.insertBefore(lu, pf.firstChild); }
   }
   var dest = null;
@@ -3098,15 +3098,17 @@ var IDEES_CERCA = ["pollastre","arròs","macarrons","sopa","amanida","croquetes"
 var BAIXA_T = 0;
 document.addEventListener("keydown", function(ev){ if (ev.key === "ArrowDown" || ev.keyCode === 40) BAIXA_T = Date.now(); }, true);
 var IDEES_CERCA_ES = ["pollo","arroz","pasta","ensalada","postres","pescado"];
-var PARAULES_REC = null, PARAULES_DE = null, FIN_T = null;
+var IDEES_BAT = ["plàtan","maduixa","mango","xocolata","kiwi","lassi","granissat","verd"];
+var IDEES_BAT_ES = ["plátano","fresa","mango","chocolate","granizado","verde"];
+var PARAULES_REC = null, PARAULES_DE = null, PARAULES_BAT = null, FIN_T = null;
 // Paraules dels noms de les receptes, amb la llengua de la web d'on surten (català o castellà)
 function paraulesReceptari(){
   if (!REC) return PARAULES_REC || [];
-  if (PARAULES_REC && PARAULES_DE === REC) return PARAULES_REC;
-  PARAULES_DE = REC;
+  if (PARAULES_REC && PARAULES_DE === REC && PARAULES_BAT === MODE_BAT) return PARAULES_REC;
+  PARAULES_DE = REC; PARAULES_BAT = MODE_BAT;
   var ll = {}; (REC.webs || []).forEach(function(w){ ll[w.id] = w.llengua === "es" ? "es" : "ca"; });
   var c = {};
-  REC.receptes.forEach(function(r){ var lg = ll[r.web] || "ca"; (r.nom || "").toLowerCase().split(/[^a-zàèéíïòóúüçñ·]+/).forEach(function(w){
+  REC.receptes.forEach(function(r){ if (MODE_BAT && !esBatut({r:r, nom:r.nom})) return; var lg = ll[r.web] || "ca"; (r.nom || "").toLowerCase().split(/[^a-zàèéíïòóúüçñ·]+/).forEach(function(w){
     if (w.length < 4 || PARAULES_BUIDES[norm(w)]) return; var k = norm(w); if (!c[k]) c[k] = {w:w, n:0, ca:0, es:0}; c[k].n++; c[k][lg]++; }); });
   PARAULES_REC = Object.keys(c).map(function(k){ return {k:k, w:c[k].w, n:c[k].n, lg: c[k].es > c[k].ca ? "es" : "ca"}; }).sort(function(a, b){ return b.n - a.n; });
   return PARAULES_REC;
@@ -3130,7 +3132,7 @@ function suggeriments(q){
   var vist = {}, nq = norm(q).trim(), f = {dar:[], ca:[], es:[]};
   function afegeix(fila, w, max){ var k = norm(w).trim(); if (vist[k] || k === nq || f[fila].length >= max) return; vist[k] = 1; f[fila].push(w); }
   darreresCerques().forEach(function(x){ if (!nq || norm(x).indexOf(nq) === 0) afegeix("dar", x, 3); });
-  if (!nq) { IDEES_CERCA.forEach(function(w){ afegeix("ca", w, 4); }); IDEES_CERCA_ES.forEach(function(w){ afegeix("es", w, 4); }); return f; }
+  if (!nq) { (MODE_BAT ? IDEES_BAT : IDEES_CERCA).forEach(function(w){ afegeix("ca", w, 4); }); (MODE_BAT ? IDEES_BAT_ES : IDEES_CERCA_ES).forEach(function(w){ afegeix("es", w, 4); }); return f; }
   var pars = q.split(" "), dar = norm(pars[pars.length - 1] || ""), cap = pars.slice(0, -1);
   if (dar) paraulesReceptari().some(function(x){ if (x.k.indexOf(dar) === 0 && x.k !== dar) afegeix(x.lg, cap.concat([x.w]).join(" "), 4); return f.ca.length >= 4 && f.es.length >= 4; });
   return f;
@@ -3170,8 +3172,8 @@ function obreFinestra2(q, mode){
   // Mateixa finestra i mateix teclat per a Receptes i per a Internet, però cada una busca pel seu compte
   FIN.mode = mode || "rec"; var wb = FIN.mode === "web";
   o.classList.toggle("web", wb);
-  o.querySelector(".fin-tit .tt").textContent = wb ? "Cerca a internet" : "Cerca de receptes";
-  $("fin-ph").textContent = wb ? "Què vols buscar?" : "Què vols cuinar?";
+  o.querySelector(".fin-tit .tt").textContent = wb ? "Cerca a internet" : MODE_BAT ? "Cerca de batuts" : "Cerca de receptes";
+  $("fin-ph").textContent = wb ? "Què vols buscar?" : MODE_BAT ? "Quin batut vols fer?" : "Què vols cuinar?";
   $("fin-int").innerHTML = wb ? IC.cerca + '<span><b>Busca a Google</b><small>També hi pots escriure l\'adreça d\'una web</small></span>'
     : IC.globus + '<span><b>Busca la recepta a internet</b><small>Si no la trobes aquí, la busquem a Google</small></span>';
   FIN.torna = ACT; FIN.obert = true; o.classList.add("obert");
@@ -3254,6 +3256,7 @@ function resultatsFin0(anar){
   if (q.length < 2 && !totes) { FIN.llista = []; FIN.base = []; resumFiltres(); $("fin-n").textContent = q ? "Continua escrivint..." : "Escriu amb el teclat i aniran sortint les receptes."; return; }
   // Sense paraules però amb filtres: es filtra tot el receptari
   FIN.base = totes ? ordreFin(elementsReceptes().slice(), "") : ordreFin(resultatsCerca(q).slice(), q);
+  if (MODE_BAT) FIN.base = FIN.base.filter(esBatut);   // a Batuts, només es busca entre els batuts
   FIN.llista = aplicaFiltres(FIN.base);
   var n = FIN.llista.length, nm = FIN.llista.filter(function(x){ return agrada(x.clau); }).length, nf = filtresActius();
   $("fin-n").innerHTML = n ? '<b>' + n + '</b> ' + (n === 1 ? "recepta" : "receptes") + (nf ? "" : (nm ? " · primer les que t'agraden i les que has mirat" : "") + (anar ? "" : " · baixa per veure-les"))
@@ -3700,7 +3703,7 @@ function alFocusRecepta(el){
   if (clau === "#cerca" || clau === "acc:google" || !REC) {
     var n = REC ? REC.receptes.length : 0, nw = REC ? (REC.webs || []).filter(function(w){ return w.receptes; }).length : 0;
     $("car-llum").style.setProperty("--lc", "#ea5b2a");
-    h.innerHTML = '<div class="tv-hr hr-anim"><div class="hr-tx"><div class="tv-gr">Receptes</div><div class="hr-nm">' + (clau === "acc:google" ? "Busca a internet" : "Què vols cuinar?") + '</div>' +
+    h.innerHTML = '<div class="tv-hr hr-anim"><div class="hr-tx"><div class="tv-gr">Receptes</div><div class="hr-nm">' + (clau === "acc:google" ? "Busca a internet" : MODE_BAT ? "Quin batut vols fer?" : "Què vols cuinar?") + '</div>' +
       '<div class="hr-dm">' + (clau === "acc:google" ? "S'obre la cerca de Google amb el que has escrit." : NOU ? "Prem OK a «Cerca una recepta» i escriu un plat o un ingredient. També el troba si la recepta és en castellà." : "Escriu un plat o un ingredient i prem OK. També hi pots arribar en castellà.") + '</div>' +
       (NOU ? '' : '<div class="hr-xips">' + (n ? '<span>' + IC.receptes + n + ' receptes</span><span>' + IC.web + nw + ' webs de cuina</span>' : '<span>Baixant les receptes...</span>') + '</div>') + '</div>' +
       '<div class="tv-pant rec-pant">' + (clau === "acc:google" ? '<span class="ac">' + IC.cerca + '</span>' : senseFoto()) + '</div></div>';
