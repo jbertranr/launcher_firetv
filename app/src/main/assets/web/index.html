@@ -977,7 +977,7 @@ var TIPUS = {proves:"En desenvolupament", webs:"Les teves adreces", tele:"Canals
 var REAL = typeof window.Llancador !== "undefined";
 var PROVES = /[?&]proves=1/.test(location.search);
 /* NOU: el disseny nou (el que va començar a Proves) ja és el de la pantalla principal. Per provar canvis
-   només a Proves, cal posar-los darrere de PROVES i no de NOU. Les principals antigues són a les branques claude/arxiu-principal-antiga-0.46, -0.65, -0.70 i -0.98. */
+   només a Proves, cal posar-los darrere de PROVES i no de NOU. Les principals antigues són a les branques claude/arxiu-principal-antiga-0.46, -0.65, -0.70, -0.98 i -1.11. */
 var NOU = true;
 if (PROVES) document.body.classList.add("proves");
 if (NOU) document.body.classList.add("nou");
@@ -1040,7 +1040,7 @@ var LS = (function(){
 })();
 var SESSIO = (function(){
   var id = "maite";
-  if (PROVES) { try { id = LS.get("sessio") || "maite"; } catch(e){} }
+  if (NOU) { try { id = LS.get("sessio") || "maite"; } catch(e){} }
   var x = SESSIONS.filter(function(o){ return o.id === id; })[0] || SESSIONS[0];
   try { LS.set("sessio-activa", x.id); } catch(e){}   // la llegeix tele.html
   return x;
@@ -1219,7 +1219,7 @@ function pintaInici2(cfg){
   if (!PROVES) RAJ.push({id:"proves", nom:"Proves", tipus:"proves", icona:"proves", i2:"surt"});
   Array.prototype.forEach.call(document.querySelectorAll(".peu-cfg"), function(e){ e.remove(); });
   var t = document.createElement("div"); t.className = "i2-tit"; g.appendChild(t);
-  if (PROVES) { t.innerHTML = '<span class="ses-xip" style="--c:' + SESSIO.c + '">' + esc(SESSIO.nom.charAt(0)) + '</span>' + esc(SESSIO.nom) + ' · L\'últim que has fet'; enviaAgradades(); }
+  if (NOU) { t.innerHTML = '<span class="ses-xip" style="--c:' + SESSIO.c + '">' + esc(SESSIO.nom.charAt(0)) + '</span>' + esc(SESSIO.nom) + ' · L\'últim que has fet'; enviaAgradades(); }
   else t.textContent = "L'últim que has fet";
   var up = document.createElement("div"); up.className = "i2-up"; g.appendChild(up);
   var col = document.createElement("div"); col.className = "i2-col";
@@ -1445,7 +1445,7 @@ function prepara(d){
 /* ---------- Proves: Batuts ----------
    Batuts, granissats i batuts de fruita de les webs de receptes (amb la seva foto i la seva pàgina).
    Són receptes normals de receptes.json (eines/batuts_webs.json els hi afegeix a cada versió); aquí només es filtren i s'agrupen. */
-var BATUTS_ON = PROVES, MODE_BAT = false;
+var BATUTS_ON = NOU, MODE_BAT = false;
 var RE_BATUT = /(^| )(batut|batuts|batuda|batido|batidos|batida|smoothie|smoothies|frullato|frullati|milkshake|milkshakes|milk shake|lassi|frappe|frappelatte|granissat|granissats|granizado|granizados|licuado)( |$)/;
 var RE_NO_BATUT = /(^| )(muffins?|cookies|recetas|receptes|truita|vitello|queso fresco|dalgona|bizcocho|tarta|pastis)( |$)/;
 function esBatut(x){ if (!x || !x.r) return false; var n = " " + norm(x.r.nom || x.nom) + " " + norm(x.r.nom_or || "") + " "; return RE_BATUT.test(n) && !RE_NO_BATUT.test(n); }
@@ -2839,7 +2839,7 @@ function nomsSeccions(o){
   return "Tele, Internet, YouTube, música i aplicacions" + (tret.length ? ", sense " + tret.join(", ") : ", i receptes");
 }
 function elementsSessions(){
-  if (!PROVES) return [];
+  if (!NOU) return [];
   return SESSIONS.map(function(o){
     var ara = o.id === SESSIO.id;
     return {clau:"cf:ses:" + o.id, fila:"sessio", nom: o.nom, ic:"persona", c:o.c, gr: ara ? "Sessió oberta ara" : "Sessió",
@@ -2879,7 +2879,7 @@ function elementsConfig(){
 function filesConfig(tots){
   function de(f){ return tots.filter(function(x){ return x && x.fila === f; }); }
   return [
-    PROVES ? {id:"sessio", ic:"persona", c:SESSIO.c, tit:"Qui fa servir maite TV", el: de("sessio")} : null,
+    NOU ? {id:"sessio", ic:"persona", c:SESSIO.c, tit:"Qui fa servir maite TV", el: de("sessio")} : null,
     {id:"fire", ic:"configuracio", c:"#5b5bd6", tit:"Aquest Fire TV", el: de("fire")},
     {id:"cuina", ic:"app", c:"#46a758", tit:"maite TV", el: de("cuina")},
     {id:"tele", ic:"antena", c:"#ea5b2a", tit:"La tele", el: de("tele")},
@@ -3813,7 +3813,7 @@ function vesteixPanells(){
     p.insertBefore(cap, p.firstChild);
     var peu = document.createElement("div"); peu.className = "pc-peu";
     peu.innerHTML = '<span><b>Fletxes</b> per moure\'t · <b>OK</b> per obrir · <b>☰</b> opcions · <b>Enrere</b> per tornar</span><span>' + (PROVES ? "Proves" : "") + '</span>';
-    if (PROVES) botonsPeu(peu);
+    if (NOU) botonsPeu(peu);
     p.appendChild(peu);
     var ft = document.createElement("div"); ft.className = "pc-foto"; ft.innerHTML = "<i></i>"; p.insertBefore(ft, p.firstChild);
     new MutationObserver(function(){ if (p.classList.contains("obert")) fotoPanell(ft); }).observe(p, {attributes:true, attributeFilter:["class"]});
@@ -4427,8 +4427,8 @@ function botonsPeu(peu){
   });
   peu.insertBefore(b, peu.firstChild.nextSibling);
 }
-if (!PROVES && L.modeRatoli) try { L.modeRatoli(false); } catch(e){}
-if (PROVES) (function(){
+if (!NOU && L.modeRatoli) try { L.modeRatoli(false); } catch(e){}
+if (NOU) (function(){
   if (L.modeRatoli) try { L.modeRatoli(true); } catch(e){}
   var lx = -1, ly = -1, tFoc = 0, FILA = null;
   var fe = document.createElement("div"), fd = document.createElement("div");
