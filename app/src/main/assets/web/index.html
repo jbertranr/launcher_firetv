@@ -1434,6 +1434,7 @@ function termes(q){
   });
 }
 function prepara(d){
+  if (!PROVES && d.receptes) { d.receptes = d.receptes.filter(function(r){ return r.web !== "ninja"; }); d.webs = (d.webs || []).filter(function(w){ return w.id !== "ninja"; }); }
   var webs = {}; (d.webs||[]).forEach(function(w, i){ w.c = COLORS[i % COLORS.length]; webs[w.id] = w; });
   // Els textos normalitzats per a la cerca es fan a poc a poc després (indexaFons), i no en carregar
   var url = {}; (d.receptes||[]).forEach(function(r){ url[r.url] = r; });
@@ -1448,7 +1449,7 @@ function prepara(d){
 var BATUTS_ON = NOU, MODE_BAT = false;
 var RE_BATUT = /(^| )(batut|batuts|batuda|batido|batidos|batida|smoothie|smoothies|frullato|frullati|milkshake|milkshakes|milk shake|lassi|frappe|frappelatte|granissat|granissats|granizado|granizados|licuado)( |$)/;
 var RE_NO_BATUT = /(^| )(muffins?|cookies|recetas|receptes|truita|vitello|queso fresco|dalgona|bizcocho|tarta|pastis)( |$)/;
-function esBatut(x){ if (!x || !x.r) return false; var n = " " + norm(x.r.nom || x.nom) + " " + norm(x.r.nom_or || "") + " "; return RE_BATUT.test(n) && !RE_NO_BATUT.test(n); }
+function esBatut(x){ if (!x || !x.r) return false; if (x.r.web === "ninja") return true; var n = " " + norm(x.r.nom || x.nom) + " " + norm(x.r.nom_or || "") + " "; return RE_BATUT.test(n) && !RE_NO_BATUT.test(n); }
 var GRUPS_BAT = [
   {id:"esm", c:"#3e9bf0", tit:"Per esmorzar i endur-te'l a la feina", re:/(civada|avena|avoine|avena|proteina|proteine|esmorzar|desayuno|energ|quinoa|cereal|matin|colazione|petit dejeuner|entrehores)/},
   {id:"ver", c:"#46a758", tit:"Verds", re:/(verd|verde|vert|espinac|epinard|spinaci|kale|pepino|cogombre|concombre|cetriolo|apio|api |celeri|lechuga|enciam|detox|aguacate|alvocat|avocat|avocado|matcha)/},
@@ -1466,8 +1467,9 @@ function totsBatuts(tots){
 }
 function filesBatuts(tots, darreres){
   var bt = totsBatuts(tots), meves = mevesReceptes(tots).filter(esBatut), dar = darreres.filter(esBatut);
-  var f = [{id:"bmev", ic:"cor", c:"#e5484d", tit:"Batuts que m'agraden", sub: meves.length ? meves.length + "" : "", el: meves, buit:"Prem ☰ sobre qualsevol batut per omplir-ne el cor, i sortirà aquí."},
-    {id:"bdar", ic:"rellotge", c:"#3e9bf0", tit:"Fets darrerament", el: dar, buit:"Quan obris un batut, sortirà aquí."}];
+  var nj = bt.filter(function(x){ return x.r.web === "ninja"; });
+  var f = (nj.length ? [{id:"bnin", ic:"batut", c:"#3e9bf0", tit:"Receptes de Ninja", sub: nj.length + " receptes oficials de Ninja, en anglès (el mode cuina les tradueix)", el: nj}] : []).concat([{id:"bmev", ic:"cor", c:"#e5484d", tit:"Batuts que m'agraden", sub: meves.length ? meves.length + "" : "", el: meves, buit:"Prem ☰ sobre qualsevol batut per omplir-ne el cor, i sortirà aquí."},
+    {id:"bdar", ic:"rellotge", c:"#3e9bf0", tit:"Fets darrerament", el: dar, buit:"Quan obris un batut, sortirà aquí."}]);
   GRUPS_BAT.forEach(function(g){
     var el = bt.filter(function(x){ return g.re.test(" " + norm((x.r.nom || "") + " " + (x.r.nom_or || "") + " " + (x.r.ing || []).join(" ")) + " "); });
     if (el.length) f.push({id:"bg-" + g.id, ic:"batut", c:g.c, tit:g.tit, sub: el.length + "", el: barrejaDia(el)});
@@ -3269,7 +3271,7 @@ function resultatsFin0(anar){
 // Proves: filtres de la cerca de receptes (ingredients que hi siguin o no, temps i llengua)
 var FIL_TEMPS = [["30", "Fins a 30 min"], ["60", "Fins a 1 hora"], ["mes", "Més d'1 hora"]], FIL_LL = [["ca", "En català"], ["es", "En castellà"], ["fr", "Franceses"], ["it", "Italianes"]];
 var FIL_OBVI = {"sal":1, "pebre":1, "aigua":1, "oli d'oliva":1};
-function llenguaRecepta(r){ var w = REC && REC._webs && REC._webs[r.web]; return w ? (w.llengua === "es" || w.llengua === "fr" || w.llengua === "it" ? w.llengua : "ca") : (r.ca === false ? "es" : "ca"); }
+function llenguaRecepta(r){ var w = REC && REC._webs && REC._webs[r.web]; return w ? (w.llengua === "es" || w.llengua === "fr" || w.llengua === "it" || w.llengua === "en" ? w.llengua : "ca") : (r.ca === false ? "es" : "ca"); }
 function filtresActius(){ var f = FIN.filt; return f ? Object.keys(f.si).length + Object.keys(f.no).length + (f.temps ? 1 : 0) + (f.ll ? 1 : 0) : 0; }
 function passaFiltres(x, f, menys){
   var r = x.r || dadesRecepta(x.clau) || {}, ing = r.ing || [];
@@ -3703,8 +3705,8 @@ function alFocusRecepta(el){
   if (clau === "#cerca" || clau === "acc:google" || !REC) {
     var n = REC ? REC.receptes.length : 0, nw = REC ? (REC.webs || []).filter(function(w){ return w.receptes; }).length : 0;
     $("car-llum").style.setProperty("--lc", "#ea5b2a");
-    h.innerHTML = '<div class="tv-hr hr-anim"><div class="hr-tx"><div class="tv-gr">Receptes</div><div class="hr-nm">' + (clau === "acc:google" ? "Busca a internet" : MODE_BAT ? "Quin batut vols fer?" : "Què vols cuinar?") + '</div>' +
-      '<div class="hr-dm">' + (clau === "acc:google" ? "S'obre la cerca de Google amb el que has escrit." : NOU ? "Prem OK a «Cerca una recepta» i escriu un plat o un ingredient. També el troba si la recepta és en castellà." : "Escriu un plat o un ingredient i prem OK. També hi pots arribar en castellà.") + '</div>' +
+    h.innerHTML = '<div class="tv-hr hr-anim"><div class="hr-tx"><div class="tv-gr">' + (MODE_BAT ? 'Batuts' : 'Receptes') + '</div><div class="hr-nm">' + (clau === "acc:google" ? "Busca a internet" : MODE_BAT ? "Quin batut vols fer?" : "Què vols cuinar?") + '</div>' +
+      '<div class="hr-dm">' + (clau === "acc:google" ? "S'obre la cerca de Google amb el que has escrit." : MODE_BAT ? "Prem OK a «Cerca un batut» i escriu una fruita o un ingredient. També el troba si el batut és en castellà." : NOU ? "Prem OK a «Cerca una recepta» i escriu un plat o un ingredient. També el troba si la recepta és en castellà." : "Escriu un plat o un ingredient i prem OK. També hi pots arribar en castellà.") + '</div>' +
       (NOU ? '' : '<div class="hr-xips">' + (n ? '<span>' + IC.receptes + n + ' receptes</span><span>' + IC.web + nw + ' webs de cuina</span>' : '<span>Baixant les receptes...</span>') + '</div>') + '</div>' +
       '<div class="tv-pant rec-pant">' + (clau === "acc:google" ? '<span class="ac">' + IC.cerca + '</span>' : senseFoto()) + '</div></div>';
     return;
@@ -4012,7 +4014,7 @@ function minutsDelPas(t){
   var min = m ? +(m[2] || m[1]) : 0; if (h) min += +h[1] * 60;
   return min > 0 && min <= 600 ? min : 0;
 }
-var NOMS_LL = {fr:"en francès", it:"en italià", es:"en castellà"};
+var NOMS_LL = {fr:"en francès", it:"en italià", es:"en castellà", en:"en anglès"};
 function pintaCuina(carrega){
   var m = $("mcu"), r = MCU.r, w = (REC && REC._webs[r.web]) || {nom: r.web || domini(r.url || "")};
   var cap = '<div class="mc-cap"><div class="mc-nom">' + esc(r.nom) + '</div><div class="mc-sub">Mode cuina · ' + esc(w.nom) + '</div><div class="mc-hora pc-hora">' + esc(($("hora") || {}).textContent || "") + '</div></div>';
@@ -4021,7 +4023,7 @@ function pintaCuina(carrega){
   if (carrega || !n) { m.innerHTML = cap + barra + '<div class="mc-carrega">' + esc(carrega || "Llegint la recepta...") + '</div>'; return; }
   var tx = MCU.passos[i], cl = tx.length > 420 ? " molt" : tx.length > 260 ? " llarg" : tx.length > 150 ? " mitja" : "";
   var min = minutsDelPas(tx);
-  var trad = MCU.ll !== "ca" && MCU.ll !== "es" ? (MCU.trad ? "Traduït automàticament " + (MCU.ll === "fr" ? "del francès" : "de l'italià") : (MCU.pendents > 0 ? "Traduint al català..." : "No s'ha pogut traduir: text " + NOMS_LL[MCU.ll])) : "";
+  var trad = MCU.ll !== "ca" && MCU.ll !== "es" ? (MCU.trad ? "Traduït automàticament " + (MCU.ll === "fr" ? "del francès" : MCU.ll === "en" ? "de l'anglès" : "de l'italià") : (MCU.pendents > 0 ? "Traduint al català..." : "No s'ha pogut traduir: text " + NOMS_LL[MCU.ll])) : "";
   m.innerHTML = cap + barra + '<div class="mc-cos"><div class="mc-pas"><div class="mc-np">Pas ' + (i + 1) + ' de ' + n + (r.nom_or ? '<small>' + esc(r.nom_or) + '</small>' : '') + '</div>' +
     '<div class="mc-tx' + cl + '">' + esc(tx) + '</div>' +
     '<div class="mc-crono" id="mc-crono">' + IC.rellotge + '<span></span></div>' +
