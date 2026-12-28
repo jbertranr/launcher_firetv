@@ -99,7 +99,8 @@ class ServeiEncesa : Service() {
         if (so.isMusicActive) return // ja hi ha alguna cosa en marxa: no la tapem
         try {
             startActivity(Intent(this, MainActivity::class.java)
-                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_REORDER_TO_FRONT))
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_REORDER_TO_FRONT)
+                .putExtra("encesa", true)) // en encendre la tele, maite TV torna a la Maite
         } catch (e: Exception) { }
     }
 

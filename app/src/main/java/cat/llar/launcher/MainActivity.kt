@@ -104,6 +104,13 @@ class MainActivity : Activity() {
         ServeiEncesa.engega(this)
     }
 
+    // En encendre la tele (ServeiEncesa), la sessió torna a ser la de la Maite
+    override fun onNewIntent(intent: Intent?) {
+        super.onNewIntent(intent)
+        if (intent?.getBooleanExtra("encesa", false) == true && ::web.isInitialized)
+            web.evaluateJavascript("window.alEncendre && window.alEncendre()", null)
+    }
+
     override fun onResume() {
         super.onResume()
         davant = true

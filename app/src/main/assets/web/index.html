@@ -588,6 +588,18 @@ body.nou .pc-cap{display:flex;align-items:flex-end;gap:1.2vw;flex:none;margin-bo
 .pc-temps svg{width:2.6vw;height:2.6vw;align-self:center;margin-top:-.6vw}
 .pc-temps small{font-size:1.25vw;color:var(--suau);margin-bottom:.35vw;white-space:nowrap}
 .pc-cap .pc-sep2{flex:none;width:.12vw;height:2.2vw;background:rgba(255,255,255,.25);margin:0 .6vw}
+.pc-cap .pc-usr{flex:none;display:flex;align-items:center;gap:.6vw;height:2.9vw;padding:0 .7vw 0 .3vw;margin-bottom:-.3vw;border-radius:1.45vw;
+  background:rgba(255,255,255,.08);border:.15vw solid transparent;color:var(--text);font-size:1.35vw;font-weight:500;line-height:1;transition:transform .15s ease,background .15s ease}
+.pc-cap .pc-usr .usr-fl{width:1.5vw;height:1.5vw;fill:currentColor;opacity:.7;margin-left:-.2vw}
+.pc-cap .pc-usr.focus,.pc-cap .pc-usr:focus{background:rgba(255,255,255,.18);border-color:#fff;transform:scale(1.06);outline:none}
+.usr-av{flex:none;display:inline-flex;align-items:center;justify-content:center;width:2.3vw;height:2.3vw;border-radius:50%;background:var(--c);color:#fff;font-weight:700;font-size:1.15vw}
+#usr-des{position:fixed;z-index:70;display:none;min-width:17vw;padding:.8vw;border-radius:1.2vw;background:#16234a;border:.12vw solid rgba(255,255,255,.18);box-shadow:0 1.5vw 4vw rgba(0,0,0,.55)}
+#usr-des.obert{display:block}
+#usr-des .usr-tit{font-size:1vw;letter-spacing:.12em;text-transform:uppercase;color:var(--suau);padding:.3vw .6vw .7vw}
+#usr-des .usr-op{display:flex;align-items:center;gap:.8vw;padding:.55vw .7vw;border-radius:.8vw;font-size:1.45vw;color:var(--text);border:.15vw solid transparent}
+#usr-des .usr-op.focus,#usr-des .usr-op:focus{background:rgba(255,255,255,.12);border-color:#fff;outline:none}
+#usr-des .usr-op .usr-nm{flex:1}
+#usr-des .usr-ara svg{width:1.5vw;height:1.5vw;fill:#7fd6a0;display:block}
 .pc-cap .pc-hora{font-size:2.3vw;font-weight:300;color:var(--text);font-variant-numeric:tabular-nums;margin-bottom:-.42vw}
 /* Proves: l'hora, de la mateixa mida i gruix que el títol */
 body.nou .pc-cap .pc-hora{font-size:3.2vw;font-weight:400;letter-spacing:-.02em;margin-bottom:-.36vw}
@@ -1079,14 +1091,18 @@ var LS = (function(){
 })();
 var SESSIO = (function(){
   var id = "maite";
-  if (NOU) { try { id = LS.get("sessio") || "maite"; } catch(e){} }
+  // Cada vegada que s'obre maite TV comença amb la Maite: la tria només dura mentre l'aplicació és oberta
+  // (sessionStorage sobreviu als canvis de pàgina i de Proves, però no a una arrencada nova).
+  if (NOU) { try { id = sessionStorage.getItem("sessio") || "maite"; } catch(e){} }
   var x = SESSIONS.filter(function(o){ return o.id === id; })[0] || SESSIONS[0];
   try { LS.set("sessio-activa", x.id); } catch(e){}   // la llegeix tele.html
   return x;
 })();
 function prefixSessio(id){ return id === "maite" ? "" : "s." + id + "."; }
 function teSeccio(nom){ return SESSIO.sense.indexOf(nom) < 0; }
-function canviaSessio(id){ try { LS.set("sessio", id); } catch(e){} location.reload(); }
+function canviaSessio(id){ try { LS.set("sessio", id); sessionStorage.setItem("sessio", id); } catch(e){} location.reload(); }
+// En encendre la tele, maite TV torna a la Maite (ho diu la part nativa)
+window.alEncendre = function(){ if (SESSIO.id !== "maite") canviaSessio("maite"); };
 (function(){
   var px = prefixSessio(SESSIO.id); if (!px) return;
   function cl(k){ return CLAUS_PERSONALS.indexOf(k) >= 0 ? px + k : k; }
@@ -4153,13 +4169,46 @@ function logoMaite(){
     '<path class="lt" d="M' + x + ',2 H' + (x + 18) + ' M' + (x + 9) + ',2 V30 M' + (x + 25) + ',2 L' + (x + 34) + ',30 L' + (x + 43) + ',2" ' + t + '/></svg>';
 }
 if (NOU) LOGO_NOU = logoMaite();
+/* Proves: a la capçalera, entre el temps i l'hora, qui fa servir maite TV ara. A l'inici s'hi pot anar i obre un desplegable. */
+function xipUsuari(inici){
+  if (!PROVES || !NOU) return "";
+  return '<span class="pc-usr' + (inici ? ' usr-inici' : '') + '"' + (inici ? ' id="usr" tabindex="0"' : '') + ' title="Canvia d\'usuari"><span class="usr-av" style="--c:' + SESSIO.c + '">' + esc(SESSIO.nom.charAt(0)) + '</span>' +
+    '<span class="usr-nm">' + esc(SESSIO.nom) + '</span><svg class="usr-fl" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg></span><span class="pc-sep2"></span>';
+}
+var USR_OBERT = false, USR_TORNA = null;
+function obreUsuaris(){
+  var b = $("usr"); if (!b) return;
+  var d = $("usr-des");
+  if (!d) { d = document.createElement("div"); d.id = "usr-des"; document.body.appendChild(d); }
+  var r = b.getBoundingClientRect();
+  d.style.top = (r.bottom + window.innerWidth * 0.008) + "px"; d.style.right = (window.innerWidth - r.right) + "px";
+  d.innerHTML = '<div class="usr-tit">Qui fa servir maite TV</div>' + SESSIONS.map(function(o){
+    return '<div class="usr-op' + (o.id === SESSIO.id ? ' ara' : '') + '" tabindex="0" data-id="' + o.id + '"><span class="usr-av" style="--c:' + o.c + '">' + esc(o.nom.charAt(0)) + '</span>' +
+      '<span class="usr-nm">' + esc(o.nom) + '</span>' + (o.id === SESSIO.id ? '<span class="usr-ara">' + IC.check + '</span>' : '') + '</div>';
+  }).join("");
+  Array.prototype.forEach.call(d.querySelectorAll(".usr-op"), function(e){
+    e.addEventListener("click", function(){
+      var id = e.dataset.id; tancaUsuaris();
+      if (id === SESSIO.id) return;
+      var o = SESSIONS.filter(function(x){ return x.id === id; })[0];
+      avisa("Obrint la sessió de " + o.nom + "..."); setTimeout(function(){ canviaSessio(id); }, 400);
+    });
+  });
+  d.classList.add("obert"); USR_OBERT = true; USR_TORNA = b;
+  posa(d.querySelector(".usr-op.ara") || d.querySelector(".usr-op"));
+}
+function tancaUsuaris(){
+  if (!USR_OBERT) return false;
+  USR_OBERT = false; var d = $("usr-des"); if (d) d.classList.remove("obert");
+  if (USR_TORNA) posa(USR_TORNA); return true;
+}
 function vesteixPanells(){
   if (!NOU) return;
   var logo = (document.querySelector(".titol .logo") || {}).src || "";
   Array.prototype.forEach.call(document.querySelectorAll(".panell"), function(p){
     var h = p.querySelector("h2"), tit = h ? h.textContent : "";
     var cap = document.createElement("div"); cap.className = "pc-cap";
-    cap.innerHTML = '<span class="pc-logo">' + LOGO_NOU + '</span><span class="pc-sep"></span><span class="pc-tit">' + esc(tit) + '</span><span class="pc-temps"></span><span class="pc-sep2"></span><span class="pc-hora"></span>';
+    cap.innerHTML = '<span class="pc-logo">' + LOGO_NOU + '</span><span class="pc-sep"></span><span class="pc-tit">' + esc(tit) + '</span><span class="pc-temps"></span><span class="pc-sep2"></span>' + xipUsuari() + '<span class="pc-hora"></span>';
     p.insertBefore(cap, p.firstChild);
     var peu = document.createElement("div"); peu.className = "pc-peu";
     peu.innerHTML = '<span><b>Fletxes</b> per moure\'t · <b>OK</b> per obrir · <b>☰</b> opcions · <b>Enrere</b> per tornar</span><span>' + (PROVES ? "Proves" : "") + '</span>';
@@ -4173,9 +4222,10 @@ function vesteixPanells(){
   // La pàgina d'inici fa servir la mateixa capçalera: logotip, data, el temps i l'hora, tot alineat
   var ci = document.createElement("div"); ci.className = "pc-cap cap-inici";
   ci.innerHTML = '<span class="pc-logo">' + LOGO_NOU + '</span><span class="pc-sep"></span><span class="pc-tit" id="data-nou"></span>' +
-    (PROVES ? '<span class="etiq-proves">Proves</span>' : '') + '<span class="pc-temps"></span><span class="pc-sep2"></span><span class="pc-hora"></span>';
+    (PROVES ? '<span class="etiq-proves">Proves</span>' : '') + '<span class="pc-temps"></span><span class="pc-sep2"></span>' + xipUsuari(true) + '<span class="pc-hora"></span>';
   if (NOU) ci.insertAdjacentHTML("beforeend", '<span class="spot-fila"><span class="spot spot2" id="spot2" tabindex="0"><span class="sp-ic">' + IC.atzar + '</span><span class="sp-tx">A l\'atzar</span></span><span class="spot" id="spot" tabindex="0"><span class="sp-ic">' + IC.nota + '</span><span class="sp-tx">Spotify</span></span></span>');
   $("graella").parentNode.insertBefore(ci, $("graella"));
+  if ($("usr")) $("usr").addEventListener("click", function(){ posa($("usr")); obreUsuaris(); });
   if (NOU) iniciaSpotify();
   var mi = document.createElement("div"); mi.className = "pc-marca marca-inici"; mi.innerHTML = LOGO_NOU; document.body.appendChild(mi);
   horaPanells();
@@ -4526,6 +4576,7 @@ if (!REAL) window.PREVIA_CUINA = {obre: function(nom){ var r = REC && REC.recept
 /* ---------- Navegació amb el comandament (fletxes) ---------- */
 function focusables(){
   if (FIN.obert && NOU) return Array.prototype.slice.call(document.querySelectorAll("#fin .ct")).filter(function(e){ return e.offsetParent !== null; });
+  if (USR_OBERT) return Array.prototype.slice.call(document.querySelectorAll("#usr-des .usr-op"));
   var sel = FIN.obert ? "#fin .ct, #fin-text"
           : $("pcerca").classList.contains("obert") ? "#pcerca .cerca-camp, #pcerca .cbt"
           : $("prec").classList.contains("obert") ? "#rc-text, .rw, .rr, #rc-llista .cbt"
@@ -4534,7 +4585,7 @@ function focusables(){
           : $("pwebs2").classList.contains("obert") ? "#pwebs2 .mw, #pwebs2 .cbt, #pwebs2 .cerca-camp"
           : $("pcar").classList.contains("obert") ? "#pcar .ct, #car-text, #int-text"
           : $("pwebs").classList.contains("obert") ? "#pwebs .mw"
-          : $("panell").classList.contains("obert") ? ".app" : ".raj, .nova:not([hidden]), #spot.vist, #spot2.vist:not(.amaga)";
+          : $("panell").classList.contains("obert") ? ".app" : ".raj, #usr, .nova:not([hidden]), #spot.vist, #spot2.vist:not(.amaga)";
   return Array.prototype.slice.call(document.querySelectorAll(sel));
 }
 function movTeclat(act, dir){
@@ -4639,7 +4690,7 @@ document.addEventListener("keydown",function(ev){
   else if(k==="ArrowUp"||c===38){ mou("a"); ev.preventDefault(); }
   else if(k==="ArrowDown"||c===40){ mou("b"); ev.preventDefault(); }
   else if(k==="Enter"||c===13||c===23){ if(ACT && ACT.id==="cerca-text"){ teclat(); } else if(ACT && (ACT.id==="mw-url"||ACT.id==="mw-nom"||ACT.id==="tl-ip-camp")){ ACT.focus(); if (L.mostraTeclat) L.mostraTeclat(); } else if(ACT && (ACT.id==="rc-text"||ACT.id==="car-text"||ACT.id==="fin-text"||ACT.id==="int-text")){ obreTeclat(ACT); } else if(ACT) ACT.click(); ev.preventDefault(); }
-  else if(k==="Escape"||k==="Backspace"){ plegaFiltresEnrere() || tancaFinestra() || tancaCerca() || tancaReceptes() || tancaFons() || tancaTele() || tancaWebs() || tancaCar() || tancaPanell() || surtProves(); }
+  else if(k==="Escape"||k==="Backspace"){ tancaUsuaris() || plegaFiltresEnrere() || tancaFinestra() || tancaCerca() || tancaReceptes() || tancaFons() || tancaTele() || tancaWebs() || tancaCar() || tancaPanell() || surtProves(); }
 });
 
 /* ---------- Versió nova ---------- */
@@ -4750,7 +4801,7 @@ function pintaSpotify(){
   var b2 = $("spot2"); if (b2 && b2.classList.contains("vist") !== undefined) b2.classList.toggle("amaga", s);
 }
 function surtProves(){ if (!PROVES) return false; location.href = location.pathname; return true; }
-window.enrere=function(){ if (Date.now() - MCU_TANCAT < 500) return true; return tancaCuina() || tancaCarrusel() || tancaCopiaMobil() || surtAntena() || plegaFiltresEnrere() || tancaFinestra() || tancaCerca() || tancaReceptes() || tancaFons() || tancaTele() || tancaWebs() || tancaCar() || tancaPanell() || surtProves(); };
+window.enrere=function(){ if (Date.now() - MCU_TANCAT < 500) return true; return tancaUsuaris() || tancaCuina() || tancaCarrusel() || tancaCopiaMobil() || surtAntena() || plegaFiltresEnrere() || tancaFinestra() || tancaCerca() || tancaReceptes() || tancaFons() || tancaTele() || tancaWebs() || tancaCar() || tancaPanell() || surtProves(); };
 window.enTornar=function(){
   rellotge(); comprovaVersio(); recullPendents(); refaInici(); if (NOU) pintaSpotify();
   if (FORA) { FORA = false; if (CAR === "canals") { HEROI = null; aturaPrevia(); var pa = document.querySelector(".tv-pant.amplia"); if (pa) pa.remove(); pintaCar(); } }
