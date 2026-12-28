@@ -133,12 +133,12 @@ class MainActivity : Activity() {
     // Tornar enrere: ho decideix la pàgina (tanca un panell); el launcher no es tanca.
     @Deprecated("Deprecated in Java")
     override fun onBackPressed() {
-        if (Ratoli.enrereRecent()) return // ja l'ha fet el botó dret del ratolí
+        if (Ratoli.enrereRecent()) return // era el botó dret del ratolí (opcions), no l'Enrere
         web.evaluateJavascript("window.enrere ? window.enrere() : false", null)
     }
 
-    // Proves: el botó dret del ratolí fa d'Enrere
-    private val ratoli = Ratoli.Vigilant { if (::web.isInitialized) web.evaluateJavascript("window.enrere ? window.enrere() : false", null) }
+    // Ratolí: el botó dret obre les opcions del que hi ha sota el punter (com el botó ☰ del comandament)
+    private val ratoli = Ratoli.Vigilant { if (::web.isInitialized) web.evaluateJavascript("window.opcionsRatoli && window.opcionsRatoli()", null) }
     override fun dispatchTouchEvent(ev: android.view.MotionEvent): Boolean = ratoli.tracta(ev) || super.dispatchTouchEvent(ev)
     override fun dispatchGenericMotionEvent(ev: android.view.MotionEvent): Boolean = ratoli.tracta(ev) || super.dispatchGenericMotionEvent(ev)
 

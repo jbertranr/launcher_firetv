@@ -285,8 +285,8 @@ class NavegadorActivity : Activity() {
         web.requestFocus()
     }
 
-    // Proves: botó dret del ratolí = Enrere; en moure'l surt el botó «Enrere» flotant
-    private val ratoli = Ratoli.Vigilant { enrere() }
+    // Ratolí: botó dret = opcions de la pàgina (com el botó ☰: desar la recepta o la web); en moure'l surt el botó Enrere flotant
+    private val ratoli = Ratoli.Vigilant { onKeyUp(KeyEvent.KEYCODE_MENU, KeyEvent(KeyEvent.ACTION_UP, KeyEvent.KEYCODE_MENU)) }
     private var botoEnrere: Ratoli.BotoEnrere? = null
     override fun dispatchTouchEvent(ev: MotionEvent): Boolean = ratoli.tracta(ev) || super.dispatchTouchEvent(ev)
     override fun dispatchGenericMotionEvent(ev: MotionEvent): Boolean {

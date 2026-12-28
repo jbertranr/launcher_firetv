@@ -13,12 +13,10 @@ import android.view.InputDevice
 import android.view.MotionEvent
 import android.view.View
 import android.widget.FrameLayout
-import android.widget.LinearLayout
-import android.widget.TextView
 
 /**
- * Proves: ús amb ratolí. El botó dret fa d'Enrere a totes les pantalles (també al reproductor i al navegador),
- * i en aquestes dues un botó «Enrere» flotant surt a la cantonada quan es mou el ratolí.
+ * Proves: ús amb ratolí. El botó dret obre les opcions del que hi ha sota el punter (com el botó ☰);
+ * l'Enrere és un botó visible: al reproductor i al navegador, el flotant d'aquí.
  * La pàgina diu si és a Proves (Pont.modeRatoli); fins aleshores la principal queda tal com era.
  */
 object Ratoli {
@@ -100,7 +98,7 @@ object Ratoli {
         return icona
     }
 
-    /** Fletxa cap a l'esquerra, dibuixada (sense imatges ni lletres especials). */
+    /** Fletxa d'enrere, dibuixada (sense imatges ni lletres especials). */
     private class Fletxa(ctx: Context) : View(ctx) {
         private val p = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             color = Color.WHITE; style = Paint.Style.STROKE; strokeCap = Paint.Cap.ROUND; strokeJoin = Paint.Join.ROUND
@@ -108,39 +106,40 @@ object Ratoli {
         private val c = Path()
         override fun onSizeChanged(w: Int, h: Int, ow: Int, oh: Int) {
             p.strokeWidth = w * 0.13f
-            c.reset(); c.moveTo(w * 0.62f, h * 0.2f); c.lineTo(w * 0.3f, h * 0.5f); c.lineTo(w * 0.62f, h * 0.8f)
+            p.strokeWidth = w * 0.11f
+            // Fletxa d'enrere: punta a l'esquerra i tija
+            c.reset(); c.moveTo(w * 0.5f, h * 0.18f); c.lineTo(w * 0.18f, h * 0.5f); c.lineTo(w * 0.5f, h * 0.82f)
+            c.moveTo(w * 0.2f, h * 0.5f); c.lineTo(w * 0.84f, h * 0.5f)
         }
         override fun onDraw(cv: Canvas) { cv.drawPath(c, p) }
     }
 
-    /** Botó «Enrere» flotant a dalt a l'esquerra: surt en moure el ratolí i s'amaga sol al cap de 3 segons. */
+    /** Botó Enrere flotant a dalt a l'esquerra: rodó, només la fletxa, una mica transparent.
+     *  Surt en moure el ratolí i s'amaga sol al cap de 3 segons. */
     class BotoEnrere(ctx: Context, arrel: FrameLayout, enrere: () -> Unit) {
         private val dens = ctx.resources.displayMetrics.density
         private fun dp(v: Int) = (v * dens).toInt()
-        private val vista = LinearLayout(ctx)
+        private val vista = FrameLayout(ctx)
+        private val fons = GradientDrawable().apply { shape = GradientDrawable.OVAL; setColor(Color.parseColor("#6B101418")); setStroke(dp(1), Color.parseColor("#47FFFFFF")) }
         private val amaga = Runnable { vista.animate().alpha(0f).setDuration(400).withEndAction { vista.visibility = View.GONE } }
         init {
-            vista.orientation = LinearLayout.HORIZONTAL
-            vista.gravity = Gravity.CENTER_VERTICAL
-            vista.setPadding(dp(12), dp(8), dp(18), dp(8))
-            vista.background = GradientDrawable().apply { setColor(Color.parseColor("#E6101418")); cornerRadius = dp(22).toFloat(); setStroke(dp(1), Color.parseColor("#40FFFFFF")) }
-            vista.addView(Fletxa(ctx), LinearLayout.LayoutParams(dp(20), dp(20)))
-            val t = TextView(ctx); t.text = "Enrere"; t.setTextColor(Color.WHITE); t.textSize = 15f; t.setPadding(dp(8), 0, 0, 0)
-            vista.addView(t)
+            vista.background = fons
+            vista.addView(Fletxa(ctx), FrameLayout.LayoutParams(dp(20), dp(20), Gravity.CENTER))
             vista.visibility = View.GONE
             vista.isFocusable = false
             vista.setOnClickListener { enrere() }
             vista.setOnHoverListener { v, e ->
                 val dins = e.actionMasked != MotionEvent.ACTION_HOVER_EXIT
-                (v.background as? GradientDrawable)?.setColor(Color.parseColor(if (dins) "#FFEA5B2A" else "#E6101418"))
+                fons.setColor(Color.parseColor(if (dins) "#FFEA5B2A" else "#6B101418"))
+                v.alpha = if (dins) 1f else 0.85f
                 false
             }
-            arrel.addView(vista, FrameLayout.LayoutParams(-2, -2, Gravity.TOP or Gravity.START).apply { setMargins(dp(24), dp(20), 0, 0) })
+            arrel.addView(vista, FrameLayout.LayoutParams(dp(40), dp(40), Gravity.TOP or Gravity.START).apply { setMargins(dp(14), dp(14), 0, 0) })
         }
         /** Cridar-ho amb cada moviment del ratolí. */
         fun mou(ev: MotionEvent) {
             if (!actiu || !esRatoli(ev)) return
-            if (vista.visibility != View.VISIBLE) { vista.alpha = 0f; vista.visibility = View.VISIBLE; vista.animate().alpha(1f).setDuration(150) }
+            if (vista.visibility != View.VISIBLE) { vista.alpha = 0f; vista.visibility = View.VISIBLE; vista.animate().alpha(0.85f).setDuration(150) }
             vista.bringToFront()
             vista.removeCallbacks(amaga); vista.postDelayed(amaga, 3000)
         }

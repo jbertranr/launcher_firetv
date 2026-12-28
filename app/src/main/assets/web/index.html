@@ -813,8 +813,12 @@ body.ratoli .pc-peu > span:first-child{display:none}
 .rt-fl:hover{background:#ea5b2a;border-color:#fff}
 body.ratoli .rt-fl.vist{display:flex}
 body.ratoli #mcu .mc-bt,body.ratoli #mcu .mc-crono{cursor:pointer}
-body.ratoli #mcu .mc-ajuda{display:flex;align-items:center;padding:1vw 2.2vw;border-radius:3vw;background:rgba(255,255,255,.09);font-size:1.55vw;cursor:pointer;border:.2vw solid transparent}
-body.ratoli #mcu .mc-ajuda:hover{background:#ea5b2a;border-color:#fff}
+body.ratoli #mcu .mc-ajuda{display:none}
+/* Ratolí: botó Enrere petit i una mica transparent, a dalt a l'esquerra de qualsevol pantalla que no sigui l'inici */
+#rt-enrere{position:fixed;left:.9vw;top:.9vw;z-index:90;display:none;width:3.1vw;height:3.1vw;border-radius:50%;background:rgba(16,20,24,.42);border:.12vw solid rgba(255,255,255,.28);align-items:center;justify-content:center;cursor:pointer;opacity:.8;transition:opacity .15s,background .15s}
+#rt-enrere svg{width:1.7vw;height:1.7vw;fill:#fff}
+#rt-enrere:hover{opacity:1;background:#ea5b2a;border-color:#fff}
+body.ratoli #rt-enrere.vist{display:flex}
 #crr .cr-bts{display:none;gap:.9vw;margin-left:auto}
 body.ratoli #crr .cr-bts{display:flex}
 body.ratoli #crr .cr-peu > span:first-child{display:none}
@@ -4066,7 +4070,7 @@ function pintaCuina(carrega){
     '<div class="mc-crono" id="mc-crono">' + IC.rellotge + '<span></span></div>' +
     (trad ? '<div class="mc-trad">' + esc(trad) + '</div>' : '') + (obsNinja(r, i) ? '<div class="mc-obs">' + IC.batut + '<span>' + esc(obsNinja(r, i)) + '</span></div>' : '') + '</div>' +
     (MCU.ing.length ? '<div class="mc-ing' + (MCU.ing.length > 11 ? " molts" : "") + '"><h3>Ingredients</h3><ul>' + MCU.ing.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join("") + '</ul></div>' : '') + '</div>' +
-    '<div class="mc-peu"><span class="mc-bt" data-b="0"><svg viewBox="0 0 24 24"><path d="M15.4 7.4 14 6l-6 6 6 6 1.4-1.4-4.6-4.6z"/></svg>Pas anterior</span>' +
+    '<div class="mc-peu"><span class="mc-bt mc-surt" data-b="-1"><svg viewBox="0 0 24 24"><path d="M20 11H7.8l5.6-5.6L12 4l-8 8 8 8 1.4-1.4L7.8 13H20z"/></svg>' + (MODE_BAT ? "Batuts" : "Receptes") + '</span><span class="mc-bt" data-b="0"><svg viewBox="0 0 24 24"><path d="M15.4 7.4 14 6l-6 6 6 6 1.4-1.4-4.6-4.6z"/></svg>Pas anterior</span>' +
     '<span class="mc-bt" data-b="1">' + (i >= n - 1 ? "Acaba" : "Pas següent") + '<svg viewBox="0 0 24 24"><path d="M8.6 16.6 10 18l6-6-6-6-1.4 1.4 4.6 4.6z"/></svg></span>' +
     (r.passos ? '' : '<span class="mc-bt" data-b="2">Obre la web</span>') + '<span class="mc-ajuda">Enrere per sortir</span></div>';
   MCU.minPas = min; pintaCrono(); marcaBotoCuina();
@@ -4119,11 +4123,11 @@ document.addEventListener("keydown", function(ev){
   ev.preventDefault(); ev.stopImmediatePropagation();
   if (k === "Escape" || k === "Backspace") { tancaCuina(); return; }
   if (!MCU.passos.length) return;
-  if (k === "ArrowLeft" || c === 37) { MCU.bt = Math.max(0, MCU.bt - 1); marcaBotoCuina(); }
+  if (k === "ArrowLeft" || c === 37) { MCU.bt = Math.max(-1, MCU.bt - 1); marcaBotoCuina(); }
   else if (k === "ArrowRight" || c === 39) { MCU.bt = Math.min(MCU.r && MCU.r.passos ? 1 : 2, MCU.bt + 1); marcaBotoCuina(); }
   else if (k === "ArrowDown" || c === 40) cronoCuina();
   else if (k === "Enter" || c === 13 || c === 23 || c === 66) {
-    if (MCU.bt === 0) pasCuina(-1); else if (MCU.bt === 1) pasCuina(1);
+    if (MCU.bt === -1) tancaCuina(); else if (MCU.bt === 0) pasCuina(-1); else if (MCU.bt === 1) pasCuina(1);
     else { var u = MCU.r.url; tancaCuina(); obreUrl(u); }
   }
 }, true);
@@ -4470,6 +4474,26 @@ if (!NOU && L.modeRatoli) try { L.modeRatoli(false); } catch(e){}
 if (NOU) (function(){
   if (L.modeRatoli) try { L.modeRatoli(true); } catch(e){}
   var lx = -1, ly = -1, tFoc = 0, FILA = null;
+  // Botó Enrere del ratolí: surt a qualsevol pantalla oberta (panells, finestres, mode cuina, carrusel, antena...)
+  var be = document.createElement("div"); be.id = "rt-enrere"; be.title = "Enrere";
+  be.innerHTML = '<svg viewBox="0 0 24 24"><path d="M20 11H7.8l5.6-5.6L12 4l-8 8 8 8 1.4-1.4L7.8 13H20z"/></svg>';
+  be.addEventListener("click", function(ev){ ev.stopPropagation(); ev.preventDefault(); window.enrere(); setTimeout(posaEnrere, 50); });
+  document.body.appendChild(be);
+  function posaEnrere(){
+    var obert = MCU.obert || CRR.obert || FIN.obert || !!document.querySelector(".panell.obert, #cmob.obert, #ant-activa.vist");
+    be.classList.toggle("vist", obert);
+  }
+  setInterval(function(){ if (document.body.classList.contains("ratoli")) posaEnrere(); }, 400);
+  // Botó dret del ratolí: les opcions del que hi ha sota el punter, com el botó ☰ (p. ex. omplir el cor d'una recepta)
+  window.opcionsRatoli = function(){
+    if (MCU.obert || CRR.obert || lx < 0) return;
+    var els = focusables(), e = document.elementFromPoint(lx, ly);
+    while (e && e !== document.body && els.indexOf(e) < 0) e = e.parentNode;
+    if (!e || e === document.body || e.tagName === "INPUT") { avisa("Aquí no hi ha opcions. Fes el clic dret sobre una targeta."); return; }
+    if (e !== ACT) { RATOLI_FOC = Date.now(); posa(e); }
+    if (e.classList.contains("ct") || e.classList.contains("mw") || e.id === "spot") window.menu();
+    else avisa("Aquesta no té opcions. Fes-hi clic per obrir-la.");
+  };
   var fe = document.createElement("div"), fd = document.createElement("div");
   fe.className = "rt-fl"; fe.innerHTML = IC_R.ant; fd.className = "rt-fl"; fd.innerHTML = IC_R.seg;
   document.body.appendChild(fe); document.body.appendChild(fd);
@@ -4488,7 +4512,7 @@ if (NOU) (function(){
   document.addEventListener("mousemove", function(ev){
     if (ev.clientX === lx && ev.clientY === ly) return; // el contingut s'ha mogut sota el ratolí, no el ratolí
     lx = ev.clientX; ly = ev.clientY;
-    document.body.classList.add("ratoli");
+    document.body.classList.add("ratoli"); posaEnrere();
     var t = ev.target;
     if (t.closest && !t.closest(".rt-fl")) { var f = t.closest(".car-fila"); if (f !== FILA) { FILA = f; } posaFletxes(); }
     if (MCU.obert) { var mb = t.closest && t.closest(".mc-bt"); if (mb && +mb.dataset.b !== MCU.bt) { MCU.bt = +mb.dataset.b; marcaBotoCuina(); } return; }
@@ -4508,8 +4532,11 @@ if (NOU) (function(){
     var t = ev.target;
     if (t.closest(".mc-ajuda")) { tancaCuina(); return; }
     if (t.closest(".mc-crono")) { cronoCuina(); return; }
-    var b = t.closest(".mc-bt"); if (!b || !MCU.passos.length) return;
+    var b = t.closest(".mc-bt"); if (!b) return;
+    if (+b.dataset.b === -1) { tancaCuina(); return; }
+    if (!MCU.passos.length) return;
     MCU.bt = +b.dataset.b; marcaBotoCuina();
+    if (MCU.bt === -1) { tancaCuina(); return; }
     if (MCU.bt === 0) pasCuina(-1); else if (MCU.bt === 1) pasCuina(1);
     else { var u = MCU.r.url; tancaCuina(); obreUrl(u); }
   });

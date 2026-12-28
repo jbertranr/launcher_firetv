@@ -169,8 +169,9 @@ class ReproductorActivity : Activity() {
     }
 
 
-    // Ratolí: botó dret = Enrere (primer tanca la graella), la rodeta canvia de canal (amb la graella oberta, la fa córrer)
-    private val ratoli = Ratoli.Vigilant { enrere() }
+    // Ratolí: la rodeta canvia de canal (amb la graella oberta, la fa córrer)
+    // Botó dret = opcions: obre o tanca la graella de canals
+    private val ratoli = Ratoli.Vigilant { if (graella?.visibility == android.view.View.VISIBLE) tancaGraella() else obreGraella() }
     private var botoEnrere: Ratoli.BotoEnrere? = null
     private var rodaT = 0L
     private fun enrere() { if (graella?.visibility == android.view.View.VISIBLE) tancaGraella() else finish() }
