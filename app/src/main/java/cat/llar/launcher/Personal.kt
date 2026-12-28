@@ -236,7 +236,7 @@ return fetch('/'+k+'/entra',{method:'POST',headers:{'Content-Type':'application/
 .then(function(r){diu(r.msg,r.ok);if(r.ok){$('reg').hidden=true;$('alt').hidden=true;$('bt').hidden=true;$('rl').value='';$('rad').hidden=!!(E.radar||o.radar);
 if(!$('rad').hidden){$('br').hidden=false;$('radt').textContent='Encara pots connectar el Radar: al Panell de control > Sistema > maite TV, «Copia l\'enllaç», i enganxa\'l aquí.';}else $('br').hidden=true;
 if(o.radar)E.radar=true;}else if(r.propi===false){$('alt').hidden=false;$('bt').hidden=false;$('bt').textContent='Obre amb el codi';}return r;})
-.catch(function(){diu('No arribo a la tele. Torna a escanejar el codi.',false);});}
+.catch(function(){diu('No arribo a la tele. A la tele, obre el teu espai, ves a «El meu espai», prem «Connecta el Radar» i torna a escanejar el codi.',false);});}
 fetch('/'+k+'/estat').then(function(r){return r.json();}).then(function(e){E=e;
 Array.prototype.forEach.call(document.querySelectorAll('.nm'),function(x){x.textContent=e.nom;});
 if(!e.registrat){$('cap').innerHTML='<p>Espai de <b></b> a la tele.</p>';$('cap').querySelector('b').textContent=e.nom;$('reg').hidden=false;$('rad').hidden=false;$('bt').hidden=false;

@@ -121,7 +121,8 @@ class MainActivity : Activity() {
     override fun onPause() {
         davant = false
         copiaMobil.atura()
-        personal.atura()
+        // L'espai personal no s'atura aquí: si la tele posa l'estalvi de pantalla mentre copies l'enllaç del Radar,
+        // la pàgina del mòbil ha de continuar funcionant (s'atura sola al cap de 15 minuts o en sortir de l'espai)
         if (::web.isInitialized) {
             web.evaluateJavascript("window.enMarxar && window.enMarxar()", null)
             web.onPause()

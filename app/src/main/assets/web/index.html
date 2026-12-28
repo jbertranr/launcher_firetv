@@ -2420,6 +2420,7 @@ function obreCar(tipus, bat){
 }
 function tancaCar(){
   if (!$("pcar").classList.contains("obert")) return false;
+  if (CAR === "personal" && L.personalAtura) L.personalAtura();
   $("pcar").classList.remove("obert", "tele", "bat"); CAR = null; MODE_BAT = false; aturaPrevia(); aturaMiniatura();
   if (NOU) refaInici();
   var els=rajolesInici(); posa(els[ultima()]||els[0]); return true;
@@ -2932,7 +2933,8 @@ window.personalAvis = function(s, tipus){
   if (s !== SESSIO.id || tipus !== "obert") return;
   var m = $("cm-msg"); if (m) m.textContent = "Fet. Obrint les teves coses...";
   setTimeout(function(){
-    tancaCopiaMobil();
+    // Es tanca el codi però la pàgina del mòbil continua funcionant (per enganxar-hi després l'enllaç del Radar)
+    var o = $("cmob"); if (o && o.dataset.mode === "personal") { o.classList.remove("obert"); o.dataset.mode = ""; }
     if (CAR === "personal" && $("pcar").classList.contains("obert")) { HEROI = null; pintaCar(); carregaRadar(true); }
     else { obreCar("personal"); carregaRadar(true); }
   }, 900);
