@@ -55,6 +55,11 @@ class MainActivity : Activity() {
             File(filesDir, "llibre"), { nom -> runOnUiThread { if (::web.isInitialized) web.evaluateJavascript("window.fotoLlibreRebuda && window.fotoLlibreRebuda(" + JSONObject.quote(nom) + ")", null) } })
     }
 
+    /** Espai personal de cada sessió (Proves): mòbil registrat un cop i enllaç privat del Radar. */
+    private val personal by lazy {
+        Personal(this) { s, tipus -> runOnUiThread { if (::web.isInitialized) web.evaluateJavascript("window.personalAvis && window.personalAvis(" + JSONObject.quote(s) + "," + JSONObject.quote(tipus) + ")", null) } }
+    }
+
     @SuppressLint("SetJavaScriptEnabled")
     private fun fitxerPrefs() = File(Environment.getExternalStorageDirectory(), "Cuina/preferencies.json")
     private fun potEscriure() = Build.VERSION.SDK_INT < 23 ||
@@ -116,6 +121,7 @@ class MainActivity : Activity() {
     override fun onPause() {
         davant = false
         copiaMobil.atura()
+        personal.atura()
         if (::web.isInitialized) {
             web.evaluateJavascript("window.enMarxar && window.enMarxar()", null)
             web.onPause()
@@ -200,6 +206,33 @@ class MainActivity : Activity() {
 
         @JavascriptInterface
         fun copiaAtura() { copiaMobil.atura() }
+
+        /** Espai personal: {"registrat", "obert", "radar"} de la sessió. */
+        @JavascriptInterface
+        fun personalEstat(s: String): String = personal.estat(s)
+
+        /** Espai personal: engega la pàgina del mòbil i torna {"url", "qr"}. */
+        @JavascriptInterface
+        fun personalEngega(s: String, nom: String): String = personal.engega(s, nom)
+
+        @JavascriptInterface
+        fun personalAtura() { personal.atura() }
+
+        @JavascriptInterface
+        fun personalBloqueja(s: String) { personal.bloqueja(s) }
+
+        @JavascriptInterface
+        fun personalTreuRadar(s: String) { personal.treuRadar(s) }
+
+        /** Ofertes del Radar de la sessió: les torna amb window.textRemot("radar:<sessio>", text). */
+        @JavascriptInterface
+        fun personalRadar(s: String, nou: Boolean) {
+            Thread { enviaText("radar:$s", personal.radar(s, nou)) }.start()
+        }
+
+        /** Codi QR d'un text (per continuar una oferta al mòbil). */
+        @JavascriptInterface
+        fun codiQr(text: String): String = try { Personal.qr(text, 300) } catch (e: Exception) { "" }
 
         @JavascriptInterface
         fun copiaAmbFotos(si: Boolean) { copiaMobil.ambFotos = si }

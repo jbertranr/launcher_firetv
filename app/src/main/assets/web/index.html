@@ -253,6 +253,20 @@ body.nou .marca-inici{position:fixed;right:-2vw;bottom:-3vw;z-index:0}
 .ct.tv.cf2 .im .rn{position:absolute;left:0;right:0;bottom:0;padding:.6vw .9vw;font-size:1.1vw;font-weight:600;color:#fff;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ct.tv.cf2 .im .rn b{font-weight:600}
 .ct.tv.cf2 .tx{visibility:hidden}
+/* Espai personal (Proves): targetes d'oferta del Radar */
+.ct.tv.pr2 .im .pr-et{left:.8vw;top:.6vw;font-size:.95vw;font-weight:600;color:rgba(255,255,255,.85);text-transform:uppercase;letter-spacing:.05vw}
+.ct.tv.pr2 .im .pr-pt{right:.7vw;top:.5vw;font-size:1.05vw;font-weight:700;color:#fff;background:rgba(0,0,0,.28);border-radius:.6vw;padding:.1vw .5vw}
+.ct.tv.pr2 .im .pr-ti{left:.8vw;right:.8vw;top:2.1vw;font-size:1.15vw;font-weight:600;line-height:1.2;color:#fff;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ct.tv.pr2 .im .rn{font-weight:400;color:rgba(255,255,255,.8);font-size:.95vw}
+.ct.tv.pr2 .im .pr-ti ~ .rn b{font-weight:500}
+.ct.tv.pr2 .im img.pr-fv{display:none;left:50%;top:40%;transform:translate(-50%,-50%);width:3.6vw;height:3.6vw;background:#fff;border-radius:.8vw;padding:.4vw}
+.ct.tv.pr2 .im img.lg{left:50%;top:42%;transform:translate(-50%,-50%)}
+.ct.tv.pr2 .im .ac .lt{position:static;font-size:2.6vw}
+.hr-nm.pr-nm{font-size:2.4vw;line-height:1.15;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#cmob .pr-of .cm-tit{font-size:2.2vw;line-height:1.2}
+#cmob .pr-dm{margin:0 0 1vw;color:#d5dbe7}
+#cmob .pr-rs{margin:1.2vw 0;font-size:1.3vw;line-height:1.5;color:#c7cfdd;max-height:14vw;overflow:hidden}
+#cmob .hr-xips{margin-bottom:.6vw}
 .rec-pant .ac svg{fill:rgba(255,255,255,.85)}
 
 /* Proves: Receptes amb la lupa i la vista gran més petita, perquè hi càpiguen tres files */
@@ -989,6 +1003,14 @@ if (PROVES) document.body.classList.add("proves");
 if (NOU) document.body.classList.add("nou");
 var L = REAL ? window.Llancador : {
   fotosLlibre: function(){ return JSON.stringify(window.FOTOS_PREVIA || {}); },
+  // Espai personal a la vista prèvia: sense mòbil ni Radar de veritat (window.PERS_PREVIA i window.RADAR_PREVIA, si hi són)
+  personalEstat: function(){ return JSON.stringify(window.PERS_PREVIA || {registrat:false, obert:false, radar:false}); },
+  personalEngega: function(){ return "{}"; },
+  personalAtura: function(){},
+  personalBloqueja: function(){ if (window.PERS_PREVIA) window.PERS_PREVIA.obert = false; },
+  personalTreuRadar: function(){},
+  personalRadar: function(s){ setTimeout(function(){ window.textRemot("radar:" + s, window.RADAR_PREVIA ? JSON.stringify(window.RADAR_PREVIA) : null); }, 300); },
+  codiQr: function(){ return ""; },
   config: function(){ return window.CONFIG_PREVIA ? JSON.stringify(window.CONFIG_PREVIA) : null; },
   origenConfig: function(){ return JSON.stringify({ruta:"(vista prèvia)", existeix:false, versio: window.VERSIO_PREVIA || "vista prèvia"}); },
   obreApp: function(p){ avisa("A la tele s'obriria l'aplicació " + JSON.parse(p)[0]); return true; },
@@ -1040,7 +1062,7 @@ var SESSIONS = [
   {id:"arnau", nom:"Arnau", c:"#46a758", sense:[]}
 ];
 var CLAUS_PERSONALS = ["fons", "webs", "ultima", "ultima-proves", "us-apps", "us-webs", "fav-apps", "fav-webs", "us-canals", "fav-canals",
-  "us-receptes", "fav-receptes", "rec-extres", "cerques", "cerques-rec", "cerques-web"];
+  "us-receptes", "fav-receptes", "rec-extres", "cerques", "cerques-rec", "cerques-web", "personal-tria"];
 var LS = (function(){
   var g = Storage.prototype.getItem, s = Storage.prototype.setItem, r = Storage.prototype.removeItem;
   return {get: function(k){ return g.call(localStorage, k); }, set: function(k, v){ s.call(localStorage, k, v); }, treu: function(k){ r.call(localStorage, k); }};
@@ -1220,6 +1242,8 @@ function pintaInici2(cfg){
     if (r.id === "apps") return Object.assign({}, r, {descripcio:"Les instal·lades"});
     return r;
   });
+  // Proves: el botó personal de la sessió («Les coses de Jordi»)
+  if (PROVES) RAJ.push({id:"personal", nom:SESSIO.nom, tipus:"personal", icona:"persona", color:SESSIO.c, descripcio:"Les teves coses i el Radar"});
   var cfgI = (cfg.rajoles || []).filter(function(r){ return r.tipus === "ajustos"; })[0] || {id:"configuracio", nom:"Configuració", tipus:"ajustos"};
   RAJ.push(Object.assign({}, cfgI, {i2:"cfg"}));
   // Proves: el canvi entre Proves i la principal és dins de Configuració
@@ -1233,7 +1257,7 @@ function pintaInici2(cfg){
   if (teSeccio("receptes")) { up.appendChild(targetaDarreraRecepta()); up.appendChild(col); col.appendChild(targetaDarrerCanal()); col.appendChild(targetaDarreraWeb()); }
   else { up.appendChild(targetaDarrerCanalGran()); up.appendChild(col); col.appendChild(targetaDarreraWeb()); col.appendChild(targetaDarreraApp()); }
   var sec = document.createElement("div"); sec.className = "i2-sec"; g.appendChild(sec);
-  if (BATUTS_ON) sec.style.gridTemplateColumns = "repeat(" + RAJ.filter(function(r){ return !r.i2 && !(r.id === "apps" && NOU); }).length + ",1fr)";
+  if (BATUTS_ON || PROVES) sec.style.gridTemplateColumns = "repeat(" + RAJ.filter(function(r){ return !r.i2 && !(r.id === "apps" && NOU); }).length + ",1fr)";
   var baix = document.createElement("div"); baix.className = "i2-baix"; g.appendChild(baix);
   RAJ.forEach(function(r, i){
     var el = document.createElement("div"); el.tabIndex = 0;
@@ -1323,6 +1347,7 @@ function obre(i){
   localStorage.setItem(PROVES ? "ultima-proves" : "ultima", i);
   if (r.tipus==="proves") { location.href = location.pathname + (PROVES ? "" : "?proves=1"); return; }
   if (NOU && r.tipus==="apps") { obreCar("apps"); return; }
+  if (r.tipus==="personal") { obrePersonal(); return; }
   if (NOU && r.tipus==="tele") { obreCar("canals"); return; }
   if (NOU && r.tipus==="webs") { recullPendents(); obreCar("webs"); return; }
   if (r.tipus==="app") { if (r.paquets && r.paquets[0]) anota("apps", r.paquets[0], r.nom); L.obreApp(JSON.stringify(r.paquets||[])); }
@@ -1544,6 +1569,7 @@ window.textRemot = function(clau, text){
   if (clau.indexOf("rfot:") === 0) { rebFoto(clau, text); return; }
   if (clau.indexOf("rcui:") === 0) { rebCuina(clau, text); return; }
   if (clau.indexOf("rtra:") === 0) { rebTraduccio(clau, text); return; }
+  if (clau.indexOf("radar:") === 0) { rebRadar(clau, text); return; }
   if (clau !== "receptes") return;
   ocupat("rec");
   if (!text) { if (!REC && CAR === "receptes") avisa("No s'han pogut baixar les receptes. Comprova la connexió a internet."); return; }
@@ -2221,6 +2247,7 @@ function alFocus(el){
   if (el && CAR === "fons" && $("pcar").classList.contains("obert")) { alFocusFons(el); return; }
   if (el && CAR === "receptes" && $("pcar").classList.contains("obert")) { alFocusRecepta(el); return; }
   if (el && CAR === "config" && $("pcar").classList.contains("obert")) { alFocusConfig(el); return; }
+  if (el && CAR === "personal" && $("pcar").classList.contains("obert")) { alFocusPersonal(el); return; }
   if (!el || !el.classList.contains("ct") || CAR !== "webs" || !$("pcar").classList.contains("obert")) return;
   var clau = el.dataset.clau || ""; if (clau === HEROI) return; HEROI = clau;
   var h = $("car-heroi"), aj = '<div class="hr-aj"><b>OK</b> obre · <b>☰</b> preferides i opcions</div>';
@@ -2245,6 +2272,7 @@ function elementsCar(){
   if (CAR === "fons") return elementsFons();
   if (CAR === "receptes") return elementsReceptes();
   if (CAR === "config") return elementsConfig();
+  if (CAR === "personal") return elementsPersonal();
   if (CAR === "apps") {
     var a = []; try { a = JSON.parse(L.apps()); } catch(e){}
     return a.map(function(x){ return {clau:x.paquet, nom:x.nom}; });
@@ -2257,6 +2285,7 @@ function targetaCar(x, fila){
   if (CAR === "fons") return targetaFons(x, fila);
   if (CAR === "receptes") return targetaRecepta(x, fila);
   if (CAR === "config") return targetaConfig(x, fila);
+  if (CAR === "personal") return targetaPersonal(x, fila);
   var el = document.createElement("div"); el.className = "ct"; el.tabIndex = 0; el.dataset.clau = x.clau; el.dataset.fila = fila;
   if (preferides(CAR).indexOf(x.clau) >= 0) el.classList.add("fav");
   if (CAR === "apps") {
@@ -2287,7 +2316,7 @@ function pintaCar(){
   var fav = preferides(CAR).filter(function(k){ return per[k]; }).map(function(k){ return per[k]; });
   var darreres = amb.slice().sort(function(a, b){ return (us[b].t||0) - (us[a].t||0); }).slice(0, 12).map(function(k){ return per[k]; });
   var mes = amb.slice().sort(function(a, b){ return (us[b].n||0) - (us[a].n||0) || (us[b].t||0) - (us[a].t||0); }).slice(0, 12).map(function(k){ return per[k]; });
-  var files = CAR === "canals" ? filesCanals(tots, fav, darreres, mes) : CAR === "fons" ? filesFons(tots) : CAR === "receptes" ? filesReceptes(tots, fav, darreres) : CAR === "config" ? filesConfig(tots) : [
+  var files = CAR === "canals" ? filesCanals(tots, fav, darreres, mes) : CAR === "fons" ? filesFons(tots) : CAR === "receptes" ? filesReceptes(tots, fav, darreres) : CAR === "config" ? filesConfig(tots) : CAR === "personal" ? filesPersonal(tots) : [
     {id:"fav", ic: NOU ? "cor" : "estrella", c: NOU ? "var(--cor)" : "#f2a93b", tit: CAR === "webs" && NOU ? "Webs favorites" : "Preferides", sub: fav.length ? "les que tries tu" : "", el: fav,
      buit: "Encara no n'hi ha. Ves a qualsevol " + (CAR === "apps" ? "aplicació" : "web") + " d'aquí sota i prem ☰ (el botó de les tres ratlles) per posar-la aquí."},
     {id:"dar", ic:"rellotge", c:"#3e9bf0", tit: CAR === "webs" && NOU ? "Consultades darrerament" : "Fetes servir darrerament", el: darreres, buit: "Quan n'obris alguna des de maite TV, sortirà aquí."},
@@ -2363,7 +2392,7 @@ function obreCar(tipus, bat){
   MODE_BAT = tipus === "receptes" && !!bat && BATUTS_ON;
   if (tipus === "config") comprovaVersioConfig();
   CAR = tipus; ACT = null; CAR_ACT = null; HEROI = null; ENTRADA = true;
-  $("car-titol").textContent = tipus === "apps" ? "Aplicacions" : tipus === "canals" ? "TeleMaite" : tipus === "fons" ? "Fons de pantalla" : tipus === "receptes" ? "Receptes" : tipus === "config" ? "Configuració" : NOU ? "Internet" : "Les meves webs";
+  $("car-titol").textContent = tipus === "apps" ? "Aplicacions" : tipus === "canals" ? "TeleMaite" : tipus === "fons" ? "Fons de pantalla" : tipus === "receptes" ? "Receptes" : tipus === "config" ? "Configuració" : tipus === "personal" ? "Les coses de " + SESSIO.nom : NOU ? "Internet" : "Les meves webs";
   if (tipus === "canals") obreCanalsProves();
   if (tipus === "receptes" && NOU) setTimeout(completaFotos, 1500);
   var pp = $("pcar").querySelector(".pc-peu span");
@@ -2398,7 +2427,7 @@ function tancaCar(){
 function menuCar(el){
   CAR_ACT = el;
   var clau = el.dataset.clau; if (!clau || clau === "+afegeix") return;
-  if (CAR === "fons" || CAR === "config") return;
+  if (CAR === "fons" || CAR === "config" || CAR === "personal") return;
   if (CAR === "receptes" && NOU) {
     if (clau.indexOf("acc:") === 0) return;
     var si = canviaAgrada(clau); avisa(si ? "T'agrada: és a «Receptes que m'agraden»" : "Ja no és a «Receptes que m'agraden»");
@@ -2844,6 +2873,7 @@ function alFocusTv(el){
 function obreCopiaMobil(){
   var o = $("cmob");
   if (!o) { o = document.createElement("div"); o.id = "cmob"; document.body.appendChild(o); }
+  o.dataset.mode = "";
   try { if (L.copiaAmbFotos) L.copiaAmbFotos(!!PROVES); } catch(e){}
   var d = {}; try { d = JSON.parse(L.copiaEngega ? L.copiaEngega(window.dadesCopia ? window.dadesCopia() : "{}") || "{}" : "{}"); } catch(e){}
   o.innerHTML = '<div class="cm-caixa"><div class="cm-tx"><div class="tv-gr">Desa o recupera una còpia</div><div class="cm-tit">Escaneja el codi amb el mòbil</div>' +
@@ -2855,8 +2885,225 @@ function obreCopiaMobil(){
 }
 function tancaCopiaMobil(){
   var o = $("cmob"); if (!o || !o.classList.contains("obert")) return false;
-  o.classList.remove("obert"); if (L.copiaAtura) L.copiaAtura(); return true;
+  o.classList.remove("obert"); if (L.copiaAtura) L.copiaAtura(); if (L.personalAtura) L.personalAtura();
+  var m = o.dataset.mode; o.dataset.mode = "";
+  if (m === "oferta" && CAR === "personal" && ACT) posa(ACT);
+  return true;
 }
+/* ---------- Proves: «Les coses de <persona>». Espai personal de cada sessió ----------
+   S'obre amb el mòbil registrat un sol cop (la tele en guarda només el resum de la clau) i queda obert fins que
+   es prem «Bloqueja». Hi surten el Radar de la persona (només per consultar) i els seus preferits; cadascú tria
+   quines files hi vol. L'enllaç privat del Radar només el sap la part nativa de la tele: no és a la pàgina ni al
+   repositori, i les ofertes no entren a cap còpia de seguretat. */
+var PERS_SECCIONS = [
+  {id:"radar", nom:"Radar", ic:"grafic", c:"#ea5b2a", desc:"Les teves ofertes de feina, ONG, hackatons, formació i viatges, per consultar."},
+  {id:"webs", nom:"Webs favorites", ic:"navegador", c:"#4f6bd8", desc:"Les webs que tens al cor a Internet."},
+  {id:"apps", nom:"Aplicacions preferides", ic:"apps", c:"#46a758", desc:"Les aplicacions que has posat a les preferides."},
+  {id:"canals", nom:"Canals preferits", ic:"antena", c:"#d6409f", desc:"Els canals de TeleMaite que tens al cor."}
+];
+var PERS_MODULS = {Feines:"#3e9bf0", ONG:"#46a758", Hackatons:"#9b6cf0", "Formació":"#f2a93b", Viatges:"#12a594", Cotxes:"#8b95a1", Furgonetes:"#8b95a1"};
+var RADAR = {dades:null, carregant:false, error:"", sessio:""};
+function persTria(){ var t = llegeix("personal-tria", null); return Array.isArray(t) ? t : PERS_SECCIONS.map(function(s){ return s.id; }); }
+function persEstat(){ var e = {}; try { e = JSON.parse(L.personalEstat ? L.personalEstat(SESSIO.id) : "{}") || {}; } catch(x){} return e; }
+function obrePersonal(){
+  if (!L.personalEstat) { avisa("L'espai personal només funciona a la tele"); return; }
+  var e = persEstat();
+  if (!e.obert) { obreRegistreMobil(e); return; }
+  obreCar("personal"); carregaRadar(false);
+}
+/* Codi QR per registrar el mòbil (o tornar a obrir l'espai, o connectar-hi el Radar) */
+function obreRegistreMobil(e){
+  e = e || persEstat();
+  var o = $("cmob");
+  if (!o) { o = document.createElement("div"); o.id = "cmob"; document.body.appendChild(o); }
+  var d = {}; try { d = JSON.parse(L.personalEngega(SESSIO.id, SESSIO.nom) || "{}"); } catch(x){}
+  var tit = !e.registrat ? "Registra el teu mòbil" : !e.obert ? "Obre-ho amb el teu mòbil" : "Connecta el Radar des del mòbil";
+  var pas = !e.registrat ? '<li>Escaneja el codi amb el mòbil de ' + esc(SESSIO.nom) + ' (a la mateixa wifi que la tele).</li><li>Tria un codi de reserva de quatre xifres, per si un dia canvies de mòbil.</li><li>Si vols el Radar a la tele, enganxa-hi l\'enllaç que trobaràs al Radar, a Panell de control &gt; Sistema &gt; maite TV.</li><li>Només es fa un cop: després, l\'espai queda obert fins que el bloquegis.</li>'
+    : !e.obert ? '<li>Escaneja el codi amb el mòbil que vas registrar: s\'obre sol, sense fer res més.</li><li>Si has canviat de mòbil, escriu-hi el codi de reserva.</li>'
+    : '<li>Escaneja el codi amb el teu mòbil.</li><li>Al Radar, ves a Panell de control &gt; Sistema &gt; maite TV i prem «Copia l\'enllaç».</li><li>Enganxa\'l a la pàgina del mòbil i prem «Connecta el Radar».</li>';
+  o.innerHTML = '<div class="cm-caixa"><div class="cm-tx"><div class="tv-gr">Les coses de ' + esc(SESSIO.nom) + '</div><div class="cm-tit">' + tit + '</div>' +
+    (d.url ? '<ol>' + pas + '</ol><div class="cm-url">' + esc(d.url.replace(/\/[^\/]+$/, "/...")) + '</div>' : '<p>La tele no és a cap wifi, o no s\'ha pogut obrir la connexió. Comprova la wifi i torna-ho a provar.</p>') +
+    '<div class="cm-pista"><b>Enrere</b> per tancar. En tancar, el codi deixa de funcionar.</div><div class="cm-msg" id="cm-msg"></div></div>' +
+    (d.qr ? '<img class="cm-qr" alt="" src="' + d.qr + '">' : '') + '</div>';
+  o.dataset.mode = "personal";
+  o.classList.add("obert");
+}
+window.personalAvis = function(s, tipus){
+  if (s !== SESSIO.id || tipus !== "obert") return;
+  var m = $("cm-msg"); if (m) m.textContent = "Fet. Obrint les teves coses...";
+  setTimeout(function(){
+    tancaCopiaMobil();
+    if (CAR === "personal" && $("pcar").classList.contains("obert")) { HEROI = null; pintaCar(); carregaRadar(true); }
+    else { obreCar("personal"); carregaRadar(true); }
+  }, 900);
+};
+function carregaRadar(nou){
+  var e = persEstat();
+  if (!e.radar || persTria().indexOf("radar") < 0 || !L.personalRadar) return;
+  if (!RADAR.dades && RADAR.sessio !== SESSIO.id) {
+    RADAR.sessio = SESSIO.id;
+    try { var c = JSON.parse(LS.get("radar-cau." + SESSIO.id) || "null"); if (c && c.ok) RADAR.dades = c; } catch(x){}
+  }
+  RADAR.carregant = true; RADAR.error = "";
+  try { L.personalRadar(SESSIO.id, !!nou); } catch(x){ RADAR.carregant = false; }
+}
+function rebRadar(clau, text){
+  if (clau !== "radar:" + SESSIO.id) return;
+  RADAR.carregant = false;
+  var d = null; try { d = JSON.parse(text || "null"); } catch(x){}
+  if (d && d.ok) { RADAR.dades = d; RADAR.error = ""; try { LS.set("radar-cau." + SESSIO.id, text); } catch(x){} }
+  else RADAR.error = d && d.error ? d.error : "No he pogut parlar amb el Radar. Comprova la connexió a internet.";
+  if (CAR === "personal" && $("pcar").classList.contains("obert")) pintaCar();
+}
+function diesFins(iso){ if (!iso) return null; var d = new Date(iso + "T23:59:00"); return isNaN(d) ? null : Math.ceil((d - Date.now()) / 86400000); }
+function quanTanca(o, d){ var surt = /^anada/i.test(o.data || ""); return d === 0 ? (surt ? "Surt avui" : "Tanca avui") : (surt ? "Surt en " : "Tanca en ") + d + (d === 1 ? " dia" : " dies"); }
+function esNova(o){ var d = diesFins(o.deteccio); return d !== null && d >= -7; }
+function ordreOfertes(a, b){
+  var na = esNova(a) ? 1 : 0, nb = esNova(b) ? 1 : 0; if (na !== nb) return nb - na;
+  var la = diesFins(a.limit), lb = diesFins(b.limit); la = la === null || la < 0 ? 9999 : la; lb = lb === null || lb < 0 ? 9999 : lb;
+  if (la !== lb) return la - lb;
+  return (b.punts || 0) - (a.punts || 0);
+}
+function elementsPersonal(){
+  var tria = persTria(), el = [];
+  if (tria.indexOf("radar") >= 0 && RADAR.dades) RADAR.dades.items.forEach(function(o, i){
+    var d = diesFins(o.limit); if (d !== null && d < 0) return; // ja ha tancat
+    el.push({clau:"of:" + o.modul + ":" + o.codi, tipus:"of", o:o, nom:o.titol});
+  });
+  if (tria.indexOf("webs") >= 0) { var w = mevesWebs(), pw = {}; w.forEach(function(x){ pw[x.url] = x; });
+    preferides("webs").forEach(function(k){ if (pw[k]) el.push({clau:"w:" + k, tipus:"web", nom:pw[k].nom || domini(k), url:k}); }); }
+  if (tria.indexOf("apps") >= 0) { var a = []; try { a = JSON.parse(L.apps()); } catch(x){} var pa = {}; a.forEach(function(x){ pa[x.paquet] = x; });
+    preferides("apps").forEach(function(k){ if (pa[k]) el.push({clau:"a:" + k, tipus:"app", nom:pa[k].nom, paquet:k}); }); }
+  if (tria.indexOf("canals") >= 0) { var pc = {}; try { elementsCanals().forEach(function(x){ pc[x.clau] = x; }); } catch(x){}
+    preferides("canals").forEach(function(k){ if (pc[k]) el.push({clau:"c:" + k, tipus:"canal", nom:pc[k].nom, canal:pc[k]}); }); }
+  var e = persEstat();
+  PERS_SECCIONS.forEach(function(s){ var on = tria.indexOf(s.id) >= 0;
+    el.push({clau:"cf:t:" + s.id, tipus:"cf", nom:s.nom, ic:s.ic, c: on ? s.c : "#5d6673", gr:"Tria què hi surt",
+      desc: s.desc + (on ? " Ara hi surt: OK per treure-ho." : " Ara no hi surt: OK per posar-ho."), xips:[on ? "Hi surt" : "No hi surt"]}); });
+  if (tria.indexOf("radar") >= 0) el.push({clau:"cf:radar", tipus:"cf", nom: e.radar ? "Actualitza el Radar" : "Connecta el Radar", ic:"grafic", c:"#ea5b2a", gr:"Radar",
+    desc: e.radar ? "Torna a demanar les ofertes al Radar ara mateix. Si no, es fa sol cada vegada que obres aquest espai." : "Encara no hi ha cap enllaç del Radar per a " + SESSIO.nom + ". OK ensenya un codi per enganxar-lo des del mòbil.",
+    xips: RADAR.dades ? ["Darrera lectura " + String(RADAR.dades.data || "").replace("T", " ")] : []});
+  if (e.radar) el.push({clau:"cf:radar-mobil", tipus:"cf", nom:"Canvia l'enllaç del Radar", ic:"teclat", c:"#9b6cf0", gr:"Radar",
+    desc:"Per si al Radar n'has fet un de nou. OK ensenya el codi per enganxar-lo des del mòbil.", xips:[]});
+  el.push({clau:"cf:bloqueja", tipus:"cf", nom:"Bloqueja el meu espai", ic:"persona", c:"#e5484d", gr:"El meu espai",
+    desc:"Per si tens gent a casa. A partir d'ara, per tornar-lo a obrir caldrà el teu mòbil (o el codi de reserva).", xips:[]});
+  return el;
+}
+function filesPersonal(tots){
+  function de(t){ return tots.filter(function(x){ return x.tipus === t; }); }
+  var tria = persTria(), of = de("of"), f = [], e = persEstat();
+  if (tria.indexOf("radar") >= 0) {
+    if (!e.radar) f.push({id:"r-no", ic:"grafic", c:"#ea5b2a", tit:"Radar", el:[], buit:"El Radar encara no hi és connectat. Baixa fins a «El meu espai» i prem «Connecta el Radar»."});
+    else if (!RADAR.dades) f.push({id:"r-no", ic:"grafic", c:"#ea5b2a", tit:"Radar", sub: RADAR.carregant ? "carregant" : "", el:[],
+      buit: RADAR.error || "Demanant les teves ofertes al Radar... Pot trigar uns segons."});
+    else {
+      var top = of.filter(function(x){ var d = diesFins(x.o.limit); return esNova(x.o) || (d !== null && d <= 14); }).sort(function(a, b){ return ordreOfertes(a.o, b.o); }).slice(0, 14);
+      f.push({id:"r-top", ic:"rellotge", c:"#ea5b2a", tit:"Noves i que tanquen aviat", sub: RADAR.carregant ? "actualitzant" : (RADAR.error ? "sense connexió" : ""), el: top,
+        buit:"Ara no n'hi ha cap de nova ni cap que tanqui en dues setmanes."});
+      Object.keys(PERS_MODULS).forEach(function(m){
+        var ll = of.filter(function(x){ return x.o.modul === m; }).sort(function(a, b){ return ordreOfertes(a.o, b.o); });
+        if (ll.length) f.push({id:"r-" + m, ic:"llista", c:PERS_MODULS[m], tit:m, sub: ll.length + "", el: ll});
+      });
+    }
+  }
+  if (tria.indexOf("webs") >= 0) f.push({id:"p-webs", ic:"navegador", c:"#4f6bd8", tit:"Webs favorites", el: de("web"), buit:"A Internet, prem ☰ en una web per posar-la al cor."});
+  if (tria.indexOf("apps") >= 0) f.push({id:"p-apps", ic:"apps", c:"#46a758", tit:"Aplicacions preferides", el: de("app"), buit:"A Aplicacions, prem ☰ en una aplicació per posar-la a les preferides."});
+  if (tria.indexOf("canals") >= 0) f.push({id:"p-canals", ic:"antena", c:"#d6409f", tit:"Canals preferits", el: de("canal"), buit:"A TeleMaite, prem ☰ en un canal per posar-lo al cor."});
+  f.push({id:"p-cfg", ic:"configuracio", c:SESSIO.c, tit:"El meu espai", el: de("cf")});
+  return f;
+}
+function targetaPersonal(x, fila){
+  var el = document.createElement("div"); el.className = "ct tv cf2 pr2"; el.tabIndex = 0; el.dataset.clau = x.clau; el.dataset.fila = fila;
+  var col, cos, peu = "";
+  if (x.tipus === "of") {
+    col = PERS_MODULS[x.o.modul] || "#3e9bf0";
+    var d = diesFins(x.o.limit);
+    var et = esNova(x.o) ? "Nova" : d !== null && d <= 14 ? quanTanca(x.o, d) : x.o.modul;
+    cos = '<span class="pr-et">' + esc(et) + '</span>' + (x.o.punts ? '<span class="pr-pt">' + esc(String(x.o.punts).replace(".", ",")) + '</span>' : '') +
+      '<span class="pr-ti">' + esc(x.o.titol) + '</span>';
+    peu = '<span class="rn"><b>' + esc(x.o.entitat || x.o.modul) + '</b></span>';
+  } else if (x.tipus === "web") {
+    col = colorDe(domini(x.url));
+    cos = '<span class="ac"><span class="lt">' + esc(x.nom.trim().charAt(0).toUpperCase()) + '</span></span><img alt="" class="pr-fv" src="https://www.google.com/s2/favicons?sz=128&domain_url=' + encodeURIComponent(x.url) + '" onload="if(this.naturalWidth>32){this.style.display=\'block\'}">';
+    peu = '<span class="rn"><b>' + esc(x.nom) + '</b></span>';
+  } else if (x.tipus === "app") {
+    col = colorDe(x.paquet);
+    if (!(x.paquet in ICONES)) { try { ICONES[x.paquet] = L.iconaApp ? L.iconaApp(x.paquet) : ""; } catch(e){ ICONES[x.paquet] = ""; } }
+    cos = ICONES[x.paquet] ? '<img class="ap" alt="" src="' + ICONES[x.paquet] + '">' : '<span class="ac">' + IC.apps + '</span>';
+    peu = '<span class="rn"><b>' + esc(x.nom) + '</b></span>';
+  } else if (x.tipus === "canal") {
+    col = colorDe(x.nom); var fl = fonsLogo(x.canal.logo);
+    cos = x.canal.logo ? '<img class="lg" alt="" src="' + esc(x.canal.logo) + '">' : '<span class="ac">' + IC.antena + '</span>';
+    if (fl) col = fl;
+    peu = '<span class="rn"><b>' + esc(x.nom) + '</b></span>';
+  } else {
+    col = x.c; cos = '<span class="ac">' + (IC[x.ic] || IC.app) + '</span>'; peu = '<span class="rn"><b>' + esc(x.nom) + '</b></span>';
+  }
+  el.innerHTML = '<div class="im amb" style="--f:' + col + '">' + cos + peu + '</div><div class="tx"><div class="nm">' + esc(x.nom) + '</div></div>';
+  el.addEventListener("click", function(){
+    posa(el);
+    if (x.tipus === "of") obreOferta(x.o);
+    else if (x.tipus === "web") { anota("webs", x.url, x.nom); obreUrl(x.url); }
+    else if (x.tipus === "app") { anota("apps", x.paquet, x.nom); L.obreApp(JSON.stringify([x.paquet])); }
+    else if (x.tipus === "canal") targetaCanal(x.canal, "inici").click();
+    else if (x.clau.indexOf("cf:t:") === 0) {
+      var id = x.clau.slice(5), t = persTria(), i = t.indexOf(id);
+      if (i >= 0) t.splice(i, 1); else t.push(id);
+      try { localStorage.setItem("personal-tria", JSON.stringify(t)); } catch(e){}
+      avisa(i >= 0 ? x.nom + ": ja no hi surt" : x.nom + ": ara hi surt");
+      if (id === "radar" && i < 0) carregaRadar(false);
+      HEROI = null; pintaCar();
+    }
+    else if (x.clau === "cf:radar") { if (persEstat().radar) { avisa("Demanant les ofertes al Radar..."); carregaRadar(true); pintaCar(); } else obreRegistreMobil(); }
+    else if (x.clau === "cf:radar-mobil") obreRegistreMobil();
+    else if (x.clau === "cf:bloqueja") { if (L.personalBloqueja) L.personalBloqueja(SESSIO.id); RADAR.dades = null; RADAR.sessio = ""; avisa("Bloquejat. Per tornar-hi caldrà el teu mòbil."); tancaCar(); }
+  });
+  return el;
+}
+function textOferta(o){
+  var d = diesFins(o.limit);
+  return [o.entitat, o.lloc, o.modalitat && o.modalitat !== "No indicada" ? o.modalitat : "", o.data].filter(Boolean).join(" · ") ||
+    (d !== null ? "Tanca en " + d + " dies" : "");
+}
+function xipsOferta(o){
+  var d = diesFins(o.limit), x = [];
+  if (esNova(o)) x.push('<span class="pref">' + IC.estrella + 'Nova</span>');
+  if (o.punts) x.push('<span>' + IC.grafic + 'Puntuació ' + esc(String(o.punts).replace(".", ",")) + ' de 10</span>');
+  if (d !== null && d >= 0) x.push('<span>' + IC.rellotge + quanTanca(o, d) + '</span>');
+  if (o.estat === "INTERESSA") x.push('<span class="cor-si">' + IC.cor + 'T\'interessa</span>');
+  return x.join("");
+}
+function alFocusPersonal(el){
+  setTimeout(function(){
+    var fila = el.parentNode, tit = fila && fila.previousElementSibling, cos = $("car-cos");
+    if (tit && tit.classList.contains("car-tit") && cos.contains(tit) && !ratoliRecent()) cos.scrollTo({top: Math.max(0, tit.offsetTop - 4), behavior: "smooth"});
+  }, 0);
+  var clau = el.dataset ? el.dataset.clau || "" : ""; if (clau === HEROI) return; HEROI = clau;
+  var x = null; elementsPersonal().forEach(function(e){ if (e.clau === clau) x = e; });
+  if (!x) { $("car-heroi").innerHTML = ""; return; }
+  var gr, nm, dm, xips = "", c, ic;
+  if (x.tipus === "of") { c = PERS_MODULS[x.o.modul] || "#3e9bf0"; gr = "Radar · " + x.o.modul; nm = x.o.titol; dm = textOferta(x.o); xips = xipsOferta(x.o) + '<span><b>OK</b> el resum i el codi per al mòbil</span>'; ic = IC.grafic; }
+  else if (x.tipus === "cf") { c = x.c; gr = x.gr; nm = x.nom; dm = x.desc; xips = x.xips.map(function(t){ return '<span>' + esc(t) + '</span>'; }).join(""); ic = IC[x.ic]; }
+  else { c = x.tipus === "web" ? "#4f6bd8" : x.tipus === "app" ? "#46a758" : "#d6409f"; gr = x.tipus === "web" ? "Web favorita" : x.tipus === "app" ? "Aplicació preferida" : "Canal preferit"; nm = x.nom; dm = x.tipus === "web" ? domini(x.url) : ""; xips = '<span><b>OK</b> l\'obre</span>'; ic = x.tipus === "web" ? IC.navegador : x.tipus === "app" ? IC.apps : IC.antena; }
+  $("car-llum").style.setProperty("--lc", c);
+  $("car-heroi").innerHTML = '<div class="tv-hr hr-anim"><div class="hr-tx"><div class="tv-gr">' + esc(gr) + '</div><div class="hr-nm' + (x.tipus === "of" ? ' pr-nm' : '') + '">' + esc(nm) + '</div>' +
+    '<div class="hr-dm">' + esc(dm) + '</div><div class="hr-xips">' + xips + '</div></div>' +
+    '<div class="tv-pant rec-pant" style="--c:' + c + '"><span class="ac">' + ic + '</span></div></div>';
+}
+/* Una oferta: el resum i un codi QR per continuar-la al mòbil */
+function obreOferta(o){
+  var el = $("cmob");
+  if (!el) { el = document.createElement("div"); el.id = "cmob"; document.body.appendChild(el); }
+  var qr = ""; try { qr = o.url && L.codiQr ? L.codiQr(o.url) : ""; } catch(e){}
+  el.innerHTML = '<div class="cm-caixa pr-of"><div class="cm-tx"><div class="tv-gr">Radar · ' + esc(o.modul) + (o.codi ? ' · ' + esc(o.codi) : '') + '</div><div class="cm-tit">' + esc(o.titol) + '</div>' +
+    '<p class="pr-dm">' + esc(textOferta(o)) + '</p><div class="hr-xips">' + xipsOferta(o) + '</div>' +
+    (o.resum ? '<p class="pr-rs">' + esc(o.resum) + '</p>' : '') +
+    '<div class="cm-pista">' + (qr ? 'Escaneja el codi per obrir-la al mòbil. ' : '') + '<b>OK</b> l\'obre a la tele · <b>Enrere</b> per tornar</div></div>' +
+    (qr ? '<img class="cm-qr" alt="" src="' + qr + '">' : '') + '</div>';
+  el.dataset.mode = "oferta"; el.dataset.url = o.url || "";
+  el.classList.add("obert");
+}
+
 /* ---------- Proves: Configuració amb el disseny de la Tele ---------- */
 function versioInstallada(){ var c = 0; try { c = L.codiVersio(); } catch(e){} return c; }
 function nomsSeccions(o){
@@ -4310,6 +4557,13 @@ document.addEventListener("keydown",function(ev){
     if (k==="ArrowDown"||c===40) { ev.preventDefault(); if (L.amagaTeclat) L.amagaTeclat(); posa($("cerca-web")); return; }
     if (k==="Escape") { tancaCerca(); return; }
     return; // fletxes laterals i esborrar: les gestiona el camp
+  }
+  // Espai personal: amb una oferta o el codi del mòbil a la pantalla, les fletxes no mouen res i OK obre l'oferta a la tele
+  var cmo = $("cmob");
+  if (cmo && cmo.classList.contains("obert") && (cmo.dataset.mode === "oferta" || cmo.dataset.mode === "personal")) {
+    if (k==="Enter"||c===13||c===23) { ev.preventDefault(); if (cmo.dataset.mode === "oferta" && cmo.dataset.url) { var u = cmo.dataset.url; tancaCopiaMobil(); obreUrl(u); } return; }
+    if (/^Arrow/.test(k) || (c >= 37 && c <= 40)) { ev.preventDefault(); return; }
+    if (k==="Escape"||k==="Backspace") { ev.preventDefault(); tancaCopiaMobil(); return; }
   }
   if(k==="ArrowLeft"||c===37){ mou("e"); ev.preventDefault(); }
   else if(k==="ArrowRight"||c===39){ mou("d"); ev.preventDefault(); }
