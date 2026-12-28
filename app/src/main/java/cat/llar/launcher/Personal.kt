@@ -85,8 +85,20 @@ class Personal(context: Context, private val avis: (String, String) -> Unit) {
     fun radar(s: String, nou: Boolean): String? {
         if (!obert(s)) return null
         val enllac = prefs.getString(k(s, "radar"), null) ?: return null
+        return baixa(enllac + (if (nou) "&nou=1" else "") + "&t=" + System.currentTimeMillis() / 60000)
+    }
+
+    /** «M'interessa» (o desfer-ho) d'una oferta: ho desa al Radar. Torna la resposta del Radar, o null. */
+    fun marca(s: String, modul: String, codi: String, pers: String, id: String, decisio: String): String? {
+        if (!obert(s)) return null
+        val enllac = prefs.getString(k(s, "radar"), null) ?: return null
+        val e = { x: String -> java.net.URLEncoder.encode(x, "UTF-8") }
+        return baixa(enllac + "&accio=marca&modul=" + e(modul) + "&codi=" + e(codi) + "&pers=" + e(pers) + "&id=" + e(id) + "&decisio=" + e(decisio))
+    }
+
+    private fun baixa(adreca: String): String? {
         return try {
-            var u = URL(enllac + (if (nou) "&nou=1" else "") + "&t=" + System.currentTimeMillis() / 60000)
+            var u = URL(adreca)
             var text: String? = null
             for (salt in 0..4) { // script.google.com redirigeix a script.googleusercontent.com
                 val c = u.openConnection() as HttpURLConnection

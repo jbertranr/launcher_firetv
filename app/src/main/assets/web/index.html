@@ -256,7 +256,7 @@ body.nou .marca-inici{position:fixed;right:-2vw;bottom:-3vw;z-index:0}
 /* Espai personal (Proves): targetes d'oferta del Radar */
 .ct.tv.pr2 .im .pr-et{left:.8vw;top:.6vw;font-size:.95vw;font-weight:600;color:rgba(255,255,255,.85);text-transform:uppercase;letter-spacing:.05vw}
 .ct.tv.pr2 .im .pr-pt{right:.7vw;top:.5vw;font-size:1.05vw;font-weight:700;color:#fff;background:rgba(0,0,0,.28);border-radius:.6vw;padding:.1vw .5vw}
-.ct.tv.pr2 .im .pr-ti{left:.8vw;right:.8vw;top:2.1vw;font-size:1.15vw;font-weight:600;line-height:1.2;color:#fff;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ct.tv.pr2 .im .pr-ti{left:.8vw;right:.8vw;top:1.95vw;font-size:1.05vw;font-weight:600;line-height:1.2;color:#fff;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .ct.tv.pr2 .im .rn{font-weight:400;color:rgba(255,255,255,.8);font-size:.95vw}
 .ct.tv.pr2 .im .pr-ti ~ .rn b{font-weight:500}
 .ct.tv.pr2 .im img.pr-fv{display:none;left:50%;top:40%;transform:translate(-50%,-50%);width:3.6vw;height:3.6vw;background:#fff;border-radius:.8vw;padding:.4vw}
@@ -267,6 +267,15 @@ body.nou .marca-inici{position:fixed;right:-2vw;bottom:-3vw;z-index:0}
 #cmob .pr-dm{margin:0 0 1vw;color:#d5dbe7}
 #cmob .pr-rs{margin:1.2vw 0;font-size:1.3vw;line-height:1.5;color:#c7cfdd;max-height:14vw;overflow:hidden}
 #cmob .hr-xips{margin-bottom:.6vw}
+.ct.tv.pr2 .pr-cor{display:inline-flex;vertical-align:-.25vw;margin-right:.4vw;width:1.35vw;height:1.35vw;border-radius:50%;background:#fff;align-items:center;justify-content:center}
+.ct.tv.pr2 .pr-cor svg{width:.85vw;height:.85vw;fill:var(--cor)}
+.ct.tv.pr2 .im .rn.pr-xf{font-size:.95vw;line-height:1.25;color:#fff;background:rgba(0,0,0,.24);padding:.35vw .8vw .4vw;white-space:normal}
+.ct.tv.pr2 .im .rn.pr-xf b{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hr-xips .pr-x b{font-weight:400;opacity:.7;margin-right:.3vw}
+#cmob .pr-fitxa{display:grid;grid-template-columns:repeat(3,1fr);gap:.6vw 1.6vw;margin:0 0 1.2vw;font-size:1.15vw}
+#cmob .pr-fitxa div{min-width:0}#cmob .pr-fitxa span{display:block;color:var(--suau);font-size:.95vw}
+#cmob .pr-fitxa b{display:block;color:#fff;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#cmob .pr-of .cm-tx{max-height:80vh;overflow:hidden}
 .rec-pant .ac svg{fill:rgba(255,255,255,.85)}
 
 /* Proves: Receptes amb la lupa i la vista gran més petita, perquè hi càpiguen tres files */
@@ -1011,6 +1020,7 @@ var L = REAL ? window.Llancador : {
   personalTreuRadar: function(){},
   personalRadar: function(s){ setTimeout(function(){ window.textRemot("radar:" + s, window.RADAR_PREVIA ? JSON.stringify(window.RADAR_PREVIA) : null); }, 300); },
   codiQr: function(){ return ""; },
+  personalMarca: function(s, m, c){ setTimeout(function(){ window.textRemot("radarm:" + s, JSON.stringify({ok:true, modul:m, codi:c})); }, 300); },
   config: function(){ return window.CONFIG_PREVIA ? JSON.stringify(window.CONFIG_PREVIA) : null; },
   origenConfig: function(){ return JSON.stringify({ruta:"(vista prèvia)", existeix:false, versio: window.VERSIO_PREVIA || "vista prèvia"}); },
   obreApp: function(p){ avisa("A la tele s'obriria l'aplicació " + JSON.parse(p)[0]); return true; },
@@ -1570,6 +1580,7 @@ window.textRemot = function(clau, text){
   if (clau.indexOf("rcui:") === 0) { rebCuina(clau, text); return; }
   if (clau.indexOf("rtra:") === 0) { rebTraduccio(clau, text); return; }
   if (clau.indexOf("radar:") === 0) { rebRadar(clau, text); return; }
+  if (clau.indexOf("radarm:") === 0) { rebMarca(clau, text); return; }
   if (clau !== "receptes") return;
   ocupat("rec");
   if (!text) { if (!REC && CAR === "receptes") avisa("No s'han pogut baixar les receptes. Comprova la connexió a internet."); return; }
@@ -2396,8 +2407,8 @@ function obreCar(tipus, bat){
   if (tipus === "canals") obreCanalsProves();
   if (tipus === "receptes" && NOU) setTimeout(completaFotos, 1500);
   var pp = $("pcar").querySelector(".pc-peu span");
-  if (pp) pp.innerHTML = '<b>Fletxes</b> per moure\'t · <b>OK</b> per obrir · <b>☰</b> ' + (tipus === "receptes" && NOU ? "m'agrada" : "opcions") + ' · <b>Enrere</b> per tornar';
-  var bo = $("pcar").querySelector('.pc-bt[data-r="menu"] span'); if (bo) bo.textContent = tipus === "receptes" && NOU ? "M'agrada" : "Opcions";
+  if (pp) pp.innerHTML = '<b>Fletxes</b> per moure\'t · <b>OK</b> per obrir · <b>☰</b> ' + (tipus === "receptes" && NOU ? "m'agrada" : tipus === "personal" ? "m'interessa" : "opcions") + ' · <b>Enrere</b> per tornar';
+  var bo = $("pcar").querySelector('.pc-bt[data-r="menu"] span'); if (bo) bo.textContent = tipus === "receptes" && NOU ? "M'agrada" : tipus === "personal" ? "M'interessa" : "Opcions";
   $("car-ajuda").innerHTML = 'OK obre. Prem <b>☰</b> (el botó de les tres ratlles) per posar-la o treure-la de les preferides' + (tipus === "webs" ? ", o per canviar-li el nom o esborrar-la." : ".");
   if (tipus === "receptes" && NOU) $("car-ajuda").innerHTML = 'OK obre la recepta. Prem <b>☰</b> (el botó de les tres ratlles) per omplir o buidar-ne el cor.';
   if (MODE_BAT) $("car-titol").textContent = "Batuts";
@@ -2428,7 +2439,8 @@ function tancaCar(){
 function menuCar(el){
   CAR_ACT = el;
   var clau = el.dataset.clau; if (!clau || clau === "+afegeix") return;
-  if (CAR === "fons" || CAR === "config" || CAR === "personal") return;
+  if (CAR === "personal") { menuPersonal(el); return; }
+  if (CAR === "fons" || CAR === "config") return;
   if (CAR === "receptes" && NOU) {
     if (clau.indexOf("acc:") === 0) return;
     var si = canviaAgrada(clau); avisa(si ? "T'agrada: és a «Receptes que m'agraden»" : "Ja no és a «Receptes que m'agraden»");
@@ -2949,6 +2961,28 @@ function carregaRadar(nou){
   RADAR.carregant = true; RADAR.error = "";
   try { L.personalRadar(SESSIO.id, !!nou); } catch(x){ RADAR.carregant = false; }
 }
+/* «M'interessa» des de la tele: ☰ (o el botó dret del ratolí) sobre una oferta. Es desa al Radar com a la pàgina de revisió. */
+function menuPersonal(el){
+  var clau = el.dataset.clau || "", x = null;
+  elementsPersonal().forEach(function(e){ if (e.clau === clau) x = e; });
+  if (!x || x.tipus !== "of") { avisa("Aquí no hi ha opcions. El ☰ marca les ofertes del Radar que t'interessen."); return; }
+  var o = x.o, abans = o.estat, ara = abans === "INTERESSA" ? "PER REVISAR" : "INTERESSA";
+  o.estat = ara; o._abans = abans; desaCauRadar();
+  avisa(ara === "INTERESSA" ? "T'interessa: queda desat al Radar" : "Ja no la tens marcada");
+  if (L.personalMarca) try { L.personalMarca(SESSIO.id, o.modul, o.codi, o.pers || "", o.id || "", ara); } catch(e){}
+  HEROI = null; pintaCar();
+  var m = $("cmob"); if (m && m.classList.contains("obert") && m.dataset.mode === "oferta") obreOferta(o);
+}
+function desaCauRadar(){ if (RADAR.dades) try { LS.set("radar-cau." + SESSIO.id, JSON.stringify(RADAR.dades)); } catch(e){} }
+function rebMarca(clau, text){
+  if (clau !== "radarm:" + SESSIO.id) return;
+  var d = null; try { d = JSON.parse(text || "null"); } catch(e){}
+  if (d && d.ok) return;
+  // No s'ha pogut desar: es torna enrere
+  if (RADAR.dades) RADAR.dades.items.forEach(function(o){ if (o._abans != null && (!d || !d.codi || (o.modul === d.modul && o.codi === d.codi))) { o.estat = o._abans; delete o._abans; } });
+  avisa(d && d.error ? d.error : "No he pogut desar-ho al Radar. Comprova la connexió a internet.");
+  desaCauRadar(); if (CAR === "personal" && $("pcar").classList.contains("obert")) { HEROI = null; pintaCar(); }
+}
 function rebRadar(clau, text){
   if (clau !== "radar:" + SESSIO.id) return;
   RADAR.carregant = false;
@@ -3002,6 +3036,9 @@ function filesPersonal(tots){
       var top = of.filter(function(x){ var d = diesFins(x.o.limit); return esNova(x.o) || (d !== null && d <= 14); }).sort(function(a, b){ return ordreOfertes(a.o, b.o); }).slice(0, 14);
       f.push({id:"r-top", ic:"rellotge", c:"#ea5b2a", tit:"Noves i que tanquen aviat", sub: RADAR.carregant ? "actualitzant" : (RADAR.error ? "sense connexió" : ""), el: top,
         buit:"Ara no n'hi ha cap de nova ni cap que tanqui en dues setmanes."});
+      var mi = of.filter(function(x){ return x.o.estat === "INTERESSA"; }).sort(function(a, b){ return ordreOfertes(a.o, b.o); });
+      f.push({id:"r-int", ic:"cor", c:"var(--cor)", tit:"M'interessen", sub: mi.length ? mi.length + "" : "", el: mi,
+        buit:"Prem ☰ (o el botó dret del ratolí) sobre una oferta per marcar-la. Queda desat al Radar."});
       Object.keys(PERS_MODULS).forEach(function(m){
         var ll = of.filter(function(x){ return x.o.modul === m; }).sort(function(a, b){ return ordreOfertes(a.o, b.o); });
         if (ll.length) f.push({id:"r-" + m, ic:"llista", c:PERS_MODULS[m], tit:m, sub: ll.length + "", el: ll});
@@ -3021,9 +3058,10 @@ function targetaPersonal(x, fila){
     col = PERS_MODULS[x.o.modul] || "#3e9bf0";
     var d = diesFins(x.o.limit);
     var et = esNova(x.o) ? "Nova" : d !== null && d <= 14 ? quanTanca(x.o, d) : x.o.modul;
-    cos = '<span class="pr-et">' + esc(et) + '</span>' + (x.o.punts ? '<span class="pr-pt">' + esc(String(x.o.punts).replace(".", ",")) + '</span>' : '') +
+    cos = '<span class="pr-et">' + (x.o.estat === "INTERESSA" ? '<span class="pr-cor">' + IC.cor + '</span>' : '') + esc(et) + '</span>' + (x.o.punts ? '<span class="pr-pt">' + esc(String(x.o.punts).replace(".", ",")) + '</span>' : '') +
       '<span class="pr-ti">' + esc(x.o.titol) + '</span>';
-    peu = '<span class="rn"><b>' + esc(x.o.entitat || x.o.modul) + '</b></span>';
+    var xf = xifresOferta(x.o);
+    peu = '<span class="rn pr-xf">' + (xf.length ? xf.map(function(f){ return '<b>' + esc(f.v) + '</b>'; }).join('') : '<b>' + esc(x.o.entitat || x.o.modul) + '</b>') + '</span>';
   } else if (x.tipus === "web") {
     col = colorDe(domini(x.url));
     cos = '<span class="ac"><span class="lt">' + esc(x.nom.trim().charAt(0).toUpperCase()) + '</span></span><img alt="" class="pr-fv" src="https://www.google.com/s2/favicons?sz=128&domain_url=' + encodeURIComponent(x.url) + '" onload="if(this.naturalWidth>32){this.style.display=\'block\'}">';
@@ -3041,7 +3079,8 @@ function targetaPersonal(x, fila){
   } else {
     col = x.c; cos = '<span class="ac">' + (IC[x.ic] || IC.app) + '</span>'; peu = '<span class="rn"><b>' + esc(x.nom) + '</b></span>';
   }
-  el.innerHTML = '<div class="im amb" style="--f:' + col + '">' + cos + peu + '</div><div class="tx"><div class="nm">' + esc(x.nom) + '</div></div>';
+  el.innerHTML = '<div class="im amb" style="--f:' + col + '">' + cos + peu + '</div><div class="tx"><div class="nm">' + esc(x.nom) + '</div></div>' +
+    '';
   el.addEventListener("click", function(){
     posa(el);
     if (x.tipus === "of") obreOferta(x.o);
@@ -3062,6 +3101,32 @@ function targetaPersonal(x, fila){
   });
   return el;
 }
+/* Dades clau de cada apartat (les que surten a la miniatura i, en xips, a la vista gran) */
+function campOf(o, noms){ var v = ""; (o.camps || []).forEach(function(c){ if (!v && noms.indexOf(c[0]) >= 0) v = c[1]; }); return v; }
+function dataCurta(t){ var m = /(\d{2})\/(\d{2})\/(\d{4})/.exec(t || ""); return m ? m[1] + "/" + m[2] + "/" + m[3].slice(2) : String(t || ""); }
+function eur(n){ return n ? Math.round(n).toLocaleString("es-ES") + " EUR" : ""; }
+function xifresOferta(o){
+  var m = o.modul, x = [];
+  if (m === "Feines" || m === "ONG") {
+    x.push({e:"Termini", v: o.limit ? "fins " + dataCurta(campOf(o, ["Data límit"]) || o.data) : "sense termini"});
+    x.push({e:"Sou", v: campOf(o, ["Sou"]) || "sou no indicat"});
+  } else if (m === "Hackatons") {
+    x.push({e:"Data", v: campOf(o, ["Data límit"]) ? "fins " + dataCurta(campOf(o, ["Data límit"])) : "sense data"});
+    var t = campOf(o, ["Modalitat"]); if (t && t !== "No indicada") x.push({e:"Modalitat", v:t});
+  } else if (m === "Formació") {
+    var mt = campOf(o, ["Matrícula fins"]), ini = campOf(o, ["Inici"]);
+    x.push({e:"Dates", v: mt ? "matrícula fins " + dataCurta(mt) : ini ? "comença " + dataCurta(ini) : "sense data"});
+    var p = campOf(o, ["Preu"]); x.push({e:"Preu", v: p || "preu no indicat"});
+  } else if (m === "Viatges") {
+    var vg = o.viatge || {};
+    x.push({e:"Preu", v: eur(vg.preu) || o.lloc || "preu no indicat"});
+    x.push({e:"Dates", v: vg.anada ? dataCurta(vg.anada) + (vg.tornada ? " - " + dataCurta(vg.tornada) : "") : "sense dates"});
+  } else if (m === "Cotxes" || m === "Furgonetes") {
+    x.push({e:"Preu", v: campOf(o, ["Preu"]) || "preu no indicat"});
+    var km = campOf(o, ["Km"]); x.push({e:"Km", v: km ? km + " km" : "km no indicats"});
+  }
+  return x;
+}
 function textOferta(o){
   var d = diesFins(o.limit);
   return [o.entitat, o.lloc, o.modalitat && o.modalitat !== "No indicada" ? o.modalitat : "", o.data].filter(Boolean).join(" · ") ||
@@ -3069,6 +3134,7 @@ function textOferta(o){
 }
 function xipsOferta(o){
   var d = diesFins(o.limit), x = [];
+  xifresOferta(o).forEach(function(f){ x.push('<span class="pr-x"><b>' + esc(f.e) + '</b> ' + esc(f.v) + '</span>'); });
   if (esNova(o)) x.push('<span class="pref">' + IC.estrella + 'Nova</span>');
   if (o.punts) x.push('<span>' + IC.grafic + 'Puntuació ' + esc(String(o.punts).replace(".", ",")) + ' de 10</span>');
   if (d !== null && d >= 0) x.push('<span>' + IC.rellotge + quanTanca(o, d) + '</span>');
@@ -3084,7 +3150,7 @@ function alFocusPersonal(el){
   var x = null; elementsPersonal().forEach(function(e){ if (e.clau === clau) x = e; });
   if (!x) { $("car-heroi").innerHTML = ""; return; }
   var gr, nm, dm, xips = "", c, ic;
-  if (x.tipus === "of") { c = PERS_MODULS[x.o.modul] || "#3e9bf0"; gr = "Radar · " + x.o.modul; nm = x.o.titol; dm = textOferta(x.o); xips = xipsOferta(x.o) + '<span><b>OK</b> el resum i el codi per al mòbil</span>'; ic = IC.grafic; }
+  if (x.tipus === "of") { c = PERS_MODULS[x.o.modul] || "#3e9bf0"; gr = "Radar · " + x.o.modul; nm = x.o.titol; dm = textOferta(x.o); xips = xipsOferta(x.o) + '<span><b>OK</b> el resum · <b>☰</b> ' + (x.o.estat === "INTERESSA" ? 'ja no m\'interessa' : 'm\'interessa') + '</span>'; ic = IC.grafic; }
   else if (x.tipus === "cf") { c = x.c; gr = x.gr; nm = x.nom; dm = x.desc; xips = x.xips.map(function(t){ return '<span>' + esc(t) + '</span>'; }).join(""); ic = IC[x.ic]; }
   else { c = x.tipus === "web" ? "#4f6bd8" : x.tipus === "app" ? "#46a758" : "#d6409f"; gr = x.tipus === "web" ? "Web favorita" : x.tipus === "app" ? "Aplicació preferida" : "Canal preferit"; nm = x.nom; dm = x.tipus === "web" ? domini(x.url) : ""; xips = '<span><b>OK</b> l\'obre</span>'; ic = x.tipus === "web" ? IC.navegador : x.tipus === "app" ? IC.apps : IC.antena; }
   $("car-llum").style.setProperty("--lc", c);
@@ -3100,7 +3166,8 @@ function obreOferta(o){
   el.innerHTML = '<div class="cm-caixa pr-of"><div class="cm-tx"><div class="tv-gr">Radar · ' + esc(o.modul) + (o.codi ? ' · ' + esc(o.codi) : '') + '</div><div class="cm-tit">' + esc(o.titol) + '</div>' +
     '<p class="pr-dm">' + esc(textOferta(o)) + '</p><div class="hr-xips">' + xipsOferta(o) + '</div>' +
     (o.resum ? '<p class="pr-rs">' + esc(o.resum) + '</p>' : '') +
-    '<div class="cm-pista">' + (qr ? 'Escaneja el codi per obrir-la al mòbil. ' : '') + '<b>OK</b> l\'obre a la tele · <b>Enrere</b> per tornar</div></div>' +
+    ((o.camps || []).length ? '<div class="pr-fitxa">' + o.camps.slice(0, 12).map(function(c){ return '<div><span>' + esc(c[0]) + '</span><b>' + esc(c[1]) + '</b></div>'; }).join("") + '</div>' : '') +
+    '<div class="cm-pista">' + (qr ? 'Escaneja el codi per obrir-la al mòbil. ' : '') + '<b>OK</b> l\'obre a la tele · <b>☰</b> ' + (o.estat === "INTERESSA" ? 'ja no m\'interessa' : 'm\'interessa') + ' · <b>Enrere</b> per tornar</div></div>' +
     (qr ? '<img class="cm-qr" alt="" src="' + qr + '">' : '') + '</div>';
   el.dataset.mode = "oferta"; el.dataset.url = o.url || "";
   el.classList.add("obert");

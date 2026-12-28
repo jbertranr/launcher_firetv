@@ -231,6 +231,12 @@ class MainActivity : Activity() {
             Thread { enviaText("radar:$s", personal.radar(s, nou)) }.start()
         }
 
+        /** «M'interessa» d'una oferta: la resposta arriba amb window.textRemot("radarm:<sessio>", text). */
+        @JavascriptInterface
+        fun personalMarca(s: String, modul: String, codi: String, pers: String, id: String, decisio: String) {
+            Thread { enviaText("radarm:$s", personal.marca(s, modul, codi, pers, id, decisio)) }.start()
+        }
+
         /** Codi QR d'un text (per continuar una oferta al mòbil). */
         @JavascriptInterface
         fun codiQr(text: String): String = try { Personal.qr(text, 300) } catch (e: Exception) { "" }
