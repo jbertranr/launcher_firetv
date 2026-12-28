@@ -151,7 +151,7 @@ button{background:#4f6bd8}input{width:100%;color:#c7cfdd;margin-top:6px}#m{margi
 <div class="c"><h2>Guarda la còpia al mòbil</h2><p>Es baixa un fitxer que pots guardar on vulguis.</p><a class="b" href="copia.json" id="baixa">Baixa la còpia</a><button id="sh" style="display:none">Envia-la per correu</button><p id="ajc">Per enviar-te-la per correu: obre el fitxer baixat a l'aplicació Fitxers (o Descàrregues), prem Comparteix i tria el correu.</p></div>
 <div class="c"><h2>Recupera una còpia a la tele</h2><p>Tria el fitxer que havies guardat. El que hi ha ara a la tele se substituirà per la còpia.</p>
 <input type="file" id="f" accept=".json,application/json"><button id="r">Recupera-la a la tele</button><div id="m"></div></div>
-<div class="c" id="fotos"><h2>Fotos del llibre de batuts i de la Ninja</h2><p>Tria les fotos de les pàgines (els fitxers amb el nom de cada recepta) o les de les instruccions de la Ninja (ninja-ordre.jpg i ninja-guia.jpg). Només es guarden dins la tele: no es pugen enlloc.</p>
+<div class="c" id="fotos"><h2>Fotos del llibre de batuts</h2><p>Tria les fotos de les pàgines (els fitxers amb el nom de cada recepta). Només es guarden dins la tele: no es pugen enlloc.</p>
 <input type="file" id="ff" accept="image/jpeg,image/png" multiple><button id="fe">Envia les fotos a la tele</button><div id="mf"></div></div>
 <script>
 var k=location.pathname.split('/')[1];

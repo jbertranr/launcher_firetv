@@ -831,16 +831,17 @@ body.nou .avis{z-index:70}
 #nja{position:fixed;inset:0;z-index:60;background:#070b18;display:none;flex-direction:column;align-items:center;justify-content:center;padding:2.2vw 6vw 3vw}
 #nja.obert{display:flex}
 #nja .nj-cap{display:flex;gap:1.4vw;align-items:baseline;color:#fff;font-size:1.9vw;margin-bottom:1.2vw}#nja .nj-cap span{font-size:1.2vw;color:#9aa6c4}
-#nja .nj-im{max-width:100%;max-height:78vh;object-fit:contain;border-radius:1vw;box-shadow:0 1vw 3vw rgba(0,0,0,.5)}
-#nja .nj-tx{max-width:80vw;max-height:78vh;overflow:hidden;color:#e7ebf5;font-size:1.5vw;line-height:1.45}
-#nja .nj-ord{margin:0;padding-left:2.4vw;font-size:2vw;line-height:1.6}
-#nja .nj-g{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2vw}#nja .nj-g div{background:rgba(255,255,255,.06);border-radius:1vw;padding:1vw 1.2vw}
-#nja h4{margin:0 0 .6vw;font-size:1.4vw;color:#fff;text-transform:uppercase}#nja .nj-g p{margin:.4vw 0;font-size:1.15vw}
-#nja .nj-c{text-align:center;margin:0 0 1.2vw}#nja .nj-av{margin-top:1.6vw;font-size:1.1vw;color:#9aa6c4}
+#nja .nj-tx{width:86vw;color:#e7ebf5;font-size:1.5vw;line-height:1.45;display:flex;justify-content:center}
+#nja .nj-got{height:74vh;max-width:86vw;font-family:inherit}
+#nja .nj-got .nj-n{font-size:28px;font-weight:700;fill:#10142a}#nja .nj-got .nj-t{font-size:30px;font-weight:700;fill:#fff}#nja .nj-got .nj-d{font-size:22px;fill:#aab4cc}
+#nja .nj-got .nj-rt{font-size:22px;font-weight:700;fill:#fff}#nja .nj-got .nj-max{fill:#ffb547}#nja .nj-got .nj-rs{font-size:18px;fill:#aab4cc}
+#nja .nj-g{display:grid;grid-template-columns:repeat(4,1fr);gap:1.4vw;width:100%}#nja .nj-g div{background:rgba(255,255,255,.06);border-radius:1.2vw;padding:1.6vw 1.4vw}
+#nja .nj-g i{display:block;width:4.4vw;height:4.4vw;color:#dfe5f5;margin-bottom:1vw}#nja .nj-g i svg{width:100%;height:100%}
+#nja h4{margin:0 0 .8vw;font-size:1.6vw;color:#fff}#nja .nj-g p{margin:.6vw 0;font-size:1.3vw}
 #nja .nj-fl{position:absolute;top:50%;transform:translateY(-50%);width:3.4vw;height:3.4vw;border-radius:50%;background:rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;cursor:pointer}
 #nja .nj-fl.e{left:1.4vw}#nja .nj-fl.d{right:1.4vw}#nja .nj-fl svg{width:2vw;height:2vw;fill:#fff}
 #nja .nj-peu{position:absolute;bottom:1vw;font-size:1.1vw;color:#9aa6c4}
-.rec2.rec-nja .im .rf{object-fit:cover}
+.ct.tv.rec2.rec-nja .im .nj-ic{position:absolute;right:.8vw;top:.6vw;color:#fff}.ct.tv.rec2.rec-nja .im .nj-ic svg{width:2.6vw;height:2.6vw;fill:none}
 #mcu .mc-adap{margin-top:auto;display:flex;gap:1vw;align-items:flex-start;padding:1vw 1.4vw;border-radius:1.2vw;background:rgba(124,92,255,.18);border-left:.35vw solid #7c5cff;font-size:1.15vw;line-height:1.35;color:#dfe5f5}
 #mcu .mc-obs + .mc-adap{margin-top:1vw}
 #mcu .mc-adap svg{width:1.6vw;height:1.6vw;flex:none;fill:#b9a8ff;margin-top:.1vw}
@@ -1518,7 +1519,6 @@ function posaFotosLlibre(llista){
   llista.forEach(function(r){ if (r.web === "llibre") { var u = f[String(r.url).split("/").pop()]; if (u) r.foto = u; } });
 }
 window.fotoLlibreRebuda = function(nom){
-  if (/^ninja-/.test(nom)) { avisa("Foto rebuda: instruccions de la Ninja"); if (CAR === "receptes" && MODE_BAT) pintaCar(); return; }
   if (REC && REC.receptes) posaFotosLlibre(REC.receptes);
   var r = REC && REC.receptes && REC.receptes.filter(function(x){ return x.web === "llibre" && String(x.url).split("/").pop() === nom; })[0];
   avisa(r ? "Foto rebuda: " + r.nom : "Foto rebuda, però no és de cap recepta del llibre (" + nom + ")");
@@ -1561,7 +1561,7 @@ function filesBatuts(tots, darreres){
   var nj = bt.filter(function(x){ return x.r.web === "ninja" && x.r.aparell !== "blast"; });
   var njb = bt.filter(function(x){ return x.r.web === "ninja" && x.r.aparell === "blast"; });
   var lb = bt.filter(function(x){ return x.r.web === "llibre"; });
-  var f = [{id:"bnja", ic:"batut", c:"#7c5cff", tit:"Instruccions de la vostra Ninja", sub:"Blast Max, en castellà", el: NINJA_FULLS.map(function(x){ return {clau:"acc:ninja-" + x.id, ninja:x, nom:x.nom}; })}].concat(lb.length ? [{id:"blib", ic:"batut", c:"#2fa3a0", tit:"Llibre «Smoothies», de Fern Green", sub: lb.length + " receptes del llibre (Lunwerg), per fer amb liquadora", el: lb}] : []).concat(njb.length ? [{id:"bnib", ic:"batut", c:"#7c5cff", tit:"De Ninja, per a la portàtil", sub: njb.length + " receptes oficials per a la Ninja Blast, amb bateria com la vostra", el: njb}] : []).concat(nj.length ? [{id:"bnin", ic:"batut", c:"#3e9bf0", tit:"De Ninja, per a altres batedores", sub: nj.length + " receptes oficials de got individual o de batedora gran (en anglès, el mode cuina les tradueix)", el: nj}] : []).concat([{id:"bmev", ic:"cor", c:"#e5484d", tit:"Batuts que m'agraden", sub: meves.length ? meves.length + "" : "", el: meves, buit:"Prem ☰ sobre qualsevol batut per omplir-ne el cor, i sortirà aquí."},
+  var f = [{id:"bnja", ic:"batut", c:"#7c5cff", tit:"Instruccions de la vostra Ninja", sub:"Blast Max: com s'omple el got i com es fa servir", el: NINJA_FULLS.map(function(x){ return {clau:"acc:ninja-" + x.id, ninja:x, nom:x.nom}; })}].concat(lb.length ? [{id:"blib", ic:"batut", c:"#2fa3a0", tit:"Llibre «Smoothies», de Fern Green", sub: lb.length + " receptes del llibre (Lunwerg), per fer amb liquadora", el: lb}] : []).concat(njb.length ? [{id:"bnib", ic:"batut", c:"#7c5cff", tit:"De Ninja, per a la portàtil", sub: njb.length + " receptes oficials per a la Ninja Blast, amb bateria com la vostra", el: njb}] : []).concat(nj.length ? [{id:"bnin", ic:"batut", c:"#3e9bf0", tit:"De Ninja, per a altres batedores", sub: nj.length + " receptes oficials de got individual o de batedora gran (en anglès, el mode cuina les tradueix)", el: nj}] : []).concat([{id:"bmev", ic:"cor", c:"#e5484d", tit:"Batuts que m'agraden", sub: meves.length ? meves.length + "" : "", el: meves, buit:"Prem ☰ sobre qualsevol batut per omplir-ne el cor, i sortirà aquí."},
     {id:"bdar", ic:"rellotge", c:"#3e9bf0", tit:"Fets darrerament", el: dar, buit:"Quan obris un batut, sortirà aquí."}]);
   GRUPS_BAT.forEach(function(g){
     var el = bt.filter(function(x){ return g.re.test(" " + norm((x.r.nom || "") + " " + (x.r.nom_or || "") + " " + (x.r.ing || []).join(" ")) + " "); });
@@ -1570,30 +1570,65 @@ function filesBatuts(tots, darreres){
   f.push({id:"btot", ic:"batut", c:"#5b5bd6", tit:"Tots els batuts", sub: bt.length + " de " + websDeBatuts(bt) + " webs", el: bt});
   return f;
 }
-/* Instruccions de la Ninja Blast Max en castellà. Les fotos (fullets de la marca traduïts) no són al repositori,
-   que és públic: el mòbil les envia a la tele per la wifi de casa, com les del llibre (ninja-ordre.jpg, ninja-guia.jpg).
-   Sense fotos, es mostra el text. */
+/* Instruccions de la Ninja Blast Max (BC251), en català i amb dibuixos propis (sense les fotos del fullet de la marca).
+   Fets a partir del fullet que va venir amb la batedora; les xifres de les ratlles són una estimació (foto del got). */
+function svgGotNinja(){
+  var capes = [
+    {y1:515, y0:440, c:"#5aa9e6", n:"1", t:"Líquid", d:"Aigua, llet o suc, fins a la ratlla MIN"},
+    {y1:440, y0:372, c:"#9a4fb5", n:"2", t:"Fruita fresca", d:"Plàtan, maduixes, mango..."},
+    {y1:372, y0:316, c:"#3f9b4b", n:"3", t:"Verdures de fulla", d:"Espinacs, kale, enciam..."},
+    {y1:316, y0:272, c:"#d39a3a", n:"4", t:"Secs i enganxosos", d:"Llavors, pols, crema de fruits secos"},
+    {y1:272, y0:200, c:"#cfe6f2", n:"5", t:"Gel o congelats, al final", d:"Si n'hi ha molts, una mica més de líquid"}];
+  var g = '<svg class="nj-got" viewBox="0 0 1260 620"><g transform="translate(190,0)"><defs><clipPath id="njc"><path d="M66 90h168v405a20 20 0 0 1-20 20H86a20 20 0 0 1-20-20z"/></clipPath></defs>' +
+    '<rect x="78" y="40" width="144" height="50" rx="12" fill="#3a4256"/><rect x="128" y="24" width="44" height="22" rx="8" fill="#4a5470"/>' +
+    '<g clip-path="url(#njc)"><rect x="60" y="80" width="180" height="440" fill="#1a2238"/>';
+  capes.forEach(function(k, i){
+    g += '<rect x="60" y="' + k.y0 + '" width="180" height="' + (k.y1 - k.y0) + '" fill="' + k.c + '"/>';
+    if (i === 0) for (var j = 0; j < 7; j++) g += '<circle cx="' + (90 + j * 20) + '" cy="' + (500 - (j % 3) * 18) + '" r="4" fill="#ffffff" opacity=".55"/>';
+    if (i === 1) for (var j = 0; j < 8; j++) g += '<circle cx="' + (82 + j * 20) + '" cy="' + (405 + (j % 2) * 18) + '" r="13" fill="' + (j % 2 ? "#c2416b" : "#6c3fa0") + '" opacity=".9"/>';
+    if (i === 2) for (var j = 0; j < 5; j++) g += '<ellipse cx="' + (90 + j * 32) + '" cy="' + (344 + (j % 2) * 8) + '" rx="20" ry="9" transform="rotate(' + (j % 2 ? 25 : -25) + ' ' + (90 + j * 32) + ' 344)" fill="#5fc06b"/>';
+    if (i === 3) for (var j = 0; j < 16; j++) g += '<circle cx="' + (76 + j * 10) + '" cy="' + (288 + (j % 3) * 9) + '" r="2.6" fill="#6b4a1e"/>';
+    if (i === 4) for (var j = 0; j < 6; j++) g += '<rect x="' + (78 + j * 25) + '" y="' + (214 + (j % 2) * 22) + '" width="22" height="22" rx="4" fill="#ffffff" stroke="#9cc6dd" stroke-width="2" transform="rotate(' + (j % 2 ? 12 : -10) + ' ' + (89 + j * 25) + ' ' + (225 + (j % 2) * 22) + ')"/>';
+  });
+  g += '</g><path d="M66 90h168v405a20 20 0 0 1-20 20H86a20 20 0 0 1-20-20z" fill="none" stroke="#c9d3e6" stroke-width="4"/>' +
+    '<path d="M150 515v-30M150 485l-28-10M150 485l28-10" stroke="#e4e8f0" stroke-width="5" stroke-linecap="round"/>' +
+    '<rect x="72" y="520" width="156" height="88" rx="18" fill="#252b3a"/><circle cx="150" cy="564" r="22" fill="none" stroke="#7d879c" stroke-width="4"/>' +
+    '<line x1="20" y1="440" x2="244" y2="440" stroke="#ffffff" stroke-width="3" stroke-dasharray="10 7"/><text x="8" y="436" text-anchor="end" class="nj-rt">MIN</text><text x="8" y="460" text-anchor="end" class="nj-rs">uns 180 ml</text>' +
+    '<line x1="20" y1="170" x2="244" y2="170" stroke="#ffb547" stroke-width="3" stroke-dasharray="10 7"/><text x="8" y="166" text-anchor="end" class="nj-rt nj-max">MAX FILL</text><text x="8" y="190" text-anchor="end" class="nj-rs">uns 480 ml, el màxim</text>';
+  capes.forEach(function(k, i){
+    var ym = (k.y0 + k.y1) / 2, yt = 545 - i * 92;
+    g += '<path d="M240 ' + ym + ' C 330 ' + ym + ', 330 ' + yt + ', 430 ' + yt + '" fill="none" stroke="' + k.c + '" stroke-width="3"/>' +
+      '<circle cx="456" cy="' + yt + '" r="24" fill="' + k.c + '"/><text x="456" y="' + (yt + 9) + '" text-anchor="middle" class="nj-n">' + k.n + '</text>' +
+      '<text x="496" y="' + (yt - 4) + '" class="nj-t">' + k.t + '</text><text x="496" y="' + (yt + 24) + '" class="nj-d">' + k.d + '</text>';
+  });
+  return g + '</g></svg>';
+}
+var NJ_IC = {
+  got: '<svg viewBox="0 0 64 64"><rect x="20" y="4" width="24" height="8" rx="2" fill="currentColor"/><path d="M18 14h28v36H18z" fill="none" stroke="currentColor" stroke-width="3"/><rect x="20" y="40" width="24" height="9" fill="#5aa9e6"/><rect x="20" y="32" width="24" height="8" fill="#9a4fb5"/><rect x="20" y="25" width="24" height="7" fill="#3f9b4b"/><rect x="18" y="52" width="28" height="9" rx="3" fill="currentColor"/></svg>',
+  bat: '<svg viewBox="0 0 64 64"><rect x="6" y="18" width="46" height="28" rx="6" fill="none" stroke="currentColor" stroke-width="4"/><rect x="53" y="26" width="6" height="12" rx="2" fill="currentColor"/><path d="M31 22l-8 12h8l-4 10 12-14h-8l4-8z" fill="#46d17a"/></svg>',
+  dial: '<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="32" cy="32" r="9" fill="none" stroke="currentColor" stroke-width="3"/><path d="M32 6v8M54 44l-7-4M10 44l7-4" stroke="#b9a8ff" stroke-width="5" stroke-linecap="round"/></svg>',
+  cull: '<svg viewBox="0 0 64 64"><ellipse cx="18" cy="44" rx="11" ry="7" transform="rotate(-35 18 44)" fill="none" stroke="currentColor" stroke-width="4"/><path d="M26 38 56 10" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path d="M44 40h12v16H44z" fill="#5aa9e6" opacity=".8"/></svg>',
+  net: '<svg viewBox="0 0 64 64"><path d="M32 6C22 20 16 28 16 38a16 16 0 0 0 32 0c0-10-6-18-16-32z" fill="none" stroke="currentColor" stroke-width="4"/><path d="M24 40a8 8 0 0 0 8 8" stroke="#5aa9e6" stroke-width="4" fill="none" stroke-linecap="round"/></svg>'
+};
 var NINJA_FULLS = [
-  {id:"ordre", nom:"Orden de los ingredientes", sub:"Cómo llenar el vaso, de abajo arriba", text:
-    '<ol class="nj-ord"><li><b>Empieza</b> añadiendo líquido hasta la marca <b>MIN-LIQUID</b>.</li><li>Después, añade la fruta fresca.</li><li>Luego, añade las verduras de hoja.</li><li>Después, añade los ingredientes secos o pegajosos, como semillas, polvos y mantequilla de frutos secos.</li><li><b>Por último</b>, añade el hielo o los ingredientes congelados. Si usas más ingredientes congelados, añade también más líquido.</li></ol>'},
-  {id:"guia", nom:"Conoce tu Ninja Blast Max", sub:"Carga, programas, consejos y limpieza", text:
-    '<p class="nj-c">Para obtener los mejores resultados, <b>carga completamente</b> la batidora antes del primer uso (unas 3 horas).</p><div class="nj-g">' +
-    '<div><h4>Portabilidad óptima</h4><p>El vaso para girar y llevar ofrece una portabilidad óptima para llevártelo a todas partes.</p></div>' +
-    '<div><h4>Lo básico de los programas</h4><p>Auto-iQ usa impulsos y pausas preprogramados para triturar sin esfuerzo los ingredientes más difíciles.</p><p><b>BLEND (mezclar):</b> modo manual de 30 segundos, para batidos de proteínas.</p><p><b>CRUSH (triturar):</b> para bebidas con hielo.</p><p><b>SMOOTHIE:</b> para batidos de fruta fresca y congelada.</p></div>' +
-    '<div><h4>¿Demasiado espeso y no se mezcla?</h4><p>Detén el programa, añade de 1 cucharada a 60 ml de líquido y pulsa BLEND hasta que quede bien mezclado, o agita el vaso entre mezclas.</p><p><b>Nota:</b> el modo Blend se para en cualquier momento pulsando otra vez el botón.</p></div>' +
-    '<div><h4>3 formas de limpiarla</h4><p>La base del motor <b>no</b> debe tocar líquidos.</p><p><b>Rápida:</b> 170 ml de agua y una gota de lavavajillas, tapa, coloca el vaso y mezcla unos segundos.</p><p><b>A mano:</b> limpia las cuchillas con un cepillo de mango largo.</p><p><b>Lavavajillas:</b> el vaso y la tapa, en la bandeja superior.</p></div></div>'}
+  {id:"ordre", nom:"Com s'omple el got", sub:"L'ordre dels ingredients, de baix a dalt, i les ratlles MIN i MAX", ic:"got", html: function(){ return svgGotNinja(); }},
+  {id:"guia", nom:"Coneix la vostra Ninja Blast Max", sub:"Càrrega, programes, què fer si queda espès i com netejar-la", ic:"dial", html: function(){
+    var c = [
+      [NJ_IC.bat, "Abans de començar", ["Abans del primer ús, <b>carrega-la del tot</b>: unes 3 hores.", "El got es desenrosca de la base i el pots portar a la feina tancat amb la tapa."]],
+      [NJ_IC.dial, "Els tres programes", ["<b>SMOOTHIE</b>: batuts de fruita fresca i congelada.", "<b>CRUSH</b>: begudes amb gel.", "<b>BLEND</b>: 30 segons a mà, per als batuts de proteïna.", "Per aturar un programa, torna'l a prémer."]],
+      [NJ_IC.cull, "Si queda massa espès", ["Atura'l i afegeix-hi <b>d'1 cullerada a 60 ml</b> de líquid.", "Prem BLEND fins que quedi ben barrejat.", "També pots sacsejar el got entre tanda i tanda."]],
+      [NJ_IC.net, "Com netejar-la", ["La base del motor <b>no es pot mullar</b>.", "<b>Ràpid</b>: 170 ml d'aigua i una gota de sabó, tapa, i uns segons de BLEND.", "<b>A mà</b>: les fulles, amb un raspall de mànec llarg.", "<b>Rentaplats</b>: el got i la tapa, a la safata de dalt."]]];
+    return '<div class="nj-g">' + c.map(function(k){ return '<div><i>' + k[0] + '</i><h4>' + k[1] + '</h4>' + k[2].map(function(p){ return '<p>' + p + '</p>'; }).join("") + '</div>'; }).join("") + '</div>'; }}
 ];
 var NJA = {obert:false, i:0};
-function fotoNinja(x){ return fotosLlibre()["ninja-" + x.id] || ""; }
 function obreNinja(i){
   var o = $("nja"); if (!o) { o = document.createElement("div"); o.id = "nja"; document.body.appendChild(o);
     o.addEventListener("click", function(ev){ var b = ev.target.closest && ev.target.closest("[data-nj]"); if (b) { pintaNinja(+b.dataset.nj); ev.stopPropagation(); } else tancaNinja(); }); }
   NJA.obert = true; o.classList.add("obert"); pintaNinja(i);
 }
 function pintaNinja(i){
-  var n = NINJA_FULLS.length; NJA.i = (i + n) % n; var x = NINJA_FULLS[NJA.i], f = fotoNinja(x), o = $("nja");
-  o.innerHTML = '<div class="nj-cap"><b>' + esc(x.nom) + '</b><span>' + (NJA.i + 1) + ' de ' + n + '</span></div>' +
-    (f ? '<img class="nj-im" alt="" src="' + esc(f) + '">' : '<div class="nj-tx">' + x.text + '<p class="nj-av">Per veure-ho amb la foto del fullet, envia ninja-' + x.id + '.jpg des del mòbil: Configuració, «Desa o recupera una còpia», escaneja el codi i, a «Fotos del llibre de batuts i de la Ninja», tria la foto.</p></div>') +
+  var n = NINJA_FULLS.length; NJA.i = (i + n) % n; var x = NINJA_FULLS[NJA.i], o = $("nja");
+  o.innerHTML = '<div class="nj-cap"><b>' + esc(x.nom) + '</b><span>' + (NJA.i + 1) + ' de ' + n + '</span></div><div class="nj-tx">' + x.html() + '</div>' +
     '<span class="nj-fl e" data-nj="' + (NJA.i - 1) + '"><svg viewBox="0 0 24 24"><path d="M15.4 7.4 14 6l-6 6 6 6 1.4-1.4-4.6-4.6z"/></svg></span><span class="nj-fl d" data-nj="' + (NJA.i + 1) + '"><svg viewBox="0 0 24 24"><path d="M8.6 16.6 10 18l6-6-6-6-1.4 1.4 4.6 4.6z"/></svg></span>' +
     '<div class="nj-peu">Fletxes: canvia de full · Enrere: tanca</div>';
 }
@@ -4080,8 +4115,8 @@ function targetaRecepta(x, fila){
     return el;
   }
   if (x.ninja) {
-    el.classList.add("rec-nja"); el.style.setProperty("--c", "#7c5cff"); var fn = fotoNinja(x.ninja);
-    el.innerHTML = '<div class="im amb">' + (fn ? '<img class="rf" alt="" src="' + esc(fn) + '">' : '<span class="ac">' + IC.batut + '</span>') + '<span class="rn"><b>' + esc(x.nom) + '</b></span></div><div class="tx"><div class="nm">' + esc(x.nom) + '</div></div>';
+    el.classList.add("rec-nja"); el.style.setProperty("--c", "#7c5cff");
+    el.innerHTML = '<div class="im amb"><span class="ac nj-ic">' + NJ_IC[x.ninja.ic] + '</span>' + '<span class="rn"><b>' + esc(x.nom) + '</b></span></div><div class="tx"><div class="nm">' + esc(x.nom) + '</div></div>';
     el.addEventListener("click", function(){ posa(el); obreNinja(NINJA_FULLS.indexOf(x.ninja)); });
     return el;
   }
@@ -4124,7 +4159,7 @@ function alFocusRecepta(el){
     var nx = NINJA_FULLS.filter(function(x){ return "acc:ninja-" + x.id === clau; })[0];
     $("car-llum").style.setProperty("--lc", "#7c5cff");
     h.innerHTML = '<div class="tv-hr hr-anim"><div class="hr-tx"><div class="tv-gr">Instruccions de la Ninja</div><div class="hr-nm">' + esc(nx.nom) + '</div>' +
-      '<div class="hr-dm">' + esc(nx.sub) + '. Prem OK per veure-ho a tota la pantalla. Són les instruccions de la vostra Blast Max, en castellà.</div></div></div>';
+      '<div class="hr-dm">' + esc(nx.sub) + '. Prem OK per veure-ho a tota la pantalla.</div></div></div>';
     return;
   }
   if (clau === "acc:mes") {
