@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Afegeix a receptes.json els batuts de webs de receptes que hi ha a eines/batuts_webs.json
 (des del 27/12/2026, apartat Batuts de maite TV). Només hi posa els que encara no hi són
-(per adreça) i actualitza el nombre de receptes de cada web. Els passos no es desen mai.
+(per adreça) i actualitza el nombre de receptes de cada web. Els passos no es desen mai (només els del llibre, escrits amb paraules nostres).
 
 Ús: python3 eines/afegeix_batuts.py receptes.json
 """
@@ -20,6 +20,9 @@ def main():
     fitxer = sys.argv[1] if len(sys.argv) > 1 else "receptes.json"
     d = json.load(open(fitxer, encoding="utf-8"))
     bat = json.load(open(aqui / "batuts_webs.json", encoding="utf-8"))["receptes"]
+    # Ninja i el llibre es reescriuen sencers a cada versió (així s'hi apliquen els canvis i les baixes)
+    PROPIS = {"ninja", "llibre"}
+    d["receptes"] = [r for r in d["receptes"] if r.get("web") not in PROPIS]
     per = {r["url"]: r for r in d["receptes"]}
     nous = 0
     for b in bat:

@@ -982,6 +982,7 @@ var NOU = true;
 if (PROVES) document.body.classList.add("proves");
 if (NOU) document.body.classList.add("nou");
 var L = REAL ? window.Llancador : {
+  fotosLlibre: function(){ return JSON.stringify(window.FOTOS_PREVIA || {}); },
   config: function(){ return window.CONFIG_PREVIA ? JSON.stringify(window.CONFIG_PREVIA) : null; },
   origenConfig: function(){ return JSON.stringify({ruta:"(vista prèvia)", existeix:false, versio: window.VERSIO_PREVIA || "vista prèvia"}); },
   obreApp: function(p){ avisa("A la tele s'obriria l'aplicació " + JSON.parse(p)[0]); return true; },
@@ -1433,10 +1434,23 @@ function termes(q){
     return alt.map(arrel);
   });
 }
+/* Fotos del llibre «Smoothies»: només viuen dins la tele (el mòbil les hi envia per la wifi de casa,
+   des de la pantalla del codi QR de la còpia). El nom de cada fitxer és el de la recepta. */
+function fotosLlibre(){ try { return L.fotosLlibre ? JSON.parse(L.fotosLlibre() || "{}") : {}; } catch(e){ return {}; } }
+function posaFotosLlibre(llista){
+  var f = fotosLlibre();
+  llista.forEach(function(r){ if (r.web === "llibre") { var u = f[String(r.url).split("/").pop()]; if (u) r.foto = u; } });
+}
+window.fotoLlibreRebuda = function(nom){
+  if (REC && REC.receptes) posaFotosLlibre(REC.receptes);
+  var r = REC && REC.receptes && REC.receptes.filter(function(x){ return x.web === "llibre" && String(x.url).split("/").pop() === nom; })[0];
+  avisa(r ? "Foto rebuda: " + r.nom : "Foto rebuda, però no és de cap recepta del llibre (" + nom + ")");
+};
 function prepara(d){
   if (!PROVES && d.receptes) { d.receptes = d.receptes.filter(function(r){ return r.web !== "ninja" && r.web !== "llibre"; }); d.webs = (d.webs || []).filter(function(w){ return w.id !== "ninja" && w.id !== "llibre"; }); }
   var webs = {}; (d.webs||[]).forEach(function(w, i){ w.c = COLORS[i % COLORS.length]; webs[w.id] = w; });
   // Els textos normalitzats per a la cerca es fan a poc a poc després (indexaFons), i no en carregar
+  posaFotosLlibre(d.receptes || []);
   var url = {}; (d.receptes||[]).forEach(function(r){ url[r.url] = r; });
   // Les receptes amb puntuació menor de 5 van cap al final de totes les llistes (es mostren igualment)
   if (d.receptes) d.receptes = d.receptes.map(function(r, i){ return {r:r, i:i}; })
@@ -1467,9 +1481,10 @@ function totsBatuts(tots){
 }
 function filesBatuts(tots, darreres){
   var bt = totsBatuts(tots), meves = mevesReceptes(tots).filter(esBatut), dar = darreres.filter(esBatut);
-  var nj = bt.filter(function(x){ return x.r.web === "ninja"; });
+  var nj = bt.filter(function(x){ return x.r.web === "ninja" && x.r.aparell !== "blast"; });
+  var njb = bt.filter(function(x){ return x.r.web === "ninja" && x.r.aparell === "blast"; });
   var lb = bt.filter(function(x){ return x.r.web === "llibre"; });
-  var f = (lb.length ? [{id:"blib", ic:"batut", c:"#2fa3a0", tit:"Llibre «Smoothies», de Fern Green", sub: lb.length + " receptes del llibre (Lunwerg), per fer amb liquadora", el: lb}] : []).concat(nj.length ? [{id:"bnin", ic:"batut", c:"#3e9bf0", tit:"Receptes de Ninja", sub: nj.length + " receptes oficials de Ninja, en anglès (el mode cuina les tradueix)", el: nj}] : []).concat([{id:"bmev", ic:"cor", c:"#e5484d", tit:"Batuts que m'agraden", sub: meves.length ? meves.length + "" : "", el: meves, buit:"Prem ☰ sobre qualsevol batut per omplir-ne el cor, i sortirà aquí."},
+  var f = (lb.length ? [{id:"blib", ic:"batut", c:"#2fa3a0", tit:"Llibre «Smoothies», de Fern Green", sub: lb.length + " receptes del llibre (Lunwerg), per fer amb liquadora", el: lb}] : []).concat(njb.length ? [{id:"bnib", ic:"batut", c:"#7c5cff", tit:"De Ninja, per a la portàtil", sub: njb.length + " receptes oficials per a la Ninja Blast, amb bateria com la vostra", el: njb}] : []).concat(nj.length ? [{id:"bnin", ic:"batut", c:"#3e9bf0", tit:"De Ninja, per a altres batedores", sub: nj.length + " receptes oficials de got individual o de batedora gran (en anglès, el mode cuina les tradueix)", el: nj}] : []).concat([{id:"bmev", ic:"cor", c:"#e5484d", tit:"Batuts que m'agraden", sub: meves.length ? meves.length + "" : "", el: meves, buit:"Prem ☰ sobre qualsevol batut per omplir-ne el cor, i sortirà aquí."},
     {id:"bdar", ic:"rellotge", c:"#3e9bf0", tit:"Fets darrerament", el: dar, buit:"Quan obris un batut, sortirà aquí."}]);
   GRUPS_BAT.forEach(function(g){
     var el = bt.filter(function(x){ return g.re.test(" " + norm((x.r.nom || "") + " " + (x.r.nom_or || "") + " " + (x.r.ing || []).join(" ")) + " "); });
@@ -2823,9 +2838,10 @@ function alFocusTv(el){
 function obreCopiaMobil(){
   var o = $("cmob");
   if (!o) { o = document.createElement("div"); o.id = "cmob"; document.body.appendChild(o); }
+  try { if (L.copiaAmbFotos) L.copiaAmbFotos(!!PROVES); } catch(e){}
   var d = {}; try { d = JSON.parse(L.copiaEngega ? L.copiaEngega(window.dadesCopia ? window.dadesCopia() : "{}") || "{}" : "{}"); } catch(e){}
   o.innerHTML = '<div class="cm-caixa"><div class="cm-tx"><div class="tv-gr">Desa o recupera una còpia</div><div class="cm-tit">Escaneja el codi amb el mòbil</div>' +
-    (d.url ? '<ol><li>El mòbil ha d\'estar a la mateixa wifi que la tele.</li><li>Obre la càmera i apunta al codi.</li><li>A la pàgina que s\'obre, prem «Baixa la còpia» per guardar-la, o tria un fitxer per recuperar-lo aquí.</li></ol>' +
+    (d.url ? '<ol><li>El mòbil ha d\'estar a la mateixa wifi que la tele.</li><li>Obre la càmera i apunta al codi.</li><li>A la pàgina que s\'obre, prem «Baixa la còpia» per guardar-la, o tria un fitxer per recuperar-lo aquí.' + (PROVES ? ' També hi pots enviar les fotos del llibre de batuts.' : '') + '</li></ol>' +
       '<div class="cm-url">' + esc(d.url.replace(/\/[^\/]+$/, "/...")) + '</div>' : '<p>La tele no és a cap wifi, o no s\'ha pogut obrir la connexió. Comprova la wifi i torna-ho a provar.</p>') +
     '<div class="cm-pista"><b>Enrere</b> per tancar. En tancar, el codi deixa de funcionar.</div><div class="cm-msg" id="cm-msg"></div></div>' +
     (d.qr ? '<img class="cm-qr" alt="" src="' + d.qr + '">' : '') + '</div>';
@@ -3382,7 +3398,7 @@ function dadesRecepta(clau){
 function detallFinestra(clau){
   var r = dadesRecepta(clau); if (!r) return;
   var w = REC._webs[r.web] || {nom:r.web || domini(r.url || clau), c:"#46a758"}, fav = agrada(clau);
-  var xips = xipNota(r) + xipOrigen(r) + (r.minuts ? '<span>' + IC.rellotge + tempsRecepta(r.minuts) + '</span>' : '') +
+  var xips = xipNota(r) + xipBatut(r) + xipOrigen(r) + (r.minuts ? '<span>' + IC.rellotge + tempsRecepta(r.minuts) + '</span>' : '') +
     (r.racions && r.racions.length < 18 ? '<span>' + esc(racionsText(r.racions)) + '</span>' : '');
   var cor = fav ? '<span class="nm-cor cor-si">' + IC.cor + 'T\'agrada</span>' : '<span class="nm-cor">' + IC.corbuit + '☰ si t\'agrada</span>';
   $("fin-det").innerHTML = '<div class="fin-foto" style="--c:' + w.c + '">' + senseFoto() + (r.foto ? '<img alt="" src="' + esc(r.foto) + '" onerror="this.remove()">' : '') + '</div>' +
@@ -3651,6 +3667,14 @@ function origenRecepta(r){
   if (!o && REC && REC._webs && REC._webs[r.web]) o = ORIGEN_LLENGUA[llenguaRecepta(r)] || "";
   r._or = o; return o;
 }
+// D'on surt cada batut i per a quina batedora és (la de casa és una Ninja Blast Max, BC251)
+function origenBatut(r){
+  if (!r) return "";
+  if (r.web === "ninja") return r.aparell === "blast" ? "Original de Ninja per a la portàtil" : "De Ninja, per a " + (r.aparell === "gran" ? "batedora gran" : "got individual");
+  if (r.web === "llibre") return "Del llibre, per a liquadora";
+  return esBatut({r: r}) ? "D'una web de receptes" : "";
+}
+function xipBatut(r){ var o = origenBatut(r); return o ? '<span class="xb">' + IC.batut + esc(o) + '</span>' : ""; }
 function xipOrigen(r){ var o = origenRecepta(r); return o ? '<span class="xo">' + (BANDERES[o] || IC.globus) + esc(o) + '</span>' : ""; }
 function motiusNota(r){ return r && r.qm && r.qm.length ? '<div class="hr-qm">' + esc(r.qm.join(" · ")) + '</div>' : ""; }
 function tempsRecepta(m){ return m >= 60 ? Math.floor(m/60) + " h" + (m%60 ? " " + (m%60) + " min" : "") : m + " min"; }
@@ -3718,7 +3742,7 @@ function alFocusRecepta(el){
   if (!r) r = REC._url[clau] || null; if (!r) return;
   var w = REC._webs[r.web] || {nom:r.web || domini(r.url || ""), c:"#46a758"}, u = llegeix("us-receptes", {})[clau] || {}, fav = preferides("receptes").indexOf(clau) >= 0;
   $("car-llum").style.setProperty("--lc", w.c);
-  var xips = xipNota(r) + xipOrigen(r) + (r.minuts ? '<span>' + IC.rellotge + tempsRecepta(r.minuts) + '</span>' : '') +
+  var xips = xipNota(r) + xipBatut(r) + xipOrigen(r) + (r.minuts ? '<span>' + IC.rellotge + tempsRecepta(r.minuts) + '</span>' : '') +
     (r.racions && r.racions.length < 18 ? '<span>' + esc(racionsText(r.racions)) + '</span>' : '') +
     (u.t ? '<span>' + IC.grafic + 'Mirada ' + esc(quanFa(u.t)) + '</span>' : '') +
     (NOU ? '' : (fav ? '<span class="pref">' + IC.estrella + 'Preferida</span>' : ''));
@@ -3957,7 +3981,7 @@ function rebCuina(clau, text){
   if (!d || !d.passos.length) { sensePassos(); return; }
   MCU.passos = d.passos; MCU.ing = d.ing.length ? d.ing : (MCU.r.ingredients || []);
   if (MCU.ll === "ca" || MCU.ll === "es") { desaCauCuina(MCU.r.url, {passos: MCU.passos, ing: MCU.ing}); pintaCuina(); return; }
-  pintaCuina(); tradueixCuina();
+  MCU.traduint = true; pintaCuina(); tradueixCuina();
 }
 /* Traducció al català: es fan trossos de fins a 1.400 caràcters, una línia per pas o ingredient */
 function tradueixCuina(){
@@ -3985,7 +4009,7 @@ function tancaTros(i, ls, ok){
   MCU.fets[i] = ls; if (ok) MCU.algun = true; MCU.pendents--;
   if (MCU.pendents > 0) return;
   var tot = [].concat.apply([], MCU.fets), ni = MCU.ing.length;
-  MCU.ing = tot.slice(0, ni); MCU.passos = tot.slice(ni); MCU.trad = !!MCU.algun;
+  MCU.ing = tot.slice(0, ni); MCU.passos = tot.slice(ni); MCU.traduint = false; MCU.trad = !!MCU.algun;
   if (MCU.trad) desaCauCuina(MCU.r.url, {passos: MCU.passos, ing: MCU.ing, trad: true});
   pintaCuina();
 }
@@ -4017,7 +4041,14 @@ function minutsDelPas(t){
   return min > 0 && min <= 600 ? min : 0;
 }
 var NOMS_LL = {fr:"en francès", it:"en italià", es:"en castellà", en:"en anglès"};
+var CONSELL_BLAST_MAX = "Consell per a la vostra Ninja Blast Max, no és de la recepta: primer el líquid, com a mínim fins a la ratlla MIN (uns 180 ml); després la fruita fresca i les fulles, i al final el gel o la fruita congelada. No passeu de la ratlla MAX FILL (uns 480 ml): si la recepta és per a més racions, feu-ne la meitat o dues tandes. Amb fruita, programa SMOOTHIE; CRUSH, només per a gel amb líquid.";
+function afegeixConsellNinja(){
+  var r = MCU.r; if (!r || MCU.ambConsell || MCU.traduint || !MCU.passos.length || !esBatut({r: r})) return;
+  MCU.ambConsell = true;
+  MCU.passos = MCU.passos.concat([r.web === "ninja" && r.aparell === "blast" ? "Aquesta recepta és de Ninja per a la Ninja Blast, la portàtil germana de la vostra: hi va bé tal com és. Recordeu no passar de la ratlla MAX FILL (uns 480 ml) i posar el gel o la fruita congelada al final." : CONSELL_BLAST_MAX]);
+}
 function pintaCuina(carrega){
+  if (!carrega) afegeixConsellNinja();
   var m = $("mcu"), r = MCU.r, w = (REC && REC._webs[r.web]) || {nom: r.web || domini(r.url || "")};
   var cap = '<div class="mc-cap"><div class="mc-nom">' + esc(r.nom) + '</div><div class="mc-sub">Mode cuina · ' + esc(w.nom) + '</div><div class="mc-hora pc-hora">' + esc(($("hora") || {}).textContent || "") + '</div></div>';
   var n = MCU.passos.length, i = Math.min(MCU.i, Math.max(0, n - 1));
@@ -4131,7 +4162,7 @@ function pintaCarrusel(){
     var fs = c.querySelectorAll(".cr-f"), nova = fs[CRR.capa], vella = fs[1 - CRR.capa]; CRR.capa = 1 - CRR.capa;
     nova.style.backgroundImage = 'url("' + String(r.foto).replace(/"/g, "%22") + '")';
     nova.classList.remove("vista"); void nova.offsetWidth; nova.classList.add("vista"); vella.classList.remove("vista");
-    var xips = xipNota(r) + xipOrigen(r) + (r.minuts ? '<span>' + IC.rellotge + tempsRecepta(r.minuts) + '</span>' : '') +
+    var xips = xipNota(r) + xipBatut(r) + xipOrigen(r) + (r.minuts ? '<span>' + IC.rellotge + tempsRecepta(r.minuts) + '</span>' : '') +
       (r.racions && r.racions.length < 18 ? '<span>' + esc(racionsText(r.racions)) + '</span>' : '');
     c.querySelector(".cr-tx").innerHTML = '<div class="cr-gr">' + esc(w.nom) + (r.categoria ? ' · ' + esc(netejaText(r.categoria)) : '') + '</div>' +
       '<div class="cr-nm">' + esc(r.nom) + '</div>' + (r.resum ? '<div class="cr-dm">' + esc(netejaText(r.resum)) + '</div>' : '') +

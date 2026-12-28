@@ -23,8 +23,11 @@ import java.util.Locale
  * que canvia cada vegada; sense la clau no es pot baixar ni enviar res. En tancar la pantalla
  * (o al cap de 15 minuts) el servidor s'atura.
  */
-class CopiaMobil(private val copia: () -> String, private val rebuda: (String) -> Unit) {
+class CopiaMobil(private val copia: () -> String, private val rebuda: (String) -> Unit,
+                 private val dirFotos: java.io.File? = null, private val fotoRebuda: (String) -> Unit = {}) {
     private var servidor: ServerSocket? = null
+    /** Només a Proves: la pàgina del mòbil també deixa enviar les fotos del llibre. */
+    @Volatile var ambFotos = false
     private var clau = ""
     @Volatile private var fins = 0L
 
@@ -70,7 +73,7 @@ class CopiaMobil(private val copia: () -> String, private val rebuda: (String) -
             val metode = parts.getOrElse(0) { "" }
             val cami = parts.getOrElse(1) { "" }
             when {
-                metode == "GET" && cami == "/$clau" -> respon(c, 200, "text/html; charset=utf-8", PAGINA.toByteArray())
+                metode == "GET" && cami == "/$clau" -> respon(c, 200, "text/html; charset=utf-8", (if (ambFotos) PAGINA else PAGINA.replace(Regex("<div class=\"c\" id=\"fotos\">.*?</div></div>", RegexOption.DOT_MATCHES_ALL), "")).toByteArray())
                 metode == "GET" && cami == "/$clau/copia.json" -> {
                     val nom = "maite-tv-copia-" + SimpleDateFormat("yyyy-MM-dd", Locale.ROOT).format(Date()) + ".json"
                     respon(c, 200, "application/json; charset=utf-8", copia().toByteArray(), "Content-Disposition: attachment; filename=\"$nom\"\r\n")
@@ -81,6 +84,21 @@ class CopiaMobil(private val copia: () -> String, private val rebuda: (String) -
                     val text = String(cos, 0, llegit, Charsets.UTF_8)
                     val ok = try { JSONObject(text); true } catch (e: Exception) { false }
                     if (ok) rebuda(text)
+                    respon(c, if (ok) 200 else 400, "application/json", (if (ok) "{\"ok\":true}" else "{\"ok\":false}").toByteArray())
+                }
+                // Fotos del llibre (només es guarden a la tele, mai es publiquen): el nom del fitxer diu de quina recepta és
+                metode == "POST" && cami.startsWith("/$clau/foto?nom=") && llarg in 1..12_000_000 && dirFotos != null && ambFotos -> {
+                    val nom = java.net.URLDecoder.decode(cami.substringAfter("nom="), "UTF-8").substringAfterLast('/')
+                        .lowercase(Locale.ROOT).substringBeforeLast('.').replace(Regex("[^a-z0-9-]"), "-").trim('-').take(60)
+                    val cos = ByteArray(llarg); var llegit = 0
+                    while (llegit < llarg) { val n = ent.read(cos, llegit, llarg - llegit); if (n < 0) break; llegit += n }
+                    val esImatge = llegit == llarg && llarg > 3 && ((cos[0] == 0xFF.toByte() && cos[1] == 0xD8.toByte()) || (cos[0] == 0x89.toByte() && cos[1] == 'P'.code.toByte()))
+                    val ok = nom.isNotEmpty() && esImatge
+                    if (ok) {
+                        dirFotos.mkdirs()
+                        java.io.File(dirFotos, "$nom.jpg").writeBytes(cos)
+                        fotoRebuda(nom)
+                    }
                     respon(c, if (ok) 200 else 400, "application/json", (if (ok) "{\"ok\":true}" else "{\"ok\":false}").toByteArray())
                 }
                 else -> respon(c, 404, "text/plain; charset=utf-8", "No hi ha res aquí.".toByteArray())
@@ -133,8 +151,14 @@ button{background:#4f6bd8}input{width:100%;color:#c7cfdd;margin-top:6px}#m{margi
 <div class="c"><h2>Guarda la còpia al mòbil</h2><p>Es baixa un fitxer que pots guardar on vulguis.</p><a class="b" href="copia.json" id="baixa">Baixa la còpia</a><button id="sh" style="display:none">Envia-la per correu</button><p id="ajc">Per enviar-te-la per correu: obre el fitxer baixat a l'aplicació Fitxers (o Descàrregues), prem Comparteix i tria el correu.</p></div>
 <div class="c"><h2>Recupera una còpia a la tele</h2><p>Tria el fitxer que havies guardat. El que hi ha ara a la tele se substituirà per la còpia.</p>
 <input type="file" id="f" accept=".json,application/json"><button id="r">Recupera-la a la tele</button><div id="m"></div></div>
+<div class="c" id="fotos"><h2>Fotos del llibre de batuts</h2><p>Tria les fotos de les pàgines (els fitxers amb el nom de cada recepta). Només es guarden dins la tele: no es pugen enlloc.</p>
+<input type="file" id="ff" accept="image/jpeg,image/png" multiple><button id="fe">Envia les fotos a la tele</button><div id="mf"></div></div>
 <script>
-var k=location.pathname.split('/')[1];document.getElementById('baixa').href='/'+k+'/copia.json';
+var k=location.pathname.split('/')[1];
+if(document.getElementById('fe'))document.getElementById('fe').onclick=function(){var fs=document.getElementById('ff').files,m=document.getElementById('mf'),i=0,ok=0;
+if(!fs.length){m.textContent='Primer tria les fotos.';return;}
+(function seg(){if(i>=fs.length){m.textContent=ok+' de '+fs.length+' fotos a la tele.';return;}var f=fs[i++];m.textContent='Enviant '+i+' de '+fs.length+'...';
+fetch('/'+k+'/foto?nom='+encodeURIComponent(f.name),{method:'POST',body:f}).then(function(r){if(r.ok)ok++;seg();}).catch(function(){m.textContent='No arribo a la tele. Torna a escanejar el codi.';});})();};document.getElementById('baixa').href='/'+k+'/copia.json';
 (function(){var b=document.getElementById('sh');try{var f0=new File(['{}'],'c.json',{type:'application/json'});
 if(navigator.share&&navigator.canShare&&navigator.canShare({files:[f0]})){b.style.display='';document.getElementById('ajc').style.display='none';
 b.onclick=function(){fetch('/'+k+'/copia.json').then(function(r){return r.blob();}).then(function(bl){var f=new File([bl],'maite-tv-copia.json',{type:'application/json'});

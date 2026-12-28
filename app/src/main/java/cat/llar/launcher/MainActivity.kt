@@ -51,7 +51,8 @@ class MainActivity : Activity() {
     private lateinit var web: WebView
     @Volatile private var copiaDades = ""
     private val copiaMobil by lazy {
-        CopiaMobil({ copiaDades }, { t -> runOnUiThread { if (::web.isInitialized) web.evaluateJavascript("window.copiaRebuda && window.copiaRebuda(" + JSONObject.quote(t) + ")", null) } })
+        CopiaMobil({ copiaDades }, { t -> runOnUiThread { if (::web.isInitialized) web.evaluateJavascript("window.copiaRebuda && window.copiaRebuda(" + JSONObject.quote(t) + ")", null) } },
+            File(filesDir, "llibre"), { nom -> runOnUiThread { if (::web.isInitialized) web.evaluateJavascript("window.fotoLlibreRebuda && window.fotoLlibreRebuda(" + JSONObject.quote(nom) + ")", null) } })
     }
 
     @SuppressLint("SetJavaScriptEnabled")
@@ -199,6 +200,19 @@ class MainActivity : Activity() {
 
         @JavascriptInterface
         fun copiaAtura() { copiaMobil.atura() }
+
+        @JavascriptInterface
+        fun copiaAmbFotos(si: Boolean) { copiaMobil.ambFotos = si }
+
+        /** Fotos del llibre guardades a la tele (enviades des del mòbil): {"nom-recepta": "file:///...jpg?t=..."}. */
+        @JavascriptInterface
+        fun fotosLlibre(): String {
+            val o = JSONObject()
+            File(filesDir, "llibre").listFiles()?.filter { it.name.endsWith(".jpg") }?.forEach {
+                o.put(it.name.removeSuffix(".jpg"), "file://" + it.absolutePath + "#t" + it.lastModified())
+            }
+            return o.toString()
+        }
 
         /** Carrusel de receptes: mentre és obert, la pantalla no s'apaga (ni estalvi de pantalla del Fire TV,
          *  ni repòs, i per tant tampoc s'apaga la tele per l'HDMI). */
