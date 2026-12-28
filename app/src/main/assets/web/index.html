@@ -792,6 +792,8 @@ body.nou .avis{z-index:70}
 #mcu .mc-ing h3{margin:0 0 1vw;font-size:1.5vw;color:#9fb0d6;font-weight:600}
 #mcu .mc-ing ul{list-style:none;margin:0;padding:0;font-size:1.35vw;line-height:1.55;overflow:hidden}
 #mcu .mc-ing.molts ul{font-size:1.1vw;line-height:1.45}
+#mcu .mc-obs{margin-top:auto;display:flex;gap:1vw;align-items:flex-start;padding:1.1vw 1.4vw;border-radius:1.2vw;background:rgba(124,92,255,.18);border-left:.35vw solid #7c5cff;font-size:1.3vw;line-height:1.4;color:#dfe5f5}
+#mcu .mc-obs svg{width:1.6vw;height:1.6vw;flex:none;fill:#b9a8ff;margin-top:.1vw}
 #mcu .mc-peu{display:flex;align-items:center;gap:1.4vw;margin-top:2vw}
 #mcu .mc-bt{display:flex;align-items:center;gap:.7vw;padding:1vw 2.2vw;border-radius:3vw;background:rgba(255,255,255,.09);font-size:1.55vw;border:.2vw solid transparent;outline:none}
 #mcu .mc-bt svg{width:1.4vw;height:1.4vw;fill:currentColor}
@@ -3981,7 +3983,7 @@ function rebCuina(clau, text){
   if (!d || !d.passos.length) { sensePassos(); return; }
   MCU.passos = d.passos; MCU.ing = d.ing.length ? d.ing : (MCU.r.ingredients || []);
   if (MCU.ll === "ca" || MCU.ll === "es") { desaCauCuina(MCU.r.url, {passos: MCU.passos, ing: MCU.ing}); pintaCuina(); return; }
-  MCU.traduint = true; pintaCuina(); tradueixCuina();
+  pintaCuina(); tradueixCuina();
 }
 /* Traducció al català: es fan trossos de fins a 1.400 caràcters, una línia per pas o ingredient */
 function tradueixCuina(){
@@ -4009,7 +4011,7 @@ function tancaTros(i, ls, ok){
   MCU.fets[i] = ls; if (ok) MCU.algun = true; MCU.pendents--;
   if (MCU.pendents > 0) return;
   var tot = [].concat.apply([], MCU.fets), ni = MCU.ing.length;
-  MCU.ing = tot.slice(0, ni); MCU.passos = tot.slice(ni); MCU.traduint = false; MCU.trad = !!MCU.algun;
+  MCU.ing = tot.slice(0, ni); MCU.passos = tot.slice(ni); MCU.trad = !!MCU.algun;
   if (MCU.trad) desaCauCuina(MCU.r.url, {passos: MCU.passos, ing: MCU.ing, trad: true});
   pintaCuina();
 }
@@ -4041,14 +4043,16 @@ function minutsDelPas(t){
   return min > 0 && min <= 600 ? min : 0;
 }
 var NOMS_LL = {fr:"en francès", it:"en italià", es:"en castellà", en:"en anglès"};
-var CONSELL_BLAST_MAX = "Consell per a la vostra Ninja Blast Max, no és de la recepta: primer el líquid, com a mínim fins a la ratlla MIN (uns 180 ml); després la fruita fresca i les fulles, i al final el gel o la fruita congelada. No passeu de la ratlla MAX FILL (uns 480 ml): si la recepta és per a més racions, feu-ne la meitat o dues tandes. Amb fruita, programa SMOOTHIE; CRUSH, només per a gel amb líquid.";
-function afegeixConsellNinja(){
-  var r = MCU.r; if (!r || MCU.ambConsell || MCU.traduint || !MCU.passos.length || !esBatut({r: r})) return;
-  MCU.ambConsell = true;
-  MCU.passos = MCU.passos.concat([r.web === "ninja" && r.aparell === "blast" ? "Aquesta recepta és de Ninja per a la Ninja Blast, la portàtil germana de la vostra: hi va bé tal com és. Recordeu no passar de la ratlla MAX FILL (uns 480 ml) i posar el gel o la fruita congelada al final." : CONSELL_BLAST_MAX]);
+/* Recomanació per a la Ninja de casa (Blast Max, BC251): va a sota de cada pas, apart de la recepta,
+   que es mostra tal com és. Les del llibre en porten una per pas (obs_ninja). */
+var OBS_BLAST_MAX = "Per a la vostra Ninja, et recomano: primer el líquid, com a mínim fins a la ratlla MIN (uns 180 ml); al final el gel o la fruita congelada; i no passis de la ratlla MAX FILL (uns 480 ml). Si la recepta és per a més racions, fes-ne la meitat.";
+function obsNinja(r, i){
+  if (!r || !esBatut({r: r})) return "";
+  if (r.obs_ninja) return r.obs_ninja[i] || "";
+  if (r.web === "ninja" && r.aparell === "blast") return "Recepta de Ninja per a la Ninja Blast, la portàtil germana de la vostra: hi va bé tal com és. No passis de la ratlla MAX FILL (uns 480 ml).";
+  return OBS_BLAST_MAX;
 }
 function pintaCuina(carrega){
-  if (!carrega) afegeixConsellNinja();
   var m = $("mcu"), r = MCU.r, w = (REC && REC._webs[r.web]) || {nom: r.web || domini(r.url || "")};
   var cap = '<div class="mc-cap"><div class="mc-nom">' + esc(r.nom) + '</div><div class="mc-sub">Mode cuina · ' + esc(w.nom) + '</div><div class="mc-hora pc-hora">' + esc(($("hora") || {}).textContent || "") + '</div></div>';
   var n = MCU.passos.length, i = Math.min(MCU.i, Math.max(0, n - 1));
@@ -4060,7 +4064,7 @@ function pintaCuina(carrega){
   m.innerHTML = cap + barra + '<div class="mc-cos"><div class="mc-pas"><div class="mc-np">Pas ' + (i + 1) + ' de ' + n + (r.nom_or ? '<small>' + esc(r.nom_or) + '</small>' : '') + '</div>' +
     '<div class="mc-tx' + cl + '">' + esc(tx) + '</div>' +
     '<div class="mc-crono" id="mc-crono">' + IC.rellotge + '<span></span></div>' +
-    (trad ? '<div class="mc-trad">' + esc(trad) + '</div>' : '') + '</div>' +
+    (trad ? '<div class="mc-trad">' + esc(trad) + '</div>' : '') + (obsNinja(r, i) ? '<div class="mc-obs">' + IC.batut + '<span>' + esc(obsNinja(r, i)) + '</span></div>' : '') + '</div>' +
     (MCU.ing.length ? '<div class="mc-ing' + (MCU.ing.length > 11 ? " molts" : "") + '"><h3>Ingredients</h3><ul>' + MCU.ing.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join("") + '</ul></div>' : '') + '</div>' +
     '<div class="mc-peu"><span class="mc-bt" data-b="0"><svg viewBox="0 0 24 24"><path d="M15.4 7.4 14 6l-6 6 6 6 1.4-1.4-4.6-4.6z"/></svg>Pas anterior</span>' +
     '<span class="mc-bt" data-b="1">' + (i >= n - 1 ? "Acaba" : "Pas següent") + '<svg viewBox="0 0 24 24"><path d="M8.6 16.6 10 18l6-6-6-6-1.4 1.4 4.6 4.6z"/></svg></span>' +

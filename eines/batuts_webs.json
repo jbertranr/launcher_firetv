@@ -1,5 +1,5 @@
 {
-"_nota": "Batuts de webs de receptes (llegits el 27/12/2026 amb el mateix robot del recull, respectant robots.txt). Els noms francesos i italians són traduïts al català. eines/afegeix_batuts.py els afegeix a receptes.json a cada versió. Els passos no es desen mai. Les de Ninja (web \"ninja\") són les receptes oficials de batedora de sharkninja.com.au (27/12/2026, el full de la Ninja Blast Max BC200 porta a Ninja), llegides amb WebFetch perquè la web bloqueja el contenidor. Les del llibre «Smoothies» de Fern Green (web \"llibre\", 13, només a Proves) porten els ingredients del llibre i els passos explicats amb paraules nostres, sense cap imatge del llibre. Les del llibre «Smoothies» de Fern Green (web \"llibre\", 13, només a Proves) porten els ingredients del llibre i els passos explicats amb paraules nostres, sense cap imatge del llibre. Les de Ninja porten \"aparell\" (blast = Ninja Blast portàtil; cup590, nutri, twisti = batedores de got individual; gran = batedores grans), comprovat a cada pàgina el 28/12/2026; les de Slushi i Creami es van treure perquè no es poden fer amb batedora.",
+"_nota": "Batuts de webs de receptes (llegits el 27/12/2026 amb el mateix robot del recull, respectant robots.txt). Els noms francesos i italians són traduïts al català. eines/afegeix_batuts.py els afegeix a receptes.json a cada versió. Els passos no es desen mai. Les de Ninja (web \"ninja\") són les receptes oficials de batedora de sharkninja.com.au (27/12/2026, el full de la Ninja Blast Max BC200 porta a Ninja), llegides amb WebFetch perquè la web bloqueja el contenidor. Les del llibre «Smoothies» de Fern Green (web \"llibre\", 13, només a Proves) porten els ingredients, les quantitats i els passos del llibre traduïts al català (\"passos\"), i a part les recomanacions per a la Ninja (\"obs_ninja\", una per pas); sense cap imatge del llibre. Les del llibre «Smoothies» de Fern Green (web \"llibre\", 13, només a Proves) porten els ingredients, les quantitats i els passos del llibre traduïts al català (\"passos\"), i a part les recomanacions per a la Ninja (\"obs_ninja\", una per pas); sense cap imatge del llibre. Les de Ninja porten \"aparell\" (blast = Ninja Blast portàtil; cup590, nutri, twisti = batedores de got individual; gran = batedores grans), comprovat a cada pàgina el 28/12/2026; les de Slushi i Creami es van treure perquè no es poden fer amb batedora.",
 "receptes": [
 {
 "nom": "Batida de manga",
@@ -6637,7 +6637,7 @@
 {
 "nom": "Suc tònic de ruca",
 "nom_or": "Zumo tónico de rúcula",
-"resum": "Salat i picant. Del llibre «Smoothies» de Fern Green (Lunwerg). Ingredients i quantitats del llibre; els passos, explicats amb paraules nostres.",
+"resum": "Salat i picant. Del llibre «Smoothies» de Fern Green (Lunwerg): ingredients, quantitats i passos del llibre, traduïts al català. Les recomanacions per a la Ninja van a part, a sota de cada pas.",
 "url": "llibre:fern-green-smoothies/suc-tonic-ruca",
 "foto": "",
 "minuts": null,
@@ -6648,20 +6648,24 @@
 "2 grapats de ruca",
 "1 poma vermella",
 "1 manat de coriandre",
-"1 bitxo jalapeny (més o menys, al vostre gust)"
+"1 bitxo jalapeny (o més o menys, al vostre gust)"
 ],
 "passos": [
 "Aboqueu l'aigua de coco en un got.",
 "Passeu la resta d'ingredients per la liquadora i afegiu-los al got.",
-"Remeneu-ho abans de beure.",
-"Consell de maite TV, no és del llibre: el llibre fa servir una liquadora que separa el suc de la polpa. A la Ninja surt tot triturat i força espès. Si us passa, afegiu-hi uns 150 o 200 ml d'aigua freda (o aigua de coco), peleu les llimones i les llimes, i talleu a trossos petits el gingebre, l'api i les fulles dures. Si el voleu fi, coleu-lo."
+"Remeneu abans de beure."
+],
+"obs_ninja": [
+"Per a la Ninja, et recomano posar l'aigua de coco directament al got de la Ninja: fa de líquid i passa la ratlla MIN.",
+"Per a la Ninja, et recomano afegir-hi la poma a trossos, la ruca, el coriandre i el bitxo (sense llavors si el vols menys picant) i batre-ho amb SMOOTHIE, sense passar de MAX FILL (uns 480 ml).",
+""
 ],
 "web": "llibre"
 },
 {
 "nom": "Suc tònic de dent de lleó",
 "nom_or": "Zumo tónico de diente de león",
-"resum": "Salat. Del llibre «Smoothies» de Fern Green (Lunwerg). Ingredients i quantitats del llibre; els passos, explicats amb paraules nostres.",
+"resum": "Salat. Del llibre «Smoothies» de Fern Green (Lunwerg): ingredients, quantitats i passos del llibre, traduïts al català. Les recomanacions per a la Ninja van a part, a sota de cada pas.",
 "url": "llibre:fern-green-smoothies/suc-tonic-dent-de-lleo",
 "foto": "",
 "minuts": null,
@@ -6669,23 +6673,27 @@
 "categoria": "Sucs i batuts",
 "ingredients": [
 "1 pessic de pebre de Caiena",
-"¼ de xicòria vermella",
+"¼ de xicòria",
 "1 grapat de fulles de dent de lleó",
 "25 g de gingebre",
 "1 raig de suc de llimona"
 ],
 "passos": [
 "Poseu el pebre de Caiena en un got.",
-"Passeu la xicòria, les fulles de dent de lleó i el gingebre per la liquadora i aboqueu el suc al got, amb el raig de llimona.",
-"Remeneu una mica abans de beure.",
-"Consell de maite TV, no és del llibre: el llibre fa servir una liquadora que separa el suc de la polpa. A la Ninja surt tot triturat i força espès. Si us passa, afegiu-hi uns 150 o 200 ml d'aigua freda (o aigua de coco), peleu les llimones i les llimes, i talleu a trossos petits el gingebre, l'api i les fulles dures. Si el voleu fi, coleu-lo."
+"Passeu la xicòria, les fulles de dent de lleó i el gingebre per la liquadora i afegiu el líquid obtingut al got, amb el raig de suc de llimona.",
+"Remeneu una mica abans de beure."
+],
+"obs_ninja": [
+"Per a la Ninja, et recomano posar primer uns 200 ml d'aigua freda al got de la Ninja i el pebre a sobre.",
+"Per a la Ninja, et recomano afegir-hi la xicòria i les fulles a trossos, el gingebre pelat i a làmines i el raig de llimona, i batre-ho amb SMOOTHIE. Si el vols fi, cola'l.",
+""
 ],
 "web": "llibre"
 },
 {
 "nom": "Suc tònic de remolatxa",
 "nom_or": "Zumo tónico de remolacha",
-"resum": "Salat. Del llibre «Smoothies» de Fern Green (Lunwerg). Ingredients i quantitats del llibre; els passos, explicats amb paraules nostres.",
+"resum": "Salat. Del llibre «Smoothies» de Fern Green (Lunwerg): ingredients, quantitats i passos del llibre, traduïts al català. Les recomanacions per a la Ninja van a part, a sota de cada pas.",
 "url": "llibre:fern-green-smoothies/suc-tonic-remolatxa",
 "foto": "",
 "minuts": null,
@@ -6701,16 +6709,19 @@
 "1 cullerada sopera d'oli d'oliva"
 ],
 "passos": [
-"Si la liquadora té espremedora de cítrics, espremeu-hi la llimona. Si no en té, peleu-la i passeu-la per la liquadora amb la resta d'ingredients.",
-"Afegiu l'oli d'oliva al got i remeneu.",
-"Consell de maite TV, no és del llibre: el llibre fa servir una liquadora que separa el suc de la polpa. A la Ninja surt tot triturat i força espès. Si us passa, afegiu-hi uns 150 o 200 ml d'aigua freda (o aigua de coco), peleu les llimones i les llimes, i talleu a trossos petits el gingebre, l'api i les fulles dures. Si el voleu fi, coleu-lo."
+"Si la vostra liquadora té espremedora de cítrics, feu-la servir per esprémer la llimona. Si no en té, peleu-la i passeu-la per la liquadora amb la resta d'ingredients.",
+"Afegiu l'oli d'oliva al got i remeneu."
+],
+"obs_ninja": [
+"Per a la Ninja, et recomano posar primer uns 150 ml d'aigua freda, la llimona pelada i la resta a daus petits (la remolatxa, crua i pelada). Tot junt passa de MAX FILL (uns 480 ml): fes-ne la meitat o dues tandes. Programa SMOOTHIE.",
+"Per a la Ninja, et recomano posar l'oli dins el got de la Ninja abans de batre."
 ],
 "web": "llibre"
 },
 {
 "nom": "Pastanagues",
 "nom_or": "Zanahorias",
-"resum": "Lleugerament dolç. Del llibre «Smoothies» de Fern Green (Lunwerg). Ingredients i quantitats del llibre; els passos, explicats amb paraules nostres.",
+"resum": "Lleugerament dolç. Del llibre «Smoothies» de Fern Green (Lunwerg): ingredients, quantitats i passos del llibre, traduïts al català. Les recomanacions per a la Ninja van a part, a sota de cada pas.",
 "url": "llibre:fern-green-smoothies/pastanagues",
 "foto": "",
 "minuts": null,
@@ -6722,15 +6733,17 @@
 "1 moniato"
 ],
 "passos": [
-"Passeu tots els ingredients per la liquadora. (A la foto el text del pas no es veu sencer; és el pas de gairebé totes les receptes del llibre.)",
-"Consell de maite TV, no és del llibre: el llibre fa servir una liquadora que separa el suc de la polpa. A la Ninja surt tot triturat i força espès. Si us passa, afegiu-hi uns 150 o 200 ml d'aigua freda (o aigua de coco), peleu les llimones i les llimes, i talleu a trossos petits el gingebre, l'api i les fulles dures. Si el voleu fi, coleu-lo."
+"A la foto no es veu el pas del llibre d'aquesta recepta."
+],
+"obs_ninja": [
+"Per a la Ninja, et recomano: posa primer uns 200 ml d'aigua freda, després la pastanaga i el moniato crus a rodanxes fines (són durs) i la poma a trossos. No passis de MAX FILL (uns 480 ml): fes-ne la meitat. Programa SMOOTHIE."
 ],
 "web": "llibre"
 },
 {
 "nom": "Suc depuratiu",
 "nom_or": "Zumo detoxificante",
-"resum": "Lleugerament dolç. Del llibre «Smoothies» de Fern Green (Lunwerg). Ingredients i quantitats del llibre; els passos, explicats amb paraules nostres.",
+"resum": "Lleugerament dolç. Del llibre «Smoothies» de Fern Green (Lunwerg): ingredients, quantitats i passos del llibre, traduïts al català. Les recomanacions per a la Ninja van a part, a sota de cada pas.",
 "url": "llibre:fern-green-smoothies/suc-depuratiu",
 "foto": "",
 "minuts": null,
@@ -6743,15 +6756,17 @@
 "¼ de meló Galia"
 ],
 "passos": [
-"Passeu tots els ingredients per la liquadora.",
-"Consell de maite TV, no és del llibre: el llibre fa servir una liquadora que separa el suc de la polpa. A la Ninja surt tot triturat i força espès. Si us passa, afegiu-hi uns 150 o 200 ml d'aigua freda (o aigua de coco), peleu les llimones i les llimes, i talleu a trossos petits el gingebre, l'api i les fulles dures. Si el voleu fi, coleu-lo."
+"Passeu tots els ingredients per la liquadora."
+],
+"obs_ninja": [
+"Per a la Ninja, et recomano: posa primer uns 150 o 200 ml d'aigua freda (la Ninja no separa el suc de la polpa com la liquadora i sortiria massa espès), després la fruita i la verdura a trossos petits, i no passis de la ratlla MAX FILL (uns 480 ml): amb aquestes quantitats, fes-ne la meitat o dues tandes. Programa SMOOTHIE. Si el vols fi, cola'l."
 ],
 "web": "llibre"
 },
 {
 "nom": "Maduixes",
 "nom_or": "Fresas",
-"resum": "Lleugerament dolç. Del llibre «Smoothies» de Fern Green (Lunwerg). Ingredients i quantitats del llibre; els passos, explicats amb paraules nostres.",
+"resum": "Lleugerament dolç. Del llibre «Smoothies» de Fern Green (Lunwerg): ingredients, quantitats i passos del llibre, traduïts al català. Les recomanacions per a la Ninja van a part, a sota de cada pas.",
 "url": "llibre:fern-green-smoothies/maduixes",
 "foto": "",
 "minuts": null,
@@ -6763,15 +6778,17 @@
 "½ col verda"
 ],
 "passos": [
-"Passeu tots els ingredients per la liquadora.",
-"Consell de maite TV, no és del llibre: el llibre fa servir una liquadora que separa el suc de la polpa. A la Ninja surt tot triturat i força espès. Si us passa, afegiu-hi uns 150 o 200 ml d'aigua freda (o aigua de coco), peleu les llimones i les llimes, i talleu a trossos petits el gingebre, l'api i les fulles dures. Si el voleu fi, coleu-lo."
+"Passeu tots els ingredients per la liquadora."
+],
+"obs_ninja": [
+"Per a la Ninja, et recomano: posa primer uns 150 o 200 ml d'aigua freda (la Ninja no separa el suc de la polpa com la liquadora i sortiria massa espès), després la fruita i la verdura a trossos petits, i no passis de la ratlla MAX FILL (uns 480 ml): amb aquestes quantitats, fes-ne la meitat o dues tandes. Programa SMOOTHIE. Si el vols fi, cola'l."
 ],
 "web": "llibre"
 },
 {
 "nom": "Gerds i menta",
 "nom_or": "Frambuesas y menta",
-"resum": "Dolç. Del llibre «Smoothies» de Fern Green (Lunwerg). Ingredients i quantitats del llibre; els passos, explicats amb paraules nostres.",
+"resum": "Dolç. Del llibre «Smoothies» de Fern Green (Lunwerg): ingredients, quantitats i passos del llibre, traduïts al català. Les recomanacions per a la Ninja van a part, a sota de cada pas.",
 "url": "llibre:fern-green-smoothies/gerds-i-menta",
 "foto": "",
 "minuts": null,
@@ -6785,15 +6802,17 @@
 "2 grapats d'espinacs"
 ],
 "passos": [
-"Passeu tots els ingredients per la liquadora.",
-"Consell de maite TV, no és del llibre: el llibre fa servir una liquadora que separa el suc de la polpa. A la Ninja surt tot triturat i força espès. Si us passa, afegiu-hi uns 150 o 200 ml d'aigua freda (o aigua de coco), peleu les llimones i les llimes, i talleu a trossos petits el gingebre, l'api i les fulles dures. Si el voleu fi, coleu-lo."
+"Passeu tots els ingredients per la liquadora."
+],
+"obs_ninja": [
+"Per a la Ninja, et recomano: posa primer uns 150 o 200 ml d'aigua freda (la Ninja no separa el suc de la polpa com la liquadora i sortiria massa espès), després la fruita i la verdura a trossos petits, i no passis de la ratlla MAX FILL (uns 480 ml): amb aquestes quantitats, fes-ne la meitat o dues tandes. Programa SMOOTHIE. Si el vols fi, cola'l."
 ],
 "web": "llibre"
 },
 {
 "nom": "Baies a dojo",
 "nom_or": "Bayas en abundancia",
-"resum": "Dolç. Del llibre «Smoothies» de Fern Green (Lunwerg). Ingredients i quantitats del llibre; els passos, explicats amb paraules nostres.",
+"resum": "Dolç. Del llibre «Smoothies» de Fern Green (Lunwerg): ingredients, quantitats i passos del llibre, traduïts al català. Les recomanacions per a la Ninja van a part, a sota de cada pas.",
 "url": "llibre:fern-green-smoothies/baies-a-dojo",
 "foto": "",
 "minuts": null,
@@ -6806,15 +6825,17 @@
 "2 remolatxes"
 ],
 "passos": [
-"Passeu tots els ingredients per la liquadora.",
-"Consell de maite TV, no és del llibre: el llibre fa servir una liquadora que separa el suc de la polpa. A la Ninja surt tot triturat i força espès. Si us passa, afegiu-hi uns 150 o 200 ml d'aigua freda (o aigua de coco), peleu les llimones i les llimes, i talleu a trossos petits el gingebre, l'api i les fulles dures. Si el voleu fi, coleu-lo."
+"Passeu tots els ingredients per la liquadora."
+],
+"obs_ninja": [
+"Per a la Ninja, et recomano: posa primer uns 150 o 200 ml d'aigua freda (la Ninja no separa el suc de la polpa com la liquadora i sortiria massa espès), després la fruita i la verdura a trossos petits, i no passis de la ratlla MAX FILL (uns 480 ml): amb aquestes quantitats, fes-ne la meitat o dues tandes. Programa SMOOTHIE. Si el vols fi, cola'l."
 ],
 "web": "llibre"
 },
 {
 "nom": "Tomàquets i fonoll",
 "nom_or": "Tomates e hinojo",
-"resum": "Salat. Del llibre «Smoothies» de Fern Green (Lunwerg). Ingredients i quantitats del llibre; els passos, explicats amb paraules nostres.",
+"resum": "Salat. Del llibre «Smoothies» de Fern Green (Lunwerg): ingredients, quantitats i passos del llibre, traduïts al català. Les recomanacions per a la Ninja van a part, a sota de cada pas.",
 "url": "llibre:fern-green-smoothies/tomaquets-i-fonoll",
 "foto": "",
 "minuts": null,
@@ -6828,15 +6849,17 @@
 "1 manat de julivert"
 ],
 "passos": [
-"Passeu tots els ingredients per la liquadora.",
-"Consell de maite TV, no és del llibre: el llibre fa servir una liquadora que separa el suc de la polpa. A la Ninja surt tot triturat i força espès. Si us passa, afegiu-hi uns 150 o 200 ml d'aigua freda (o aigua de coco), peleu les llimones i les llimes, i talleu a trossos petits el gingebre, l'api i les fulles dures. Si el voleu fi, coleu-lo."
+"Passeu tots els ingredients per la liquadora."
+],
+"obs_ninja": [
+"Per a la Ninja, et recomano: posa primer uns 150 o 200 ml d'aigua freda (la Ninja no separa el suc de la polpa com la liquadora i sortiria massa espès), després la fruita i la verdura a trossos petits, i no passis de la ratlla MAX FILL (uns 480 ml): amb aquestes quantitats, fes-ne la meitat o dues tandes. Programa SMOOTHIE. Si el vols fi, cola'l."
 ],
 "web": "llibre"
 },
 {
 "nom": "Suc per a la digestió",
 "nom_or": "Zumo para la digestión",
-"resum": "Terrós. Del llibre «Smoothies» de Fern Green (Lunwerg). Ingredients i quantitats del llibre; els passos, explicats amb paraules nostres.",
+"resum": "Terrós. Del llibre «Smoothies» de Fern Green (Lunwerg): ingredients, quantitats i passos del llibre, traduïts al català. Les recomanacions per a la Ninja van a part, a sota de cada pas.",
 "url": "llibre:fern-green-smoothies/suc-per-a-la-digestio",
 "foto": "",
 "minuts": null,
@@ -6850,15 +6873,17 @@
 "1 llima"
 ],
 "passos": [
-"Passeu tots els ingredients per la liquadora.",
-"Consell de maite TV, no és del llibre: el llibre fa servir una liquadora que separa el suc de la polpa. A la Ninja surt tot triturat i força espès. Si us passa, afegiu-hi uns 150 o 200 ml d'aigua freda (o aigua de coco), peleu les llimones i les llimes, i talleu a trossos petits el gingebre, l'api i les fulles dures. Si el voleu fi, coleu-lo."
+"Passeu tots els ingredients per la liquadora."
+],
+"obs_ninja": [
+"Per a la Ninja, et recomano: posa primer uns 150 o 200 ml d'aigua freda (la Ninja no separa el suc de la polpa com la liquadora i sortiria massa espès), després la fruita i la verdura a trossos petits, i no passis de la ratlla MAX FILL (uns 480 ml): amb aquestes quantitats, fes-ne la meitat o dues tandes. Programa SMOOTHIE. Si el vols fi, cola'l."
 ],
 "web": "llibre"
 },
 {
 "nom": "Cremador de greixos",
 "nom_or": "Quemador de grasas",
-"resum": "Salat. Del llibre «Smoothies» de Fern Green (Lunwerg). Ingredients i quantitats del llibre; els passos, explicats amb paraules nostres.",
+"resum": "Salat. Del llibre «Smoothies» de Fern Green (Lunwerg): ingredients, quantitats i passos del llibre, traduïts al català. Les recomanacions per a la Ninja van a part, a sota de cada pas.",
 "url": "llibre:fern-green-smoothies/cremador-de-greixos",
 "foto": "",
 "minuts": null,
@@ -6871,15 +6896,17 @@
 "50 g de gingebre"
 ],
 "passos": [
-"Passeu tots els ingredients per la liquadora.",
-"Consell de maite TV, no és del llibre: el llibre fa servir una liquadora que separa el suc de la polpa. A la Ninja surt tot triturat i força espès. Si us passa, afegiu-hi uns 150 o 200 ml d'aigua freda (o aigua de coco), peleu les llimones i les llimes, i talleu a trossos petits el gingebre, l'api i les fulles dures. Si el voleu fi, coleu-lo."
+"Passeu tots els ingredients per la liquadora."
+],
+"obs_ninja": [
+"Per a la Ninja, et recomano: posa primer uns 150 o 200 ml d'aigua freda (la Ninja no separa el suc de la polpa com la liquadora i sortiria massa espès), després la fruita i la verdura a trossos petits, i no passis de la ratlla MAX FILL (uns 480 ml): amb aquestes quantitats, fes-ne la meitat o dues tandes. Programa SMOOTHIE. Si el vols fi, cola'l."
 ],
 "web": "llibre"
 },
 {
 "nom": "Suc de Popeye",
 "nom_or": "Zumo de Popeye",
-"resum": "Lleugerament dolç. Del llibre «Smoothies» de Fern Green (Lunwerg). Ingredients i quantitats del llibre; els passos, explicats amb paraules nostres.",
+"resum": "Lleugerament dolç. Del llibre «Smoothies» de Fern Green (Lunwerg): ingredients, quantitats i passos del llibre, traduïts al català. Les recomanacions per a la Ninja van a part, a sota de cada pas.",
 "url": "llibre:fern-green-smoothies/suc-de-popeye",
 "foto": "",
 "minuts": null,
@@ -6891,15 +6918,17 @@
 "2 grapats de gerds"
 ],
 "passos": [
-"Passeu tots els ingredients per la liquadora.",
-"Consell de maite TV, no és del llibre: el llibre fa servir una liquadora que separa el suc de la polpa. A la Ninja surt tot triturat i força espès. Si us passa, afegiu-hi uns 150 o 200 ml d'aigua freda (o aigua de coco), peleu les llimones i les llimes, i talleu a trossos petits el gingebre, l'api i les fulles dures. Si el voleu fi, coleu-lo."
+"Passeu tots els ingredients per la liquadora."
+],
+"obs_ninja": [
+"Per a la Ninja, et recomano: posa primer uns 150 o 200 ml d'aigua freda (la Ninja no separa el suc de la polpa com la liquadora i sortiria massa espès), després la fruita i la verdura a trossos petits, i no passis de la ratlla MAX FILL (uns 480 ml): amb aquestes quantitats, fes-ne la meitat o dues tandes. Programa SMOOTHIE. Si el vols fi, cola'l."
 ],
 "web": "llibre"
 },
 {
 "nom": "Suc per al cervell",
 "nom_or": "Zumo para el cerebro",
-"resum": "Lleugerament dolç. Del llibre «Smoothies» de Fern Green (Lunwerg). Ingredients i quantitats del llibre; els passos, explicats amb paraules nostres.",
+"resum": "Lleugerament dolç. Del llibre «Smoothies» de Fern Green (Lunwerg): ingredients, quantitats i passos del llibre, traduïts al català. Les recomanacions per a la Ninja van a part, a sota de cada pas.",
 "url": "llibre:fern-green-smoothies/suc-per-al-cervell",
 "foto": "",
 "minuts": null,
@@ -6914,10 +6943,14 @@
 "1 culleradeta d'espirulina"
 ],
 "passos": [
-"Passeu tots els ingredients per la liquadora menys l'espirulina.",
-"Poseu l'espirulina en un got i aboqueu-hi el suc a poc a poc, remenant perquè la pols s'hi barregi bé.",
-"L'espirulina es troba a les botigues ecològiques i per internet.",
-"Consell de maite TV, no és del llibre: el llibre fa servir una liquadora que separa el suc de la polpa. A la Ninja surt tot triturat i força espès. Si us passa, afegiu-hi uns 150 o 200 ml d'aigua freda (o aigua de coco), peleu les llimones i les llimes, i talleu a trossos petits el gingebre, l'api i les fulles dures. Si el voleu fi, coleu-lo."
+"Passeu tots els ingredients per la liquadora excepte l'espirulina.",
+"Poseu l'espirulina en un got on abocareu lentament el suc, remenant per incorporar bé la pols.",
+"L'espirulina es troba a la majoria de botigues ecològiques i a internet."
+],
+"obs_ninja": [
+"Per a la Ninja, et recomano: posa primer uns 150 o 200 ml d'aigua freda (la Ninja no separa el suc de la polpa com la liquadora i sortiria massa espès), després la fruita i la verdura a trossos petits, i no passis de la ratlla MAX FILL (uns 480 ml): amb aquestes quantitats, fes-ne la meitat o dues tandes. Programa SMOOTHIE. Si el vols fi, cola'l.",
+"Per a la Ninja, et recomano posar l'espirulina dins el got de la Ninja amb la resta i batre-ho tot junt.",
+""
 ],
 "web": "llibre"
 }
