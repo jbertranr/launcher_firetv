@@ -120,21 +120,21 @@ object Ratoli {
         private val dens = ctx.resources.displayMetrics.density
         private fun dp(v: Int) = (v * dens).toInt()
         private val vista = FrameLayout(ctx)
-        private val fons = GradientDrawable().apply { shape = GradientDrawable.OVAL; setColor(Color.parseColor("#6B101418")); setStroke(dp(1), Color.parseColor("#47FFFFFF")) }
+        private val fons = GradientDrawable().apply { shape = GradientDrawable.OVAL; setColor(Color.parseColor("#B816234A")) }
         private val amaga = Runnable { vista.animate().alpha(0f).setDuration(400).withEndAction { vista.visibility = View.GONE } }
         init {
             vista.background = fons
-            vista.addView(Fletxa(ctx), FrameLayout.LayoutParams(dp(20), dp(20), Gravity.CENTER))
+            vista.addView(Fletxa(ctx), FrameLayout.LayoutParams(dp(16), dp(16), Gravity.CENTER))
             vista.visibility = View.GONE
             vista.isFocusable = false
             vista.setOnClickListener { enrere() }
             vista.setOnHoverListener { v, e ->
                 val dins = e.actionMasked != MotionEvent.ACTION_HOVER_EXIT
-                fons.setColor(Color.parseColor(if (dins) "#FFEA5B2A" else "#6B101418"))
+                fons.setColor(Color.parseColor(if (dins) "#FF3A4A72" else "#B816234A"))
                 v.alpha = if (dins) 1f else 0.85f
                 false
             }
-            arrel.addView(vista, FrameLayout.LayoutParams(dp(40), dp(40), Gravity.TOP or Gravity.START).apply { setMargins(dp(14), dp(14), 0, 0) })
+            arrel.addView(vista, FrameLayout.LayoutParams(dp(30), dp(30), Gravity.TOP or Gravity.START).apply { setMargins(dp(18), dp(18), 0, 0) })
         }
         /** Cridar-ho amb cada moviment del ratolí. */
         fun mou(ev: MotionEvent) {

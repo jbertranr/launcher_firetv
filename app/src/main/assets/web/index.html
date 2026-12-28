@@ -850,9 +850,10 @@ body.ratoli .rt-fl.vist{display:flex}
 body.ratoli #mcu .mc-bt,body.ratoli #mcu .mc-crono{cursor:pointer}
 body.ratoli #mcu .mc-ajuda{display:none}
 /* Ratolí: botó Enrere petit i una mica transparent, a dalt a l'esquerra de qualsevol pantalla que no sigui l'inici */
-#rt-enrere{position:fixed;left:.9vw;top:.9vw;z-index:90;display:none;width:3.1vw;height:3.1vw;border-radius:50%;background:rgba(16,20,24,.42);border:.12vw solid rgba(255,255,255,.28);align-items:center;justify-content:center;cursor:pointer;opacity:.8;transition:opacity .15s,background .15s}
-#rt-enrere svg{width:1.7vw;height:1.7vw;fill:#fff}
-#rt-enrere:hover{opacity:1;background:#ea5b2a;border-color:#fff}
+/* Com els botons rodons del peu (engranatge, aplicacions): petit, sencer i amb marge perquè la tele no el talli */
+#rt-enrere{position:fixed;left:1.8vw;top:1.8vw;z-index:90;display:none;width:2.4vw;height:2.4vw;border-radius:50%;background:rgba(22,35,74,.72);align-items:center;justify-content:center;cursor:pointer;transition:background .15s}
+#rt-enrere svg{width:1.4vw;height:1.4vw;fill:#dfe5ef;display:block}
+#rt-enrere:hover{background:rgba(255,255,255,.22)}#rt-enrere:hover svg{fill:#fff}
 body.ratoli #rt-enrere.vist{display:flex}
 #crr .cr-bts{display:none;gap:.9vw;margin-left:auto}
 body.ratoli #crr .cr-bts{display:flex}
