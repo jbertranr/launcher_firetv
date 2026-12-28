@@ -4480,6 +4480,16 @@ if (NOU) (function(){
     be.classList.toggle("vist", obert);
   }
   setInterval(function(){ if (document.body.classList.contains("ratoli")) posaEnrere(); }, 400);
+  // Botó dret del ratolí: les opcions del que hi ha sota el punter, com el botó ☰ (p. ex. omplir el cor d'una recepta)
+  window.opcionsRatoli = function(){
+    if (MCU.obert || CRR.obert || lx < 0) return;
+    var els = focusables(), e = document.elementFromPoint(lx, ly);
+    while (e && e !== document.body && els.indexOf(e) < 0) e = e.parentNode;
+    if (!e || e === document.body || e.tagName === "INPUT") { avisa("Aquí no hi ha opcions. Fes el clic dret sobre una targeta."); return; }
+    if (e !== ACT) { RATOLI_FOC = Date.now(); posa(e); }
+    if (e.classList.contains("ct") || e.classList.contains("mw") || e.id === "spot") window.menu();
+    else avisa("Aquesta no té opcions. Fes-hi clic per obrir-la.");
+  };
   var fe = document.createElement("div"), fd = document.createElement("div");
   fe.className = "rt-fl"; fe.innerHTML = IC_R.ant; fd.className = "rt-fl"; fd.innerHTML = IC_R.seg;
   document.body.appendChild(fe); document.body.appendChild(fd);

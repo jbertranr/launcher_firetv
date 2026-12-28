@@ -15,8 +15,8 @@ import android.view.View
 import android.widget.FrameLayout
 
 /**
- * Proves: ús amb ratolí. El botó dret fa d'Enrere a totes les pantalles (també al reproductor i al navegador),
- * i en aquestes dues un botó «Enrere» flotant surt a la cantonada quan es mou el ratolí.
+ * Proves: ús amb ratolí. El botó dret obre les opcions del que hi ha sota el punter (com el botó ☰);
+ * l'Enrere és un botó visible: al reproductor i al navegador, el flotant d'aquí.
  * La pàgina diu si és a Proves (Pont.modeRatoli); fins aleshores la principal queda tal com era.
  */
 object Ratoli {
