@@ -857,6 +857,10 @@ body.nou #crr.radar .cr-nm{font-size:3.4vw}
 body.nou .avis{z-index:70}
 /* Proves: carrusel de notícies */
 #crr.noti .cr-mod{opacity:.2}
+#ptema{z-index:6}
+#ptema .tm-tit{font-size:3vw;font-weight:700;margin:2vw 0 .8vw}
+#ptema .tm-aj{font-size:1.5vw;color:rgba(255,255,255,.8);margin:0 0 1.6vw;line-height:1.4}#ptema .tm-aj b{color:#fff}
+#ptema .cerca-botons{margin-top:1.6vw}
 #crr.noti .cr-nm{font-size:3.3vw;max-width:84vw;-webkit-line-clamp:3}
 #crr.noti .cr-ds{-webkit-line-clamp:3;max-width:72vw}
 #crr .cr-tema{display:inline-block;padding:.25vw .9vw;border-radius:1vw;background:var(--c,#3e9bf0);color:#fff;font-weight:700;letter-spacing:.12vw;margin-right:.8vw}
@@ -1573,9 +1577,6 @@ function teclat(){
 }
 function obreCerca(r){
   RCERCA = r; $("cerca-text").value = r.text || ""; pintaRecents();
-  $("cerca-text").placeholder = r.tema ? "Escriu un tema: Girona FC, vulcans, Fórmula 1..." : "Què vols buscar a Google?";
-  $("cerca-web").lastChild.textContent = r.tema ? "Afegeix el tema" : "Busca a Google";
-  if (r.tema) $("recents").innerHTML = "";
   $("pcerca").querySelector("h2").textContent = r.titol || "Cerca a Google";
   $("pcerca").classList.add("obert");
   teclat();
@@ -1584,19 +1585,12 @@ function tancaCerca(){
   if (!$("pcerca").classList.contains("obert")) return false;
   if (L.amagaTeclat) L.amagaTeclat();
   $("pcerca").classList.remove("obert");
-  if (RCERCA && RCERCA.tema) { RCERCA = null; var nt = document.querySelector('#pcar .ct[data-clau="cf:tema-nou"]'); if (nt) { posa(nt); return true; } }
   var els=rajolesInici(), ult=ultima();
   posa(els[ult]||els[0]); return true;
 }
 function busca(on){
   var t = ($("cerca-text").value||"").trim();
-  if (!t) { avisa(RCERCA && RCERCA.tema ? "Escriu primer el tema" : "Escriu primer què vols buscar"); teclat(); return; }
-  if (RCERCA && RCERCA.tema) {
-    if (L.amagaTeclat) L.amagaTeclat();
-    $("pcerca").classList.remove("obert"); RCERCA = null;
-    afegeixTema(t); if (CAR === "config") { HEROI = null; pintaCar(); posa(document.querySelector('#pcar .ct[data-clau="cf:tema:' + clauTema(t) + '"]') || document.querySelector('#pcar .ct[data-clau="cf:tema-nou"]')); }
-    return;
-  }
+  if (!t) { avisa("Escriu primer què vols buscar"); teclat(); return; }
   var r = recents().filter(function(x){ return x !== t; }); r.unshift(t);
   try { localStorage.setItem("cerques", JSON.stringify(r.slice(0,5))); } catch(e){}
   if (L.amagaTeclat) L.amagaTeclat();
@@ -3498,7 +3492,7 @@ function targetaConfig(x, fila){
       if (CFG) pinta(CFG);
       HEROI = null; pintaCar(); posa(document.querySelector('#pcar .ct[data-clau="' + x.clau + '"]'));
     }
-    else if (x.clau === "cf:tema-nou") obreCerca({titol:"Nou tema de notícies de " + SESSIO.nom, tema:true});
+    else if (x.clau === "cf:tema-nou") obreTema();
     else if (x.clau.indexOf("cf:tema:") === 0) { canviaTema(x.tema); HEROI = null; pintaCar(); posa(document.querySelector('#pcar .ct[data-clau="' + x.clau.replace(/"/g, '\\"') + '"]') || document.querySelector('#pcar .ct[data-clau="cf:tema-nou"]')); }
     else if (x.clau === "cf:principal") surtProves();
     else if (x.clau === "cf:proves") location.href = location.pathname + "?proves=1";
@@ -4948,6 +4942,7 @@ if (!REAL) window.PREVIA_CUINA = {obre: function(nom){ var r = REC && REC.recept
 function focusables(){
   if (FIN.obert && NOU) return Array.prototype.slice.call(document.querySelectorAll("#fin .ct")).filter(function(e){ return e.offsetParent !== null; });
   if (USR_OBERT) return Array.prototype.slice.call(document.querySelectorAll("#usr-des .usr-op"));
+  if ($("ptema") && $("ptema").classList.contains("obert")) return Array.prototype.slice.call(document.querySelectorAll("#ptema .cerca-camp, #ptema .cbt"));
   var sel = FIN.obert ? "#fin .ct, #fin-text"
           : $("pcerca").classList.contains("obert") ? "#pcerca .cerca-camp, #pcerca .cbt"
           : $("prec").classList.contains("obert") ? "#rc-text, .rw, .rr, #rc-llista .cbt"
@@ -5020,6 +5015,13 @@ document.addEventListener("keydown",function(ev){
     if (k==="Escape") { plegaFiltresEnrere() || tancaFinestra(); return; }
     return;
   }
+  if (ev.target && ev.target.id==="tema-text") {
+    if (c===66 && k.length===1) return; // la «b» del teclat té el mateix codi que l'Enter d'Android
+    if (k==="Enter"||c===13||c===66||c===23) { ev.preventDefault(); if (ev.target.value.trim()) desaTemaNou(); else obreTeclat(ev.target); return; }
+    if (k==="ArrowDown"||c===40||k==="ArrowUp"||c===38) { ev.preventDefault(); if (L.amagaTeclat) L.amagaTeclat(); SENSE_CANVI = true; ev.target.blur(); setTimeout(function(){ SENSE_CANVI = false; }, 0); ACT = ev.target; mou(k==="ArrowUp"||c===38 ? "a" : "b"); return; }
+    if (k==="Escape") { tancaTema(); return; }
+    return;
+  }
   if (ev.target && ev.target.id==="int-text") {
     if (c===66 && k.length===1) return;
     var vt = ev.target.value.trim();
@@ -5064,8 +5066,8 @@ document.addEventListener("keydown",function(ev){
   else if(k==="ArrowRight"||c===39){ mou("d"); ev.preventDefault(); }
   else if(k==="ArrowUp"||c===38){ mou("a"); ev.preventDefault(); }
   else if(k==="ArrowDown"||c===40){ mou("b"); ev.preventDefault(); }
-  else if(k==="Enter"||c===13||c===23){ if(ACT && ACT.id==="cerca-text"){ teclat(); } else if(ACT && (ACT.id==="mw-url"||ACT.id==="mw-nom"||ACT.id==="tl-ip-camp")){ ACT.focus(); if (L.mostraTeclat) L.mostraTeclat(); } else if(ACT && (ACT.id==="rc-text"||ACT.id==="car-text"||ACT.id==="fin-text"||ACT.id==="int-text")){ obreTeclat(ACT); } else if(ACT) ACT.click(); ev.preventDefault(); }
-  else if(k==="Escape"||k==="Backspace"){ tancaUsuaris() || plegaFiltresEnrere() || tancaFinestra() || tancaCerca() || tancaReceptes() || tancaFons() || tancaTele() || tancaWebs() || tancaCar() || tancaPanell() || surtProves(); }
+  else if(k==="Enter"||c===13||c===23){ if(ACT && ACT.id==="cerca-text"){ teclat(); } else if(ACT && (ACT.id==="mw-url"||ACT.id==="mw-nom"||ACT.id==="tl-ip-camp")){ ACT.focus(); if (L.mostraTeclat) L.mostraTeclat(); } else if(ACT && (ACT.id==="rc-text"||ACT.id==="car-text"||ACT.id==="fin-text"||ACT.id==="int-text"||ACT.id==="tema-text")){ obreTeclat(ACT); } else if(ACT) ACT.click(); ev.preventDefault(); }
+  else if(k==="Escape"||k==="Backspace"){ tancaTema() || tancaUsuaris() || plegaFiltresEnrere() || tancaFinestra() || tancaCerca() || tancaReceptes() || tancaFons() || tancaTele() || tancaWebs() || tancaCar() || tancaPanell() || surtProves(); }
 });
 
 /* ---------- Versió nova ---------- */
@@ -5182,7 +5184,7 @@ function apagaTele(){
   try { L.teleApaga(); } catch(e){}
 }
 function surtProves(){ if (!PROVES) return false; location.href = location.pathname; return true; }
-window.enrere=function(){ if (Date.now() - MCU_TANCAT < 500) return true; return tancaUsuaris() || tancaNinja() || tancaCuina() || tancaCarrusel() || tancaCopiaMobil() || surtAntena() || plegaFiltresEnrere() || tancaFinestra() || tancaCerca() || tancaReceptes() || tancaFons() || tancaTele() || tancaWebs() || tancaCar() || tancaPanell() || surtProves(); };
+window.enrere=function(){ if (Date.now() - MCU_TANCAT < 500) return true; return tancaTema() || tancaUsuaris() || tancaNinja() || tancaCuina() || tancaCarrusel() || tancaCopiaMobil() || surtAntena() || plegaFiltresEnrere() || tancaFinestra() || tancaCerca() || tancaReceptes() || tancaFons() || tancaTele() || tancaWebs() || tancaCar() || tancaPanell() || surtProves(); };
 window.enTornar=function(){
   rellotge(); comprovaVersio(); recullPendents(); refaInici(); if (NOU) pintaSpotify();
   if (FORA) { FORA = false; if (CAR === "canals") { HEROI = null; aturaPrevia(); var pa = document.querySelector(".tv-pant.amplia"); if (pa) pa.remove(); pintaCar(); } }
@@ -5212,7 +5214,7 @@ var IC_R = {
 };
 function anaInici(){
   for (var n = 0; n < 12; n++) {
-    if (!(tancaCuina() || tancaCarrusel() || tancaCopiaMobil() || plegaFiltresEnrere() || tancaFinestra() || tancaCerca() || tancaReceptes() || tancaFons() || tancaTele() || tancaWebs() || tancaCar() || tancaPanell())) break;
+    if (!(tancaTema() || tancaCuina() || tancaCarrusel() || tancaCopiaMobil() || plegaFiltresEnrere() || tancaFinestra() || tancaCerca() || tancaReceptes() || tancaFons() || tancaTele() || tancaWebs() || tancaCar() || tancaPanell())) break;
   }
 }
 function botonsPeu(peu){
@@ -5470,6 +5472,38 @@ function obreNoticia(x){
 }
 // Vista prèvia: per provar les notícies des de fora (a la tele no hi és)
 if (!REAL) window.PREVIA_NOTICIES = {refresca: refrescaNoticies, obre: obreCarruselNoticies, cau: function(){ return NOTI_CAU; }, config: function(){ obreCar("config"); }, posa: function(s){ posa(document.querySelector(s)); }};
+/* Finestra per escriure un tema nou. És pròpia (per sobre de Configuració) i fa com els altres camps de Proves:
+   el camp només es marca, i en prémer OK a sobre (o fer-hi clic amb el ratolí) el Fire TV obre el seu teclat. */
+function obreTema(){
+  var p = $("ptema");
+  if (!p) {
+    p = document.createElement("div"); p.className = "panell"; p.id = "ptema";
+    p.innerHTML = '<div class="tm-tit"></div><p class="tm-aj">Prem <b>OK</b> sobre el camp per escriure amb el teclat. Quan acabis, prem el botó d\'acceptar del teclat o «Afegeix el tema».</p>' +
+      '<input class="cerca-camp" id="tema-text" type="text" placeholder="Per exemple: Girona FC, vulcans, Fórmula 1..." autocomplete="off" enterkeyhint="done">' +
+      '<div class="cerca-botons"><div class="cbt" id="tema-desa" tabindex="0" style="--c:#0e8a7e"><span class="ic">' + IC.mes + '</span>Afegeix el tema</div>' +
+      '<div class="cbt" id="tema-surt" tabindex="0" style="--c:#8b95a1"><span class="ic">' + IC_R.enrere + '</span>Torna</div></div>';
+    document.body.appendChild(p);
+    $("tema-desa").addEventListener("click", desaTemaNou);
+    $("tema-surt").addEventListener("click", function(){ tancaTema(); });
+    $("tema-text").addEventListener("click", function(){ ACT = this; this.focus(); });
+  }
+  p.querySelector(".tm-tit").textContent = "Nou tema de notícies de " + SESSIO.nom;
+  $("tema-text").value = ""; p.classList.add("obert"); posa($("tema-text"));
+}
+function desaTemaNou(){
+  var t = ($("tema-text").value || "").trim();
+  if (!t) { avisa("Escriu primer el tema"); posa($("tema-text")); return; }
+  tancaTema(true); afegeixTema(t);
+  if (CAR === "config") { HEROI = null; pintaCar(); posa(document.querySelector('#pcar .ct[data-clau="cf:tema:' + clauTema(t) + '"]') || document.querySelector('#pcar .ct[data-clau="cf:tema-nou"]')); }
+}
+function tancaTema(sensePosar){
+  var p = $("ptema"); if (!p || !p.classList.contains("obert")) return false;
+  var a = document.activeElement; if (a && a.blur && a.tagName === "INPUT") { SENSE_CANVI = true; a.blur(); setTimeout(function(){ SENSE_CANVI = false; }, 0); }
+  if (L.amagaTeclat) L.amagaTeclat();
+  p.classList.remove("obert");
+  if (sensePosar !== true) posa(document.querySelector('#pcar .ct[data-clau="cf:tema-nou"]') || ACT);
+  return true;
+}
 // Configuració: la fila «Temes de notícies de <nom>»
 function elementsTemes(){
   if (!NOTI_ON) return [];
