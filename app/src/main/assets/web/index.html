@@ -243,7 +243,7 @@ body.nou .cap{display:none}
 body.nou .cap-inici{margin-bottom:2.6vw}
 body.nou .cap-inici .etiq-proves{align-self:flex-end;margin-left:.4vw;margin-bottom:.05vw}
 body.nou .cap-inici .pc-tit{white-space:nowrap;font-size:2.4vw;margin-bottom:-.25vw}
-body.nou .cap-inici .pc-temps{flex:none}
+body.nou .cap-inici .pc-temps{flex:0 1 auto}
 body.nou .peu{border-top:.1vw solid rgba(255,255,255,.12);padding-top:1vw;margin-top:1vw;font-size:1.2vw}
 body.nou .marca-inici{position:fixed;right:-2vw;bottom:-3vw;z-index:0}
 /* Configuració amb el disseny de la Tele */
@@ -615,6 +615,13 @@ body.nou .pc-marca .lt{stroke:rgba(242,169,59,.14)}
 /* El dibuix té 2 unitats de marge per baix (les puntes arrodonides no es tallen); la mida i la línia de base no canvien */
 body.nou .pc-cap .pc-logo{height:2.89vw;margin-bottom:-.14vw;flex:none}
 body.nou .pc-cap .pc-sep,body.nou .pc-cap .pc-hora,body.nou .pc-cap .pc-temps{flex:none}
+/* Si la capçalera no hi cap (data, temps, usuari i hora), s'encongeix el text del temps i no la data ni l'hora */
+body.nou .pc-cap .pc-temps{flex:0 1 auto;min-width:0;overflow:hidden}
+body.nou .pc-cap .pc-temps small{min-width:0;overflow:hidden;text-overflow:ellipsis}
+body.nou .pc-cap .pc-temps svg{flex:none}
+body.nou .cap-inici .pc-tit,body.nou .pc-cap .pc-logo,body.nou .pc-cap .etiq-proves{flex:none}
+/* A Proves, la capçalera té un fons de color propi, per saber d'un cop d'ull que no és la principal */
+body.nou.proves .pc-cap{background:linear-gradient(90deg,rgba(242,169,59,.26),rgba(242,169,59,.10));border-radius:1.2vw;padding:1vw 1.4vw 1.1vw;margin-left:-1.4vw;margin-right:-1.4vw}
 body.nou #prec{padding:2.6vw 5vw 1.6vw}
 body.nou #prec .rc-cap h2,body.nou #car-ajuda{display:none}
 .pc-foto{display:none}
@@ -1044,7 +1051,7 @@ var TIPUS = {proves:"En desenvolupament", webs:"Les teves adreces", tele:"Canals
 var REAL = typeof window.Llancador !== "undefined";
 var PROVES = /[?&]proves=1/.test(location.search);
 /* NOU: el disseny nou (el que va començar a Proves) ja és el de la pantalla principal. Per provar canvis
-   només a Proves, cal posar-los darrere de PROVES i no de NOU. Les principals antigues són a les branques claude/arxiu-principal-antiga-0.46, -0.65, -0.70, -0.98 i -1.11. */
+   només a Proves, cal posar-los darrere de PROVES i no de NOU. Les principals antigues són a les branques claude/arxiu-principal-antiga-0.46, -0.65, -0.70, -0.98, -1.11 i -1.26. */
 var NOU = true;
 if (PROVES) document.body.classList.add("proves");
 if (NOU) document.body.classList.add("nou");
@@ -1295,7 +1302,7 @@ function pintaInici2(cfg){
     return r;
   });
   // Proves: el botó personal de la sessió («Les coses de Jordi»)
-  if (PROVES) RAJ.push({id:"personal", nom:SESSIO.nom, tipus:"personal", icona:"persona", color:SESSIO.c, descripcio:"Les teves coses i el Radar"});
+  if (NOU) RAJ.push({id:"personal", nom:SESSIO.nom, tipus:"personal", icona:"persona", color:SESSIO.c, descripcio:"Les teves coses i el Radar"});
   var cfgI = (cfg.rajoles || []).filter(function(r){ return r.tipus === "ajustos"; })[0] || {id:"configuracio", nom:"Configuració", tipus:"ajustos"};
   RAJ.push(Object.assign({}, cfgI, {i2:"cfg"}));
   // Proves: el canvi entre Proves i la principal és dins de Configuració
@@ -1324,7 +1331,7 @@ function pintaInici2(cfg){
     }
     el.addEventListener("click", function(){ posa(el); var k = indexInici(el); obre(i); localStorage.setItem(PROVES ? "ultima-proves" : "ultima", k); });
   });
-  var ambRadar = PROVES && !!persEstat().radar;
+  var ambRadar = NOU && !!persEstat().radar;
   if (NOU && (teSeccio("receptes") || ambRadar)) {   // Carrusel de receptes (o del Radar, si la sessió el té connectat), al costat de la configuració
     var cr = document.createElement("div"); cr.tabIndex = 0; cr.className = "raj peu-cfg"; cr.title = ambRadar ? "Carrusel del Radar" : "Carrusel de receptes"; cr.innerHTML = IC.diapos;
     cr.addEventListener("click", function(){ posa(cr); obreCarrusel(); }); $("versio").parentNode.appendChild(cr);
@@ -1531,7 +1538,7 @@ window.fotoLlibreRebuda = function(nom){
   avisa(r ? "Foto rebuda: " + r.nom : "Foto rebuda, però no és de cap recepta del llibre (" + nom + ")");
 };
 function prepara(d){
-  if (!PROVES && d.receptes) { d.receptes = d.receptes.filter(function(r){ return r.web !== "ninja" && r.web !== "llibre"; }); d.webs = (d.webs || []).filter(function(w){ return w.id !== "ninja" && w.id !== "llibre"; }); }
+  if (!NOU && d.receptes) { d.receptes = d.receptes.filter(function(r){ return r.web !== "ninja" && r.web !== "llibre"; }); d.webs = (d.webs || []).filter(function(w){ return w.id !== "ninja" && w.id !== "llibre"; }); }
   var webs = {}; (d.webs||[]).forEach(function(w, i){ w.c = COLORS[i % COLORS.length]; webs[w.id] = w; });
   // Els textos normalitzats per a la cerca es fan a poc a poc després (indexaFons), i no en carregar
   posaFotosLlibre(d.receptes || []);
@@ -3000,7 +3007,7 @@ function obreCopiaMobil(){
   var o = $("cmob");
   if (!o) { o = document.createElement("div"); o.id = "cmob"; document.body.appendChild(o); }
   o.dataset.mode = "";
-  try { if (L.copiaAmbFotos) L.copiaAmbFotos(!!PROVES); } catch(e){}
+  try { if (L.copiaAmbFotos) L.copiaAmbFotos(!!NOU); } catch(e){}
   var d = {}; try { d = JSON.parse(L.copiaEngega ? L.copiaEngega(window.dadesCopia ? window.dadesCopia() : "{}") || "{}" : "{}"); } catch(e){}
   o.innerHTML = '<div class="cm-caixa"><div class="cm-tx"><div class="tv-gr">Desa o recupera una còpia</div><div class="cm-tit">Escaneja el codi amb el mòbil</div>' +
     (d.url ? '<ol><li>El mòbil ha d\'estar a la mateixa wifi que la tele.</li><li>Obre la càmera i apunta al codi.</li><li>A la pàgina que s\'obre, prem «Baixa la còpia» per guardar-la, o tria un fitxer per recuperar-lo aquí.' + (PROVES ? ' També hi pots enviar les fotos del llibre de batuts.' : '') + '</li></ol>' +
@@ -4282,13 +4289,13 @@ function logoMaite(){
 if (NOU) LOGO_NOU = logoMaite();
 /* Proves: a la capçalera, entre el temps i l'hora, qui fa servir maite TV ara. A l'inici s'hi pot anar i obre un desplegable. */
 function xipUsuari(inici){
-  if (!PROVES || !NOU) return "";
-  return '<span class="pc-usr' + (inici ? ' usr-inici' : '') + '"' + (inici ? ' id="usr" tabindex="0"' : '') + ' title="Canvia d\'usuari"><span class="usr-av" style="--c:' + SESSIO.c + '">' + esc(SESSIO.nom.charAt(0)) + '</span>' +
+  if (!NOU) return "";
+  return '<span class="pc-usr' + (inici ? ' usr-inici' : '') + '"' + (inici ? ' id="usr"' : '') + ' tabindex="0" title="Canvia d\'usuari"><span class="usr-av" style="--c:' + SESSIO.c + '">' + esc(SESSIO.nom.charAt(0)) + '</span>' +
     '<span class="usr-nm">' + esc(SESSIO.nom) + '</span><svg class="usr-fl" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg></span><span class="pc-sep2"></span>';
 }
-var USR_OBERT = false, USR_TORNA = null;
-function obreUsuaris(){
-  var b = $("usr"); if (!b) return;
+var USR_OBERT = false, USR_TORNA = null, USR_ACT = null, USR_DE = null;
+function obreUsuaris(b){
+  b = b || $("usr"); if (!b) return;
   var d = $("usr-des");
   if (!d) { d = document.createElement("div"); d.id = "usr-des"; document.body.appendChild(d); }
   var r = b.getBoundingClientRect();
@@ -4305,13 +4312,15 @@ function obreUsuaris(){
       avisa("Obrint la sessió de " + o.nom + "..."); setTimeout(function(){ canviaSessio(id); }, 400);
     });
   });
+  USR_ACT = b.id === "usr" ? null : ACT;
   d.classList.add("obert"); USR_OBERT = true; USR_TORNA = b;
   posa(d.querySelector(".usr-op.ara") || d.querySelector(".usr-op"));
 }
 function tancaUsuaris(){
   if (!USR_OBERT) return false;
   USR_OBERT = false; var d = $("usr-des"); if (d) d.classList.remove("obert");
-  if (USR_TORNA) posa(USR_TORNA); return true;
+  if (USR_TORNA && USR_TORNA.id === "usr") posa(USR_TORNA); else if (USR_ACT && document.body.contains(USR_ACT)) posa(USR_ACT);
+  return true;
 }
 function vesteixPanells(){
   if (!NOU) return;
@@ -4336,7 +4345,13 @@ function vesteixPanells(){
     (PROVES ? '<span class="etiq-proves">Proves</span>' : '') + '<span class="pc-temps"></span><span class="pc-sep2"></span>' + xipUsuari(true) + '<span class="pc-hora"></span>';
   if (NOU) ci.insertAdjacentHTML("beforeend", '<span class="spot-fila"><span class="spot spot2" id="spot2" tabindex="0"><span class="sp-ic">' + IC.atzar + '</span><span class="sp-tx">A l\'atzar</span></span><span class="spot" id="spot" tabindex="0"><span class="sp-ic">' + IC.nota + '</span><span class="sp-tx">Spotify</span></span></span>');
   $("graella").parentNode.insertBefore(ci, $("graella"));
-  if ($("usr")) $("usr").addEventListener("click", function(){ posa($("usr")); obreUsuaris(); });
+  // Es pot canviar d'usuari des de la capçalera de qualsevol pantalla (no només a l'inici)
+  document.addEventListener("click", function(ev){
+    var b = ev.target.closest && ev.target.closest(".pc-usr"); if (!b || !b.offsetParent) return;
+    ev.preventDefault(); ev.stopPropagation();
+    if (USR_OBERT) { tancaUsuaris(); return; }
+    if (b.id === "usr") posa(b); obreUsuaris(b);
+  }, true);
   if (NOU) iniciaSpotify();
   var mi = document.createElement("div"); mi.className = "pc-marca marca-inici"; mi.innerHTML = LOGO_NOU; document.body.appendChild(mi);
   horaPanells();
@@ -4657,7 +4672,7 @@ function llistaRadarCarrusel(){
   return out;
 }
 function obreCarrusel(){
-  CRR_RADAR = PROVES && !!persEstat().radar;
+  CRR_RADAR = NOU && !!persEstat().radar;
   if (CRR_RADAR) {
     if (!RADAR.dades) carregaRadar(false);
     if (!RADAR.dades) { CRR.espera = true; avisa("Baixo les teves ofertes del Radar..."); return; }
@@ -4788,7 +4803,9 @@ function movTeclat(act, dir){
 }
 function mou(dir){
   var els=focusables(); if(!els.length) return;
-  var act=ACT; if(els.indexOf(act)<0){ posa(els[0]); return; }
+  var act=ACT;
+  if (act && act.classList && act.classList.contains("pc-usr") && act.id !== "usr") { if (dir === "b") posa(USR_DE && document.body.contains(USR_DE) && els.indexOf(USR_DE) >= 0 ? USR_DE : els[0]); return; }
+  if(els.indexOf(act)<0){ posa(els[0]); return; }
   // Proves: dins del teclat de maite TV es va fila per fila (mai se salta la fila de l'espai)
   if (NOU && FIN.obert && act.classList && act.classList.contains("tc") && movTeclat(act, dir)) return;
   // Proves: a la finestra de cerca, la X només s'hi arriba des de dalt de tot o amb la dreta; des dels plats, amunt va a «Canvia la cerca» o al teclat
@@ -4806,6 +4823,8 @@ function mou(dir){
     var pri = (dir==="e"||dir==="d") ? Math.abs(dx)+Math.abs(dy)*3 : Math.abs(dy)+Math.abs(dx)*3;
     if(pri<md){ md=pri; millor=e; }
   });
+  // Proves: des de dalt de tot d'una pantalla, amunt porta al selector d'usuari de la capçalera
+  if (!millor && dir === "a" && NOU) { var xu = Array.prototype.slice.call(document.querySelectorAll(".panell.obert .pc-usr")).filter(function(e){ return e.offsetParent; })[0]; if (xu) { USR_DE = act; posa(xu); return; } }
   if(millor){ posa(millor); millor.scrollIntoView({block:"nearest", inline:"nearest"});
     var fi = millor.parentNode; if (fi && fi.classList && fi.classList.contains("car-fila") && fi.firstElementChild === millor) fi.scrollLeft = 0; }
 }
