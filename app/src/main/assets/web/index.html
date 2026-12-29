@@ -811,6 +811,9 @@ body.nou.amb-foto .pc-cap{text-shadow:0 .12vw .5vw rgba(0,0,0,.55)}
 #crr .cr-peu b{color:#fff;font-weight:600}
 #crr .cr-bar{flex:1;height:.25vw;border-radius:.2vw;background:rgba(255,255,255,.18);overflow:hidden}
 #crr .cr-bar i{display:block;height:100%;width:0;background:#f2a93b}
+.ct.tv.cf2[data-estat]::after{content:attr(data-estat);position:absolute;right:.6vw;top:.6vw;font-size:.95vw;font-weight:600;padding:.25vw .6vw;border-radius:1vw;background:rgba(70,167,88,.9);color:#fff}
+.ct.tv.cf2.cf-off[data-estat]::after{background:rgba(0,0,0,.45);color:#c9d0de}
+.ct.tv.cf2.cf-off .ac{opacity:.45}
 #crr.radar .cr-f{background-size:cover}
 #crr .cr-mod{position:absolute;right:8vw;top:12vw;line-height:0;opacity:.22}#crr .cr-mod svg{width:24vw;height:24vw;fill:#fff}
 #crr .cr-xf{display:flex;gap:1.2vw;margin-top:1.4vw;flex-wrap:wrap}
@@ -1117,7 +1120,7 @@ var SESSIONS = [
   {id:"arnau", nom:"Arnau", c:"#46a758", sense:[]}
 ];
 var CLAUS_PERSONALS = ["fons", "webs", "ultima", "ultima-proves", "us-apps", "us-webs", "fav-apps", "fav-webs", "us-canals", "fav-canals",
-  "us-receptes", "fav-receptes", "rec-extres", "cerques", "cerques-rec", "cerques-web", "personal-tria"];
+  "us-receptes", "fav-receptes", "rec-extres", "cerques", "cerques-rec", "cerques-web", "personal-tria", "botons-amagats"];
 var LS = (function(){
   var g = Storage.prototype.getItem, s = Storage.prototype.setItem, r = Storage.prototype.removeItem;
   return {get: function(k){ return g.call(localStorage, k); }, set: function(k, v){ s.call(localStorage, k, v); }, treu: function(k){ r.call(localStorage, k); }};
@@ -1286,6 +1289,20 @@ function pinta(cfg){
 
 /* ---------- Proves: pàgina d'inici amb «L'últim que has fet» i botons de color ---------- */
 var INICI2_IDS = ["receptes", "antena", "webs", "apps", "youtube"];
+function botonsAmagats(){ var a = llegeix("botons-amagats", []); return Array.isArray(a) ? a : []; }
+function botoAmagat(id){ return PROVES && botonsAmagats().indexOf(id) >= 0; }
+function botonsInici(){
+  var b = [];
+  if (teSeccio("receptes")) b.push({id:"receptes", nom:"Receptes", ic:"receptes", c:"#ea5b2a", on:"Cerca i les del cor"});
+  if (BATUTS_ON) b.push({id:"batuts", nom:"Batuts", ic:"batut", c:"#d6409f", on:"De les webs de receptes"});
+  b.push({id:"antena", nom:"Tele", ic:"antena", c:"#ea5b2a", on:"TeleMaite i l'antena"},
+    {id:"webs", nom:"Internet", ic:"navegador", c:"#4f6bd8", on:"Busca i les teves webs"},
+    {id:"youtube", nom:"YouTube", ic:"youtube", c:"#e5484d", on:"Amb el seu cercador"},
+    {id:"personal", nom:SESSIO.nom, ic:"persona", c:SESSIO.c, on:"Les teves coses i el Radar"},
+    {id:"apps", nom:"Aplicacions", ic:"apps", c:"#46a758", on:"El botó petit del peu, al costat de la configuració"},
+    {id:"carrusel", nom:"Carrusel", ic:"diapos", c:"#f2a93b", on:"El botó petit del peu que passa receptes o el Radar"});
+  return b;
+}
 function darrer(tipus){
   var u = llegeix("us-" + tipus, {}), k = Object.keys(u).sort(function(a, b){ return (u[b].t||0) - (u[a].t||0); });
   return k.map(function(c){ return {clau:c, u:u[c]}; });
@@ -1303,6 +1320,8 @@ function pintaInici2(cfg){
   });
   // Proves: el botó personal de la sessió («Les coses de Jordi»)
   if (NOU) RAJ.push({id:"personal", nom:SESSIO.nom, tipus:"personal", icona:"persona", color:SESSIO.c, descripcio:"Les teves coses i el Radar"});
+  // Proves: cada usuari tria quins botons de l'inici es veuen (Configuració > Botons de l'inici). Les funcions hi continuen sent.
+  RAJ = RAJ.filter(function(r){ return !botoAmagat(r.id); });
   var cfgI = (cfg.rajoles || []).filter(function(r){ return r.tipus === "ajustos"; })[0] || {id:"configuracio", nom:"Configuració", tipus:"ajustos"};
   RAJ.push(Object.assign({}, cfgI, {i2:"cfg"}));
   // Proves: el canvi entre Proves i la principal és dins de Configuració
@@ -1332,7 +1351,7 @@ function pintaInici2(cfg){
     el.addEventListener("click", function(){ posa(el); var k = indexInici(el); obre(i); localStorage.setItem(PROVES ? "ultima-proves" : "ultima", k); });
   });
   var ambRadar = NOU && !!persEstat().radar;
-  if (NOU && (teSeccio("receptes") || ambRadar)) {   // Carrusel de receptes (o del Radar, si la sessió el té connectat), al costat de la configuració
+  if (NOU && (teSeccio("receptes") || ambRadar) && !botoAmagat("carrusel")) {   // Carrusel de receptes (o del Radar, si la sessió el té connectat), al costat de la configuració
     var cr = document.createElement("div"); cr.tabIndex = 0; cr.className = "raj peu-cfg"; cr.title = ambRadar ? "Carrusel del Radar" : "Carrusel de receptes"; cr.innerHTML = IC.diapos;
     cr.addEventListener("click", function(){ posa(cr); obreCarrusel(); }); $("versio").parentNode.appendChild(cr);
   }
@@ -3312,7 +3331,14 @@ function elementsSessions(){
 }
 function elementsConfig(){
   var codi = versioInstallada();
-  return elementsSessions().concat([
+  var amag = botonsAmagats();
+  var botons = !PROVES ? [] : botonsInici().map(function(b){
+    var ocult = amag.indexOf(b.id) >= 0;
+    return {clau:"cf:boto:" + b.id, fila:"botons", nom:b.nom, ic:b.ic, c: ocult ? "#4a5470" : b.c, gr:"Botons de l'inici de " + SESSIO.nom, estat: ocult ? "Amagat" : "Es veu",
+      desc:(ocult ? "Ara no surt a l'inici. Prem OK perquè hi torni a sortir." : "Ara surt a l'inici (" + b.on + "). Prem OK per amagar-lo.") + " Cada usuari tria els seus; el que amaguis continua funcionant.",
+      xips:[ocult ? "Amagat" : "Es veu a l'inici"]};
+  });
+  return elementsSessions().concat(botons).concat([
     {clau:"cf:ajustos", fila:"fire", nom:"Ajustos del Fire TV", ic:"configuracio", c:"#5b5bd6", gr:"Fire TV",
       desc:"Wifi, pantalla, so, aplicacions i comandaments. S'obren els ajustos de sempre del Fire TV.", xips:[]},
     {clau:"cf:versio", fila:"cuina", nom: REMOTA ? "Hi ha la versió " + REMOTA.versio : MIRANT_V ? "Mirant si hi ha versió nova..." : "maite TV està al dia", ic:"app", c: REMOTA ? "#ea5b2a" : "#46a758", gr:"Versió de maite TV",
@@ -3342,6 +3368,7 @@ function filesConfig(tots){
   function de(f){ return tots.filter(function(x){ return x && x.fila === f; }); }
   return [
     NOU ? {id:"sessio", ic:"persona", c:SESSIO.c, tit:"Qui fa servir maite TV", el: de("sessio")} : null,
+    PROVES ? {id:"botons", ic:"llista", c:SESSIO.c, tit:"Botons de l'inici de " + SESSIO.nom, sub:"OK amaga o mostra cada botó", el: de("botons")} : null,
     {id:"fire", ic:"configuracio", c:"#5b5bd6", tit:"Aquest Fire TV", el: de("fire")},
     {id:"cuina", ic:"app", c:"#46a758", tit:"maite TV", el: de("cuina")},
     {id:"tele", ic:"antena", c:"#ea5b2a", tit:"La tele", el: de("tele")},
@@ -3352,6 +3379,7 @@ function targetaConfig(x, fila){
   var el = document.createElement("div"); el.className = "ct tv cf2"; el.tabIndex = 0; el.dataset.clau = x.clau; el.dataset.fila = fila;
   el.innerHTML = '<div class="im amb" style="--f:' + x.c + '"><span class="ac">' + IC[x.ic] + '</span><span class="rn"><b>' + esc(x.nom) + '</b></span></div><div class="tx"><div class="nm">' + esc(x.nom) + '</div></div>';
   if (x.clau === "cf:ses:" + SESSIO.id) el.classList.add("ses-ara");
+  if (x.estat) { el.dataset.estat = x.estat; if (x.estat === "Amagat") el.classList.add("cf-off"); }
   el.addEventListener("click", function(){
     posa(el);
     if (x.clau === "cf:ajustos") L.obreAjustos();
@@ -3364,6 +3392,14 @@ function targetaConfig(x, fila){
     else if (x.clau === "cf:mobil") obreCopiaMobil();
     else if (x.clau === "cf:fons") obreCar("fons");
     else if (x.clau === "cf:tele") { if (L.teleConnecta) { L.teleConnecta(true); avisa("Buscant la tele..."); } setTimeout(function(){ if (CAR === "config") { HEROI = null; pintaCar(); } }, 5000); }
+    else if (x.clau.indexOf("cf:boto:") === 0) {
+      var id = x.clau.slice(8), a = botonsAmagats(), k = a.indexOf(id);
+      if (k >= 0) a.splice(k, 1); else a.push(id);
+      localStorage.setItem("botons-amagats", JSON.stringify(a));
+      avisa(k >= 0 ? "«" + x.nom + "» torna a sortir a l'inici" : "«" + x.nom + "» ja no surt a l'inici");
+      if (CFG) pinta(CFG);
+      HEROI = null; pintaCar(); posa(document.querySelector('#pcar .ct[data-clau="' + x.clau + '"]'));
+    }
     else if (x.clau === "cf:principal") surtProves();
     else if (x.clau === "cf:proves") location.href = location.pathname + "?proves=1";
     else if (x.clau.indexOf("cf:ses:") === 0) { var id = x.clau.slice(7); if (id === SESSIO.id) avisa("Ja és la sessió de " + SESSIO.nom); else { avisa("Obrint la sessió de " + x.nom + "..."); setTimeout(function(){ canviaSessio(id); }, 600); } }
