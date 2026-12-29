@@ -816,6 +816,10 @@ body.nou.amb-foto .pc-cap{text-shadow:0 .12vw .5vw rgba(0,0,0,.55)}
 .ct.tv.cf2.cf-off .ac{opacity:.45}
 #crr.radar .cr-f{background-size:cover}
 #crr .cr-mod{position:absolute;right:8vw;top:12vw;line-height:0;opacity:.22}#crr .cr-mod svg{width:24vw;height:24vw;fill:#fff}
+#crr .cr-ds{font-size:1.5vw;line-height:1.4;color:rgba(255,255,255,.92);max-width:66vw;margin-top:1vw;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+#crr .cr-dt{display:flex;flex-wrap:wrap;gap:.5vw 1.6vw;margin-top:.9vw;font-size:1.2vw;color:rgba(255,255,255,.78);max-width:80vw}
+#crr .cr-dt b{color:#fff;font-weight:600;margin-right:.3vw}
+#crr.radar .cr-nm{font-size:3.4vw}
 #crr .cr-xf{display:flex;gap:1.2vw;margin-top:1.4vw;flex-wrap:wrap}
 #crr .cr-xf div{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);border-radius:1vw;padding:.8vw 1.4vw;min-width:12vw}
 #crr .cr-xf span{display:block;font-size:1.05vw;letter-spacing:.12vw;text-transform:uppercase;color:rgba(255,255,255,.7)}
@@ -4706,10 +4710,38 @@ var IC_MOD = {
   Cotxes: '<svg viewBox="0 0 24 24"><path d="M18.9 6c-.2-.6-.8-1-1.4-1h-11c-.7 0-1.2.4-1.4 1L3 12v8a1 1 0 0 0 1 1h1a1 1 0 0 0 1-1v-1h12v1a1 1 0 0 0 1 1h1a1 1 0 0 0 1-1v-8zM6.5 16a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm11 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zM5 11l1.5-4.5h11L19 11z"/></svg>',
   Furgonetes: '<svg viewBox="0 0 24 24"><path d="M2 6a2 2 0 0 1 2-2h11v4h3.4a2 2 0 0 1 1.7 1l2.6 4.3c.2.3.3.6.3 1V17h-2a3 3 0 0 1-6 0H9a3 3 0 0 1-6 0H2zm15 4v3h4l-1.8-3zM6 15.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zm11 0a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z"/></svg>'
 };
+function ordreInteres(a, b){
+  var ia = a.estat === "INTERESSA" ? 1 : 0, ib = b.estat === "INTERESSA" ? 1 : 0; if (ia !== ib) return ib - ia;
+  var pa = a.punts || 0, pb = b.punts || 0; if (pa !== pb) return pb - pa;
+  return ordreOfertes(a, b);
+}
+/* Descripció curta d'una oferta per al carrusel, feta només amb les dades del Radar: el resum de l'oferta
+   i els detalls de la fitxa que no surten a les dades clau (tipus, idiomes, garantia, escales, durada...). */
+function netejaResum(t){
+  t = String(t || "").replace(/\s+/g, " ").replace(/^[\s·\-]+|[\s·\-]+$/g, "").trim();
+  if (t.length > 280) { var tall = t.slice(0, 280), p = Math.max(tall.lastIndexOf(". "), tall.lastIndexOf("; ")); t = (p > 120 ? tall.slice(0, p + 1) : tall.replace(/\s+\S*$/, "") + "..."); }
+  return t;
+}
+function detallsOferta(o){
+  var m = o.modul, d = [], c = function(n){ return campOf(o, [n]); };
+  function af(e, v){ v = String(v || "").trim(); if (v && v !== "No indicada" && v !== "No consta" && !/^(no|sí|si)$/i.test(v)) d.push({e:e, v:v}); }
+  if (m === "Feines" || m === "ONG") { af("Tipus", c("Tipus")); af("Idiomes", c("Idiomes")); af("Publicada", c("Publicació") ? dataCurta(c("Publicació")) : ""); }
+  else if (m === "Hackatons") { af("Organitza", c("Organitza")); af("Tipus", c("Tipus")); }
+  else if (m === "Formació") { af("Organisme", c("Organisme")); af("Durada", c("Durada")); af("Idioma", c("Idioma")); af("Certificat", c("Certificat")); af("Acaba", c("Fi") ? dataCurta(c("Fi")) : ""); }
+  else if (m === "Viatges") {
+    var vg = o.viatge || {};
+    if (vg.habitual && vg.preu && vg.habitual > vg.preu) af("Estalvi", Math.round((1 - vg.preu / vg.habitual) * 100) + "% per sota del preu habitual (" + eur(vg.habitual) + ")");
+    af("Companyies", c("Companyies")); af("Escales", [c("Escales anada"), c("Escales tornada")].filter(Boolean).join(" / "));
+    af("Durada", c("Durada")); af("Equipatge", c("Equipatge")); if (vg.nits) af("Nits", vg.nits);
+  }
+  else if (m === "Cotxes" || m === "Furgonetes") { af("Matrícula", c("Matrícula")); af("Garantia", c("Garantia")); af("Venedor", c("Venedor")); }
+  return d.slice(0, 4);
+}
 function llistaRadarCarrusel(){
   var it = (RADAR.dades && RADAR.dades.items || []).filter(function(o){ return o && o.titol && o.estat !== "DESCARTADA"; });
   var per = {}, ordre = [];
-  it.slice().sort(ordreOfertes).forEach(function(o){ var m = o.modul === "Furgonetes" ? "Cotxes" : o.modul; if (!per[m]) { per[m] = []; ordre.push(m); } per[m].push(o); });
+  // El més interessant de cada tema: les que t'interessen, després la puntuació, les noves i les que tanquen aviat (fins a 8 per tema)
+  it.slice().sort(ordreInteres).forEach(function(o){ var m = o.modul === "Furgonetes" ? "Cotxes" : o.modul; if (!per[m]) { per[m] = []; ordre.push(m); } if (per[m].length < 8) per[m].push(o); });
   var out = [], fet = true;
   for (var k = 0; fet && out.length < 300; k++) { fet = false; ordre.forEach(function(m){ if (per[m][k]) { out.push(per[m][k]); fet = true; } }); }
   return out;
@@ -4746,6 +4778,8 @@ function pintaCarruselRadar(){
   var xf = xifresOferta(o), d = diesFins(o.limit);
   c.querySelector(".cr-tx").innerHTML = '<div class="cr-gr">Radar · ' + esc(o.modul) + (o.codi ? ' · ' + esc(o.codi) : '') + (esNova(o) ? ' · Nova' : '') + '</div>' +
     '<div class="cr-nm">' + esc(o.titol) + '</div><div class="cr-dm">' + esc(textOferta(o)) + '</div>' +
+    (netejaResum(o.resum) ? '<div class="cr-ds">' + esc(netejaResum(o.resum)) + '</div>' : '') +
+    (detallsOferta(o).length ? '<div class="cr-dt">' + detallsOferta(o).map(function(f){ return '<span><b>' + esc(f.e) + '</b> ' + esc(f.v) + '</span>'; }).join("") + '</div>' : '') +
     (xf.length ? '<div class="cr-xf">' + xf.map(function(f){ return '<div><span>' + esc(f.e) + '</span><b>' + esc(f.v) + '</b></div>'; }).join("") +
       (d !== null && d >= 0 ? '<div><span>Temps</span><b>' + esc(quanTanca(o, d)) + '</b></div>' : '') + (o.punts ? '<div><span>Puntuació</span><b>' + esc(String(o.punts).replace(".", ",")) + ' de 10</b></div>' : '') + '</div>' : '') +
     (o.estat === "INTERESSA" ? '<div class="hr-xips"><span class="cor-si">' + IC.cor + 'T\'interessa</span></div>' : '');
