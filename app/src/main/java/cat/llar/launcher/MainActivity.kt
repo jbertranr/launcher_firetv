@@ -653,6 +653,23 @@ class MainActivity : Activity() {
             runOnUiThread { web.evaluateJavascript("window.textRemot && window.textRemot($cl, $arg)", null) }
         }
 
+        /** Com baixaText, però amb el User-Agent que es demana (el cercador de notícies dona una pàgina web en lloc del RSS si no). */
+        @JavascriptInterface
+        fun baixaTextUA(url: String, clau: String, ua: String) {
+            Thread {
+                val text = try {
+                    val c = URL(url).openConnection() as HttpURLConnection
+                    c.connectTimeout = 10000; c.readTimeout = 20000
+                    c.setRequestProperty("User-Agent", ua)
+                    c.setRequestProperty("Accept-Language", "ca,es;q=0.8,en;q=0.5")
+                    c.inputStream.bufferedReader(Charsets.UTF_8).use { it.readText() }.also { c.disconnect() }
+                } catch (e: Exception) { null }
+                val arg = if (text != null) JSONObject.quote(text) else "null"
+                val cl = JSONObject.quote(clau)
+                runOnUiThread { web.evaluateJavascript("window.textRemot && window.textRemot($cl, $arg)", null) }
+            }.start()
+        }
+
         /**
          * Baixa un text (per exemple el recull de receptes) i el torna amb
          * window.textRemot(clau, text); text = null si no s'ha pogut baixar.

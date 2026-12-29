@@ -499,8 +499,9 @@ body.nou .i2-baix:empty{display:none}
 #graella.i2.amb-rad2 .i2-pet{gap:1vw;padding:0 1.1vw}#graella.i2.amb-rad2 .i2-pet .im{width:8vw;height:6vw}#graella.i2.amb-rad2 .i2-pet h4{font-size:1.6vw}
 #graella.i2.amb-rad2 .i2-rb{padding:.6vw 1vw}
 .i2-dre{position:absolute;right:0;top:3.6vw;bottom:0;width:19.6vw;overflow:hidden}
-#graella.i2.amb-rad2 .i2-dre .i2-sec{display:flex;flex-direction:column;gap:1vw}
-#graella.i2.amb-rad2 .i2-dre .i2-b{height:auto;min-height:5.6vw;flex:none;padding:.9vw 1.3vw}
+#graella.i2.amb-rad2 .i2-dre .i2-sec{display:flex;flex-direction:column;gap:1vw;height:100%;box-sizing:border-box;padding-bottom:.4vw}
+#graella.i2.amb-rad2 .i2-dre .i2-sec.molts{gap:.7vw}
+#graella.i2.amb-rad2 .i2-dre .i2-b{height:auto;min-height:0;flex:0 1 5.6vw;padding:.9vw 1.3vw;overflow:hidden}
 #graella.i2.amb-rad2 .i2-dre .i2-b .i{opacity:.35}
 .i2-rad2{display:grid;grid-template-columns:repeat(2,1fr);gap:.9vw 1.2vw;flex:none}
 .i2-rad2 .i2-rad-t{grid-column:1/-1;display:flex;align-items:center;gap:.7vw;font-size:1.4vw;color:var(--text)}.i2-rad2 .i2-rad-t svg{width:1.5vw;height:1.5vw;fill:#e5484d}.i2-rad2 .i2-rad-t b{margin-left:auto;font-size:1.1vw;font-weight:500;padding:.15vw .7vw;border-radius:1vw;background:rgba(255,255,255,.12)}
@@ -854,6 +855,11 @@ body.nou #crr.radar .cr-nm{font-size:3.4vw}
 #crr .cr-bar i.va{animation:crBar var(--crt,12s) linear forwards}
 @keyframes crBar{from{width:0}to{width:100%}}
 body.nou .avis{z-index:70}
+/* Proves: carrusel de notícies */
+#crr.noti .cr-mod{opacity:.2}
+#crr.noti .cr-nm{font-size:3.3vw;max-width:84vw;-webkit-line-clamp:3}
+#crr.noti .cr-ds{-webkit-line-clamp:3;max-width:72vw}
+#crr .cr-tema{display:inline-block;padding:.25vw .9vw;border-radius:1vw;background:var(--c,#3e9bf0);color:#fff;font-weight:700;letter-spacing:.12vw;margin-right:.8vw}
 #mcu .mc-cap{display:flex;align-items:baseline;gap:1.6vw}
 #mcu .mc-nom{font-size:2.1vw;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:46vw}
 #mcu .mc-sub{font-size:1.25vw;letter-spacing:.18em;text-transform:uppercase;color:#9fb0d6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
@@ -1053,6 +1059,7 @@ var IC = {
   pausa: '<svg viewBox="0 0 24 24"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>',
   play: '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>',
   youtube: '<svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg>',
+  noticies: '<svg viewBox="0 0 24 24"><path d="M4 4h13a1 1 0 0 1 1 1v2h2a1 1 0 0 1 1 1v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a1 1 0 0 1 1-1zm1 2v12h12V6zm13 3v9a.5.5 0 0 0 1 0V9zM7 8h8v3H7zm0 5h8v1.5H7zm0 3h5v1.5H7z"/></svg>',
   diapos: '<svg viewBox="0 0 24 24"><path d="M6 5h12a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm1 2v10h10V7zm3 2l5 3-5 3zM1 8h2v8H1zm20 0h2v8h-2z"/></svg>',
   receptes: '<svg viewBox="0 0 24 24"><path d="M5 2h1.4v6.2h1.2V2H9v6.2h1.2V2h1.4v7c0 1.5-1 2.7-2.3 3V22H7.3V12C6 11.7 5 10.5 5 9z"/><path d="M17 2c1.9 0 3.3 3 3.3 6.4 0 2.3-.9 4.1-2.2 4.8V22h-2.3V2.2c.4-.1.8-.2 1.2-.2z"/></svg>',
   navegador: '<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm6.9 6h-3a15.7 15.7 0 0 0-1.4-3.6A8 8 0 0 1 18.9 8zM12 4.1c.8 1.1 1.5 2.4 1.9 3.9h-3.8c.4-1.5 1.1-2.8 1.9-3.9zM4.3 14a8.2 8.2 0 0 1 0-4h3.4a16.5 16.5 0 0 0 0 4zm.8 2h3a15.7 15.7 0 0 0 1.4 3.6A8 8 0 0 1 5.1 16zm3-8h-3a8 8 0 0 1 4.4-3.6A15.7 15.7 0 0 0 8.1 8zM12 19.9c-.8-1.1-1.5-2.4-1.9-3.9h3.8c-.4 1.5-1.1 2.8-1.9 3.9zM14.3 14H9.7a14.7 14.7 0 0 1 0-4h4.6a14.7 14.7 0 0 1 0 4zm.2 5.6c.6-1.1 1.1-2.3 1.4-3.6h3a8 8 0 0 1-4.4 3.6zm1.8-5.6a16.5 16.5 0 0 0 0-4h3.4a8.2 8.2 0 0 1 0 4z"/></svg>',
@@ -1114,6 +1121,7 @@ var L = REAL ? window.Llancador : {
   estaInstallat: function(){ return true; },
   codiVersio: function(){ return 1; },
   mostraTeclat: function(){}, amagaTeclat: function(){}, spotify: function(){ return "com.spotify.tv.android"; }, musicaSona: function(){ return false; },
+  baixaTextUA: function(u, clau){ fetch(u).then(function(r){ if (!r.ok) throw 0; return r.text(); }).then(function(t){ window.textRemot(clau, t); }).catch(function(){ window.textRemot(clau, null); }); },
   baixaText: function(u, clau){
     function prova(url, seg){ fetch(url).then(function(r){ if(!r.ok) throw 0; return r.text(); })
       .then(function(t){ window.textRemot(clau, t); }).catch(function(){ if (seg) prova(seg, null); else window.textRemot(clau, null); }); }
@@ -1152,7 +1160,7 @@ var SESSIONS = [
   {id:"arnau", nom:"Arnau", c:"#46a758", sense:[]}
 ];
 var CLAUS_PERSONALS = ["fons", "webs", "ultima", "ultima-proves", "us-apps", "us-webs", "fav-apps", "fav-webs", "us-canals", "fav-canals",
-  "us-receptes", "fav-receptes", "rec-extres", "cerques", "cerques-rec", "cerques-web", "personal-tria", "botons-amagats"];
+  "us-receptes", "fav-receptes", "rec-extres", "cerques", "cerques-rec", "cerques-web", "personal-tria", "botons-amagats", "noticies-temes"];
 var LS = (function(){
   var g = Storage.prototype.getItem, s = Storage.prototype.setItem, r = Storage.prototype.removeItem;
   return {get: function(k){ return g.call(localStorage, k); }, set: function(k, v){ s.call(localStorage, k, v); }, treu: function(k){ r.call(localStorage, k); }};
@@ -1331,9 +1339,10 @@ function botonsInici(){
     {id:"webs", nom:"Internet", ic:"navegador", c:"#4f6bd8", on:"Busca i les teves webs"},
     {id:"youtube", nom:"YouTube", ic:"youtube", c:"#e5484d", on:"Amb el seu cercador"},
     {id:"personal", nom:SESSIO.nom, ic:"persona", c:SESSIO.c, on:"Les teves coses i el Radar"},
+    NOTI_ON ? {id:"noticies", nom:"Notícies", ic:"noticies", c:"#0e8a7e", on:"Les dels teus temes, en carrusel"} : null,
     {id:"apps", nom:"Aplicacions", ic:"apps", c:"#46a758", on:"El botó petit del peu, al costat de la configuració"},
     {id:"carrusel", nom:"Carrusel", ic:"diapos", c:"#f2a93b", on:"El botó petit del peu que passa receptes o el Radar"});
-  return b;
+  return b.filter(Boolean);
 }
 function darrer(tipus){
   var u = llegeix("us-" + tipus, {}), k = Object.keys(u).sort(function(a, b){ return (u[b].t||0) - (u[a].t||0); });
@@ -1352,6 +1361,7 @@ function pintaInici2(cfg){
   });
   // Proves: el botó personal de la sessió («Les coses de Jordi»)
   if (NOU) RAJ.push({id:"personal", nom:SESSIO.nom, tipus:"personal", icona:"persona", color:SESSIO.c, descripcio:"Les teves coses i el Radar"});
+  if (NOTI_ON) RAJ.push({id:"noticies", nom:"Notícies", tipus:"noticies", icona:"noticies", color:"#0e8a7e", descripcio:"Les dels teus temes"});
   // Proves: cada usuari tria quins botons de l'inici es veuen (Configuració > Botons de l'inici). Les funcions hi continuen sent.
   RAJ = RAJ.filter(function(r){ return !botoAmagat(r.id); });
   var cfgI = (cfg.rajoles || []).filter(function(r){ return r.tipus === "ajustos"; })[0] || {id:"configuracio", nom:"Configuració", tipus:"ajustos"};
@@ -1410,7 +1420,7 @@ function columnaRadarInici(g){
   var D2 = PROVES;   // Proves: «Important al Radar» a sota i els botons a la dreta, en columna
   var c = document.createElement("div"); c.className = D2 ? "i2-rad2" : "i2-rad";
   var sec = D2 ? g.querySelector(".i2-sec") : null, dre = document.createElement("div"); dre.className = "i2-dre";
-  if (sec) { sec.parentNode.insertBefore(c, sec); dre.appendChild(sec); sec.style.gridTemplateColumns = ""; }
+  if (sec) { sec.parentNode.insertBefore(c, sec); dre.appendChild(sec); sec.style.gridTemplateColumns = ""; if (sec.children.length > 5) sec.classList.add("molts"); }
   c.innerHTML = '<div class="i2-rad-t">' + IC.cor + '<span>Important al Radar</span><b>' + im.length + '</b></div>';
   var max = D2 ? 4 : 6;
   im.slice(0, max).forEach(function(o){
@@ -1497,6 +1507,7 @@ function obre(i){
   if (r.tipus==="proves") { location.href = location.pathname + (PROVES ? "" : "?proves=1"); return; }
   if (NOU && r.tipus==="apps") { obreCar("apps"); return; }
   if (r.tipus==="personal") { obrePersonal(); return; }
+  if (r.tipus==="noticies") { obreCarruselNoticies(); return; }
   if (NOU && r.tipus==="tele") { obreCar("canals"); return; }
   if (NOU && r.tipus==="webs") { recullPendents(); obreCar("webs"); return; }
   if (r.tipus==="app") { if (r.paquets && r.paquets[0]) anota("apps", r.paquets[0], r.nom); L.obreApp(JSON.stringify(r.paquets||[])); }
@@ -1562,6 +1573,9 @@ function teclat(){
 }
 function obreCerca(r){
   RCERCA = r; $("cerca-text").value = r.text || ""; pintaRecents();
+  $("cerca-text").placeholder = r.tema ? "Escriu un tema: Girona FC, vulcans, Fórmula 1..." : "Què vols buscar a Google?";
+  $("cerca-web").lastChild.textContent = r.tema ? "Afegeix el tema" : "Busca a Google";
+  if (r.tema) $("recents").innerHTML = "";
   $("pcerca").querySelector("h2").textContent = r.titol || "Cerca a Google";
   $("pcerca").classList.add("obert");
   teclat();
@@ -1570,12 +1584,19 @@ function tancaCerca(){
   if (!$("pcerca").classList.contains("obert")) return false;
   if (L.amagaTeclat) L.amagaTeclat();
   $("pcerca").classList.remove("obert");
+  if (RCERCA && RCERCA.tema) { RCERCA = null; var nt = document.querySelector('#pcar .ct[data-clau="cf:tema-nou"]'); if (nt) { posa(nt); return true; } }
   var els=rajolesInici(), ult=ultima();
   posa(els[ult]||els[0]); return true;
 }
 function busca(on){
   var t = ($("cerca-text").value||"").trim();
-  if (!t) { avisa("Escriu primer què vols buscar"); teclat(); return; }
+  if (!t) { avisa(RCERCA && RCERCA.tema ? "Escriu primer el tema" : "Escriu primer què vols buscar"); teclat(); return; }
+  if (RCERCA && RCERCA.tema) {
+    if (L.amagaTeclat) L.amagaTeclat();
+    $("pcerca").classList.remove("obert"); RCERCA = null;
+    afegeixTema(t); if (CAR === "config") { HEROI = null; pintaCar(); posa(document.querySelector('#pcar .ct[data-clau="cf:tema:' + clauTema(t) + '"]') || document.querySelector('#pcar .ct[data-clau="cf:tema-nou"]')); }
+    return;
+  }
   var r = recents().filter(function(x){ return x !== t; }); r.unshift(t);
   try { localStorage.setItem("cerques", JSON.stringify(r.slice(0,5))); } catch(e){}
   if (L.amagaTeclat) L.amagaTeclat();
@@ -1783,6 +1804,7 @@ function carregaReceptes(forca){
   } catch(e){ ocupat("rec"); }
 }
 window.textRemot = function(clau, text){
+  if (clau.indexOf("noti:") === 0) { rebNoticies(clau.slice(5), text); return; }
   if (clau === "canals") { rebCanalsWeb(text); return; }
   if (clau.indexOf("rint:") === 0 || clau.indexOf("rmed:") === 0) { rebInternet(clau, text); return; }
   if (clau.indexOf("rfot:") === 0) { rebFoto(clau, text); return; }
@@ -3111,7 +3133,7 @@ function tancaCopiaMobil(){
   var m = o.dataset.mode; o.dataset.mode = "";
   if (m === "oferta" && CAR === "personal" && ACT) posa(ACT);
   // Una oferta oberta des del carrusel del Radar: en tancar-la es torna al carrusel, a la mateixa oferta
-  if (m === "oferta" && CRR_TORNA !== null) { var ti = CRR_TORNA; CRR_TORNA = null; setTimeout(function(){ obreCarrusel(ti); }, 0); }
+  if (m === "oferta" && CRR_TORNA !== null) { var ti = CRR_TORNA, tn = CRR_TORNA_NOTI; CRR_TORNA = null; CRR_TORNA_NOTI = false; setTimeout(function(){ if (tn) obreCarruselNoticies(ti); else obreCarrusel(ti); }, 0); }
   else if (m === "oferta" && !$("pcar").classList.contains("obert") && ACT && document.body.contains(ACT)) posa(ACT);
   return true;
 }
@@ -3413,7 +3435,7 @@ function elementsConfig(){
       desc:(ocult ? "Ara no surt a l'inici. Prem OK perquè hi torni a sortir." : "Ara surt a l'inici (" + b.on + "). Prem OK per amagar-lo.") + " Cada usuari tria els seus; el que amaguis continua funcionant.",
       xips:[ocult ? "Amagat" : "Es veu a l'inici"]};
   });
-  return elementsSessions().concat(botons).concat([
+  return elementsSessions().concat(botons).concat(elementsTemes()).concat([
     {clau:"cf:ajustos", fila:"fire", nom:"Ajustos del Fire TV", ic:"configuracio", c:"#5b5bd6", gr:"Fire TV",
       desc:"Wifi, pantalla, so, aplicacions i comandaments. S'obren els ajustos de sempre del Fire TV.", xips:[]},
     {clau:"cf:versio", fila:"cuina", nom: REMOTA ? "Hi ha la versió " + REMOTA.versio : MIRANT_V ? "Mirant si hi ha versió nova..." : "maite TV està al dia", ic:"app", c: REMOTA ? "#ea5b2a" : "#46a758", gr:"Versió de maite TV",
@@ -3444,6 +3466,7 @@ function filesConfig(tots){
   return [
     NOU ? {id:"sessio", ic:"persona", c:SESSIO.c, tit:"Qui fa servir maite TV", el: de("sessio")} : null,
     NOU ? {id:"botons", ic:"llista", c:SESSIO.c, tit:"Botons de l'inici de " + SESSIO.nom, sub:"OK amaga o mostra cada botó", el: de("botons")} : null,
+    NOTI_ON ? {id:"temes", ic:"noticies", c:"#0e8a7e", tit:"Temes de notícies de " + SESSIO.nom, sub:"OK tria o treu cada tema", el: de("temes")} : null,
     {id:"fire", ic:"configuracio", c:"#5b5bd6", tit:"Aquest Fire TV", el: de("fire")},
     {id:"cuina", ic:"app", c:"#46a758", tit:"maite TV", el: de("cuina")},
     {id:"tele", ic:"antena", c:"#ea5b2a", tit:"La tele", el: de("tele")},
@@ -3454,7 +3477,7 @@ function targetaConfig(x, fila){
   var el = document.createElement("div"); el.className = "ct tv cf2"; el.tabIndex = 0; el.dataset.clau = x.clau; el.dataset.fila = fila;
   el.innerHTML = '<div class="im amb" style="--f:' + x.c + '"><span class="ac">' + IC[x.ic] + '</span><span class="rn"><b>' + esc(x.nom) + '</b></span></div><div class="tx"><div class="nm">' + esc(x.nom) + '</div></div>';
   if (x.clau === "cf:ses:" + SESSIO.id) el.classList.add("ses-ara");
-  if (x.estat) { el.dataset.estat = x.estat; if (x.estat === "Amagat") el.classList.add("cf-off"); }
+  if (x.estat) { el.dataset.estat = x.estat; if (x.estat === "Amagat" || x.off) el.classList.add("cf-off"); }
   el.addEventListener("click", function(){
     posa(el);
     if (x.clau === "cf:ajustos") L.obreAjustos();
@@ -3475,6 +3498,8 @@ function targetaConfig(x, fila){
       if (CFG) pinta(CFG);
       HEROI = null; pintaCar(); posa(document.querySelector('#pcar .ct[data-clau="' + x.clau + '"]'));
     }
+    else if (x.clau === "cf:tema-nou") obreCerca({titol:"Nou tema de notícies de " + SESSIO.nom, tema:true});
+    else if (x.clau.indexOf("cf:tema:") === 0) { canviaTema(x.tema); HEROI = null; pintaCar(); posa(document.querySelector('#pcar .ct[data-clau="' + x.clau.replace(/"/g, '\\"') + '"]') || document.querySelector('#pcar .ct[data-clau="cf:tema-nou"]')); }
     else if (x.clau === "cf:principal") surtProves();
     else if (x.clau === "cf:proves") location.href = location.pathname + "?proves=1";
     else if (x.clau.indexOf("cf:ses:") === 0) { var id = x.clau.slice(7); if (id === SESSIO.id) avisa("Ja és la sessió de " + SESSIO.nom); else { avisa("Obrint la sessió de " + x.nom + "..."); setTimeout(function(){ canviaSessio(id); }, 600); } }
@@ -4811,6 +4836,7 @@ function llistaRadarCarrusel(){
   return out;
 }
 function obreCarrusel(inici){
+  CRR_NOTI = false;
   CRR_RADAR = NOU && !!persEstat().radar;
   if (CRR_RADAR) {
     if (!RADAR.dades) carregaRadar(false);
@@ -4853,6 +4879,7 @@ function pintaCarruselRadar(){
 var CRR_OF = null, CRR_TORNA = null;   // l'oferta oberta des del carrusel, per poder-la marcar amb ☰ des del resum
 function okCarrusel(){
   var x = CRR.llista[CRR.i % CRR.llista.length]; tancaCarrusel();
+  if (CRR_NOTI) { CRR_TORNA = CRR.i % CRR.llista.length; CRR_TORNA_NOTI = true; obreNoticia(x); return; }
   if (CRR_RADAR) { CRR_OF = x; CRR_TORNA = NOU ? CRR.i % CRR.llista.length : null; obreOferta(x); } else { anota("receptes", x.url, x.nom); obreRecepta(x); }
 }
 function marcaOfertaRadar(o){
@@ -4870,6 +4897,7 @@ function marcaCarrusel(){
 function pintaCarrusel(){
   if (!CRR.obert) return;
   clearTimeout(CRR.t);
+  if (CRR_NOTI) { pintaCarruselNoticies(); return; }
   if (CRR_RADAR) { pintaCarruselRadar(); return; }
   var n = CRR.i, r = CRR.llista[n % CRR.llista.length], c = $("crr");
   var w = REC._webs[r.web] || {nom: r.web || domini(r.url || "")};
@@ -5281,8 +5309,189 @@ if (NOU) (function(){
   });
   $("crr").addEventListener("wheel", function(ev){ if (CRR.obert) roda(ev, mouCarrusel); }, {passive:false});
 })();
+/* ---------- Proves: Notícies per persona ----------
+   Cada persona tria els seus temes a Configuració («Temes de notícies de <nom>»): temes proposats o un de propi escrit
+   amb el teclat. La tele busca les notícies sola, en segon pla: en arrencar i cada dues hores, per als temes de les quatre
+   persones, al cercador de notícies de Bing (primer les notícies en català). Es desen a la tele (noticies-cau) i el
+   carrusel «Notícies de <nom>» les passa a l'instant, alternant els temes. */
+var NOTI_ON = PROVES;
+var NOTI_UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36";
+var NOTI_CADA = 2*60*60*1000, NOTI_PER_TEMA = 8, NOTI_MAX_TEMES = 12;
+var TEMES_PROPOSATS = ["Catalunya", "Barcelona", "Vilassar de Mar", "Maresme", "Món", "Barça", "Esports", "Economia", "Ciència",
+  "Tecnologia", "Intel·ligència artificial", "Salut", "Cuina", "Cinema", "Música", "Viatges", "Medi ambient"];
+var CRR_NOTI = false, CRR_TORNA_NOTI = false;
+var NOTI_CAU = (function(){ try { return JSON.parse(LS.get("noticies-cau") || "{}") || {}; } catch(e){ return {}; } })();
+var NOTI_COLA = [], NOTI_ARA = null, NOTI_T = null;
+function clauTema(t){ return norm(t).trim().replace(/\s+/g, " "); }
+function temesDe(id){ try { var a = JSON.parse(LS.get(prefixSessio(id) + "noticies-temes") || "[]"); return Array.isArray(a) ? a : []; } catch(e){ return []; } }
+function temesMeus(){ return temesDe(SESSIO.id); }
+function desaTemes(a){ try { LS.set(prefixSessio(SESSIO.id) + "noticies-temes", JSON.stringify(a)); } catch(e){} }
+function colorTema(i){ return COLORS[i % COLORS.length]; }
+function desaCauNoticies(){
+  var viu = {}; SESSIONS.forEach(function(o){ temesDe(o.id).forEach(function(t){ viu[clauTema(t)] = 1; }); });
+  Object.keys(NOTI_CAU).forEach(function(k){ if (!viu[k]) delete NOTI_CAU[k]; });
+  try { LS.set("noticies-cau", JSON.stringify(NOTI_CAU)); } catch(e){}
+}
+function afegeixTema(t){
+  t = String(t || "").replace(/\s+/g, " ").trim(); if (!t) return;
+  var a = temesMeus(), k = clauTema(t);
+  if (!k) { avisa("Aquest tema no es pot buscar"); return; }
+  if (a.some(function(x){ return clauTema(x) === k; })) { avisa("«" + t + "» ja és als teus temes"); return; }
+  if (a.length >= NOTI_MAX_TEMES) { avisa("Ja tens " + NOTI_MAX_TEMES + " temes. Treu-ne algun abans d'afegir-ne un altre."); return; }
+  a.push(t); desaTemes(a); buscaTema(t, true);
+  avisa("Afegit. Busco les notícies de «" + t + "»...");
+}
+function canviaTema(t){
+  var a = temesMeus(), k = clauTema(t), i = -1;
+  a.forEach(function(x, j){ if (clauTema(x) === k) i = j; });
+  if (i < 0) { afegeixTema(t); return; }
+  a.splice(i, 1); desaTemes(a); desaCauNoticies();
+  avisa("«" + t + "» ja no surt a les teves notícies");
+}
+// Cua de cerca: una a una, perquè la tele no vagi carregada. Els temes nous passen davant.
+function buscaTema(t, primer){
+  var k = clauTema(t); if (!k || NOTI_ARA === k) return;
+  NOTI_COLA = NOTI_COLA.filter(function(x){ return clauTema(x) !== k; });
+  if (primer) NOTI_COLA.unshift(t); else NOTI_COLA.push(t);
+  if (!NOTI_ARA) setTimeout(seguentNoticies, 0);
+}
+function refrescaNoticies(){
+  if (!NOTI_ON) return;
+  var vist = {};
+  SESSIONS.forEach(function(o){ temesDe(o.id).forEach(function(t){
+    var k = clauTema(t); if (!k || vist[k]) return; vist[k] = 1;
+    var c = NOTI_CAU[k]; if (!c || Date.now() - (c.t || 0) > NOTI_CADA) buscaTema(t, o.id === SESSIO.id);
+  }); });
+}
+function seguentNoticies(){
+  if (NOTI_ARA || !NOTI_COLA.length) return;
+  var t = NOTI_COLA.shift(), k = clauTema(t); NOTI_ARA = k;
+  var u = "https://www.bing.com/news/search?q=" + encodeURIComponent(t) + "&format=rss&setlang=ca&cc=ES";
+  NOTI_T = setTimeout(function(){ if (NOTI_ARA === k) rebNoticies(k, null); }, 40000);
+  try {
+    if (L.baixaTextUA) L.baixaTextUA(u, "noti:" + k, NOTI_UA);
+    else L.baixaText(u, "noti:" + k);
+  } catch(e){ rebNoticies(k, null); }
+}
+function rebNoticies(k, text){
+  if (NOTI_ARA !== k) return;
+  clearTimeout(NOTI_T); NOTI_ARA = null;
+  var it = text ? llegeixNoticies(text) : [], c = NOTI_CAU[k];
+  if (it.length) NOTI_CAU[k] = {t: Date.now(), items: it};
+  else NOTI_CAU[k] = {t: Date.now() - NOTI_CADA + 20*60000, items: c && c.items || []};   // ha fallat: es torna a provar d'aquí a 20 minuts
+  desaCauNoticies();
+  if (CRR.espera === "noti" && llistaNoticies().length) { CRR.espera = false; obreCarruselNoticies(); }
+  if (CAR === "config" && $("pcar").classList.contains("obert") && ACT && ACT.dataset && /^cf:tema/.test(ACT.dataset.clau || "")) { HEROI = null; alFocusConfig(ACT); }
+  setTimeout(seguentNoticies, 1500);
+}
+function textXml(s){
+  s = String(s || "").replace(/^\s*<!\[CDATA\[([\s\S]*?)\]\]>\s*$/, "$1");
+  var ta = document.createElement("textarea"); ta.innerHTML = s; s = ta.value;
+  if (/<[a-z][\s\S]*>/i.test(s)) { ta.innerHTML = s.replace(/<[^>]+>/g, " "); s = ta.value; }
+  return s.replace(/\s+/g, " ").trim();
+}
+function llegeixNoticies(text){
+  var out = [], vist = {}, m, re = /<item>([\s\S]*?)<\/item>/g;
+  function tg(b, n){ var r = new RegExp("<" + n + "(?:\\s[^>]*)?>([\\s\\S]*?)</" + n + ">", "i").exec(b); return r ? textXml(r[1]) : ""; }
+  while ((m = re.exec(text)) && out.length < 30) {
+    var b = m[1], tit = tg(b, "title"), url = tg(b, "link"), q = /[?&]url=([^&]+)/.exec(url);
+    if (q) try { url = decodeURIComponent(q[1]); } catch(e){}
+    if (!tit || !/^https?:/.test(url) || vist[url]) continue; vist[url] = 1;
+    var im = tg(b, "News:Image"); if (im) { im = im.replace(/^http:/, "https:"); if (/bing\.com\/th/.test(im)) im += "&w=1280&h=720&c=8&rs=1"; }
+    var ds = tg(b, "description"); if (ds.length > 320) ds = ds.slice(0, 320).replace(/\s+\S*$/, "") + "...";
+    out.push({t: tit, u: url, d: ds, f: tg(b, "News:Source") || tg(b, "source") || domini(url), im: im, p: Date.parse(tg(b, "pubDate")) || 0});
+  }
+  out.sort(function(a, b){ return b.p - a.p; });
+  var recents = out.filter(function(x){ return !x.p || Date.now() - x.p < 3*24*3600000; });
+  var mes = out.filter(function(x){ return !x.p || Date.now() - x.p < 10*24*3600000; });
+  return (recents.length >= 3 ? recents : mes.length >= 3 ? mes : out).slice(0, 12);
+}
+// La llista del carrusel: alternant els temes de la persona, les més noves primer, sense repetides
+function llistaNoticies(){
+  var vist = {}, per = [], out = [];
+  temesMeus().forEach(function(t, i){
+    var c = NOTI_CAU[clauTema(t)], l = [];
+    (c && c.items || []).forEach(function(x){
+      var k2 = clauTema(x.t).slice(0, 60); if (vist[x.u] || vist[k2] || l.length >= NOTI_PER_TEMA) return;
+      vist[x.u] = vist[k2] = 1; l.push(Object.assign({tema: t, c: colorTema(i)}, x));
+    });
+    per.push(l);
+  });
+  for (var k = 0; k < NOTI_PER_TEMA; k++) per.forEach(function(l){ if (l[k]) out.push(l[k]); });
+  return out;
+}
+function obreCarruselNoticies(inici){
+  if (!NOTI_ON) return;
+  if (!temesMeus().length) { avisa("Tria primer els teus temes de notícies a Configuració"); obreCar("config"); setTimeout(function(){ var e = document.querySelector('#pcar .ct[data-clau="cf:tema-nou"]'); if (e) posa(e); }, 50); return; }
+  refrescaNoticies();
+  var ll = llistaNoticies();
+  if (!ll.length) { CRR.espera = "noti"; avisa("Busco les teves notícies. Surten en un moment..."); return; }
+  CRR_NOTI = true; CRR_RADAR = false; CRR.llista = ll;
+  CRR.obert = true; CRR.i = typeof inici === "number" && inici < ll.length ? inici : 0; CRR.capa = 0; CRR.espera = false;
+  var c = $("crr"); c.className = "obert noti";
+  c.innerHTML = '<div class="cr-f"></div><div class="cr-f"></div><div class="cr-vel"></div>' +
+    '<div class="cr-cap"><span class="cr-lg">' + LOGO_NOU + '</span><span class="cr-t">Notícies · ' + esc(SESSIO.nom) + '</span><span class="cr-h"></span></div>' +
+    '<div class="cr-tx"></div><div class="cr-peu"><span><b>OK</b> el resum · <b>Esquerra</b> i <b>Dreta</b> canvien · <b>Enrere</b> surt</span><span class="cr-bts"><span class="pc-bt" data-c="-1">' + IC_R.ant + '<span>Anterior</span></span><span class="pc-bt" data-c="1"><span>Següent</span>' + IC_R.seg + '</span><span class="pc-bt" data-c="0">' + IC_R.enrere + '<span>Surt</span></span></span><span class="cr-bar"><i></i></span></div>';
+  despert(true);
+  horaCarrusel(); CRR.rel = setInterval(horaCarrusel, 15000);
+  pintaCarrusel();
+}
+function pintaCarruselNoticies(){
+  var n = CRR.i, x = CRR.llista[n % CRR.llista.length], c = $("crr"), fet = false;
+  function mostra(ok){
+    if (fet || !CRR.obert || CRR.i !== n) return; fet = true;
+    var fs = c.querySelectorAll(".cr-f"), nova = fs[CRR.capa], vella = fs[1 - CRR.capa]; CRR.capa = 1 - CRR.capa;
+    if (ok) { nova.style.backgroundImage = 'url("' + String(x.im).replace(/"/g, "%22") + '")'; nova.innerHTML = ""; }
+    else { nova.style.backgroundImage = "radial-gradient(ellipse at 78% 30%, " + x.c + "cc 0%, " + x.c + "55 35%, #0b1226 75%)"; nova.innerHTML = '<span class="cr-mod">' + IC.noticies + '</span>'; }
+    nova.classList.remove("vista"); void nova.offsetWidth; nova.classList.add("vista"); vella.classList.remove("vista");
+    c.querySelector(".cr-tx").innerHTML = '<div class="cr-gr"><span class="cr-tema" style="--c:' + x.c + '">' + esc(x.tema) + '</span>' + esc(x.f) + (x.p ? ' · ' + esc(quanFa(x.p)) : '') + '</div>' +
+      '<div class="cr-nm">' + esc(x.t) + '</div>' + (x.d ? '<div class="cr-ds">' + esc(x.d) + '</div>' : '');
+    var b = c.querySelector(".cr-bar i"); b.style.setProperty("--crt", CRR_SEG + "s"); b.classList.remove("va"); void b.offsetWidth; b.classList.add("va");
+    CRR.t = setTimeout(function(){ CRR.i++; pintaCarrusel(); }, CRR_SEG * 1000);
+  }
+  if (!x.im) { mostra(false); return; }
+  var img = new Image();
+  img.onload = function(){ mostra(img.naturalWidth >= 200); }; img.onerror = function(){ mostra(false); };
+  setTimeout(function(){ mostra(img.complete && img.naturalWidth >= 200); }, 6000);
+  img.src = x.im;
+  var seg = CRR.llista[(n + 1) % CRR.llista.length]; if (seg && seg.im) { var pre = new Image(); pre.src = seg.im; }
+}
+function obreNoticia(x){
+  var el = $("cmob");
+  if (!el) { el = document.createElement("div"); el.id = "cmob"; document.body.appendChild(el); }
+  var qr = ""; try { qr = x.u && L.codiQr ? L.codiQr(x.u) : ""; } catch(e){}
+  CRR_OF = null;
+  el.innerHTML = '<div class="cm-caixa pr-of"><div class="cm-tx"><div class="tv-gr">Notícies · ' + esc(x.tema) + ' · ' + esc(x.f) + (x.p ? ' · ' + esc(quanFa(x.p)) : '') + '</div><div class="cm-tit">' + esc(x.t) + '</div>' +
+    (x.d ? '<p class="pr-rs">' + esc(x.d) + '</p>' : '') +
+    '<div class="cm-pista">' + (qr ? 'Escaneja el codi per llegir-la al mòbil. ' : '') + '<b>OK</b> l\'obre a la tele · <b>Enrere</b> per tornar</div></div>' +
+    (qr ? '<img class="cm-qr" alt="" src="' + qr + '">' : '') + '</div>';
+  el.dataset.mode = "oferta"; el.dataset.url = x.u || "";
+  el.classList.add("obert");
+}
+// Vista prèvia: per provar les notícies des de fora (a la tele no hi és)
+if (!REAL) window.PREVIA_NOTICIES = {refresca: refrescaNoticies, obre: obreCarruselNoticies, cau: function(){ return NOTI_CAU; }, config: function(){ obreCar("config"); }, posa: function(s){ posa(document.querySelector(s)); }};
+// Configuració: la fila «Temes de notícies de <nom>»
+function elementsTemes(){
+  if (!NOTI_ON) return [];
+  var meus = temesMeus(), claus = meus.map(clauTema), gr = "Temes de notícies de " + SESSIO.nom;
+  var out = [{clau:"cf:tema-nou", fila:"temes", nom:"Afegeix un tema", ic:"cerca", c:"#0e8a7e", gr:gr,
+    desc:"Escriu el tema que vulguis amb el teclat: un equip, un poble, una afició, una persona... La tele en buscarà les notícies sola i sortiran al teu carrusel de notícies.",
+    xips:[meus.length ? meus.length + (meus.length === 1 ? " tema triat" : " temes triats") : "Encara cap tema"]}];
+  meus.forEach(function(t, i){
+    var cau = NOTI_CAU[clauTema(t)], nn = cau && cau.items ? cau.items.length : 0;
+    out.push({clau:"cf:tema:" + clauTema(t), tema:t, fila:"temes", nom:t, ic:"noticies", c:colorTema(i), gr:gr, estat:"Triat",
+      desc:"Surt al teu carrusel de notícies. Prem OK per treure'l.",
+      xips:[cau ? (nn ? nn + " notícies" : "Cap notícia ara") + " · mirat " + quanFa(cau.t) : "Buscant les notícies..."]});
+  });
+  TEMES_PROPOSATS.filter(function(t){ return claus.indexOf(clauTema(t)) < 0; }).forEach(function(t){
+    out.push({clau:"cf:tema:" + clauTema(t), tema:t, fila:"temes", nom:t, ic:"noticies", c:"#4a5470", gr:gr, estat:"Proposat", off:true,
+      desc:"Tema proposat. Prem OK per afegir-lo als teus temes de notícies.", xips:["No el tens triat"]});
+  });
+  return out;
+}
 rellotge(); vesteixPanells(); carregaTemps(); setInterval(carregaTemps, 30*60*1000); setInterval(function(){ rellotge(); horaPanells(); }, 10000);
-carregaConfig(function(c){ pinta(c); rellotge(); comprovaVersio(); setTimeout(function(){ carregaReceptes(true); }, 600); });
+carregaConfig(function(c){ pinta(c); rellotge(); comprovaVersio(); setTimeout(function(){ carregaReceptes(true); }, 600); if (NOTI_ON) setTimeout(refrescaNoticies, 15000); });
+if (NOTI_ON) setInterval(refrescaNoticies, 20*60*1000);
 setInterval(comprovaVersio, (PROVES ? 30*60 : 6*60*60)*1000);
 })();
 </script>
