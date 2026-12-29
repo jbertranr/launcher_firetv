@@ -819,7 +819,7 @@ body.nou.amb-foto .pc-cap{text-shadow:0 .12vw .5vw rgba(0,0,0,.55)}
 #crr .cr-ds{font-size:1.5vw;line-height:1.4;color:rgba(255,255,255,.92);max-width:66vw;margin-top:1vw;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 #crr .cr-dt{display:flex;flex-wrap:wrap;gap:.5vw 1.6vw;margin-top:.9vw;font-size:1.2vw;color:rgba(255,255,255,.78);max-width:80vw}
 #crr .cr-dt b{color:#fff;font-weight:600;margin-right:.3vw}
-#crr.radar .cr-nm{font-size:3.4vw}
+body.proves #crr.radar .cr-nm{font-size:3.4vw}
 #crr .cr-xf{display:flex;gap:1.2vw;margin-top:1.4vw;flex-wrap:wrap}
 #crr .cr-xf div{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);border-radius:1vw;padding:.8vw 1.4vw;min-width:12vw}
 #crr .cr-xf span{display:block;font-size:1.05vw;letter-spacing:.12vw;text-transform:uppercase;color:rgba(255,255,255,.7)}
@@ -4741,7 +4741,8 @@ function llistaRadarCarrusel(){
   var it = (RADAR.dades && RADAR.dades.items || []).filter(function(o){ return o && o.titol && o.estat !== "DESCARTADA"; });
   var per = {}, ordre = [];
   // El més interessant de cada tema: les que t'interessen, després la puntuació, les noves i les que tanquen aviat (fins a 8 per tema)
-  it.slice().sort(ordreInteres).forEach(function(o){ var m = o.modul === "Furgonetes" ? "Cotxes" : o.modul; if (!per[m]) { per[m] = []; ordre.push(m); } if (per[m].length < 8) per[m].push(o); });
+  // (Proves; la principal continua com a la 1.27 fins que en Xoldi ho digui)
+  it.slice().sort(PROVES ? ordreInteres : ordreOfertes).forEach(function(o){ var m = o.modul === "Furgonetes" ? "Cotxes" : o.modul; if (!per[m]) { per[m] = []; ordre.push(m); } if (!PROVES || per[m].length < 8) per[m].push(o); });
   var out = [], fet = true;
   for (var k = 0; fet && out.length < 300; k++) { fet = false; ordre.forEach(function(m){ if (per[m][k]) { out.push(per[m][k]); fet = true; } }); }
   return out;
@@ -4778,8 +4779,8 @@ function pintaCarruselRadar(){
   var xf = xifresOferta(o), d = diesFins(o.limit);
   c.querySelector(".cr-tx").innerHTML = '<div class="cr-gr">Radar · ' + esc(o.modul) + (o.codi ? ' · ' + esc(o.codi) : '') + (esNova(o) ? ' · Nova' : '') + '</div>' +
     '<div class="cr-nm">' + esc(o.titol) + '</div><div class="cr-dm">' + esc(textOferta(o)) + '</div>' +
-    (netejaResum(o.resum) ? '<div class="cr-ds">' + esc(netejaResum(o.resum)) + '</div>' : '') +
-    (detallsOferta(o).length ? '<div class="cr-dt">' + detallsOferta(o).map(function(f){ return '<span><b>' + esc(f.e) + '</b> ' + esc(f.v) + '</span>'; }).join("") + '</div>' : '') +
+    (PROVES && netejaResum(o.resum) ? '<div class="cr-ds">' + esc(netejaResum(o.resum)) + '</div>' : '') +
+    (PROVES && detallsOferta(o).length ? '<div class="cr-dt">' + detallsOferta(o).map(function(f){ return '<span><b>' + esc(f.e) + '</b> ' + esc(f.v) + '</span>'; }).join("") + '</div>' : '') +
     (xf.length ? '<div class="cr-xf">' + xf.map(function(f){ return '<div><span>' + esc(f.e) + '</span><b>' + esc(f.v) + '</b></div>'; }).join("") +
       (d !== null && d >= 0 ? '<div><span>Temps</span><b>' + esc(quanTanca(o, d)) + '</b></div>' : '') + (o.punts ? '<div><span>Puntuació</span><b>' + esc(String(o.punts).replace(".", ",")) + ' de 10</b></div>' : '') + '</div>' : '') +
     (o.estat === "INTERESSA" ? '<div class="hr-xips"><span class="cor-si">' + IC.cor + 'T\'interessa</span></div>' : '');
