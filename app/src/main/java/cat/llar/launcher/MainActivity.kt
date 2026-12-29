@@ -153,7 +153,11 @@ class MainActivity : Activity() {
 
     // Ratolí: el botó dret obre les opcions del que hi ha sota el punter (com el botó ☰ del comandament)
     private val ratoli = Ratoli.Vigilant { if (::web.isInitialized) web.evaluateJavascript("window.opcionsRatoli && window.opcionsRatoli()", null) }
-    override fun dispatchTouchEvent(ev: android.view.MotionEvent): Boolean = ratoli.tracta(ev) || super.dispatchTouchEvent(ev)
+    override fun dispatchTouchEvent(ev: android.view.MotionEvent): Boolean {
+        // Clic amb el ratolí i la tele no respon (potser és apagada): s'engega per la xarxa
+        if (ev.actionMasked == android.view.MotionEvent.ACTION_DOWN && ev.isFromSource(android.view.InputDevice.SOURCE_MOUSE) && !tele.connectada) TeleLG.desperta(this)
+        return ratoli.tracta(ev) || super.dispatchTouchEvent(ev)
+    }
     override fun dispatchGenericMotionEvent(ev: android.view.MotionEvent): Boolean = ratoli.tracta(ev) || super.dispatchGenericMotionEvent(ev)
 
     // Botó menú del comandament: obre l'ajuda / l'estat a la pàgina.
@@ -305,6 +309,12 @@ class MainActivity : Activity() {
         /** Tele LG: oblida l'adreça i l'aparellament. */
         @JavascriptInterface
         fun teleOblida() { tele.oblida() }
+        /** Apaga la tele (el botó d'apagar de maite TV, pensat per al ratolí). */
+        @JavascriptInterface
+        fun teleApaga() { tele.apaga() }
+        /** Engega la tele per la xarxa (si s'ha pogut desar la seva adreça física). */
+        @JavascriptInterface
+        fun teleEngega(): Boolean { TeleLG.desperta(this@MainActivity, true); return getSharedPreferences("tele", Context.MODE_PRIVATE).getString("mac", null) != null }
 
 
         /** Configuració en text JSON: la del dispositiu si és vàlida, si no la de l'APK. */

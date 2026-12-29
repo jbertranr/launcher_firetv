@@ -1101,6 +1101,7 @@ var L = REAL ? window.Llancador : {
   },
   teleOblida: function(){},
   teleIp: function(){ return ""; },
+  teleApaga: function(){}, teleEngega: function(){ return false; },
   teleConnectaIp: function(ip){ setTimeout(function(){ window.teleAvis("connectada", {ip:ip}); }, 800); },
   websPendents: function(){ return "[]"; },
   copiaEngega: function(){ return JSON.stringify({url:"http://192.168.1.50:8765/vistaPrevia", qr:""}); },
@@ -1354,6 +1355,12 @@ function pintaInici2(cfg){
   if (NOU && (teSeccio("receptes") || ambRadar) && !botoAmagat("carrusel")) {   // Carrusel de receptes (o del Radar, si la sessió el té connectat), al costat de la configuració
     var cr = document.createElement("div"); cr.tabIndex = 0; cr.className = "raj peu-cfg"; cr.title = ambRadar ? "Carrusel del Radar" : "Carrusel de receptes"; cr.innerHTML = IC.diapos;
     cr.addEventListener("click", function(){ posa(cr); obreCarrusel(); }); $("versio").parentNode.appendChild(cr);
+  }
+  // Proves: apagar la tele des de maite TV (sobretot per al ratolí). Cal fer-hi clic dues vegades, per si de cas.
+  if (PROVES && L.teleApaga) {
+    var ap = document.createElement("div"); ap.tabIndex = 0; ap.className = "raj peu-cfg"; ap.title = "Apaga la tele";
+    ap.innerHTML = '<svg viewBox="0 0 24 24"><path d="M11 3h2v10h-2z"/><path d="M16.6 5.4 15.2 6.8A6.5 6.5 0 1 1 8.8 6.8L7.4 5.4a8.5 8.5 0 1 0 9.2 0z"/></svg>';
+    ap.addEventListener("click", function(){ posa(ap); apagaTele(); }); $("versio").parentNode.appendChild(ap);
   }
   var o={}; try{ o=JSON.parse(L.origenConfig()); }catch(e){}
   $("versio").textContent = "Versió " + (o.versio || "?");
@@ -5040,6 +5047,12 @@ function pintaSpotify(){
   b.querySelector(".sp-ic").innerHTML = s ? IC.pausa : IC.nota;
   b.querySelector(".sp-tx").textContent = s ? "Atura la música" : "Spotify";
   var b2 = $("spot2"); if (b2 && b2.classList.contains("vist") !== undefined) b2.classList.toggle("amaga", s);
+}
+var APAGA_T = 0;
+function apagaTele(){
+  if (Date.now() - APAGA_T > 4000) { APAGA_T = Date.now(); avisa("Torna a fer-hi clic per apagar la tele", 4000); return; }
+  APAGA_T = 0; avisa("Apagant la tele... Per tornar-la a engegar, fes un clic amb el ratolí.", 5000);
+  try { L.teleApaga(); } catch(e){}
 }
 function surtProves(){ if (!PROVES) return false; location.href = location.pathname; return true; }
 window.enrere=function(){ if (Date.now() - MCU_TANCAT < 500) return true; return tancaUsuaris() || tancaNinja() || tancaCuina() || tancaCarrusel() || tancaCopiaMobil() || surtAntena() || plegaFiltresEnrere() || tancaFinestra() || tancaCerca() || tancaReceptes() || tancaFons() || tancaTele() || tancaWebs() || tancaCar() || tancaPanell() || surtProves(); };

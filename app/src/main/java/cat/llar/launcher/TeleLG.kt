@@ -39,6 +39,61 @@ import javax.net.ssl.X509TrustManager
  */
 class TeleLG(private val ctx: Context, private val avis: (String, String) -> Unit) {
 
+    companion object {
+        @Volatile private var darrerDesperta = 0L
+
+        /** Engega la tele per la xarxa (Wake-on-LAN): envia el «paquet màgic» a l'adreça física que s'ha desat
+         *  quan la tele estava connectada. Cal tenir activat a la tele «Encén amb wifi» (dins de «TV mòbil activada»).
+         *  Si la tele ja és encesa, no passa res. */
+        fun desperta(ctx: Context, forca: Boolean = false) {
+            val t = android.os.SystemClock.uptimeMillis()
+            if (!forca && t - darrerDesperta < 20000) return
+            darrerDesperta = t
+            val prefs = ctx.getSharedPreferences("tele", Context.MODE_PRIVATE)
+            val mac = prefs.getString("mac", null) ?: return
+            val ip = prefs.getString("ip", null)
+            Thread {
+                try {
+                    val b = mac.split(':', '-').map { it.toInt(16).toByte() }
+                    if (b.size != 6) return@Thread
+                    val paquet = ByteArray(102)
+                    for (i in 0 until 6) paquet[i] = 0xFF.toByte()
+                    for (r in 0 until 16) for (i in 0 until 6) paquet[6 + r * 6 + i] = b[i]
+                    val destins = mutableListOf("255.255.255.255")
+                    if (ip != null) { destins.add(ip.substringBeforeLast('.') + ".255"); destins.add(ip) }
+                    DatagramSocket().use { s ->
+                        s.broadcast = true
+                        repeat(3) {
+                            for (d in destins) for (port in intArrayOf(9, 7)) {
+                                try { s.send(DatagramPacket(paquet, paquet.size, InetAddress.getByName(d), port)) } catch (e: Exception) {}
+                            }
+                            Thread.sleep(300)
+                        }
+                    }
+                } catch (e: Exception) {}
+            }.start()
+        }
+    }
+
+    /** Desa l'adreça física (MAC) de la tele, la de la taula ARP del Fire TV, per poder-la engegar després. */
+    private fun desaMac(adreca: String?) {
+        if (adreca == null) return
+        try {
+            java.io.File("/proc/net/arp").readLines().drop(1).forEach { l ->
+                val c = l.trim().split(Regex("\\s+"))
+                if (c.size >= 4 && c[0] == adreca && c[3] != "00:00:00:00:00:00") { prefs.edit().putString("mac", c[3]).apply(); return }
+            }
+        } catch (e: Exception) {}
+        // Si no hi és, la hi demanem a la tele mateixa
+        ordre("com.webos.service.connectionmanager/getinfo", null, "mac")
+    }
+
+    /** Hi ha connexió amb la tele ara mateix. */
+    val connectada: Boolean get() = registrada
+
+    /** Apaga la tele (no el Fire TV). */
+    fun apaga() = ordre("system/turnOff", null, "apaga")
+
     private val prefs = ctx.getSharedPreferences("tele", Context.MODE_PRIVATE)
     private var ws: WebSocket? = null
     @Volatile private var registrada = false
@@ -213,10 +268,19 @@ class TeleLG(private val ctx: Context, private val avis: (String, String) -> Uni
                 registrada = true; registradaAlgunCop = true; connectant = false
                 avis("connectada", JSONObject().put("ip", ip).toString())
                 synchronized(pendents) { pendents.forEach { w.send(it) }; pendents.clear() }
+                if (prefs.getString("mac", null) == null) Thread { desaMac(ip) }.start()
             }
             id == "register_0" && tipus == "error" -> {
                 if (signat) { signat = false; registra(w) }
                 else { connectant = false; avis("error", JSONObject().put("text", "La tele no ha acceptat la connexió: " + m.optString("error")).toString()) }
+            }
+            id == "mac" -> {
+                // Resposta de la tele amb les seves adreces físiques (cable o wifi)
+                val p = m.optJSONObject("payload")
+                val mac = p?.optJSONObject("wiredInfo")?.optString("macAddress")?.takeIf { it.length >= 17 && p.optJSONObject("wiredInfo")?.optString("state") == "connected" }
+                    ?: p?.optJSONObject("wifiInfo")?.optString("macAddress")?.takeIf { it.length >= 17 }
+                    ?: p?.optJSONObject("wiredInfo")?.optString("macAddress")?.takeIf { it.length >= 17 }
+                if (mac != null) prefs.edit().putString("mac", mac).apply()
             }
             else -> avis("resposta", JSONObject().put("id", id).put("tipus", tipus)
                 .put("error", m.optString("error")).put("payload", m.optJSONObject("payload") ?: JSONObject()).toString())

@@ -55,6 +55,8 @@ class ServeiEncesa : Service() {
         override fun onReceive(c: Context, i: Intent) {
             if (i.action == Intent.ACTION_SCREEN_ON) {
                 ma.removeCallbacksAndMessages(null)
+                // El Fire TV s'ha despertat (amb el comandament o el ratolí): si la tele és apagada, s'engega per la xarxa
+                TeleLG.desperta(c, true)
                 // Deixem que el Fire TV acabi de despertar i torni a la seva pantalla d'inici
                 ma.postDelayed({ obreCuina() }, 2500)
             } else if (i.action == Intent.ACTION_SCREEN_OFF) {
