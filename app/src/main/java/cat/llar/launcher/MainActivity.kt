@@ -654,6 +654,24 @@ class MainActivity : Activity() {
         }
 
         /** Com baixaText, però amb el User-Agent que es demana (el cercador de notícies dona una pàgina web en lloc del RSS si no). */
+        /** Proves: vídeos de YouTube d'un tema o d'un canal (@nom), ja filtrats (sense curts ni directes). Vegeu Videos.kt. */
+        @JavascriptInterface
+        fun baixaVideos(que: String, clau: String) {
+            Thread {
+                val res = Videos.busca(que)
+                val arg = if (res != null) JSONObject.quote(res) else "null"
+                val cl = JSONObject.quote(clau)
+                runOnUiThread { web.evaluateJavascript("window.textRemot && window.textRemot($cl, $arg)", null) }
+            }.start()
+        }
+
+        /** Proves: mira un vídeo de YouTube al reproductor net (sense recomanacions); si no es deixa, a YouTube per a teles. */
+        @JavascriptInterface
+        fun obreVideo(id: String): Boolean {
+            if (!Regex("^[\\w-]{11}$").matches(id)) return false
+            return obreWebMode("https://jbertranr.github.io/launcher_firetv/video.html?v=" + id, "video")
+        }
+
         @JavascriptInterface
         fun baixaTextUA(url: String, clau: String, ua: String) {
             Thread {

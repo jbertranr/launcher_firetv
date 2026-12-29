@@ -81,7 +81,10 @@ jobs:
           pip install --quiet pillow || true
           python3 eines/canals.py sortida/canals.json || curl -fsSL "$WEB/canals.json" -o sortida/canals.json || true
       - name: Vista prèvia
-        run: python3 eines/vista_previa.py sortida
+        run: |
+          python3 eines/vista_previa.py sortida
+          # Reproductor net dels vídeos triats (Proves): ha de tenir una adreça web perquè YouTube el deixi incrustar
+          cp pagines/video.html sortida/video.html
       - name: Versió a Releases
         if: env.NOMES_RECEPTES != 'true'
         # Si GitHub no deixa crear la versió, l'APK es publica igualment a Pages.

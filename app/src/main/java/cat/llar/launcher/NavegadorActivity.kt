@@ -123,6 +123,8 @@ class NavegadorActivity : Activity() {
     }
 
     private var modeTv = false
+    /** Proves: un vídeo triat (vídeos per persona), al reproductor net de video.html */
+    private var modeVideo = false
     private var pantallaCompleta: View? = null
     private lateinit var clientCrom: WebChromeClient
 
@@ -150,8 +152,9 @@ class NavegadorActivity : Activity() {
         arrel.setBackgroundColor(Color.parseColor("#101418"))
 
         modeTv = intent.getStringExtra(EXTRA_MODE) == "tv"
+        modeVideo = intent.getStringExtra(EXTRA_MODE) == "video"
         // Un canal o YouTube en gran: la música de fons s'atura i, en tancar, torna a sonar la mateixa cançó
-        val ambSo = modeTv || (intent.getStringExtra(EXTRA_URL) ?: "").startsWith("file:///android_asset/")
+        val ambSo = modeTv || modeVideo || (intent.getStringExtra(EXTRA_URL) ?: "").startsWith("file:///android_asset/")
         // Proves: mai dues coses alhora, la música s'atura sempre (en sortir torna només si està triat)
         val proves = (intent.getStringExtra(EXTRA_URL) ?: "").contains("proves=1")
         if (musicaAbans && ambSo && (proves || Musica.repren(this))) Musica.tecla(this, android.view.KeyEvent.KEYCODE_MEDIA_PAUSE)
@@ -185,7 +188,7 @@ class NavegadorActivity : Activity() {
             web.settings.allowUniversalAccessFromFileURLs = true
             web.settings.allowFileAccess = true
             web.keepScreenOn = true
-        } else if (!modeTv) web.settings.textZoom = lletra()
+        } else if (!modeTv && !modeVideo) web.settings.textZoom = lletra()
         web.isFocusable = true
         web.isFocusableInTouchMode = true
         clientCrom = object : WebChromeClient() {
@@ -218,10 +221,23 @@ class NavegadorActivity : Activity() {
                     } catch (e: Exception) {}
                     return true
                 }
+                // Proves, vídeos: en acabar es torna a maite TV; si el vídeo no es deixa veure fora de YouTube, YouTube per a teles
+                if (esquema == "maitetv" && req.url.host == "tanca") { finish(); return true }
+                if (esquema == "maitetv" && req.url.host == "youtube") {
+                    val v = req.url.getQueryParameter("v") ?: ""
+                    if (Regex("^[\\w-]{11}$").matches(v)) try {
+                        startActivity(Intent(this@NavegadorActivity, NavegadorActivity::class.java)
+                            .putExtra(EXTRA_URL, "https://www.youtube.com/tv#/watch?v=" + v).putExtra(EXTRA_MODE, "tv")
+                            .putExtra(ReproductorActivity.EXTRA_MUSICA, musicaAbans))
+                        musicaAbans = false
+                    } catch (e: Exception) {}
+                    finish(); return true
+                }
+                if (modeVideo && req.isForMainFrame) return true   // dins del reproductor net no s'obre cap altra pàgina (ni el logo de YouTube)
                 return !(esquema == "http" || esquema == "https")
             }
             override fun onPageFinished(view: WebView, url: String) {
-                barra.visibility = if (modeTv || url.startsWith("file:")) View.GONE else View.VISIBLE
+                barra.visibility = if (modeTv || modeVideo || url.startsWith("file:")) View.GONE else View.VISIBLE
                 barra.text = if (ambPunter) "Fletxes: punter   ·   OK: clic   ·   ☰: desar   ·   Enrere: tornar"
                              else "Fletxes: moure's   ·   OK: obrir   ·   Enrere: tornar"
                 // Abans s'hi treien les finestres emergents (galetes, condicions), però amb el punter ja es poden
@@ -242,7 +258,7 @@ class NavegadorActivity : Activity() {
         arrel.addView(barra, FrameLayout.LayoutParams(-2, -2, Gravity.BOTTOM or Gravity.END))
 
         // Punter per a les webs normals (Google, receptes, les meves webs...)
-        ambPunter = !modeTv && !propia
+        ambPunter = !modeTv && !modeVideo && !propia
         val mida = (resources.displayMetrics.density * 26).toInt()
         punter = Punter(this)
         punter.visibility = if (ambPunter) View.VISIBLE else View.GONE
@@ -275,7 +291,7 @@ class NavegadorActivity : Activity() {
 
         setContentView(arrel)
         // Marge a les vores: algunes teles retallen la imatge (sobreexploració). No a YouTube ni a les pàgines pròpies.
-        ambMarge = !modeTv && !propia
+        ambMarge = !modeTv && !modeVideo && !propia
         arrel.post { posaMarge() }
         @Suppress("DEPRECATION")
         window.decorView.systemUiVisibility = (View.SYSTEM_UI_FLAG_FULLSCREEN
@@ -319,7 +335,7 @@ class NavegadorActivity : Activity() {
             return super.dispatchKeyEvent(event)
         }
         if (ambPunter && pantallaCompleta == null && tractaPunter(event)) return true
-        if (event.action == KeyEvent.ACTION_DOWN && !modeTv) {
+        if (event.action == KeyEvent.ACTION_DOWN && !modeTv && !modeVideo) {
             when (event.keyCode) {
                 KeyEvent.KEYCODE_MEDIA_FAST_FORWARD -> { web.pageDown(false); return true }
                 KeyEvent.KEYCODE_MEDIA_REWIND -> { web.pageUp(false); return true }
@@ -551,6 +567,7 @@ class NavegadorActivity : Activity() {
     private fun enrere() {
         when {
             quadre.visibility == View.VISIBLE -> tancaQuadre()
+            modeVideo -> finish()
             pantallaCompleta != null -> clientCrom.onHideCustomView()
             (web.url ?: "").startsWith("file:") ->
                 // Pàgina pròpia (tele): primer tanca el que tingui obert (la graella)

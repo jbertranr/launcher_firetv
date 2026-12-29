@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>maite TV · vídeo</title>
+<!-- Proves de maite TV: reproductor net per als vídeos triats de cada persona.
+     El vídeo de YouTube va incrustat sense controls ni recomanacions: en acabar es torna a maite TV.
+     Si el vídeo no es deixa veure fora de YouTube, s'obre a YouTube per a teles (maitetv://youtube).
+     Es publica a GitHub Pages perquè YouTube demana que la pàgina tingui una adreça web de veritat. -->
+<style>
+html,body{margin:0;height:100%;background:#000;overflow:hidden;font-family:Roboto,"Segoe UI",Arial,sans-serif;color:#fff;cursor:none}
+#p,#p iframe{position:fixed;inset:0;width:100vw;height:100vh;border:0;pointer-events:none}
+#capa{position:fixed;left:0;right:0;bottom:0;padding:6vw 5vw 3.2vw;background:linear-gradient(to top,rgba(0,0,0,.88),rgba(0,0,0,.55) 55%,transparent);transition:opacity .4s;opacity:1}
+#capa.amaga{opacity:0}
+#cn{font-size:1.5vw;letter-spacing:.1vw;color:rgba(255,255,255,.78);text-transform:uppercase}
+#tt{font-size:2.6vw;font-weight:700;margin:.5vw 0 1.4vw;max-width:85vw;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#fila{display:flex;align-items:center;gap:1.4vw;font-size:1.4vw;font-variant-numeric:tabular-nums}
+#barra{flex:1;height:.45vw;border-radius:.3vw;background:rgba(255,255,255,.22);overflow:hidden}
+#barra i{display:block;height:100%;width:0;background:#e5484d}
+#estat{width:2.2vw;height:2.2vw;fill:#fff}
+#pista{margin-top:1.2vw;font-size:1.25vw;color:rgba(255,255,255,.72)}#pista b{color:#fff}
+#msg{position:fixed;top:44%;left:0;right:0;text-align:center;font-size:2vw;color:rgba(255,255,255,.85)}
+#salt{position:fixed;top:42%;font-size:2.6vw;font-weight:700;padding:1vw 2vw;border-radius:3vw;background:rgba(0,0,0,.55);opacity:0;transition:opacity .3s}
+#salt.on{opacity:1}
+</style>
+</head>
+<body tabindex="0">
+<div id="p"></div>
+<div id="msg">Carregant el vídeo...</div>
+<div id="salt"></div>
+<div id="capa"><div id="cn"></div><div id="tt"></div>
+  <div id="fila"><svg id="estat" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg><span id="ara">0:00</span><span id="barra"><i></i></span><span id="tot">0:00</span></div>
+  <div id="pista"><b>OK</b> atura o continua · <b>Esquerra</b> i <b>Dreta</b> 15 segons enrere o endavant · <b>Enrere</b> surt</div>
+</div>
+<script>
+(function(){
+  var q = new URLSearchParams(location.search), id = q.get("v") || "", pl = null, fet = false, amagaT = null, saltT = null, engegat = false;
+  function $(i){ return document.getElementById(i); }
+  function surt(){ if (fet) return; fet = true; location.href = "maitetv://tanca"; }
+  function aYoutube(){ if (fet) return; fet = true; location.href = "maitetv://youtube?v=" + encodeURIComponent(id); }
+  if (!/^[\w-]{11}$/.test(id)) { $("msg").textContent = "Aquest vídeo no es pot obrir"; setTimeout(surt, 2500); return; }
+  function hm(s){ s = Math.max(0, Math.floor(s || 0)); var h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60, x = ("0" + s % 60).slice(-2); return h ? h + ":" + ("0" + m).slice(-2) + ":" + x : m + ":" + x; }
+  var PLAY = '<path d="M8 5.5v13l11-6.5z"/>', PAUSA = '<path d="M7 5h3.5v14H7zm6.5 0H17v14h-3.5z"/>';
+  function mostra(sempre){
+    $("capa").classList.remove("amaga"); clearTimeout(amagaT);
+    if (!sempre) amagaT = setTimeout(function(){ if (pl && pl.getPlayerState && pl.getPlayerState() === 1) $("capa").classList.add("amaga"); }, 4500);
+  }
+  function pinta(){
+    if (!pl || !pl.getDuration) return;
+    var d = pl.getDuration() || 0, t = pl.getCurrentTime() || 0;
+    $("ara").textContent = hm(t); $("tot").textContent = hm(d);
+    $("barra").firstChild.style.width = (d ? Math.min(100, t / d * 100) : 0) + "%";
+    var st = pl.getPlayerState(); $("estat").innerHTML = st === 1 ? PAUSA : PLAY;
+  }
+  function salt(s){
+    if (!pl || !pl.seekTo) return;
+    var d = pl.getDuration() || 0, t = Math.max(0, Math.min((pl.getCurrentTime() || 0) + s, d ? d - 1 : 1e9));
+    pl.seekTo(t, true); pinta(); mostra();
+    var e = $("salt"); e.textContent = (s > 0 ? "+" : "−") + Math.abs(s) + " s"; e.style.left = s > 0 ? "auto" : "6vw"; e.style.right = s > 0 ? "6vw" : "auto";
+    e.classList.add("on"); clearTimeout(saltT); saltT = setTimeout(function(){ e.classList.remove("on"); }, 700);
+  }
+  function commuta(){ if (!pl || !pl.getPlayerState) return; if (pl.getPlayerState() === 1) { pl.pauseVideo(); mostra(true); } else { pl.playVideo(); mostra(); } setTimeout(pinta, 150); }
+  document.addEventListener("keydown", function(ev){
+    var k = ev.key || "", c = ev.keyCode;
+    if (k === "Enter" || c === 13 || c === 23 || k === "MediaPlayPause" || c === 179 || c === 85 || c === 126 || c === 127) { ev.preventDefault(); commuta(); }
+    else if (k === "ArrowLeft" || c === 37 || c === 227 || k === "MediaRewind") { ev.preventDefault(); salt(-15); }
+    else if (k === "ArrowRight" || c === 39 || c === 228 || k === "MediaFastForward") { ev.preventDefault(); salt(15); }
+    else if (k === "ArrowUp" || k === "ArrowDown" || c === 38 || c === 40) { ev.preventDefault(); mostra(); }
+    else if (k === "Escape" || k === "Backspace") { ev.preventDefault(); surt(); }
+  }, true);
+  // El comandament ha d'arribar sempre a aquesta pàgina, mai a dins del vídeo
+  setInterval(function(){ var a = document.activeElement; if (a && a.tagName === "IFRAME") { a.blur(); document.body.focus(); } }, 700);
+  document.body.focus();
+  // Si en 25 segons no ha començat (bloquejat, sense xarxa...), a YouTube per a teles
+  var vigila = setTimeout(function(){ if (!engegat) aYoutube(); }, 25000);
+  window.onYouTubeIframeAPIReady = function(){
+    pl = new YT.Player("p", {
+      videoId: id, host: "https://www.youtube-nocookie.com",
+      playerVars: {autoplay: 1, controls: 0, rel: 0, fs: 0, disablekb: 1, iv_load_policy: 3, playsinline: 1, modestbranding: 1, hl: "ca", cc_lang_pref: "ca", origin: location.origin},
+      events: {
+        onReady: function(e){
+          var d = e.target.getVideoData ? e.target.getVideoData() : {};
+          $("tt").textContent = d.title || ""; $("cn").textContent = d.author || "";
+          e.target.playVideo(); pinta(); mostra();
+        },
+        onStateChange: function(e){
+          if (e.data === 1 && !engegat) { engegat = true; clearTimeout(vigila); $("msg").style.display = "none"; var d = pl.getVideoData ? pl.getVideoData() : {}; if (d.title) $("tt").textContent = d.title; if (d.author) $("cn").textContent = d.author; mostra(); }
+          if (e.data === 0) surt();   // acabat: cap recomanació, es torna a maite TV
+          pinta();
+        },
+        onError: function(e){ $("msg").textContent = "Aquest vídeo s'obre a YouTube..."; $("msg").style.display = ""; setTimeout(aYoutube, 1200); }
+      }
+    });
+  };
+  setInterval(pinta, 1000);
+  var s = document.createElement("script"); s.src = "https://www.youtube.com/iframe_api";
+  s.onerror = function(){ $("msg").textContent = "No hi ha connexió amb YouTube"; setTimeout(surt, 3000); };
+  document.head.appendChild(s);
+})();
+</script>
+</body>
+</html>
