@@ -935,6 +935,10 @@ body.ratoli #mcu .mc-ajuda{display:none}
 #rt-enrere svg{width:1.4vw;height:1.4vw;fill:#dfe5ef;display:block}
 #rt-enrere:hover{background:rgba(255,255,255,.22)}#rt-enrere:hover svg{fill:#fff}
 body.ratoli #rt-enrere.vist{display:flex}
+#rt-inici{position:fixed;left:4.9vw;top:1.8vw;z-index:90;display:none;width:2.4vw;height:2.4vw;border-radius:50%;background:rgba(22,35,74,.72);align-items:center;justify-content:center;cursor:pointer;transition:background .15s}
+#rt-inici svg{width:1.4vw;height:1.4vw;fill:#dfe5ef;display:block}
+#rt-inici:hover{background:rgba(255,255,255,.22)}#rt-inici:hover svg{fill:#fff}
+body.ratoli #rt-inici.vist{display:flex}
 #crr .cr-bts{display:none;gap:.9vw;margin-left:auto}
 body.ratoli #crr .cr-bts{display:flex}
 body.ratoli #crr .cr-peu > span:first-child{display:none}
@@ -5227,11 +5231,15 @@ var IC_R = {
   ant: '<svg viewBox="0 0 24 24"><path d="M15.4 7.4 14 6l-6 6 6 6 1.4-1.4-4.6-4.6z"/></svg>',
   seg: '<svg viewBox="0 0 24 24"><path d="M8.6 16.6 10 18l6-6-6-6-1.4 1.4 4.6 4.6z"/></svg>'
 };
+// Caseta: torna de cop a l'escriptori inicial, tancant tot el que hi hagi obert (com prémer Enrere moltes vegades, sense sortir de Proves)
 function anaInici(){
-  for (var n = 0; n < 12; n++) {
-    if (!(tancaTema() || tancaCuina() || tancaCarrusel() || tancaCopiaMobil() || plegaFiltresEnrere() || tancaFinestra() || tancaCerca() || tancaReceptes() || tancaFons() || tancaTele() || tancaWebs() || tancaCar() || tancaPanell())) break;
+  VID_TORNA = null;
+  for (var n = 0; n < 20; n++) {
+    if (!(tancaTema() || tancaUsuaris() || tancaNinja() || tancaCuina() || tancaCarrusel() || tancaCopiaMobil() || surtAntena() || plegaFiltresEnrere() || tancaFinestra() || tancaCerca() || tancaReceptes() || tancaFons() || tancaTele() || tancaWebs() || tancaCar() || tancaPanell())) break;
   }
+  return true;
 }
+window.anaInici = anaInici;
 function botonsPeu(peu){
   var b = document.createElement("span"); b.className = "pc-bts";
   b.innerHTML = '<span class="pc-bt" data-r="enrere">' + IC_R.enrere + '<span>Enrere</span></span>' +
@@ -5247,15 +5255,21 @@ function botonsPeu(peu){
 if (!NOU && L.modeRatoli) try { L.modeRatoli(false); } catch(e){}
 if (NOU) (function(){
   if (L.modeRatoli) try { L.modeRatoli(true); } catch(e){}
+  if (L.casetaRatoli) try { L.casetaRatoli(PROVES); } catch(e){}
   var lx = -1, ly = -1, tFoc = 0, FILA = null;
   // Botó Enrere del ratolí: surt a qualsevol pantalla oberta (panells, finestres, mode cuina, carrusel, antena...)
   var be = document.createElement("div"); be.id = "rt-enrere"; be.title = "Enrere";
   be.innerHTML = '<svg viewBox="0 0 24 24"><path d="M20 11H7.8l5.6-5.6L12 4l-8 8 8 8 1.4-1.4L7.8 13H20z"/></svg>';
   be.addEventListener("click", function(ev){ ev.stopPropagation(); ev.preventDefault(); window.enrere(); setTimeout(posaEnrere, 50); });
   document.body.appendChild(be);
+  // Caseta al costat de l'Enrere: torna de cop a l'inici
+  var bi = document.createElement("div"); bi.id = "rt-inici"; bi.title = "Inici";
+  bi.innerHTML = IC_R.inici;
+  bi.addEventListener("click", function(ev){ ev.stopPropagation(); ev.preventDefault(); anaInici(); setTimeout(posaEnrere, 50); });
+  if (PROVES) document.body.appendChild(bi);
   function posaEnrere(){
-    var obert = MCU.obert || CRR.obert || FIN.obert || !!document.querySelector(".panell.obert, #cmob.obert, #ant-activa.vist");
-    be.classList.toggle("vist", obert);
+    var obert = MCU.obert || CRR.obert || FIN.obert || !!document.querySelector(".panell.obert, #cmob.obert, #ant-activa.vist, #nja.obert");
+    be.classList.toggle("vist", obert); bi.classList.toggle("vist", obert);
   }
   setInterval(function(){ if (document.body.classList.contains("ratoli")) posaEnrere(); }, 400);
   // Botó dret del ratolí: les opcions del que hi ha sota el punter, com el botó ☰ (p. ex. omplir el cor d'una recepta)

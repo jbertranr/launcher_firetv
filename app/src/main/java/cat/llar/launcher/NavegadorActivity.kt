@@ -308,7 +308,7 @@ class NavegadorActivity : Activity() {
     override fun dispatchGenericMotionEvent(ev: MotionEvent): Boolean {
         if (ratoli.tracta(ev)) return true
         if (ev.actionMasked == MotionEvent.ACTION_HOVER_MOVE) {
-            if (botoEnrere == null && Ratoli.actiu) botoEnrere = Ratoli.BotoEnrere(this, arrel) { enrere() }
+            if (botoEnrere == null && Ratoli.actiu) botoEnrere = Ratoli.BotoEnrere(this, arrel, { enrere() }, { Ratoli.anaInici(this) })
             botoEnrere?.mou(ev)
         }
         return super.dispatchGenericMotionEvent(ev)

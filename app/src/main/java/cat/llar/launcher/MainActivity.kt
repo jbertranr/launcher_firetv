@@ -109,6 +109,9 @@ class MainActivity : Activity() {
         super.onNewIntent(intent)
         if (intent?.getBooleanExtra("encesa", false) == true && ::web.isInitialized)
             web.evaluateJavascript("window.alEncendre && window.alEncendre()", null)
+        // Caseta del navegador o del reproductor: torna a l'escriptori inicial
+        if (intent?.getBooleanExtra("inici", false) == true && ::web.isInitialized)
+            web.evaluateJavascript("window.anaInici && window.anaInici()", null)
     }
 
     override fun onResume() {
@@ -205,6 +208,10 @@ class MainActivity : Activity() {
         /** La pàgina diu si és a Proves: aleshores el ratolí té el botó dret com a Enrere a totes les pantalles. */
         @JavascriptInterface
         fun modeRatoli(si: Boolean) { Ratoli.actiu = si }
+
+        /** Proves: la caseta al costat de l'Enrere del navegador i del reproductor (la principal encara no la té). */
+        @JavascriptInterface
+        fun casetaRatoli(si: Boolean) { Ratoli.caseta = si }
 
         /** Còpia al mòbil: engega el servidor de casa amb les dades i torna l'adreça i el codi QR. */
         @JavascriptInterface

@@ -67,7 +67,7 @@ class ReproductorActivity : Activity() {
         // Ratolí (Proves): un clic obre o tanca la graella de canals; el botó «Enrere» flotant surt en moure'l
         arrel.setOnClickListener { if (graella?.visibility == android.view.View.VISIBLE) tancaGraella() else obreGraella() }
         if (android.os.Build.VERSION.SDK_INT >= 24) Ratoli.punter(this)?.let { arrel.pointerIcon = it; vista.pointerIcon = it; findViewById<FrameLayout>(android.R.id.content).pointerIcon = it }
-        botoEnrere = Ratoli.BotoEnrere(this, findViewById(android.R.id.content)) { enrere() }
+        botoEnrere = Ratoli.BotoEnrere(this, findViewById(android.R.id.content), { enrere() }, { Ratoli.anaInici(this) })
 
         // Llista de canals (amb tota la llista, amunt i avall hi canvien); si no n'hi ha, només aquest canal
         try {
