@@ -144,7 +144,7 @@ object Ratoli {
 
     /** Botó Enrere flotant a dalt a l'esquerra: rodó, només la fletxa, una mica transparent; al costat, la caseta
      *  per tornar de cop a l'inici. Surten en moure el ratolí i s'amaguen sols al cap de 3 segons. */
-    class BotoEnrere(ctx: Context, arrel: FrameLayout, enrere: () -> Unit, inici: (() -> Unit)? = null) {
+    class BotoEnrere(ctx: Context, private val arrel: FrameLayout, enrere: () -> Unit, inici: (() -> Unit)? = null) {
         private val dens = ctx.resources.displayMetrics.density
         private fun dp(v: Int) = (v * dens).toInt()
         private val vistes = mutableListOf<View>()
