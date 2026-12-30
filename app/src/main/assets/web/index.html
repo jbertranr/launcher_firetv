@@ -1025,6 +1025,144 @@ body.ratoli #crr{cursor:pointer}
 .ocupat.vist{opacity:1;transform:none}
 .ocupat i{width:1.3vw;height:1.3vw;border-radius:50%;border:.22vw solid rgba(255,255,255,.25);border-top-color:#f08a3e;animation:gira .8s linear infinite}
 @keyframes gira{to{transform:rotate(360deg)}}
+/* Proves: Configuració amb menú a l'esquerra (el que és de cada persona, el de tothom i el de maite TV) */
+#pcar.cfg3 .car-heroi,#pcar.cfg3 .car-cos,#pcar.cfg3 .car-llum,#pcar.cfg3 > .mw-ajuda,#pcar.cfg3 #car-cerca-lloc{display:none!important}
+#cf3{display:none}
+#pcar.cfg3 #cf3{display:flex;gap:1.9vw;flex:1;min-height:0;margin-bottom:.8vw}
+#cf3 .cf3-menu{width:23.4vw;flex:none;background:rgba(8,16,40,.55);border:1px solid rgba(255,255,255,.08);border-radius:1.25vw;padding:.9vw .85vw;display:flex;flex-direction:column;gap:.15vw;overflow:hidden}
+#cf3 .cf3-cos{flex:1;min-width:0;background:rgba(8,16,40,.45);border:1px solid rgba(255,255,255,.08);border-radius:1.25vw;padding:1.45vw 1.9vw;overflow-y:auto;overflow-x:hidden;scrollbar-width:none}
+#cf3 .cf3-cos::-webkit-scrollbar{display:none}
+#cf3 .ct{width:auto;flex:none;border:0;background:transparent;transform:none;box-shadow:none;transition:background .15s}
+#cf3 .ct::after,#cf3 .ct::before{display:none}
+#cf3 .cf3-qui{display:flex;align-items:center;gap:.85vw;padding:.65vw .75vw;border-radius:.95vw;background:rgba(255,255,255,.06);margin-bottom:.5vw}
+#cf3 .cf3-av{width:3vw;height:3vw;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.45vw;font-weight:700;color:#fff;flex:none;background:var(--c)}
+#cf3 .cf3-qui .n{font-size:1.35vw;font-weight:700;line-height:1.1}
+#cf3 .cf3-qui .s{font-size:.9vw;color:#aab4c3;margin-top:.15vw}
+#cf3 .cf3-qui .canvi{margin-left:auto;font-size:.85vw;color:#cfd6e0;background:rgba(255,255,255,.1);padding:.35vw .65vw;border-radius:99vw;white-space:nowrap}
+#cf3 .cf3-gr{font-size:.8vw;letter-spacing:.16em;text-transform:uppercase;color:#9aa6b6;margin:.6vw .5vw .2vw;display:flex;align-items:center;gap:.5vw}
+#cf3 .cf3-gr i{width:.62vw;height:.62vw;border-radius:50%;display:inline-block;background:var(--c)}
+#cf3 .cf3-gr svg{width:.95vw;height:.95vw;fill:#f2a93b}
+#cf3 .cf3-it{display:flex;align-items:center;gap:.85vw;padding:.4vw .62vw;border-radius:.75vw;font-size:1.15vw;color:#dfe5ee;position:relative}
+#cf3 .cf3-t{width:2.2vw;height:2.2vw;border-radius:.58vw;display:flex;align-items:center;justify-content:center;flex:none;background:var(--c)}
+#cf3 .cf3-t svg{width:1.25vw;height:1.25vw;fill:#fff}
+#cf3 .cf3-it .e{margin-left:auto;font-size:.85vw;color:#9aa6b6;white-space:nowrap}
+#cf3 .cf3-it .punt{width:.62vw;height:.62vw;border-radius:50%;background:#ea5b2a;margin-left:.4vw;flex:none}
+#cf3 .cf3-it.sel{background:rgba(255,255,255,.1);color:#fff;font-weight:600}
+#cf3 .ct.focus{background:rgba(255,255,255,.16)!important;box-shadow:0 0 0 .17vw #fff!important;color:#fff}
+#cf3 .cf3-cap{display:flex;align-items:center;gap:.95vw}
+#cf3 .cf3-cap .cf3-t{width:2.9vw;height:2.9vw;border-radius:.75vw}
+#cf3 .cf3-cap .cf3-t svg{width:1.65vw;height:1.65vw}
+#cf3 .cf3-cap h3{font-size:1.95vw;font-weight:700;margin:0}
+#cf3 .cf3-eti{margin-left:auto;font-size:.95vw;padding:.42vw .85vw;border-radius:99vw;display:flex;align-items:center;gap:.42vw;font-weight:600;white-space:nowrap}
+#cf3 .cf3-eti svg{width:1.05vw;height:1.05vw;fill:currentColor}
+#cf3 .cf3-eti.pers{background:color-mix(in srgb,var(--c) 22%,transparent);color:#fff}
+#cf3 .cf3-eti.tots{background:rgba(242,169,59,.16);color:#f5c77e}
+#cf3 .cf3-eti.nre{background:rgba(255,255,255,.1);color:#cfd6e0}
+#cf3 .cf3-de{font-size:1.1vw;color:#b9c3d0;margin:.55vw 0 .7vw;line-height:1.4}
+#cf3 .cf3-avis{display:flex;gap:.75vw;align-items:center;font-size:1vw;padding:.62vw .95vw;border-radius:.75vw;background:rgba(242,169,59,.14);color:#f5c77e;margin-bottom:.85vw}
+#cf3 .cf3-avis svg{width:1.25vw;height:1.25vw;fill:#f2a93b;flex:none}
+#cf3 .cf3-bl{border-top:1px solid rgba(255,255,255,.1);padding:.75vw 0 .65vw}
+#cf3 .cf3-bl h4{font-size:1.25vw;margin:0 0 .2vw;font-weight:600}
+#cf3 .cf3-bl .q{font-size:.95vw;color:#9aa6b6;margin-bottom:.65vw;line-height:1.35}
+#cf3 .cf3-ops{display:flex;gap:1.15vw;flex-wrap:wrap}
+#cf3 .cf3-op{width:15.6vw;border-radius:.85vw;background:rgba(255,255,255,.06);padding:.62vw;outline:.1vw solid transparent}
+#cf3 .cf3-op.on{outline-color:var(--c);background:rgba(255,255,255,.1)}
+#cf3 .cf3-op .nm{font-size:1.1vw;font-weight:600;margin-top:.5vw;display:flex;align-items:center;gap:.5vw}
+#cf3 .cf3-op .ds{font-size:.85vw;color:#aab4c3;margin-top:.15vw;line-height:1.3}
+#cf3 .cf3-ra{width:1.25vw;height:1.25vw;border-radius:50%;border:.16vw solid #8b95a1;display:inline-flex;align-items:center;justify-content:center;flex:none}
+#cf3 .on .cf3-ra{border-color:var(--c)}
+#cf3 .on .cf3-ra::after{content:"";width:.62vw;height:.62vw;border-radius:50%;background:var(--c)}
+#cf3 .cf3-wf{height:6.1vw;border-radius:.52vw;background:#16244a;position:relative;overflow:hidden}
+#cf3 .cf3-wf i{position:absolute;background:rgba(255,255,255,.22);border-radius:.2vw}
+#cf3 .cf3-wf i.v{background:color-mix(in srgb,var(--c) 75%,transparent)}
+#cf3 .cf3-seg{display:inline-flex;background:rgba(255,255,255,.07);border-radius:.75vw;padding:.26vw;gap:.26vw}
+#cf3 .cf3-sg{font-size:1.05vw;padding:.52vw 1.15vw;border-radius:.52vw;display:flex;align-items:center;gap:.52vw;color:#c9d1d9}
+#cf3 .cf3-sg svg{width:1.15vw;height:1.15vw;fill:currentColor}
+#cf3 .cf3-sg.on{background:var(--c);color:#fff;font-weight:600}
+#cf3 .cf3-graella{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.52vw .95vw}
+#cf3 .cf3-sw{display:flex;align-items:center;gap:.62vw;font-size:1vw;background:rgba(255,255,255,.05);padding:.4vw .62vw;border-radius:.62vw;min-width:0}
+#cf3 .cf3-sw > span:nth-child(2){min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#cf3 .cf3-sw .cf3-t{width:1.65vw;height:1.65vw;border-radius:.42vw}
+#cf3 .cf3-sw .cf3-t svg{width:1vw;height:1vw}
+#cf3 .cf3-tg{margin-left:auto;width:2.7vw;height:1.55vw;border-radius:99vw;background:#4a5470;position:relative;flex:none}
+#cf3 .cf3-tg::after{content:"";position:absolute;top:.2vw;left:.2vw;width:1.15vw;height:1.15vw;border-radius:50%;background:#dfe5ee}
+#cf3 .cf3-tg.on{background:#46a758}
+#cf3 .cf3-tg.on::after{left:1.35vw;background:#fff}
+#cf3 .cf3-sw.off{color:#8b95a1}
+#cf3 .cf3-sw.off .cf3-t{filter:grayscale(1);opacity:.5}
+#cf3 .cf3-xips{display:flex;flex-wrap:wrap;gap:.52vw}
+#cf3 .cf3-xip{display:flex;align-items:center;gap:.45vw;font-size:1vw;padding:.42vw .85vw .42vw .5vw;border-radius:99vw;background:rgba(255,255,255,.07);color:#c9d1d9}
+#cf3 .cf3-xip .cf3-t{width:1.45vw;height:1.45vw;border-radius:50%}
+#cf3 .cf3-xip .cf3-t svg{width:.85vw;height:.85vw}
+#cf3 .cf3-xip.on{background:color-mix(in srgb,var(--c) 30%,transparent);color:#fff;font-weight:600}
+#cf3 .cf3-xip.nou{background:var(--c);color:#fff;font-weight:600}
+#cf3 .cf3-fila{display:flex;align-items:center;gap:1.05vw;padding:.85vw .95vw;border-radius:.85vw;background:rgba(255,255,255,.05);margin-bottom:.62vw}
+#cf3 .cf3-fila .cf3-t{width:2.5vw;height:2.5vw;border-radius:.62vw}
+#cf3 .cf3-fila .cf3-t svg{width:1.45vw;height:1.45vw}
+#cf3 .cf3-fila .tx{flex:1;min-width:0}
+#cf3 .cf3-fila .tx b{font-size:1.2vw;display:block}
+#cf3 .cf3-fila .tx span{font-size:.95vw;color:#aab4c3;display:block;margin-top:.15vw;line-height:1.35}
+#cf3 .cf3-fila.gran{background:rgba(234,91,42,.16);padding:1.15vw}
+#cf3 .cf3-est{font-size:.9vw;padding:.3vw .75vw;border-radius:99vw;font-weight:600;white-space:nowrap;background:color-mix(in srgb,var(--c) 20%,transparent);color:var(--c)}
+#cf3 .cf3-bt{font-size:1vw;padding:.52vw 1.05vw;border-radius:.62vw;background:rgba(255,255,255,.12);font-weight:600;white-space:nowrap}
+#cf3 .cf3-bt.pr{background:#ea5b2a}
+#cf3 .cf3-pers{display:flex;gap:1.05vw;flex-wrap:wrap}
+#cf3 .cf3-pe{width:11vw;padding:1vw;border-radius:.95vw;background:rgba(255,255,255,.06);display:flex;flex-direction:column;align-items:center;gap:.6vw;font-size:1.2vw;font-weight:600}
+#cf3 .cf3-pe .cf3-av{width:4.2vw;height:4.2vw;font-size:2vw}
+#cf3 .cf3-pe small{font-size:.85vw;color:#aab4c3;font-weight:400}
+#cf3 .cf3-pe.ara{outline:.12vw solid var(--c)}
+#cf3 .cf3-guia{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.72vw}
+#cf3 .cf3-gc{display:flex;gap:.72vw;align-items:flex-start;padding:.72vw;border-radius:.85vw;background:rgba(255,255,255,.06)}
+#cf3 .cf3-gc .cf3-t{width:2.4vw;height:2.4vw;border-radius:.62vw}
+#cf3 .cf3-gc .cf3-t svg{width:1.35vw;height:1.35vw}
+#cf3 .cf3-gc b{font-size:1.1vw;display:block}
+#cf3 .cf3-gc span.d{font-size:.85vw;color:#aab4c3;display:block;margin-top:.15vw;line-height:1.3}
+#cf3 .cf3-fx{display:flex;gap:1.55vw}
+#cf3 .cf3-fx .esq{flex:1;min-width:0}
+#cf3 .cf3-fx .dre{width:17vw;flex:none;display:flex;flex-direction:column;gap:.62vw}
+#cf3 .cf3-fx p{font-size:1.1vw;color:#b9c3d0;line-height:1.45;margin:0 0 .95vw}
+#cf3 .cf3-pas{display:flex;gap:.85vw;align-items:flex-start;margin-bottom:.72vw;font-size:1.1vw;line-height:1.4;color:#dfe5ee}
+#cf3 .cf3-pas i{width:2vw;height:2vw;border-radius:50%;background:var(--c);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1.05vw;flex:none;font-style:normal;color:#fff}
+#cf3 .cf3-fx .dre .ct{display:flex;align-items:center;gap:.62vw;font-size:1.05vw;font-weight:600;padding:.62vw .95vw;border-radius:.62vw;background:rgba(255,255,255,.12)}
+#cf3 .cf3-fx .dre .ct.pr{background:var(--c)}
+#cf3 .cf3-fx .dre .ct svg{width:1.2vw;height:1.2vw;fill:#fff}
+#cf3 .cf3-fx .dre .nota{font-size:.9vw;color:#9aa6b6;line-height:1.4}
+/* Proves: botó d'ajuda a la capçalera de cada pantalla */
+.pc-cap .pc-aj{flex:none;display:none;align-items:center;gap:.45vw;height:2.6vw;padding:0 .9vw 0 .55vw;margin-bottom:-.15vw;border-radius:1.3vw;border:.15vw solid transparent;background:rgba(242,169,59,.16);color:#f5c77e;font-size:1.1vw;font-weight:600;outline:none}
+body.proves .pc-cap .pc-aj{display:flex}
+.pc-cap .pc-aj svg{width:1.35vw;height:1.35vw;fill:#f2a93b}
+.pc-cap .pc-aj.focus,.pc-cap .pc-aj:focus{background:#f2a93b;color:#101418;border-color:#fff;transform:scale(1.06)}
+.pc-cap .pc-aj.focus svg,.pc-cap .pc-aj:focus svg{fill:#101418}
+.pc-bt.pc-bt-aj{background:rgba(242,169,59,.2)!important;color:#f5c77e}
+.pc-bt.pc-bt-aj svg{fill:#f2a93b}
+/* Proves: finestra d'ajuda de cada pantalla i consells de la primera vegada */
+#aj-fosc{position:fixed;inset:0;background:rgba(3,8,22,.5);z-index:900;display:none}
+#aj-fosc.obert{display:block}
+.aj-marc{position:fixed;border:.16vw solid #f2a93b;border-radius:.95vw;z-index:901;pointer-events:none}
+.aj-num{position:fixed;width:2.4vw;height:2.4vw;border-radius:50%;background:#f2a93b;color:#101418;font-size:1.3vw;font-weight:700;display:flex;align-items:center;justify-content:center;z-index:902;box-shadow:0 0 0 .26vw rgba(242,169,59,.35);pointer-events:none}
+#pajuda{position:fixed;left:5vw;top:9.2vw;width:39.6vw;max-height:76vh;overflow:hidden;z-index:903;background:rgba(10,20,46,.97);border:1px solid rgba(255,255,255,.1);border-radius:1.25vw;padding:1.35vw 1.55vw;color:#eef1f4;display:none;box-shadow:0 1.5vw 4vw rgba(0,0,0,.5)}
+#pajuda.obert{display:block}
+#pajuda h3{font-size:1.75vw;margin:0;display:flex;align-items:center;gap:.85vw}
+#pajuda h3 span{width:2.7vw;height:2.7vw;border-radius:.72vw;background:#f2a93b;display:flex;align-items:center;justify-content:center;flex:none}
+#pajuda h3 svg{width:1.55vw;height:1.55vw;fill:#fff}
+#pajuda .d{font-size:1vw;color:#aab4c3;margin:.42vw 0 .75vw;line-height:1.35}
+#pajuda .i{display:flex;gap:.85vw;margin-bottom:.62vw;align-items:flex-start}
+#pajuda .i b.n{width:1.8vw;height:1.8vw;border-radius:50%;background:#f2a93b;color:#101418;display:flex;align-items:center;justify-content:center;font-size:1vw;flex:none}
+#pajuda .i div{font-size:1vw;line-height:1.35;color:#c9d1d9}
+#pajuda .i div b{color:#fff;font-size:1.05vw}
+#pajuda .k{border-top:1px solid rgba(255,255,255,.1);padding-top:.62vw;font-size:.95vw;color:#aab4c3;line-height:1.7}
+#pajuda .k b{color:#fff;background:rgba(255,255,255,.12);padding:.05vw .45vw;border-radius:.36vw}
+#pajuda .bts,#consell .bts{display:flex;gap:.62vw;margin-top:.75vw}
+.aj-bt{white-space:nowrap;font-size:1vw;font-weight:600;padding:.48vw .95vw;border-radius:.62vw;background:rgba(255,255,255,.12);outline:none;border:.15vw solid transparent;cursor:pointer}
+.aj-bt.focus,.aj-bt:focus{background:#f2a93b;color:#101418;border-color:#fff}
+#consell{position:fixed;right:5vw;bottom:6.2vw;width:31vw;z-index:903;background:#fff;color:#14203a;border-radius:1.05vw;padding:1.05vw 1.25vw;box-shadow:0 1vw 2.6vw rgba(0,0,0,.5);display:none}
+#consell.obert{display:block}
+#consell .h{font-size:.8vw;letter-spacing:.14em;text-transform:uppercase;color:#c2410c;font-weight:700;display:flex;align-items:center;gap:.42vw}
+#consell .h svg{width:.95vw;height:.95vw;fill:#c2410c}
+#consell .t{font-size:1.2vw;font-weight:700;margin:.3vw 0 .2vw}
+#consell .x{font-size:1vw;color:#3b4660;line-height:1.4}
+#consell .aj-bt{background:#eef1f6;color:#14203a}
+#consell .aj-bt.focus,#consell .aj-bt:focus{background:#14203a;color:#fff;border-color:#14203a}
 </style>
 </head>
 <body>
@@ -1248,7 +1386,7 @@ var SESSIONS = [
   {id:"arnau", nom:"Arnau", c:"#46a758", sense:[]}
 ];
 var CLAUS_PERSONALS = ["fons", "webs", "ultima", "ultima-proves", "us-apps", "us-webs", "fav-apps", "fav-webs", "us-canals", "fav-canals",
-  "us-receptes", "fav-receptes", "rec-extres", "cerques", "cerques-rec", "cerques-web", "personal-tria", "botons-amagats", "noticies-temes", "videos-temes", "skin-inici", "inici-mostra"];
+  "us-receptes", "fav-receptes", "rec-extres", "cerques", "cerques-rec", "cerques-web", "personal-tria", "botons-amagats", "noticies-temes", "videos-temes", "skin-inici", "inici-mostra", "consells-vistos"];
 var LS = (function(){
   var g = Storage.prototype.getItem, s = Storage.prototype.setItem, r = Storage.prototype.removeItem;
   return {get: function(k){ return g.call(localStorage, k); }, set: function(k, v){ s.call(localStorage, k, v); }, treu: function(k){ r.call(localStorage, k); }};
@@ -1459,6 +1597,7 @@ function pintaInici2(cfg){
   // Proves: cada usuari tria quins botons de l'inici es veuen (Configuració > Botons de l'inici). Les funcions hi continuen sent.
   RAJ = RAJ.filter(function(r){ return !botoAmagat(r.id); });
   var cfgI = (cfg.rajoles || []).filter(function(r){ return r.tipus === "ajustos"; })[0] || {id:"configuracio", nom:"Configuració", tipus:"ajustos"};
+  if (PROVES) RAJ.push({id:"ajuda", nom:"Ajuda", tipus:"ajuda", i2:"ajuda"});
   RAJ.push(Object.assign({}, cfgI, {i2:"cfg"}));
   // Proves: el canvi entre Proves i la principal és dins de Configuració
   if (!PROVES) RAJ.push({id:"proves", nom:"Proves", tipus:"proves", icona:"proves", i2:"surt"});
@@ -1487,6 +1626,7 @@ function pintaInici2(cfg){
   RAJ.forEach(function(r, i){
     var el = document.createElement("div"); el.tabIndex = 0;
     if (r.id === "apps" && NOU) { el.className = "raj peu-cfg"; el.title = "Aplicacions"; el.innerHTML = IC.apps; $("versio").parentNode.appendChild(el); }
+    else if (r.i2 === "ajuda") { el.className = "raj peu-cfg"; el.title = "Ajuda"; el.innerHTML = IC.ajuda; $("versio").parentNode.appendChild(el); }
     else if (r.i2 === "cfg" && NOU) { el.className = "raj peu-cfg"; el.title = "Configuració"; el.innerHTML = IC.configuracio; if (REMOTA) el.classList.add("punt"); $("versio").parentNode.appendChild(el); }
     else if (r.i2 === "cfg") { el.className = "raj i2-eina"; el.innerHTML = IC.configuracio + '<span>Configuració</span>'; baix.appendChild(el); }
     else if (r.i2 === "surt" && NOU) { el.className = "raj peu-cfg"; el.title = "Proves"; el.innerHTML = IC.proves; $("versio").parentNode.appendChild(el); }   // la principal: el botó de Proves va al peu, amb les altres icones
@@ -1726,6 +1866,7 @@ function ultima(){ return parseInt(localStorage.getItem(PROVES ? "ultima-proves"
 function obre(i){
   var r=RAJ[i]; if(!r) return;
   localStorage.setItem(PROVES ? "ultima-proves" : "ultima", i);
+  if (r.tipus==="ajuda") { obreAjuda("inici"); return; }
   if (r.tipus==="proves") { location.href = location.pathname + (PROVES ? "" : "?proves=1"); return; }
   if (NOU && r.tipus==="apps") { obreCar("apps"); return; }
   if (r.tipus==="personal") { obrePersonal(); return; }
@@ -2702,6 +2843,7 @@ function alFocus(el){
   if (el && (CAR === "apps" || CAR === "webs") && $("pcar").classList.contains("obert")) { alFocusTv(el); return; }
   if (el && CAR === "fons" && $("pcar").classList.contains("obert")) { alFocusFons(el); return; }
   if (el && CAR === "receptes" && $("pcar").classList.contains("obert")) { alFocusRecepta(el); return; }
+  if (el && cf3Actiu() && $("pcar").classList.contains("obert")) { alFocusCfg3(el); return; }
   if (el && CAR === "config" && $("pcar").classList.contains("obert")) { alFocusConfig(el); return; }
   if (el && CAR === "personal" && $("pcar").classList.contains("obert")) { alFocusPersonal(el); return; }
   if (!el || !el.classList.contains("ct") || CAR !== "webs" || !$("pcar").classList.contains("obert")) return;
@@ -2764,6 +2906,7 @@ function targetaCar(x, fila){
   return el;
 }
 function pintaCar(){
+  if (CAR === "config" && PROVES && $("pcar").classList.contains("cfg3")) { pintaCfg3(); return; }
   HEROI = null;
   var cos = $("car-cos"), ae = (ACT && ACT.classList && ACT.classList.contains("ct")) ? ACT : CAR_ACT, focus = ae ? {clau: ae.dataset.clau, fila: ae.dataset.fila} : null;
   cos.innerHTML = "";
@@ -2847,6 +2990,11 @@ function pintaCar(){
 function obreCar(tipus, bat){
   MODE_BAT = tipus === "receptes" && !!bat && BATUTS_ON;
   if (tipus === "config") comprovaVersioConfig();
+  $("pcar").classList.toggle("cfg3", tipus === "config" && PROVES);
+  if (tipus === "config" && PROVES) { CF3.sec = CF3.prox || "inici"; CF3.guia = null; CF3.prox = null; }
+  if ($("cf3") && !(tipus === "config" && PROVES)) $("cf3").innerHTML = "";
+  if (tipus === "config" && PROVES) $("car-cos").innerHTML = "";
+  if (PROVES) setTimeout(function(){ if (CAR === tipus && $("pcar").classList.contains("obert")) consell(tipus === "receptes" && MODE_BAT ? "batuts" : tipus); }, 1200);
   CAR = tipus; ACT = null; CAR_ACT = null; HEROI = null; ENTRADA = true;
   $("car-titol").textContent = tipus === "apps" ? "Aplicacions" : tipus === "canals" ? "TeleMaite" : tipus === "fons" ? "Fons de pantalla" : tipus === "receptes" ? "Receptes" : tipus === "config" ? "Configuració" : tipus === "personal" ? "Les coses de " + SESSIO.nom : NOU ? "Internet" : "Les meves webs";
   if (tipus === "canals") obreCanalsProves();
@@ -2877,7 +3025,7 @@ function obreCar(tipus, bat){
 function tancaCar(){
   if (!$("pcar").classList.contains("obert")) return false;
   if (CAR === "personal" && L.personalAtura) L.personalAtura();
-  $("pcar").classList.remove("obert", "tele", "bat"); CAR = null; MODE_BAT = false; aturaPrevia(); aturaMiniatura();
+  $("pcar").classList.remove("obert", "tele", "bat", "cfg3"); CAR = null; if ($("cf3")) $("cf3").innerHTML = ""; MODE_BAT = false; aturaPrevia(); aturaMiniatura();
   if (NOU) refaInici();
   var els=rajolesInici(); posa(els[ultima()]||els[0]); return true;
 }
@@ -3736,13 +3884,13 @@ function targetaConfig(x, fila){
     else if (x.clau.indexOf("cf:imostra:") === 0) {
       localStorage.setItem("inici-mostra", x.clau.slice(11));
       avisa(x.clau.slice(11) === "videos" ? "A l'inici de " + SESSIO.nom + " es miraran els teus vídeos amb so" : "A l'inici de " + SESSIO.nom + " passaran les teves notícies");
-      if (skinInici() !== 2) setTimeout(function(){ avisa("Es veu amb l'Skin 2: tria-la a «Aspecte de l'inici»"); }, 2600);
+      if (skinInici() !== 2) setTimeout(function(){ avisa(PROVES ? "Es veu amb l'aspecte «Amb pantalla viva»: tria'l a Inici > Aspecte" : "Es veu amb l'Skin 2: tria-la a «Aspecte de l'inici»"); }, 2600);
       if (CFG) pinta(CFG);
       HEROI = null; pintaCar(); posa(document.querySelector('#pcar .ct[data-clau="' + x.clau + '"]'));
     }
     else if (x.clau.indexOf("cf:skin:") === 0) {
       localStorage.setItem("skin-inici", x.clau.slice(8));
-      avisa("L'inici de " + SESSIO.nom + " ara fa servir l'" + x.nom.replace("Skin", "skin"));
+      avisa(PROVES ? "L'inici de " + SESSIO.nom + " ara és «" + (x.clau === "cf:skin:2" ? "Amb pantalla viva" : "Senzill") + "»" : "L'inici de " + SESSIO.nom + " ara fa servir l'" + x.nom.replace("Skin", "skin"));
       if (CFG) pinta(CFG);
       HEROI = null; pintaCar(); posa(document.querySelector('#pcar .ct[data-clau="' + x.clau + '"]'));
     }
@@ -3776,6 +3924,434 @@ function alFocusConfig(el){
   $("car-heroi").innerHTML = '<div class="tv-hr hr-anim"><div class="hr-tx"><div class="tv-gr">' + esc(x.gr) + '</div><div class="hr-nm">' + esc(x.nom) + '</div>' +
     '<div class="hr-dm">' + esc(x.desc) + '</div><div class="hr-xips">' + xips + '</div></div>' +
     '<div class="tv-pant rec-pant" style="--c:' + x.c + '"><span class="ac">' + IC[x.ic] + '</span></div></div>';
+}
+
+
+/* ---------- Proves: Configuració nova (menú a l'esquerra, apartat a la dreta) ----------
+   A l'esquerra, la persona i tres grups: el que és només de la persona, el que és de tothom a casa i maite TV.
+   A la dreta, l'apartat triat, amb controls que diuen què fan (interruptors, tries amb dibuix, botons amb verb).
+   Les accions són les de sempre: cada control és una targeta de targetaConfig amb el seu clic. */
+IC.casa = '<svg viewBox="0 0 24 24"><path d="M12 3l9.5 8.5H18.5V21h-5v-6h-3v6h-5v-9.5H2.5z"/></svg>';
+IC.ajuda = '<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1.2 16h-2.4v-2.4h2.4zm2.3-7.6c-.6.8-1.6 1.3-2.1 2-.3.4-.3.9-.3 1.6h-2.3c0-1.2.1-2 .6-2.7.6-.8 1.6-1.3 2.1-2 .5-.8.2-2.2-1.4-2.3-1.2 0-1.8.8-2 1.8l-2.2-.9C8.4 6.3 10 5 12.2 5c3.3 0 4.6 3 3.3 5.4z"/></svg>';
+IC.copia = '<svg viewBox="0 0 24 24"><path d="M19 9a7 7 0 0 0-13.6 1.8A4.5 4.5 0 0 0 6.5 20H18a5 5 0 0 0 1-11zm-6 3v4h-2v-4H8l4-4 4 4z"/></svg>';
+IC.mobil = '<svg viewBox="0 0 24 24"><path d="M7 1h10a2 2 0 0 1 2 2v18a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2zm0 4v14h10V5z"/></svg>';
+IC.musica = '<svg viewBox="0 0 24 24"><path d="M9 3v11.6A3.5 3.5 0 1 0 11 18V7h7V3z"/></svg>';
+IC.ratoli = '<svg viewBox="0 0 24 24"><path d="M11 2v8H5V9a6 6 0 0 1 6-7zm2 0a6 6 0 0 1 6 7v1h-6zM5 12h14v3a7 7 0 0 1-14 0z"/></svg>';
+IC.comand = '<svg viewBox="0 0 24 24"><path d="M9 1h6a3 3 0 0 1 3 3v16a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3V4a3 3 0 0 1 3-3zm3 3a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7zm-2 10v2h4v-2zm0 4v2h4v-2z"/></svg>';
+var CF3 = {sec:"inici", guia:null, prox:null};
+function cf3Actiu(){ return PROVES && CAR === "config" && $("pcar").classList.contains("cfg3"); }
+function cf3Seccions(){
+  var tm = NOTI_ON ? temesMeus().length : 0, vt = VID_ON ? vtemesMeus().length : 0;
+  return [
+    {id:"persona"},
+    {gr:"pers"},
+    {id:"inici", nom:"Inici", ic:"casa", c:SESSIO.c, e: skinInici() === 2 ? "Pantalla viva" : "Senzill"},
+    NOTI_ON ? {id:"noticies", nom:"Notícies", ic:"noticies", c:"#0e8a7e", e: tm ? tm + (tm === 1 ? " tema" : " temes") : "Cap tema"} : null,
+    VID_ON ? {id:"videos", nom:"Vídeos", ic:"video", c:"#c2410c", e: vt ? vt + (vt === 1 ? " triat" : " triats") : "Cap"} : null,
+    {id:"fons", nom:"Fons de pantalla", ic:"fons", c:"#2fa3a0"},
+    {gr:"tots"},
+    {id:"tele", nom:"Tele i Fire TV", ic:"antena", c:"#ea5b2a", e: TELE_OK ? "Connectada" : "Sense connexió"},
+    {id:"copies", nom:"Còpies de seguretat", ic:"copia", c:"#12a594"},
+    {gr:"maite"},
+    {id:"versio", nom:"Versió i proves", ic:"app", c:"#46a758", e: REMOTA ? "Nova" : "Al dia", punt: !!REMOTA},
+    {id:"ajuda", nom:"Ajuda", ic:"ajuda", c:"#f2a93b"}
+  ].filter(Boolean);
+}
+function cf3Tile(ic, c){ return '<span class="cf3-t" style="--c:' + c + '">' + (IC[ic] || IC.app) + '</span>'; }
+function cf3El(per, clau, cls, html){
+  var x = per[clau]; if (!x) return null;
+  var el = targetaConfig(x, "cf3"); el.className = "ct " + cls; el.innerHTML = html; return el;
+}
+function cf3Etiq(tipus){
+  if (tipus === "pers") return '<span class="cf3-eti pers" style="--c:' + SESSIO.c + '">' + IC.persona + 'Només per a ' + esc(SESSIO.nom) + '</span>';
+  if (tipus === "tots") return '<span class="cf3-eti tots">' + IC.casa + 'Per a tothom a casa</span>';
+  return tipus ? '<span class="cf3-eti nre">' + esc(tipus) + '</span>' : "";
+}
+function cf3Cap(ic, c, tit, etiq, de){
+  return '<div class="cf3-cap">' + cf3Tile(ic, c) + '<h3>' + esc(tit) + '</h3>' + cf3Etiq(etiq) + '</div><div class="cf3-de">' + de + '</div>';
+}
+function cf3Bloc(cos, tit, q){
+  var b = document.createElement("div"); b.className = "cf3-bl";
+  b.innerHTML = (tit ? '<h4>' + esc(tit) + '</h4>' : '') + (q ? '<div class="q">' + q + '</div>' : ''); cos.appendChild(b); return b;
+}
+function cf3Fila(per, clau, ic, c, tit, txt, dreta, gran){
+  return cf3El(per, clau, "cf3-fila" + (gran ? " gran" : ""), cf3Tile(ic, c) + '<div class="tx"><b>' + esc(tit) + '</b><span>' + txt + '</span></div>' + (dreta || ""));
+}
+function cf3Est(t, c){ return '<span class="cf3-est" style="--c:' + c + '">' + esc(t) + '</span>'; }
+function cf3Bt(t, pr){ return '<span class="cf3-bt' + (pr ? ' pr' : '') + '">' + esc(t) + '</span>'; }
+var CF3_WF = {
+  1: [[2.6,6.6,22,30],[25,6.6,22,30],[47.4,6.6,22,30],[2.6,44,67,9],[2.6,58,67,9],[2.6,72,54,9],[74,6.6,23,13],[74,24,23,13],[74,42,23,13],[74,60,23,13],[74,78,23,13]],
+  2: [[2.6,6.6,46,58,1],[2.6,71,14.4,22],[18.6,71,14.4,22],[34.4,71,14.4,22],[52,6.6,19,8],[52,20,19,8],[52,34,15,8],[74,6.6,23,13],[74,24,23,13],[74,42,23,13],[74,60,23,13],[74,78,23,13]]
+};
+function cf3Dibuix(n){ return '<div class="cf3-wf">' + CF3_WF[n].map(function(r){ return '<i' + (r[4] ? ' class="v"' : '') + ' style="left:' + r[0] + '%;top:' + r[1] + '%;width:' + r[2] + '%;height:' + r[3] + '%"></i>'; }).join("") + '</div>'; }
+function pintaCfg3(){
+  HEROI = null;
+  var vell = ACT && ACT.dataset ? ACT.dataset.clau : null, vellMenu = ACT && ACT.closest && !!ACT.closest(".cf3-menu");
+  var p = $("cf3");
+  if (!p) { p = document.createElement("div"); p.id = "cf3"; $("pcar").insertBefore(p, $("car-cos")); }
+  p.innerHTML = '<div class="cf3-menu"></div><div class="cf3-cos"></div>';
+  var m = p.firstChild;
+  cf3Seccions().forEach(function(s){
+    if (s.gr) {
+      var g = document.createElement("div"); g.className = "cf3-gr";
+      g.innerHTML = s.gr === "pers" ? '<i style="--c:' + SESSIO.c + '"></i>Només per a ' + esc(SESSIO.nom) : s.gr === "tots" ? IC.casa + 'Per a tothom a casa' : '<i style="--c:#f2a93b"></i>maite TV';
+      m.appendChild(g); return;
+    }
+    var el = document.createElement("div"); el.tabIndex = 0; el.dataset.clau = "sec:" + s.id; el.dataset.fila = "menu";
+    if (s.id === "persona") {
+      el.className = "ct cf3-qui";
+      el.innerHTML = '<span class="cf3-av" style="--c:' + SESSIO.c + '">' + esc(SESSIO.nom.charAt(0)) + '</span><div><div class="n">' + esc(SESSIO.nom) + '</div><div class="s">Oberta ara</div></div><span class="canvi">Canvia de persona</span>';
+    } else {
+      el.className = "ct cf3-it";
+      el.innerHTML = cf3Tile(s.ic, s.c) + '<span>' + esc(s.nom) + '</span>' + (s.e ? '<span class="e">' + esc(s.e) + '</span>' : '') + (s.punt ? '<span class="punt"></span>' : '');
+    }
+    if (s.id === CF3.sec) el.classList.add("sel");
+    el.addEventListener("click", function(){ cf3Ves(s.id, true); });
+    m.appendChild(el);
+  });
+  pintaSecCfg3();
+  var dest = vell ? p.querySelector('.ct[data-clau="' + vell.replace(/"/g, '\\"') + '"]') : null;
+  if (dest && vellMenu !== !!dest.closest(".cf3-menu")) dest = null;
+  dest = dest || m.querySelector('.ct[data-clau="sec:' + CF3.sec + '"]') || m.querySelector(".ct");
+  posa(dest); if (dest) dest.scrollIntoView({block:"nearest"});
+}
+// Canvia d'apartat. Amb «entra», el focus passa al primer control de l'apartat.
+function cf3Ves(sec, entra){
+  if (sec !== CF3.sec || CF3.guia) {
+    CF3.sec = sec; CF3.guia = null;
+    Array.prototype.forEach.call(document.querySelectorAll("#cf3 .cf3-menu .ct"), function(e){ e.classList.toggle("sel", e.dataset.clau === "sec:" + sec); });
+    pintaSecCfg3();
+  }
+  if (entra) { var f = document.querySelector("#cf3 .cf3-cos .ct"); if (f) { posa(f); f.scrollIntoView({block:"nearest"}); } }
+}
+function alFocusCfg3(el){
+  if (!el || !el.dataset || el.dataset.fila !== "menu") return;
+  var s = (el.dataset.clau || "").slice(4);
+  if (s && s !== CF3.sec) cf3Ves(s, false);
+}
+function pintaSecCfg3(){
+  var cos = document.querySelector("#cf3 .cf3-cos"); if (!cos) return;
+  cos.innerHTML = ""; cos.scrollTop = 0;
+  var tots = elementsConfig(), per = {}; tots.forEach(function(x){ per[x.clau] = x; });
+  function afg(pare, el){ if (el) pare.appendChild(el); return el; }
+  function cap(ic, c, tit, et, de){ cos.insertAdjacentHTML("beforeend", cf3Cap(ic, c, tit, et, de)); }
+  var s = CF3.sec, nom = SESSIO.nom;
+  if (CF3.guia) { pintaGuiaCfg3(cos); return; }
+  if (s === "persona") {
+    cap("persona", SESSIO.c, "Qui fa servir maite TV", "", "Cada persona té les seves webs, canals, preferits, temes, historial i fons. Prem OK sobre una persona per canviar-hi.");
+    var b = cf3Bloc(cos, "", ""); b.style.borderTop = "0"; var r = document.createElement("div"); r.className = "cf3-pers"; b.appendChild(r);
+    SESSIONS.forEach(function(o){
+      var ara = o.id === SESSIO.id;
+      var e = cf3El(per, "cf:ses:" + o.id, "cf3-pe" + (ara ? " ara" : ""), '<span class="cf3-av" style="--c:' + o.c + '">' + esc(o.nom.charAt(0)) + '</span>' + esc(o.nom) + '<small>' + (ara ? "Oberta ara" : "OK per canviar-hi") + '</small>');
+      if (e) { e.style.setProperty("--c", o.c); r.appendChild(e); }
+    });
+  }
+  else if (s === "inici") {
+    cap("casa", SESSIO.c, "L'inici de " + nom, "pers", "Com es veu la pantalla quan obres maite TV. El que triïs aquí només canvia la teva.");
+    var sk = skinInici();
+    var b1 = cf3Bloc(cos, "Aspecte", "Com vols la pantalla d'inici?"), o1 = document.createElement("div"); o1.className = "cf3-ops"; o1.style.setProperty("--c", SESSIO.c); b1.appendChild(o1);
+    afg(o1, cf3El(per, "cf:skin:1", "cf3-op" + (sk === 1 ? " on" : ""), cf3Dibuix(1) + '<div class="nm"><span class="cf3-ra"></span>Senzill</div><div class="ds">Les darreres coses a dalt, el Radar a sota i els botons a la dreta</div>'));
+    afg(o1, cf3El(per, "cf:skin:2", "cf3-op" + (sk === 2 ? " on" : ""), cf3Dibuix(2) + '<div class="nm"><span class="cf3-ra"></span>Amb pantalla viva</div><div class="ds">Una pantalla gran amb les teves notícies o els teus vídeos</div>'));
+    if (per["cf:imostra:noticies"]) {
+      var mv = iniciAmbVideos();
+      var b2 = cf3Bloc(cos, "Què es mira a la pantalla viva", sk === 2 ? "El que passa a la pantalla gran de l'inici." : "Només es veu si a «Aspecte» tries «Amb pantalla viva»."), sg = document.createElement("div"); sg.className = "cf3-seg"; sg.style.setProperty("--c", SESSIO.c); b2.appendChild(sg);
+      afg(sg, cf3El(per, "cf:imostra:noticies", "cf3-sg" + (!mv ? " on" : ""), IC.noticies + 'Notícies, sense so'));
+      afg(sg, cf3El(per, "cf:imostra:videos", "cf3-sg" + (mv ? " on" : ""), IC.video + 'Els meus vídeos, amb so'));
+    }
+    var b3 = cf3Bloc(cos, "Botons de l'inici", "Els que apaguis no surten a l'inici, però continuen funcionant des d'altres llocs."), gr = document.createElement("div"); gr.className = "cf3-graella"; b3.appendChild(gr);
+    var amag = botonsAmagats();
+    botonsInici().forEach(function(bt){
+      var on = amag.indexOf(bt.id) < 0;
+      afg(gr, cf3El(per, "cf:boto:" + bt.id, "cf3-sw" + (on ? "" : " off"), cf3Tile(bt.ic, bt.c) + '<span>' + esc(bt.id === "personal" ? "El meu espai" : bt.nom) + '</span><span class="cf3-tg' + (on ? " on" : "") + '"></span>'));
+    });
+  }
+  else if (s === "noticies" || s === "videos") {
+    var vid = s === "videos", pre = vid ? "cf:vtema" : "cf:tema", c = vid ? "#c2410c" : "#0e8a7e";
+    cap(vid ? "video" : "noticies", c, (vid ? "Vídeos de " : "Notícies de ") + nom, "pers", vid ?
+      "Els temes i els canals de YouTube dels teus vídeos. Només en surten vídeos d'això: res de curts, directes ni recomanacions." :
+      "Els temes de les teves notícies. La tele en busca les notícies sola i van passant al teu carrusel.");
+    var meus = [], prop = [], nou = per[pre + "-nou"];
+    tots.forEach(function(x){ if (x.clau.indexOf(pre + ":") === 0) (x.off ? prop : meus).push(x); });
+    var bm = cf3Bloc(cos, vid ? "Els teus temes i canals" : "Els teus temes", "Prem OK sobre un tema per treure'l."), xm = document.createElement("div"); xm.className = "cf3-xips"; bm.appendChild(xm);
+    if (nou) afg(xm, cf3El(per, nou.clau, "cf3-xip nou", cf3Tile("mes", "rgba(255,255,255,.25)") + esc(vid ? "Afegeix un tema o un canal" : "Afegeix un tema"))).style.setProperty("--c", c);
+    meus.forEach(function(x){ var e = afg(xm, cf3El(per, x.clau, "cf3-xip on", cf3Tile(vid ? "video" : "noticies", x.c) + esc(x.nom) + (x.estat === "Canal" ? ' <small style="opacity:.7">canal</small>' : ''))); if (e) e.style.setProperty("--c", x.c); });
+    if (prop.length) {
+      var bp = cf3Bloc(cos, "Temes proposats", "Prem OK sobre un tema per afegir-lo."), xp = document.createElement("div"); xp.className = "cf3-xips"; bp.appendChild(xp);
+      prop.forEach(function(x){ afg(xp, cf3El(per, x.clau, "cf3-xip", cf3Tile("mes", "#4a5470") + esc(x.nom))); });
+    }
+  }
+  else if (s === "fons") {
+    cap("fons", "#2fa3a0", "Fons de pantalla de " + nom, "pers", "La foto que hi ha darrere de l'inici. Cada persona té el seu.");
+    afg(cos, cf3Fila(per, "cf:fons", "fons", "#2fa3a0", "Tria el fons", "Blau, una foto de Vilassar de Mar o totes alhora, que van canviant.", cf3Bt("Tria'l")));
+  }
+  else if (s === "tele") {
+    cap("antena", "#ea5b2a", "Tele i Fire TV", "tots", "La tele LG de la cuina i el Fire TV que hi ha endollat.");
+    cos.insertAdjacentHTML("beforeend", '<div class="cf3-avis">' + IC.casa + '<span>El que canviïs aquí canvia per a tothom: ' + SESSIONS.map(function(o){ return esc(o.nom); }).join(", ").replace(/, ([^,]*)$/, " i $1") + '.</span></div>');
+    var ip = L.teleIp && L.teleIp();
+    afg(cos, cf3Fila(per, "cf:tele", "antena", "#ea5b2a", "Connexió amb la tele LG",
+      TELE_OK ? "maite TV pot engegar l'antena i canviar de canal." + (ip ? " Adreça " + esc(ip) + "." : "") : "Prem OK per buscar la tele. El Fire TV i la tele han d'estar a la mateixa wifi.",
+      cf3Est(TELE_OK ? "Connectada" : "Sense connexió", TELE_OK ? "#46a758" : "#8b95a1") + cf3Bt(TELE_OK ? "Torna a connectar" : "Busca la tele")));
+    var on = !L.obreEnEncendre || L.obreEnEncendre();
+    afg(cos, cf3Fila(per, "cf:encesa", "casa", "#46a758", "Obre maite TV en encendre", on ? "Quan s'encén la tele surt maite TV i no la pantalla d'Amazon." : "Ara, en encendre la tele surt la pantalla d'Amazon.", '<span class="cf3-tg' + (on ? " on" : "") + '"></span>'));
+    afg(cos, cf3Fila(per, "cf:ajustos", "configuracio", "#5b5bd6", "Ajustos del Fire TV", "Wifi, pantalla, so, aplicacions i comandaments. S'obren els ajustos d'Amazon.", cf3Bt("Obre'ls")));
+  }
+  else if (s === "copies") {
+    cap("copia", "#12a594", "Còpies de seguretat", "tots", "Per no perdre res si cal reinstal·lar maite TV o canviar de Fire TV. Les còpies porten les coses de totes les persones: receptes amb cor, webs, canals, temes, fons i historial.");
+    afg(cos, cf3Fila(per, "cf:copia", "copia", "#12a594", "Còpia dins la tele", "Es desa sola a la carpeta Cuina d'aquest Fire TV i serveix si reinstal·les maite TV aquí mateix. Si perds el Fire TV, la perds.", cf3Bt("Desa-la ara")));
+    afg(cos, cf3Fila(per, "cf:mobil", "mobil", "#d6409f", "Còpia al mòbil", "Escaneja el codi amb el mòbil per guardar-te una còpia fora de la tele, o per tornar-la a posar en aquest Fire TV o en un de nou. Només dins de la wifi de casa.", cf3Bt("Desa o recupera")));
+  }
+  else if (s === "versio") {
+    var codi = versioInstallada();
+    cap("app", "#46a758", "Versió i proves", "tots", "Quina versió de maite TV tens, i la zona on es proven els canvis nous.");
+    var vx = per["cf:versio"];
+    afg(cos, cf3Fila(per, "cf:versio", "app", REMOTA ? "#ea5b2a" : "#46a758",
+      REMOTA ? "Hi ha una versió nova: " + REMOTA.versio : MIRANT_V ? "Mirant si hi ha versió nova..." : "maite TV està al dia",
+      (codi ? "Tens la compilació " + codi + ". " : "") + (REMOTA ? "Prem OK per baixar-la i instal·lar-la; es queda tot el que tens desat." : "maite TV ho mira sola cada vegada que hi tornes."),
+      REMOTA ? cf3Bt("Instal·la-la", true) : cf3Bt("Mira-ho ara"), !!REMOTA));
+    var bz = cf3Bloc(cos, "Zona de proves", "Ara ets a la zona de proves: una còpia de maite TV on es proven els canvis abans de passar-los a la pantalla de tothom. Es nota per la franja groga de dalt.");
+    afg(bz, cf3Fila(per, "cf:principal", "proves", "#f2a93b", "Torna a la principal", "Surt de la zona de proves i torna a la pantalla de sempre.", cf3Bt("Torna-hi")));
+  }
+  else if (s === "ajuda") {
+    cap("ajuda", "#f2a93b", "Ajuda", "", "Com funciona cada part de maite TV. Prem OK sobre una per veure-ho pas a pas.");
+    var ea = document.createElement("div"); ea.className = "ct cf3-fila"; ea.tabIndex = 0; ea.dataset.clau = "aj:pantalla"; ea.dataset.fila = "cf3";
+    ea.innerHTML = cf3Tile("ajuda", "#f2a93b") + '<div class="tx"><b>Ajuda de cada pantalla</b><span>A cada pantalla, el botó «Ajuda» de dalt (o el ? del peu, a l\'inici) explica què és cada cosa d\'aquella pantalla.</span></div>' + cf3Bt("Prova-ho");
+    ea.addEventListener("click", function(){ obreAjuda("config"); }); cos.appendChild(ea);
+    var ec = document.createElement("div"); ec.className = "ct cf3-fila"; ec.tabIndex = 0; ec.dataset.clau = "aj:consells"; ec.dataset.fila = "cf3";
+    var off = localStorage.getItem("consells-off") === "1";
+    ec.innerHTML = cf3Tile("estrella", "#8b95a1") + '<div class="tx"><b>Consells de la primera vegada</b><span>Un avís curt la primera vegada que entres a cada secció. ' + (off ? "Ara no surten." : "Ara surten.") + '</span></div><span class="cf3-tg' + (off ? "" : " on") + '"></span>';
+    ec.addEventListener("click", function(){
+      var o = localStorage.getItem("consells-off") === "1";
+      if (o) { localStorage.removeItem("consells-off"); localStorage.removeItem("consells-vistos"); avisa("Tornaran a sortir els consells"); }
+      else { localStorage.setItem("consells-off", "1"); avisa("Ja no sortiran més consells"); }
+      pintaSecCfg3(); posa(document.querySelector('#cf3 .ct[data-clau="aj:consells"]'));
+    }); cos.appendChild(ec);
+    var bg = cf3Bloc(cos, "Guia de maite TV", ""), gg = document.createElement("div"); gg.className = "cf3-guia"; bg.appendChild(gg);
+    guiaLlista().forEach(function(g){
+      var e = document.createElement("div"); e.className = "ct cf3-gc"; e.tabIndex = 0; e.dataset.clau = "guia:" + g.id; e.dataset.fila = "cf3";
+      e.innerHTML = cf3Tile(g.ic, g.c) + '<div><b>' + esc(g.nom) + '</b><span class="d">' + esc(g.curt) + '</span></div>';
+      e.addEventListener("click", function(){ obreGuia(g.id); }); gg.appendChild(e);
+    });
+  }
+}
+function obreGuia(id){
+  CF3.guia = id; pintaSecCfg3();
+  var f = document.querySelector('#cf3 .cf3-cos .ct'); if (f) posa(f);
+}
+function pintaGuiaCfg3(cos){
+  var ll = guiaLlista(), i = 0; ll.forEach(function(g, j){ if (g.id === CF3.guia) i = j; });
+  var g = ll[i]; if (!g) { CF3.guia = null; return; }
+  cos.insertAdjacentHTML("beforeend", cf3Cap(g.ic, g.c, "Guia · " + g.nom, (i + 1) + " de " + ll.length, esc(g.curt) + "."));
+  var fx = document.createElement("div"); fx.className = "cf3-fx"; fx.style.setProperty("--c", g.c);
+  fx.innerHTML = '<div class="esq"><div class="cf3-bl" style="border:0;padding-top:0"><h4 style="margin-bottom:.6vw">Per a què serveix</h4><p>' + g.per + '</p><h4 style="margin-bottom:.7vw">Com es fa</h4>' +
+    g.passos.map(function(t, n){ return '<div class="cf3-pas"><i>' + (n + 1) + '</i><span>' + t + '</span></div>'; }).join("") + '</div></div><div class="dre"></div>';
+  cos.appendChild(fx);
+  var dre = fx.querySelector(".dre");
+  function bt(clau, txt, ic, pr, fn){ var e = document.createElement("div"); e.className = "ct" + (pr ? " pr" : ""); e.tabIndex = 0; e.dataset.clau = clau; e.dataset.fila = "cf3"; e.innerHTML = (ic ? IC_R[ic] || IC[ic] : "") + '<span>' + esc(txt) + '</span>'; e.addEventListener("click", fn); dre.appendChild(e); return e; }
+  if (g.obre) bt("gb:obre", "Obre " + g.nom, null, true, function(){ var f = g.obre; tancaCar(); setTimeout(f, 50); });
+  if (i < ll.length - 1) bt("gb:seg", "Següent: " + ll[i + 1].nom, "seg", false, function(){ obreGuia(ll[i + 1].id); posa(document.querySelector('#cf3 .ct[data-clau="gb:seg"]') || document.querySelector('#cf3 .cf3-cos .ct')); });
+  if (i > 0) bt("gb:ant", "Anterior: " + ll[i - 1].nom, "ant", false, function(){ obreGuia(ll[i - 1].id); posa(document.querySelector('#cf3 .ct[data-clau="gb:ant"]') || document.querySelector('#cf3 .cf3-cos .ct')); });
+  bt("gb:torna", "Torna a la guia", "enrere", false, function(){ var id = CF3.guia; CF3.guia = null; pintaSecCfg3(); posa(document.querySelector('#cf3 .ct[data-clau="guia:' + id + '"]')); });
+  dre.insertAdjacentHTML("beforeend", '<div class="nota">Enrere també torna a la llista de la guia.</div>');
+}
+// Fletxes dins de la configuració nova: el menú i l'apartat van per separat
+function cf3Millor(act, dir, els){
+  var a = act.getBoundingClientRect(), ax = a.left + a.width / 2, ay = a.top + a.height / 2, millor = null, md = 1e9;
+  els.forEach(function(e){
+    if (e === act) return;
+    var b = e.getBoundingClientRect(), dx = b.left + b.width / 2 - ax, dy = b.top + b.height / 2 - ay, tx = a.width * 0.35, ty = a.height * 0.35;
+    var ok = dir === "e" ? dx < -tx : dir === "d" ? dx > tx : dir === "a" ? dy < -ty : dy > ty; if (!ok) return;
+    var pri = (dir === "e" || dir === "d") ? Math.abs(dx) + Math.abs(dy) * 3 : Math.abs(dy) + Math.abs(dx) * 3;
+    if (pri < md) { md = pri; millor = e; }
+  });
+  return millor;
+}
+function mouCfg3(act, dir){
+  if (!act || !act.closest) return false;
+  var menu = act.closest(".cf3-menu"), cos = act.closest(".cf3-cos");
+  if (!menu && !cos) return false;
+  if (menu) {
+    if (dir === "d") { cf3Ves((act.dataset.clau || "").slice(4), true); return true; }
+    if (dir === "e") return true;
+    var ms = Array.prototype.slice.call(document.querySelectorAll("#cf3 .cf3-menu .ct")), i = ms.indexOf(act), j = i + (dir === "b" ? 1 : -1);
+    if (j >= 0 && j < ms.length) posa(ms[j]);
+    else if (dir === "a") { var aj = document.querySelector("#pcar .pc-aj"); if (aj && aj.offsetParent) { AJ.de = act; posa(aj); } }
+    return true;
+  }
+  var cands = Array.prototype.slice.call(document.querySelectorAll("#cf3 .cf3-cos .ct")), m = cf3Millor(act, dir, cands);
+  if (m) { posa(m); m.scrollIntoView({block:"nearest"}); return true; }
+  if (dir === "e") { posa(document.querySelector('#cf3 .cf3-menu .ct[data-clau="sec:' + CF3.sec + '"]')); return true; }
+  if (dir === "a") { var aj2 = document.querySelector("#pcar .pc-aj"); if (aj2 && aj2.offsetParent) { AJ.de = act; posa(aj2); } }
+  return true;
+}
+function enrereCfg3(){
+  if (!cf3Actiu() || !ACT || !ACT.closest) return false;
+  if (CF3.guia && ACT.closest(".cf3-cos")) { var id = CF3.guia; CF3.guia = null; pintaSecCfg3(); posa(document.querySelector('#cf3 .ct[data-clau="guia:' + id + '"]')); return true; }
+  if (ACT.closest(".cf3-cos") || ACT.classList.contains("pc-aj")) { posa(document.querySelector('#cf3 .cf3-menu .ct[data-clau="sec:' + CF3.sec + '"]')); return true; }
+  return false;
+}
+
+/* ---------- Proves: guia de maite TV (Configuració > Ajuda) ---------- */
+function obreRaj(id){ var i = -1; RAJ.forEach(function(r, j){ if (r.id === id) i = j; }); if (i >= 0) obre(i); else avisa("Aquest botó està amagat a l'inici: el pots tornar a mostrar a Configuració > Inici"); }
+function guiaLlista(){
+  var g = [
+    {id:"tele", nom:"Tele", ic:"antena", c:"#ea5b2a", curt:"Els canals de l'antena i de TeleMaite", obre:function(){ obreCar("canals"); },
+     per:"Mirar els canals de la tele: els de l'antena de la tele LG i els que maite TV posa per internet (TeleMaite).",
+     passos:["Obre <b>Tele</b> des de l'inici.", "Amb les fletxes tries el canal i a la part de dalt en veus una mostra.", "<b>OK</b> el posa a pantalla completa. Amunt i avall hi canvien de canal.", "<b>☰</b> sobre un canal el posa o el treu dels preferits."]},
+    {id:"internet", nom:"Internet", ic:"navegador", c:"#4f6bd8", curt:"Buscar a Google i desar les teves webs", obre:function(){ recullPendents(); obreCar("webs"); },
+     per:"Navegar per internet i tenir a mà les webs que fas servir sovint.",
+     passos:["Obre <b>Internet</b> des de l'inici.", "<b>Cerca a internet</b> obre el teclat per buscar a Google; <b>Navegador</b> obre Google directament.", "Les webs que obres queden a «Consultades darrerament».", "<b>☰</b> sobre una web la posa a les favorites, li canvia el nom o l'esborra."]},
+    {id:"youtube", nom:"YouTube", ic:"youtube", c:"#e5484d", curt:"Buscar i mirar vídeos de YouTube", obre:function(){ obreRaj("youtube"); },
+     per:"Obrir YouTube a la tele, amb el seu cercador.", passos:["Obre <b>YouTube</b> des de l'inici.", "Fes servir les fletxes i <b>OK</b> com a qualsevol pantalla de YouTube.", "<b>Enrere</b> torna a maite TV."]},
+    VID_ON ? {id:"videos", nom:"Vídeos", ic:"video", c:"#c2410c", curt:"Els teus temes i canals, sense distraccions", obre:function(){ obreCarruselVideos(); },
+     per:"Els vídeos dels temes i canals de YouTube que tu tries, sense els vídeos recomanats al costat ni curts.",
+     passos:["Tria temes o canals a <b>Configuració › Vídeos</b> (un canal s'escriu amb l'arrova: @3catinfo).", "Obre <b>Vídeos</b> des de l'inici: van passant en carrusel.", "<b>OK</b> mira el vídeo en gran.", "Si a l'inici tens la pantalla viva amb vídeos, també s'hi miren, amb so."]} : null,
+    NOTI_ON ? {id:"noticies", nom:"Notícies", ic:"noticies", c:"#0e8a7e", curt:"Les notícies dels temes que triïs", obre:function(){ obreCarruselNoticies(); },
+     per:"Cada persona tria els seus temes (per exemple «castellers» o «Vilassar de Mar») i maite TV hi busca notícies noves sola.",
+     passos:["Ves a <b>Configuració › Notícies</b> i tria temes, o escriu-ne un de teu.", "Obre <b>Notícies</b> des de l'inici: van passant soles.", "<b>OK</b> obre la notícia sencera. <b>Enrere</b> torna al carrusel.", "Si a l'inici tens la pantalla viva, també hi passen."]} : null,
+    teSeccio("receptes") ? {id:"receptes", nom:"Receptes", ic:"receptes", c:"#ea5b2a", curt:"Buscar, filtrar i desar receptes amb el cor", obre:function(){ obreRaj("receptes"); },
+     per:"Milers de receptes de webs de cuina, per buscar-les, mirar-les a la tele i cuinar pas a pas.",
+     passos:["Obre <b>Receptes</b> des de l'inici.", "La lupa busca una recepta pel nom o per un ingredient.", "<b>OK</b> obre la recepta; el mode cuina la mostra pas a pas.", "<b>☰</b> omple o buida el cor: les del cor surten a «Receptes que m'agraden»."]} : null,
+    BATUTS_ON ? {id:"batuts", nom:"Batuts", ic:"batut", c:"#d6409f", curt:"Batuts per a la batedora Ninja", obre:function(){ obreBatuts(); },
+     per:"Receptes de batuts per al got de la batedora Ninja, amb el dibuix de com omplir el got.",
+     passos:["Obre <b>Batuts</b> des de l'inici.", "Tria un batut amb les fletxes i <b>OK</b>.", "Segueix el dibuix del got per saber l'ordre dels ingredients."]} : null,
+    {id:"personal", nom:"El meu espai", ic:"persona", c:SESSIO.c, curt:"El Radar i el que t'envies des del mòbil", obre:function(){ obrePersonal(); },
+     per:"Les coses de cada persona: el que ha trobat el Radar (feines, viatges, ofertes) i el que t'envies des del mòbil.",
+     passos:["Obre el botó amb el teu nom des de l'inici.", "Amb les fletxes passes les ofertes del Radar.", "<b>☰</b> marca una oferta com a «m'interessa».", "La primera vegada, el mòbil s'aparella amb el codi que surt a la pantalla."]},
+    {id:"musica", nom:"Música", ic:"musica", c:"#1db954", curt:"Spotify i com s'atura sola", obre:null,
+     per:"Escoltar Spotify a la tele. maite TV ho sap i atura els vídeos amb so mentre sona.",
+     passos:["Posa música des de l'aplicació Spotify (o des del mòbil, amb Spotify Connect).", "A dalt de l'inici surt el botó verd de Spotify.", "<b>OK</b> sobre aquest botó posa la música en pausa o la torna a engegar."]},
+    {id:"apps", nom:"Aplicacions", ic:"apps", c:"#46a758", curt:"Totes les aplicacions del Fire TV", obre:function(){ obreCar("apps"); },
+     per:"Obrir qualsevol aplicació instal·lada al Fire TV.", passos:["Prem la icona petita de les aplicacions, al peu de l'inici.", "Tria l'aplicació i <b>OK</b>.", "<b>☰</b> la posa a les preferides, que surten primer."]},
+    {id:"comandament", nom:"El comandament", ic:"comand", c:"#8b95a1", curt:"Què fa cada botó del comandament", obre:null,
+     per:"Amb el comandament del Fire TV es fa tot.",
+     passos:["<b>Fletxes</b>: et mous d'un lloc a l'altre.", "<b>OK</b> (el botó del mig): obre el que tens triat.", "<b>Enrere</b>: tanca la pantalla i torna a l'anterior.", "<b>☰</b> (les tres ratlles): més opcions del que tens triat, com el cor de les receptes."]},
+    {id:"ratoli", nom:"El ratolí", ic:"ratoli", c:"#8b95a1", curt:"Clicar, tornar enrere i la caseta", obre:null,
+     per:"També es pot fer servir un ratolí connectat al Fire TV.",
+     passos:["Passa per sobre d'una targeta per triar-la i clica per obrir-la.", "El botó dret fa d'<b>Enrere</b>.", "A dalt a l'esquerra hi ha la fletxa per tornar i la caseta per anar a l'inici.", "A baix de cada pantalla surten els botons Enrere, Opcions, Inici i Ajuda."]}
+  ];
+  return g.filter(Boolean);
+}
+
+/* ---------- Proves: finestra d'ajuda de cada pantalla ----------
+   Es demana amb el botó «Ajuda» de la capçalera, el ? del peu de l'inici o el botó Ajuda del ratolí.
+   A l'inici, cada part de la pantalla queda marcada amb el seu número. */
+var AJ = {obert:false, torna:null, de:null};
+function ajudaPantalla(ctx){
+  var nom = SESSIO.nom, A = {
+    inici: {tit:"Pantalla d'inici", d:"El que veus quan obres maite TV. Les coses de " + esc(nom) + ".", items:[
+      {t:"La gran", d:"La darrera cosa que has fet o, amb la pantalla viva, les teves notícies o els teus vídeos. OK la mira en gran.", sel:".i2-noti, .i2-vid, .i2-up > .raj:first-child, .i2-esq > .raj:first-child"},
+      {t:"L'últim que has fet", d:"El darrer canal, la darrera web i la darrera aplicació. OK hi torna.", sel:".i2-mini, .i2-col"},
+      {t:"Botons", d:"Cada secció de maite TV. Els pots amagar a Configuració › Inici.", sel:".i2-sec"},
+      {t:"Persona", d:"Qui fa servir maite TV ara. OK per canviar de persona.", sel:"#usr"},
+      {t:"Música", d:"Surt quan sona Spotify. OK la posa en pausa.", sel:"#spot.vist"},
+      {t:"Aplicacions, ajuda i configuració", d:"Les icones petites de baix de tot.", sel:".raj.peu-cfg[title=\"Ajuda\"]"}]},
+    config: {tit:"Configuració", d:"Tot el que es pot canviar de maite TV, ordenat en tres grups.", items:[
+      {t:"Només per a " + esc(nom), d:"L'inici, les notícies, els vídeos i el fons de la persona que fa servir maite TV ara. No toca res dels altres."},
+      {t:"Per a tothom a casa", d:"La tele, el Fire TV i les còpies de seguretat. El que hi canviïs canvia per a tothom."},
+      {t:"maite TV", d:"La versió, la zona de proves i aquesta ajuda."},
+      {t:"Com es mou", d:"Amunt i avall tries l'apartat; la dreta hi entra. Enrere torna al menú."}]},
+    canals: {tit:"Tele", d:"Els canals de l'antena i de TeleMaite.", items:[
+      {t:"A dalt", d:"Una mostra del canal triat."}, {t:"Les files", d:"Preferits, darrers, més vistos i tots els canals."},
+      {t:"OK", d:"Posa el canal a pantalla completa. Amunt i avall hi canvien de canal."}, {t:"☰", d:"Posa o treu el canal dels preferits."}]},
+    webs: {tit:"Internet", d:"Buscar a internet i les teves webs.", items:[
+      {t:"Cerca a internet", d:"Obre el teclat per buscar a Google."}, {t:"Navegador", d:"Obre Google directament."},
+      {t:"Les teves webs", d:"Favorites, consultades darrerament, les més utilitzades i totes."}, {t:"☰", d:"Favorita, canviar el nom o esborrar la web."}]},
+    receptes: {tit:"Receptes", d:"Buscar, mirar i desar receptes.", items:[
+      {t:"La lupa", d:"Busca una recepta pel nom o per un ingredient."}, {t:"Les files", d:"Les que t'agraden, les darreres i les receptes per tipus."},
+      {t:"OK", d:"Obre la recepta. El mode cuina la mostra pas a pas."}, {t:"☰", d:"Omple o buida el cor de la recepta."}]},
+    batuts: {tit:"Batuts", d:"Batuts per a la batedora Ninja.", items:[
+      {t:"La lupa", d:"Busca un batut per un ingredient."}, {t:"OK", d:"Obre el batut amb el dibuix del got."}, {t:"☰", d:"Omple o buida el cor."}]},
+    apps: {tit:"Aplicacions", d:"Totes les aplicacions del Fire TV.", items:[
+      {t:"Les files", d:"Preferides, darreres, més utilitzades i totes."}, {t:"OK", d:"Obre l'aplicació."}, {t:"☰", d:"La posa o la treu de les preferides."}]},
+    personal: {tit:"Les coses de " + esc(nom), d:"El Radar i el que t'envies des del mòbil.", items:[
+      {t:"Radar", d:"Les ofertes que ha trobat el Radar per a tu."}, {t:"OK", d:"Mira l'oferta en gran."}, {t:"☰", d:"La marca com a «m'interessa»."}]},
+    fons: {tit:"Fons de pantalla", d:"La foto de darrere de l'inici.", items:[{t:"OK", d:"Posa el fons triat."}]}
+  };
+  return A[ctx] || {tit:"Aquesta pantalla", d:"", items:[{t:"Fletxes", d:"Et mous."}, {t:"OK", d:"Obre el que tens triat."}, {t:"Enrere", d:"Torna a la pantalla anterior."}]};
+}
+function contextAjuda(){
+  if ($("pcar").classList.contains("obert")) return CAR === "receptes" && MODE_BAT ? "batuts" : CAR;
+  if (document.querySelector(".panell.obert")) return "";
+  return "inici";
+}
+function obreAjuda(ctx){
+  if (!PROVES) return;
+  tancaConsell(true);
+  ctx = ctx || contextAjuda();
+  var a = ajudaPantalla(ctx), f = $("aj-fosc");
+  if (!f) { f = document.createElement("div"); f.id = "aj-fosc"; document.body.appendChild(f); }
+  var p = $("pajuda"); if (!p) { p = document.createElement("div"); p.id = "pajuda"; document.body.appendChild(p); }
+  Array.prototype.forEach.call(document.querySelectorAll(".aj-marc, .aj-num"), function(e){ e.remove(); });
+  var n = 0;
+  p.innerHTML = '<h3><span>' + IC.ajuda + '</span>Ajuda · ' + a.tit + '</h3>' + (a.d ? '<div class="d">' + a.d + '</div>' : '') +
+    a.items.map(function(it){
+      var e = it.sel ? Array.prototype.slice.call(document.querySelectorAll(it.sel)).filter(function(x){ return x.offsetParent; })[0] : null;
+      if (it.sel && !e) return "";
+      n++;
+      if (e) {
+        var r = e.getBoundingClientRect(), vw = window.innerWidth / 100;
+        f.insertAdjacentHTML("afterend", '<div class="aj-marc" style="left:' + (r.left - .3 * vw) + 'px;top:' + (r.top - .3 * vw) + 'px;width:' + (r.width + .6 * vw) + 'px;height:' + (r.height + .6 * vw) + 'px"></div>' +
+          '<div class="aj-num" style="left:' + (r.height < 4 * vw ? r.left - 3.2 * vw : r.right - 2.9 * vw) + 'px;top:' + (r.height < 4 * vw ? r.top + r.height / 2 - 1.2 * vw : r.top + .5 * vw) + 'px">' + n + '</div>');
+      }
+      return '<div class="i"><b class="n">' + n + '</b><div><b>' + it.t + '</b><br>' + it.d + '</div></div>';
+    }).join("") +
+    '<div class="k">Comandament: <b>Fletxes</b> moure\'s · <b>OK</b> obrir · <b>Enrere</b> tancar · <b>☰</b> més opcions</div>' +
+    '<div class="bts"><span class="aj-bt" tabindex="0" data-a="tanca">Entesos</span><span class="aj-bt" tabindex="0" data-a="guia">Guia completa</span></div>';
+  // A l'inici, la finestra va a l'esquerra; si tapa les marques de l'esquerra, no passa res: el número segueix a la dreta de cada part
+  Array.prototype.forEach.call(p.querySelectorAll(".aj-bt"), function(b){
+    b.addEventListener("click", function(ev){ ev.stopPropagation(); if (b.dataset.a === "guia") { tancaAjuda(true); obreGuiaCompleta(ctx); } else tancaAjuda(); });
+  });
+  AJ.torna = ACT; AJ.obert = true; f.classList.add("obert"); p.classList.add("obert");
+  posa(p.querySelector(".aj-bt"));
+}
+function tancaAjuda(sensePosar){
+  if (!AJ.obert) return false;
+  AJ.obert = false; $("pajuda").classList.remove("obert"); $("aj-fosc").classList.remove("obert");
+  Array.prototype.forEach.call(document.querySelectorAll(".aj-marc, .aj-num"), function(e){ e.remove(); });
+  if (!sensePosar && AJ.torna && document.body.contains(AJ.torna)) posa(AJ.torna);
+  return true;
+}
+var GUIA_DE = {canals:"tele", webs:"internet", receptes:"receptes", batuts:"batuts", apps:"apps", personal:"personal"};
+function obreGuiaCompleta(ctx){
+  var g = GUIA_DE[ctx] || null;
+  if (CAR !== "config" || !$("pcar").classList.contains("obert")) { if ($("pcar").classList.contains("obert")) tancaCar(); CF3.prox = "ajuda"; obreCar("config"); }
+  cf3Ves("ajuda", false);
+  if (g && guiaLlista().some(function(x){ return x.id === g; })) obreGuia(g);
+  else { var f = document.querySelector("#cf3 .cf3-cos .cf3-gc") || document.querySelector("#cf3 .cf3-cos .ct"); if (f) posa(f); }
+}
+
+/* ---------- Proves: consells de la primera vegada ----------
+   La primera vegada que cada persona entra a una secció surt un avís curt. «No ho tornis a dir» els apaga tots. */
+var CONSELLS = {
+  canals: ["Tele", "Els canals, a la teva manera", "Amb ☰ poses un canal als preferits i surt el primer. OK el posa a pantalla completa."],
+  webs: ["Internet", "Les teves webs, sempre a mà", "Les webs que obres queden aquí. Amb ☰ en fas una favorita, li canvies el nom o l'esborres."],
+  receptes: ["Receptes", "Desa les que t'agraden", "Amb ☰ omples el cor d'una recepta i surt a «Receptes que m'agraden». La lupa busca per nom o ingredient."],
+  batuts: ["Batuts", "Mira com s'omple el got", "Cada batut té el dibuix del got de la Ninja amb l'ordre dels ingredients."],
+  apps: ["Aplicacions", "Les que fas servir, primer", "Amb ☰ poses una aplicació a les preferides."],
+  personal: ["El meu espai", "El que ha trobat el Radar", "Amb ☰ marques una oferta com a «m'interessa». OK la mira en gran."],
+  config: ["Configuració", "Tres grups, cada cosa al seu lloc", "A dalt, el que és només teu; al mig, el de tothom a casa; a baix, maite TV i l'ajuda."]
+};
+var CONSELL = {obert:false, torna:null, ctx:null};
+function consell(ctx){
+  if (!PROVES || !CONSELLS[ctx] || AJ.obert || CONSELL.obert || localStorage.getItem("consells-off") === "1") return;
+  var vist = llegeix("consells-vistos", []); if (vist.indexOf(ctx) >= 0) return;
+  vist.push(ctx); try { localStorage.setItem("consells-vistos", JSON.stringify(vist)); } catch(e){}
+  var c = CONSELLS[ctx], p = $("consell"); if (!p) { p = document.createElement("div"); p.id = "consell"; document.body.appendChild(p); }
+  p.innerHTML = '<div class="h">' + IC.ajuda + 'Consell · ' + esc(c[0]) + '</div><div class="t">' + esc(c[1]) + '</div><div class="x">' + esc(c[2]) + '</div>' +
+    '<div class="bts"><span class="aj-bt" tabindex="0" data-a="ok">D\'acord</span><span class="aj-bt" tabindex="0" data-a="mai">No ho tornis a dir</span><span class="aj-bt" tabindex="0" data-a="mes">Més ajuda</span></div>';
+  Array.prototype.forEach.call(p.querySelectorAll(".aj-bt"), function(b){
+    b.addEventListener("click", function(ev){ ev.stopPropagation(); var a = b.dataset.a;
+      if (a === "mai") { localStorage.setItem("consells-off", "1"); avisa("Ja no sortiran més consells. Es tornen a posar a Configuració > Ajuda"); }
+      if (a === "mes") { tancaConsell(true); obreAjuda(ctx); return; }
+      tancaConsell(); });
+  });
+  CONSELL.torna = ACT; CONSELL.ctx = ctx; CONSELL.obert = true; p.classList.add("obert"); posa(p.querySelector(".aj-bt"));
+}
+function tancaConsell(sensePosar){
+  if (!CONSELL.obert) return false;
+  CONSELL.obert = false; $("consell").classList.remove("obert");
+  if (!sensePosar && CONSELL.torna && document.body.contains(CONSELL.torna)) posa(CONSELL.torna);
+  return true;
 }
 
 /* ---------- Proves: receptes trobades a internet ----------
@@ -4722,7 +5298,9 @@ function vesteixPanells(){
   Array.prototype.forEach.call(document.querySelectorAll(".panell"), function(p){
     var h = p.querySelector("h2"), tit = h ? h.textContent : "";
     var cap = document.createElement("div"); cap.className = "pc-cap";
-    cap.innerHTML = '<span class="pc-logo">' + LOGO_NOU + '</span><span class="pc-sep"></span><span class="pc-tit">' + esc(tit) + '</span><span class="pc-temps"></span><span class="pc-sep2"></span>' + xipUsuari() + '<span class="pc-hora"></span>';
+    cap.innerHTML = '<span class="pc-logo">' + LOGO_NOU + '</span><span class="pc-sep"></span><span class="pc-tit">' + esc(tit) + '</span><span class="pc-temps"></span><span class="pc-sep2"></span>' +
+      (PROVES && p.id === "pcar" ? '<span class="pc-aj" tabindex="0" title="Ajuda">' + IC.ajuda + 'Ajuda</span>' : '') + xipUsuari() + '<span class="pc-hora"></span>';
+    if (PROVES && p.id === "pcar") cap.querySelector(".pc-aj").addEventListener("click", function(ev){ ev.stopPropagation(); obreAjuda(); });
     p.insertBefore(cap, p.firstChild);
     var peu = document.createElement("div"); peu.className = "pc-peu";
     peu.innerHTML = '<span><b>Fletxes</b> per moure\'t · <b>OK</b> per obrir · <b>☰</b> opcions · <b>Enrere</b> per tornar</span><span>' + (PROVES ? "Proves" : "") + '</span>';
@@ -5224,6 +5802,8 @@ if (!REAL) window.PREVIA_CUINA = {obre: function(nom){ var r = REC && REC.recept
 
 /* ---------- Navegació amb el comandament (fletxes) ---------- */
 function focusables(){
+  if (AJ.obert) return Array.prototype.slice.call(document.querySelectorAll("#pajuda .aj-bt"));
+  if (CONSELL.obert) return Array.prototype.slice.call(document.querySelectorAll("#consell .aj-bt"));
   if (FIN.obert && NOU) return Array.prototype.slice.call(document.querySelectorAll("#fin .ct")).filter(function(e){ return e.offsetParent !== null; });
   if (USR_OBERT) return Array.prototype.slice.call(document.querySelectorAll("#usr-des .usr-op"));
   if ($("ptema") && $("ptema").classList.contains("obert")) return Array.prototype.slice.call(document.querySelectorAll("#ptema .cerca-camp, #ptema .cbt"));
@@ -5253,8 +5833,12 @@ function movTeclat(act, dir){
 function mou(dir){
   var els=focusables(); if(!els.length) return;
   var act=ACT;
+  if (PROVES && act && act.classList && act.classList.contains("pc-usr") && act.id !== "usr" && dir === "e") { var aj4 = document.querySelector(".panell.obert .pc-aj"); if (aj4 && aj4.offsetParent) { AJ.de = USR_DE; posa(aj4); } return; }
   if (act && act.classList && act.classList.contains("pc-usr") && act.id !== "usr") { if (dir === "b") posa(USR_DE && document.body.contains(USR_DE) && els.indexOf(USR_DE) >= 0 ? USR_DE : els[0]); return; }
+  if (PROVES && act && act.classList && act.classList.contains("pc-aj")) { if (dir === "d") { var xu2 = document.querySelector(".panell.obert .pc-usr"); if (xu2) { USR_DE = AJ.de; posa(xu2); } } else if (dir === "b") posa(AJ.de && document.body.contains(AJ.de) ? AJ.de : els[0]); return; }
+  if (PROVES && act && act.classList && act.classList.contains("pc-usr") && act.id !== "usr" && dir === "e") { var aj3 = document.querySelector(".panell.obert .pc-aj"); if (aj3 && aj3.offsetParent) { AJ.de = USR_DE; posa(aj3); return; } }
   if(els.indexOf(act)<0){ posa(els[0]); return; }
+  if (cf3Actiu() && $("pcar").classList.contains("obert") && !FIN.obert && !AJ.obert && !CONSELL.obert && mouCfg3(act, dir)) return;
   // Proves: dins del teclat de maite TV es va fila per fila (mai se salta la fila de l'espai)
   if (NOU && FIN.obert && act.classList && act.classList.contains("tc") && movTeclat(act, dir)) return;
   // Proves: a la finestra de cerca, la X només s'hi arriba des de dalt de tot o amb la dreta; des dels plats, amunt va a «Canvia la cerca» o al teclat
@@ -5351,7 +5935,7 @@ document.addEventListener("keydown",function(ev){
   else if(k==="ArrowUp"||c===38){ mou("a"); ev.preventDefault(); }
   else if(k==="ArrowDown"||c===40){ mou("b"); ev.preventDefault(); }
   else if(k==="Enter"||c===13||c===23){ if(ACT && ACT.id==="cerca-text"){ teclat(); } else if(ACT && (ACT.id==="mw-url"||ACT.id==="mw-nom"||ACT.id==="tl-ip-camp")){ ACT.focus(); if (L.mostraTeclat) L.mostraTeclat(); } else if(ACT && (ACT.id==="rc-text"||ACT.id==="car-text"||ACT.id==="fin-text"||ACT.id==="int-text"||ACT.id==="tema-text")){ obreTeclat(ACT); } else if(ACT) ACT.click(); ev.preventDefault(); }
-  else if(k==="Escape"||k==="Backspace"){ tancaTema() || tancaUsuaris() || plegaFiltresEnrere() || tancaFinestra() || tancaCerca() || tancaReceptes() || tancaFons() || tancaTele() || tancaWebs() || tancaCar() || tancaPanell() || surtProves(); }
+  else if(k==="Escape"||k==="Backspace"){ tancaAjuda() || tancaConsell() || tancaTema() || tancaUsuaris() || plegaFiltresEnrere() || tancaFinestra() || tancaCerca() || tancaReceptes() || tancaFons() || tancaTele() || tancaWebs() || enrereCfg3() || tancaCar() || tancaPanell() || surtProves(); }
 });
 
 /* ---------- Versió nova ---------- */
@@ -5468,7 +6052,7 @@ function apagaTele(){
   try { L.teleApaga(); } catch(e){}
 }
 function surtProves(){ if (!PROVES) return false; location.href = location.pathname; return true; }
-window.enrere=function(){ if (Date.now() - MCU_TANCAT < 500) return true; return tancaTema() || tancaUsuaris() || tancaNinja() || tancaCuina() || tancaCarrusel() || tancaCopiaMobil() || surtAntena() || plegaFiltresEnrere() || tancaFinestra() || tancaCerca() || tancaReceptes() || tancaFons() || tancaTele() || tancaWebs() || tancaCar() || tancaPanell() || surtProves(); };
+window.enrere=function(){ if (Date.now() - MCU_TANCAT < 500) return true; return tancaAjuda() || tancaConsell() || tancaTema() || tancaUsuaris() || tancaNinja() || tancaCuina() || tancaCarrusel() || tancaCopiaMobil() || surtAntena() || plegaFiltresEnrere() || tancaFinestra() || tancaCerca() || tancaReceptes() || tancaFons() || tancaTele() || tancaWebs() || enrereCfg3() || tancaCar() || tancaPanell() || surtProves(); };
 window.enTornar=function(){
   rellotge(); comprovaVersio(); recullPendents(); refaInici(); if (NOU) pintaSpotify();
   if (VID_TORNA !== null) { var vi = VID_TORNA; VID_TORNA = null; setTimeout(function(){ obreCarruselVideos(vi + 1); }, 0); }
@@ -5502,7 +6086,7 @@ var IC_R = {
 function anaInici(){
   VID_TORNA = null;
   for (var n = 0; n < 20; n++) {
-    if (!(tancaTema() || tancaUsuaris() || tancaNinja() || tancaCuina() || tancaCarrusel() || tancaCopiaMobil() || surtAntena() || plegaFiltresEnrere() || tancaFinestra() || tancaCerca() || tancaReceptes() || tancaFons() || tancaTele() || tancaWebs() || tancaCar() || tancaPanell())) break;
+    if (!(tancaAjuda(true) || tancaConsell(true) || tancaTema() || tancaUsuaris() || tancaNinja() || tancaCuina() || tancaCarrusel() || tancaCopiaMobil() || surtAntena() || plegaFiltresEnrere() || tancaFinestra() || tancaCerca() || tancaReceptes() || tancaFons() || tancaTele() || tancaWebs() || tancaCar() || tancaPanell())) break;
   }
   return true;
 }
@@ -5511,11 +6095,12 @@ function botonsPeu(peu){
   var b = document.createElement("span"); b.className = "pc-bts";
   b.innerHTML = '<span class="pc-bt" data-r="enrere">' + IC_R.enrere + '<span>Enrere</span></span>' +
     '<span class="pc-bt" data-r="menu">' + IC_R.menu + '<span>Opcions</span></span>' +
-    '<span class="pc-bt" data-r="inici">' + IC_R.inici + '<span>Inici</span></span>';
+    '<span class="pc-bt" data-r="inici">' + IC_R.inici + '<span>Inici</span></span>' +
+    (PROVES ? '<span class="pc-bt pc-bt-aj" data-r="ajuda">' + IC.ajuda + '<span>Ajuda</span></span>' : '');
   b.addEventListener("click", function(ev){
     var t = ev.target.closest(".pc-bt"); if (!t) return; ev.stopPropagation();
     var r = t.dataset.r;
-    if (r === "enrere") window.enrere(); else if (r === "menu") window.menu(); else anaInici();
+    if (r === "enrere") window.enrere(); else if (r === "menu") window.menu(); else if (r === "ajuda") obreAjuda(); else anaInici();
   });
   peu.insertBefore(b, peu.firstChild.nextSibling);
 }
@@ -5729,7 +6314,7 @@ function llistaNoticies(){
 }
 function obreCarruselNoticies(inici){
   if (!NOTI_ON) return;
-  if (!temesMeus().length) { avisa("Tria primer els teus temes de notícies a Configuració"); obreCar("config"); setTimeout(function(){ var e = document.querySelector('#pcar .ct[data-clau="cf:tema-nou"]'); if (e) posa(e); }, 50); return; }
+  if (!temesMeus().length) { avisa("Tria primer els teus temes de notícies a Configuració"); CF3.prox = "noticies"; obreCar("config"); setTimeout(function(){ var e = document.querySelector('#pcar .ct[data-clau="cf:tema-nou"]'); if (e) posa(e); }, 50); return; }
   refrescaNoticies();
   var ll = llistaNoticies();
   if (!ll.length) { CRR.espera = "noti"; avisa("Busco les teves notícies. Surten en un moment..."); return; }
@@ -5936,7 +6521,7 @@ function llistaVideos(){
 }
 function obreCarruselVideos(inici){
   if (!VID_ON) return;
-  if (!vtemesMeus().length) { avisa("Tria primer els teus temes o canals de vídeos a Configuració"); obreCar("config"); setTimeout(function(){ var e = document.querySelector('#pcar .ct[data-clau="cf:vtema-nou"]'); if (e) posa(e); }, 50); return; }
+  if (!vtemesMeus().length) { avisa("Tria primer els teus temes o canals de vídeos a Configuració"); CF3.prox = "videos"; obreCar("config"); setTimeout(function(){ var e = document.querySelector('#pcar .ct[data-clau="cf:vtema-nou"]'); if (e) posa(e); }, 50); return; }
   refrescaVideos();
   var ll = llistaVideos();
   if (!ll.length) { CRR.espera = "vid"; avisa("Busco els teus vídeos. Surten en un moment..."); return; }
