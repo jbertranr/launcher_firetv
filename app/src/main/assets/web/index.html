@@ -5831,6 +5831,15 @@ var VID_COLA = [], VID_ARA = null, VID_T = null;
 function esCanal(t){ return /^@[\w.\-·]{2,}$/.test(String(t || "").trim()); }
 function clauVTema(t){ t = String(t || "").trim(); return esCanal(t) ? "@" + t.slice(1).toLowerCase() : clauTema(t); }
 function vtemesDe(id){ try { var a = JSON.parse(LS.get(prefixSessio(id) + "videos-temes") || "[]"); return Array.isArray(a) ? a : []; } catch(e){ return []; } }
+// Xoldi (30/12): al perfil del Jordi, el canal del Jon Hernández entre els seus vídeos. S'afegeix una sola vegada (si el treu, no hi torna).
+(function(){
+  try {
+    if (LS.get("llavor-jonhernandez")) return;
+    var k = prefixSessio("jordi") + "videos-temes", a = vtemesDe("jordi");
+    if (!a.some(function(x){ return String(x).toLowerCase() === "@jonhernandezai"; }) && a.length < 12) { a.push("@jonhernandezai"); LS.set(k, JSON.stringify(a)); }
+    LS.set("llavor-jonhernandez", "1");
+  } catch(e){}
+})();
 function vtemesMeus(){ return vtemesDe(SESSIO.id); }
 function desaVTemes(a){ try { LS.set(prefixSessio(SESSIO.id) + "videos-temes", JSON.stringify(a)); } catch(e){} }
 function desaCauVideos(){
