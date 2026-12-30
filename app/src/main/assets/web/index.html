@@ -1132,7 +1132,7 @@ var TIPUS = {proves:"En desenvolupament", webs:"Les teves adreces", tele:"Canals
 var REAL = typeof window.Llancador !== "undefined";
 var PROVES = /[?&]proves=1/.test(location.search);
 /* NOU: el disseny nou (el que va començar a Proves) ja és el de la pantalla principal. Per provar canvis
-   només a Proves, cal posar-los darrere de PROVES i no de NOU. Les principals antigues són a les branques claude/arxiu-principal-antiga-0.46, -0.65, -0.70, -0.98, -1.11, -1.26 i -1.30. */
+   només a Proves, cal posar-los darrere de PROVES i no de NOU. Les principals antigues són a les branques claude/arxiu-principal-antiga-0.46, -0.65, -0.70, -0.98, -1.11, -1.26, -1.30 i -1.37. */
 var NOU = true;
 if (PROVES) document.body.classList.add("proves");
 if (NOU) document.body.classList.add("nou");
@@ -1371,7 +1371,7 @@ function pinta(cfg){
 var INICI2_IDS = ["receptes", "antena", "webs", "apps", "youtube"];
 function botonsAmagats(){ var a = llegeix("botons-amagats", []); return Array.isArray(a) ? a : []; }
 // Proves: aspecte de l'inici. Skin 1 = el bàsic (el d'ara); Skin 2 = darrer canal amb la web i l'aplicació a sota, «Important al Radar» al mig i els botons a la dreta.
-function skinInici(){ return PROVES && NOU && localStorage.getItem("skin-inici") === "2" ? 2 : 1; }
+function skinInici(){ return NOU && localStorage.getItem("skin-inici") === "2" ? 2 : 1; }
 function botoAmagat(id){ return NOU && botonsAmagats().indexOf(id) >= 0; }
 function botonsInici(){
   var b = [];
@@ -1427,13 +1427,14 @@ function pintaInici2(cfg){
   else if (teSeccio("receptes")) { up.appendChild(targetaDarreraRecepta()); up.appendChild(col); col.appendChild(targetaDarrerCanal()); col.appendChild(targetaDarreraWeb()); }
   else { up.appendChild(targetaDarrerCanalGran()); up.appendChild(col); col.appendChild(targetaDarreraWeb()); col.appendChild(targetaDarreraApp()); }
   var sec = document.createElement("div"); sec.className = "i2-sec"; g.appendChild(sec);
-  if ((BATUTS_ON || PROVES) && !SK2) sec.style.gridTemplateColumns = "repeat(" + RAJ.filter(function(r){ return !r.i2 && !(r.id === "apps" && NOU); }).length + ",1fr)";
+  if ((BATUTS_ON || NOU) && !SK2) sec.style.gridTemplateColumns = "repeat(" + RAJ.filter(function(r){ return !r.i2 && !(r.id === "apps" && NOU); }).length + ",1fr)";
   var baix = document.createElement("div"); baix.className = "i2-baix"; g.appendChild(baix);
   RAJ.forEach(function(r, i){
     var el = document.createElement("div"); el.tabIndex = 0;
     if (r.id === "apps" && NOU) { el.className = "raj peu-cfg"; el.title = "Aplicacions"; el.innerHTML = IC.apps; $("versio").parentNode.appendChild(el); }
     else if (r.i2 === "cfg" && NOU) { el.className = "raj peu-cfg"; el.title = "Configuració"; el.innerHTML = IC.configuracio; if (REMOTA) el.classList.add("punt"); $("versio").parentNode.appendChild(el); }
     else if (r.i2 === "cfg") { el.className = "raj i2-eina"; el.innerHTML = IC.configuracio + '<span>Configuració</span>'; baix.appendChild(el); }
+    else if (r.i2 === "surt" && NOU) { el.className = "raj peu-cfg"; el.title = "Proves"; el.innerHTML = IC.proves; $("versio").parentNode.appendChild(el); }   // la principal: el botó de Proves va al peu, amb les altres icones
     else if (r.i2 === "surt") { el.className = "raj i2-eina"; el.innerHTML = IC.proves + '<span>' + (PROVES ? 'Principal' : 'Proves') + '</span>'; baix.appendChild(el); }
     else {
       el.className = "raj i2-b"; el.style.setProperty("--c", r.color || "#555");
@@ -1468,7 +1469,7 @@ function columnaRadarInici(g){
   if (!RADAR.dades || Date.now() - RADAR_DEMANAT > 10 * 60000) { RADAR_DEMANAT = Date.now(); carregaRadar(false); }
   var im = (RADAR.dades && RADAR.dades.items || []).filter(function(o){ return o && o.estat === "INTERESSA"; }).sort(ordreOfertes);
   if (!im.length) return;
-  var D2 = PROVES;   // Proves: «Important al Radar» a sota i els botons a la dreta, en columna
+  var D2 = NOU;   // Proves: «Important al Radar» a sota i els botons a la dreta, en columna
   var c = document.createElement("div"); c.className = D2 ? "i2-rad2" : "i2-rad";
   var sec = D2 ? g.querySelector(".i2-sec") : null, dre = document.createElement("div"); dre.className = "i2-dre";
   if (sec) { sec.parentNode.insertBefore(c, sec); dre.appendChild(sec); sec.style.gridTemplateColumns = ""; if (sec.children.length > 5) sec.classList.add("molts"); }
@@ -3504,7 +3505,7 @@ function elementsConfig(){
       desc:(ocult ? "Ara no surt a l'inici. Prem OK perquè hi torni a sortir." : "Ara surt a l'inici (" + b.on + "). Prem OK per amagar-lo.") + " Cada usuari tria els seus; el que amaguis continua funcionant.",
       xips:[ocult ? "Amagat" : "Es veu a l'inici"]};
   });
-  var sk = skinInici(), skins = !(PROVES && NOU) ? [] : [
+  var sk = skinInici(), skins = !NOU ? [] : [
     {clau:"cf:skin:1", fila:"skin", nom:"Skin 1", ic:"llista", c: sk === 1 ? SESSIO.c : "#4a5470", gr:"Aspecte de l'inici de " + SESSIO.nom, estat: sk === 1 ? "Triat" : "", off: sk !== 1,
       desc:"El bàsic: les darreres coses a dalt, «Important al Radar» a sota i els botons en columna a la dreta." + (sk === 1 ? " És el que tens ara." : " Prem OK per tornar-hi."), xips:[sk === 1 ? "Triat" : "OK el tria"]},
     {clau:"cf:skin:2", fila:"skin", nom:"Skin 2", ic:"llista", c: sk === 2 ? SESSIO.c : "#4a5470", gr:"Aspecte de l'inici de " + SESSIO.nom, estat: sk === 2 ? "Triat" : "", off: sk !== 2,
@@ -3540,7 +3541,7 @@ function filesConfig(tots){
   function de(f){ return tots.filter(function(x){ return x && x.fila === f; }); }
   return [
     NOU ? {id:"sessio", ic:"persona", c:SESSIO.c, tit:"Qui fa servir maite TV", el: de("sessio")} : null,
-    PROVES && NOU ? {id:"skin", ic:"llista", c:SESSIO.c, tit:"Aspecte de l'inici de " + SESSIO.nom, sub:"OK tria Skin 1 o Skin 2", el: de("skin")} : null,
+    NOU ? {id:"skin", ic:"llista", c:SESSIO.c, tit:"Aspecte de l'inici de " + SESSIO.nom, sub:"OK tria Skin 1 o Skin 2", el: de("skin")} : null,
     NOU ? {id:"botons", ic:"llista", c:SESSIO.c, tit:"Botons de l'inici de " + SESSIO.nom, sub:"OK amaga o mostra cada botó", el: de("botons")} : null,
     NOTI_ON ? {id:"temes", ic:"noticies", c:"#0e8a7e", tit:"Temes de notícies de " + SESSIO.nom, sub:"OK tria o treu cada tema", el: de("temes")} : null,
     VID_ON ? {id:"vtemes", ic:"video", c:"#c2410c", tit:"Temes i canals de vídeos de " + SESSIO.nom, sub:"OK tria o treu cada tema", el: de("vtemes")} : null,
@@ -5330,7 +5331,7 @@ function botonsPeu(peu){
 if (!NOU && L.modeRatoli) try { L.modeRatoli(false); } catch(e){}
 if (NOU) (function(){
   if (L.modeRatoli) try { L.modeRatoli(true); } catch(e){}
-  if (L.casetaRatoli) try { L.casetaRatoli(PROVES); } catch(e){}
+  if (L.casetaRatoli) try { L.casetaRatoli(NOU); } catch(e){}
   var lx = -1, ly = -1, tFoc = 0, FILA = null;
   // Botó Enrere del ratolí: surt a qualsevol pantalla oberta (panells, finestres, mode cuina, carrusel, antena...)
   var be = document.createElement("div"); be.id = "rt-enrere"; be.title = "Enrere";
@@ -5341,7 +5342,7 @@ if (NOU) (function(){
   var bi = document.createElement("div"); bi.id = "rt-inici"; bi.title = "Inici";
   bi.innerHTML = IC_R.inici;
   bi.addEventListener("click", function(ev){ ev.stopPropagation(); ev.preventDefault(); anaInici(); setTimeout(posaEnrere, 50); });
-  if (PROVES) document.body.appendChild(bi);
+  document.body.appendChild(bi);
   function posaEnrere(){
     var obert = MCU.obert || CRR.obert || FIN.obert || !!document.querySelector(".panell.obert, #cmob.obert, #ant-activa.vist, #nja.obert");
     be.classList.toggle("vist", obert); bi.classList.toggle("vist", obert);
@@ -5420,7 +5421,7 @@ if (NOU) (function(){
    amb el teclat. La tele busca les notícies sola, en segon pla: en arrencar i cada dues hores, per als temes de les quatre
    persones, al cercador de notícies de Bing (primer les notícies en català). Es desen a la tele (noticies-cau) i el
    carrusel «Notícies de <nom>» les passa a l'instant, alternant els temes. */
-var NOTI_ON = PROVES;
+var NOTI_ON = NOU;
 var NOTI_UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36";
 var NOTI_CADA = 2*60*60*1000, NOTI_PER_TEMA = 8, NOTI_MAX_TEMES = 12;
 var TEMES_PROPOSATS = ["Catalunya", "Barcelona", "Vilassar de Mar", "Maresme", "Món", "Barça", "Esports", "Economia", "Ciència",
@@ -5637,7 +5638,7 @@ function elementsTemes(){
    («@3catinfo»). La tele els busca sola en segon pla (L.baixaVideos, Videos.kt): dels temes, només vídeos de l'últim mes
    de més de 3 minuts, sense curts ni directes; dels canals, els seus vídeos llargs. Res de recomanacions: només surt
    el que cadascú ha triat. OK mira el vídeo al reproductor net (video.html); en acabar es torna al carrusel. */
-var VID_ON = PROVES;
+var VID_ON = NOU;
 var VID_CADA = 3*60*60*1000, VID_PER_TEMA = 8, VID_MAX_TEMES = 12;
 var VTEMES_PROPOSATS = ["Documentals", "Ciència", "Història", "Natura", "Astronomia", "Viatges", "Cuina", "Castellers", "Barça",
   "Música en directe", "Jardineria", "Bricolatge", "Bicicleta", "Intel·ligència artificial"];
