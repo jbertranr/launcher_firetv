@@ -546,6 +546,15 @@ body.nou .i2-baix:empty{display:none}
 .ni-buit .im{flex:none;width:6vw;height:6vw;border-radius:1vw;background:var(--f);display:flex;align-items:center;justify-content:center}.ni-buit .im svg{width:3vw;height:3vw;fill:#fff}
 .ni-buit h4{margin:.3vw 0 .2vw;font-size:1.7vw}.ni-buit p{margin:0;font-size:1.1vw;color:var(--suau)}
 #graella.i2 .i2-noti.focus{transform:scale(1.02)}
+#vid-ini{position:fixed;z-index:2;border-radius:1.4vw;overflow:hidden;background:#000;pointer-events:none;transition:transform .15s,box-shadow .15s}
+#vid-ini iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+#vid-ini .vi-tx{position:absolute;left:0;right:0;bottom:0;padding:3vw 1.8vw 1.3vw;background:linear-gradient(0deg,rgba(0,0,0,.85),rgba(0,0,0,.4) 65%,transparent)}
+#vid-ini .vi-tx .k{display:flex;align-items:center;gap:.7vw;font-size:1vw;color:rgba(255,255,255,.75);white-space:nowrap;overflow:hidden}
+#vid-ini .vi-tx h3{font-size:1.7vw;line-height:1.15;margin:.4vw 0 .35vw;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#vid-ini .vi-tx p{margin:0;font-size:1vw;color:rgba(255,255,255,.8)}#vid-ini .vi-tx p b{color:#fff}
+#vid-ini .vi-tx{animation:viAmaga .8s ease 7s forwards}#vid-ini.foc .vi-tx{animation:none;opacity:1}
+@keyframes viAmaga{to{opacity:0}}
+#vid-ini.foc{box-shadow:0 0 0 .3vw #fff,0 1vw 2.4vw rgba(0,0,0,.5);transform:scale(1.02)}
 #graella.i2.skin2 .i2-mini.tres{height:9.6vw;gap:1vw}
 #graella.i2.skin2 .i2-mini.tres .i2-pet{flex-direction:column;align-items:flex-start;justify-content:center;gap:.45vw;padding:.7vw 1vw}
 #graella.i2.skin2 .i2-mini.tres .i2-pet .im{width:2.6vw;height:2.6vw;border-radius:.55vw}
@@ -1237,7 +1246,7 @@ var SESSIONS = [
   {id:"arnau", nom:"Arnau", c:"#46a758", sense:[]}
 ];
 var CLAUS_PERSONALS = ["fons", "webs", "ultima", "ultima-proves", "us-apps", "us-webs", "fav-apps", "fav-webs", "us-canals", "fav-canals",
-  "us-receptes", "fav-receptes", "rec-extres", "cerques", "cerques-rec", "cerques-web", "personal-tria", "botons-amagats", "noticies-temes", "videos-temes", "skin-inici"];
+  "us-receptes", "fav-receptes", "rec-extres", "cerques", "cerques-rec", "cerques-web", "personal-tria", "botons-amagats", "noticies-temes", "videos-temes", "skin-inici", "inici-mostra"];
 var LS = (function(){
   var g = Storage.prototype.getItem, s = Storage.prototype.setItem, r = Storage.prototype.removeItem;
   return {get: function(k){ return g.call(localStorage, k); }, set: function(k, v){ s.call(localStorage, k, v); }, treu: function(k){ r.call(localStorage, k); }};
@@ -1461,7 +1470,7 @@ function pintaInici2(cfg){
   if (SK2) {   // Skin 2: a l'esquerra la targeta gran i, a sota, les dues petites; al mig el Radar; a la dreta els botons
     var esq = document.createElement("div"); esq.className = "i2-esq"; up.appendChild(esq); col.className = "i2-mini";
     if (PROVES && NOTI_ON) {   // Proves: a dalt el carrusel de notícies de la persona; a sota, les darreres coses, totes de la mateixa mida
-      esq.appendChild(targetaNoticiesInici()); esq.appendChild(col); col.classList.add("tres");
+      esq.appendChild(iniciAmbVideos() ? targetaVideosInici() : targetaNoticiesInici()); esq.appendChild(col); col.classList.add("tres");
       if (teSeccio("receptes")) col.appendChild(targetaDarreraRecepta(true));
       col.appendChild(targetaDarrerCanal()); col.appendChild(targetaDarreraWeb()); if (!teSeccio("receptes")) col.appendChild(targetaDarreraApp());
     }
@@ -1609,6 +1618,64 @@ function targetaNoticiesInici(){
   }, 9000);
   return el;
 }
+/* Proves, Skin 2: si la persona ho tria a Configuració, a l'inici es miren els seus vídeos amb so, l'un darrere l'altre.
+   El reproductor (video.html de Pages, en un marc) va per sobre de la targeta i no es mou quan l'inici es torna a pintar.
+   Només sona amb l'inici a la vista: en obrir qualsevol altra cosa s'atura i es recorda per on anava. */
+function iniciAmbVideos(){ return PROVES && NOU && VID_ON && localStorage.getItem("inici-mostra") === "videos"; }
+var VI = {i:0, t:0, id:"", err:0, vigila:null};
+function videoInici(){ var ll = []; try { ll = llistaVideos(); } catch(e){} return ll.length ? ll[VI.i % ll.length] : null; }
+function targetaVideosInici(){
+  var el = targetaInici("i2-noti i2-vid", "", function(){
+    var x = videoInici(); if (!x) { obreCarruselVideos(); return; }
+    var t = VI.id === x.id ? VI.t : 0; aturaVideoInici();
+    var v = vistosVideos(); v[x.id] = Date.now(); try { localStorage.setItem("videos-vistos", JSON.stringify(v)); } catch(e){}
+    if (L.obreVideoDes && L.obreVideoDes(x.id, t)) return;
+    miraVideo(x, VI.i);
+  });
+  pintaVideoInici(el);
+  if (!VI.vigila) VI.vigila = setInterval(vigilaVideoInici, 600);
+  return el;
+}
+function pintaVideoInici(el){
+  var tm = []; try { tm = vtemesMeus(); } catch(e){}
+  var x = videoInici();
+  if (!tm.length) { el.innerHTML = '<div class="ni-buit"><span class="im" style="--f:#c2410c">' + IC.video + '</span><div><div class="k">Vídeos de ' + esc(SESSIO.nom) + '</div><h4>Encara no has triat cap tema</h4><p>OK per triar-los a Configuració</p></div></div>'; return; }
+  if (!x) { el.innerHTML = '<div class="ni-buit"><span class="im" style="--f:#c2410c">' + IC.video + '</span><div><div class="k">Vídeos de ' + esc(SESSIO.nom) + '</div><h4>Busco els teus vídeos...</h4><p>Surten aquí en un moment</p></div></div>'; try { refrescaVideos(); } catch(e){} return; }
+  el.innerHTML = '<span class="ac">' + IC.video + '</span>';
+}
+function marcVideoInici(){ return document.getElementById("vid-ini"); }
+function iniciALaVista(){
+  var el = document.querySelector("#graella .i2-vid");
+  if (!el || !el.offsetParent || document.hidden) return null;
+  if (document.querySelector(".panell.obert, #cmob.obert, #nja.obert, #ptema.obert") || $("pcar").classList.contains("obert") || (FIN && FIN.obert) || (CRR && CRR.obert) || (MCU && MCU.obert) || USR_OBERT) return null;
+  return el;
+}
+function vigilaVideoInici(){
+  var el = iniciALaVista(), m = marcVideoInici(), x = videoInici();
+  if (!el || !x) { if (m) aturaVideoInici(); if (!document.querySelector("#graella .i2-vid")) { clearInterval(VI.vigila); VI.vigila = null; } return; }
+  if (!m) {
+    m = document.createElement("div"); m.id = "vid-ini";
+    var t = VI.id === x.id ? VI.t : 0; VI.id = x.id; VI.t = t;
+    var so = true; try { if (L.musicaSona && L.musicaSona()) so = false; } catch(e){}
+    m.innerHTML = '<iframe allow="autoplay; encrypted-media" src="https://jbertranr.github.io/launcher_firetv/video.html?mini=1&v=' + encodeURIComponent(x.id) + '&t=' + t + (so ? '' : '&so=0') + '"></iframe>' +
+      '<div class="vi-tx"><div class="k"><span class="ni-tema" style="--c:' + x.c2 + '">' + esc(x.tema) + '</span>' + esc(x.c || "") + '</div><h3>' + esc(x.t || "") + '</h3><p><b>OK</b> el mires en gran' + (so ? '' : ' · sense so perquè sona música') + '</p></div>';
+    document.body.appendChild(m);
+  }
+  var r = el.getBoundingClientRect();
+  m.style.left = r.left + "px"; m.style.top = r.top + "px"; m.style.width = r.width + "px"; m.style.height = r.height + "px";
+  m.classList.toggle("foc", el.classList.contains("focus") && !document.body.classList.contains("sense-foc"));
+}
+function aturaVideoInici(){ var m = marcVideoInici(); if (m) m.remove(); }
+function seguentVideoInici(){
+  VI.i++; VI.t = 0; VI.id = ""; aturaVideoInici(); vigilaVideoInici();
+}
+window.addEventListener("message", function(ev){
+  var d = ev.data || {}; if (!d.maitetv || !marcVideoInici()) return;
+  if (typeof d.temps === "number") VI.t = d.temps;
+  if (d.fi) { VI.err = 0; seguentVideoInici(); }
+  if (d.error) { if (++VI.err < 6) seguentVideoInici(); else aturaVideoInici(); }
+  if (d["comença"]) VI.err = 0;
+});
 function pintaNotiInici(el){
   var ll = [], tm = []; try { tm = temesMeus(); ll = llistaNoticies(); } catch(e){}
   if (!tm.length) { el.innerHTML = '<div class="ni-buit"><span class="im" style="--f:#0e8a7e">' + IC.noticies + '</span><div><div class="k">Notícies de ' + esc(SESSIO.nom) + '</div><h4>Encara no has triat cap tema</h4><p>OK per triar-los a Configuració</p></div></div>'; return; }
@@ -3600,7 +3667,13 @@ function elementsConfig(){
     {clau:"cf:skin:2", fila:"skin", nom:"Skin 2", ic:"llista", c: sk === 2 ? SESSIO.c : "#4a5470", gr:"Aspecte de l'inici de " + SESSIO.nom, estat: sk === 2 ? "Triat" : "", off: sk !== 2,
       desc:"El darrer canal amb la darrera web i la darrera aplicació a sota, més petites; «Important al Radar» estret al mig i els botons a la dreta, amb la lletra més petita." + (sk === 2 ? " És el que tens ara." : " Prem OK per triar-lo."), xips:[sk === 2 ? "Triat" : "OK el tria"]}
   ];
-  return elementsSessions().concat(skins).concat(botons).concat(elementsTemes()).concat(elementsVTemes()).concat([
+  var mv = iniciAmbVideos(), mostra = !(PROVES && NOU && VID_ON && NOTI_ON) ? [] : [
+    {clau:"cf:imostra:noticies", fila:"imostra", nom:"Notícies", ic:"noticies", c: !mv ? "#0e8a7e" : "#4a5470", gr:"Què passa a l'inici de " + SESSIO.nom, estat: !mv ? "Triat" : "",
+      desc:"A l'inici (Skin 2) van passant les notícies dels teus temes, sense so. OK en mira una en gran." + (!mv ? " És el que tens ara." : " Prem OK per triar-ho."), xips:[!mv ? "Triat" : "OK ho tria"]},
+    {clau:"cf:imostra:videos", fila:"imostra", nom:"Vídeos", ic:"video", c: mv ? "#c2410c" : "#4a5470", gr:"Què passa a l'inici de " + SESSIO.nom, estat: mv ? "Triat" : "",
+      desc:"A l'inici (Skin 2) es miren els teus vídeos amb so, l'un darrere l'altre. S'aturen en obrir una altra cosa. Si sona música, van sense so." + (mv ? " És el que tens ara." : " Prem OK per triar-ho."), xips:[mv ? "Triat" : "OK ho tria"]}
+  ];
+  return elementsSessions().concat(skins).concat(mostra).concat(botons).concat(elementsTemes()).concat(elementsVTemes()).concat([
     {clau:"cf:ajustos", fila:"fire", nom:"Ajustos del Fire TV", ic:"configuracio", c:"#5b5bd6", gr:"Fire TV",
       desc:"Wifi, pantalla, so, aplicacions i comandaments. S'obren els ajustos de sempre del Fire TV.", xips:[]},
     {clau:"cf:versio", fila:"cuina", nom: REMOTA ? "Hi ha la versió " + REMOTA.versio : MIRANT_V ? "Mirant si hi ha versió nova..." : "maite TV està al dia", ic:"app", c: REMOTA ? "#ea5b2a" : "#46a758", gr:"Versió de maite TV",
@@ -3631,6 +3704,7 @@ function filesConfig(tots){
   return [
     NOU ? {id:"sessio", ic:"persona", c:SESSIO.c, tit:"Qui fa servir maite TV", el: de("sessio")} : null,
     NOU ? {id:"skin", ic:"llista", c:SESSIO.c, tit:"Aspecte de l'inici de " + SESSIO.nom, sub:"OK tria Skin 1 o Skin 2", el: de("skin")} : null,
+    PROVES && NOU && VID_ON && NOTI_ON ? {id:"imostra", ic:"video", c:SESSIO.c, tit:"Què passa a l'inici de " + SESSIO.nom, sub:"OK tria notícies o vídeos", el: de("imostra")} : null,
     NOU ? {id:"botons", ic:"llista", c:SESSIO.c, tit:"Botons de l'inici de " + SESSIO.nom, sub:"OK amaga o mostra cada botó", el: de("botons")} : null,
     NOTI_ON ? {id:"temes", ic:"noticies", c:"#0e8a7e", tit:"Temes de notícies de " + SESSIO.nom, sub:"OK tria o treu cada tema", el: de("temes")} : null,
     VID_ON ? {id:"vtemes", ic:"video", c:"#c2410c", tit:"Temes i canals de vídeos de " + SESSIO.nom, sub:"OK tria o treu cada tema", el: de("vtemes")} : null,
@@ -3657,6 +3731,13 @@ function targetaConfig(x, fila){
     else if (x.clau === "cf:mobil") obreCopiaMobil();
     else if (x.clau === "cf:fons") obreCar("fons");
     else if (x.clau === "cf:tele") { if (L.teleConnecta) { L.teleConnecta(true); avisa("Buscant la tele..."); } setTimeout(function(){ if (CAR === "config") { HEROI = null; pintaCar(); } }, 5000); }
+    else if (x.clau.indexOf("cf:imostra:") === 0) {
+      localStorage.setItem("inici-mostra", x.clau.slice(11));
+      avisa(x.clau.slice(11) === "videos" ? "A l'inici de " + SESSIO.nom + " es miraran els teus vídeos amb so" : "A l'inici de " + SESSIO.nom + " passaran les teves notícies");
+      if (skinInici() !== 2) setTimeout(function(){ avisa("Es veu amb l'Skin 2: tria-la a «Aspecte de l'inici»"); }, 2600);
+      if (CFG) pinta(CFG);
+      HEROI = null; pintaCar(); posa(document.querySelector('#pcar .ct[data-clau="' + x.clau + '"]'));
+    }
     else if (x.clau.indexOf("cf:skin:") === 0) {
       localStorage.setItem("skin-inici", x.clau.slice(8));
       avisa("L'inici de " + SESSIO.nom + " ara fa servir l'" + x.nom.replace("Skin", "skin"));

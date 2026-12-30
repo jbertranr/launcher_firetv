@@ -36,9 +36,20 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;font-family:Robot
 <script>
 (function(){
   var q = new URLSearchParams(location.search), id = q.get("v") || "", pl = null, fet = false, amagaT = null, saltT = null, engegat = false;
+  // mini=1: dins de l'inici de maite TV (Proves). Sense rètols ni tecles; avisa la pàgina de l'inici quan acaba o falla.
+  var MINI = q.get("mini") === "1", INICI = Math.max(0, parseInt(q.get("t") || "0", 10) || 0), MUT = q.get("so") === "0";
+  function avisa(m){ try { parent.postMessage(Object.assign({maitetv: true}, m), "*"); } catch(e){} }
+  if (MINI) {
+    document.documentElement.style.cursor = "none";
+    var st = document.createElement("style"); st.textContent = "#capa,#salt{display:none!important}#msg{font-size:1.6vw}"; document.head.appendChild(st);
+    window.addEventListener("message", function(ev){ var d = ev.data || {}; if (!pl || !pl.getPlayerState) return;
+      if (d.ordre === "atura") pl.pauseVideo(); else if (d.ordre === "segueix") pl.playVideo();
+      else if (d.ordre === "mut") pl.mute(); else if (d.ordre === "so") pl.unMute(); });
+    setInterval(function(){ if (pl && pl.getCurrentTime) avisa({temps: Math.floor(pl.getCurrentTime() || 0)}); }, 2000);
+  }
   function $(i){ return document.getElementById(i); }
-  function surt(){ if (fet) return; fet = true; location.href = "maitetv://tanca"; }
-  function aYoutube(){ if (fet) return; fet = true; location.href = "maitetv://youtube?v=" + encodeURIComponent(id); }
+  function surt(){ if (fet) return; fet = true; if (MINI) { avisa({fi: true}); return; } location.href = "maitetv://tanca"; }
+  function aYoutube(){ if (fet) return; fet = true; if (MINI) { avisa({error: true}); return; } location.href = "maitetv://youtube?v=" + encodeURIComponent(id); }
   if (!/^[\w-]{11}$/.test(id)) { $("msg").textContent = "Aquest vídeo no es pot obrir"; setTimeout(surt, 2500); return; }
   function hm(s){ s = Math.max(0, Math.floor(s || 0)); var h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60, x = ("0" + s % 60).slice(-2); return h ? h + ":" + ("0" + m).slice(-2) + ":" + x : m + ":" + x; }
   var PLAY = '<path d="M8 5.5v13l11-6.5z"/>', PAUSA = '<path d="M7 5h3.5v14H7zm6.5 0H17v14h-3.5z"/>';
@@ -62,6 +73,7 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;font-family:Robot
   }
   function commuta(){ if (!pl || !pl.getPlayerState) return; if (pl.getPlayerState() === 1) { pl.pauseVideo(); mostra(true); } else { pl.playVideo(); mostra(); } setTimeout(pinta, 150); }
   document.addEventListener("keydown", function(ev){
+    if (MINI) return;
     var k = ev.key || "", c = ev.keyCode;
     if (k === "Enter" || c === 13 || c === 23 || k === "MediaPlayPause" || c === 179 || c === 85 || c === 126 || c === 127) { ev.preventDefault(); commuta(); }
     else if (k === "ArrowLeft" || c === 37 || c === 227 || k === "MediaRewind") { ev.preventDefault(); salt(-15); }
@@ -70,22 +82,23 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;font-family:Robot
     else if (k === "Escape" || k === "Backspace") { ev.preventDefault(); surt(); }
   }, true);
   // El comandament ha d'arribar sempre a aquesta pàgina, mai a dins del vídeo
-  setInterval(function(){ var a = document.activeElement; if (a && a.tagName === "IFRAME") { a.blur(); document.body.focus(); } }, 700);
-  document.body.focus();
+  if (!MINI) { setInterval(function(){ var a = document.activeElement; if (a && a.tagName === "IFRAME") { a.blur(); document.body.focus(); } }, 700);
+  document.body.focus(); }
   // Si en 25 segons no ha començat (bloquejat, sense xarxa...), a YouTube per a teles
   var vigila = setTimeout(function(){ if (!engegat) aYoutube(); }, 25000);
   window.onYouTubeIframeAPIReady = function(){
     pl = new YT.Player("p", {
       videoId: id, host: "https://www.youtube-nocookie.com",
-      playerVars: {autoplay: 1, controls: 0, rel: 0, fs: 0, disablekb: 1, iv_load_policy: 3, playsinline: 1, modestbranding: 1, hl: "ca", cc_lang_pref: "ca", origin: location.origin},
+      playerVars: {autoplay: 1, controls: 0, rel: 0, fs: 0, disablekb: 1, iv_load_policy: 3, playsinline: 1, modestbranding: 1, hl: "ca", cc_lang_pref: "ca", origin: location.origin, start: INICI},
       events: {
         onReady: function(e){
           var d = e.target.getVideoData ? e.target.getVideoData() : {};
           $("tt").textContent = d.title || ""; $("cn").textContent = d.author || "";
+          if (MUT) e.target.mute();
           e.target.playVideo(); pinta(); mostra();
         },
         onStateChange: function(e){
-          if (e.data === 1 && !engegat) { engegat = true; clearTimeout(vigila); $("msg").style.display = "none"; var d = pl.getVideoData ? pl.getVideoData() : {}; if (d.title) $("tt").textContent = d.title; if (d.author) $("cn").textContent = d.author; mostra(); }
+          if (e.data === 1 && !engegat) { engegat = true; if (MINI) avisa({comença: true}); clearTimeout(vigila); $("msg").style.display = "none"; var d = pl.getVideoData ? pl.getVideoData() : {}; if (d.title) $("tt").textContent = d.title; if (d.author) $("cn").textContent = d.author; mostra(); }
           if (e.data === 0) surt();   // acabat: cap recomanació, es torna a maite TV
           pinta();
         },

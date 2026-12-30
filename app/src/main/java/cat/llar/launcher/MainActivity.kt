@@ -687,6 +687,13 @@ class MainActivity : Activity() {
             return obreWebMode("https://jbertranr.github.io/launcher_firetv/video.html?v=" + id, "video")
         }
 
+        /** Proves: el mateix, però començant pel segon t (el vídeo que ja sonava a l'inici continua en gran). */
+        @JavascriptInterface
+        fun obreVideoDes(id: String, t: Int): Boolean {
+            if (!Regex("^[\\w-]{11}$").matches(id)) return false
+            return obreWebMode("https://jbertranr.github.io/launcher_firetv/video.html?v=" + id + "&t=" + maxOf(0, t), "video")
+        }
+
         @JavascriptInterface
         fun baixaTextUA(url: String, clau: String, ua: String) {
             Thread {
