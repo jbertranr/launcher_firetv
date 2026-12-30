@@ -1009,8 +1009,8 @@ body.ratoli #rt-enrere.vist{display:flex}
 #rt-inici:hover{background:rgba(255,255,255,.22)}#rt-inici:hover svg{fill:#fff}
 body.ratoli #rt-inici.vist{display:flex}
 /* Proves: botonera plegable, la caseta surt en posar el ratolí sobre la fletxa */
-body.proves.ratoli #rt-inici.vist{display:none}
-body.proves.ratoli.rt-desp #rt-inici.vist{display:flex;animation:rtSurt .15s ease-out}
+body.nou.ratoli #rt-inici.vist{display:none}
+body.nou.ratoli.rt-desp #rt-inici.vist{display:flex;animation:rtSurt .15s ease-out}
 @keyframes rtSurt{from{opacity:0;transform:translateX(-.6vw)}to{opacity:1;transform:none}}
 #crr .cr-bts{display:none;gap:.9vw;margin-left:auto}
 body.ratoli #crr .cr-bts{display:flex}
@@ -1178,7 +1178,7 @@ var TIPUS = {proves:"En desenvolupament", webs:"Les teves adreces", tele:"Canals
 var REAL = typeof window.Llancador !== "undefined";
 var PROVES = /[?&]proves=1/.test(location.search);
 /* NOU: el disseny nou (el que va començar a Proves) ja és el de la pantalla principal. Per provar canvis
-   només a Proves, cal posar-los darrere de PROVES i no de NOU. Les principals antigues són a les branques claude/arxiu-principal-antiga-0.46, -0.65, -0.70, -0.98, -1.11, -1.26, -1.30 i -1.37. */
+   només a Proves, cal posar-los darrere de PROVES i no de NOU. Les principals antigues són a les branques claude/arxiu-principal-antiga-0.46, -0.65, -0.70, -0.98, -1.11, -1.26, -1.30, -1.37 i -1.42. */
 var NOU = true;
 if (PROVES) document.body.classList.add("proves");
 if (NOU) document.body.classList.add("nou");
@@ -1439,7 +1439,7 @@ function darrer(tipus){
 }
 var TECLA_FOC = false;   // Proves: s'ha fet servir el comandament (la selecció es veu)
 function pintaInici2(cfg){
-  if (PROVES && !TECLA_FOC) document.body.classList.add("sense-foc");
+  if (NOU && !TECLA_FOC) document.body.classList.add("sense-foc");
   var g = $("graella"); g.className = "graella i2"; g.innerHTML = "";
   var per = {}; (cfg.rajoles || []).forEach(function(r){ per[r.id] = r; });
   if (BATUTS_ON) per.batuts = {id:"batuts", nom:"Batuts", tipus:"batuts", icona:"batut", color:"#d6409f", descripcio:"De les webs de receptes"};
@@ -1469,7 +1469,7 @@ function pintaInici2(cfg){
   var SK2 = skinInici() === 2; g.classList.toggle("skin2", SK2);
   if (SK2) {   // Skin 2: a l'esquerra la targeta gran i, a sota, les dues petites; al mig el Radar; a la dreta els botons
     var esq = document.createElement("div"); esq.className = "i2-esq"; up.appendChild(esq); col.className = "i2-mini";
-    if (PROVES && NOTI_ON) {   // Proves: a dalt el carrusel de notícies de la persona; a sota, les darreres coses, totes de la mateixa mida
+    if (NOU && NOTI_ON) {   // a dalt el carrusel de notícies de la persona; a sota, les darreres coses, totes de la mateixa mida
       esq.appendChild(iniciAmbVideos() ? targetaVideosInici() : targetaNoticiesInici()); esq.appendChild(col); col.classList.add("tres");
       if (teSeccio("receptes")) col.appendChild(targetaDarreraRecepta(true));
       col.appendChild(targetaDarrerCanal()); col.appendChild(targetaDarreraWeb()); if (!teSeccio("receptes")) col.appendChild(targetaDarreraApp());
@@ -1621,7 +1621,7 @@ function targetaNoticiesInici(){
 /* Proves, Skin 2: si la persona ho tria a Configuració, a l'inici es miren els seus vídeos amb so, l'un darrere l'altre.
    El reproductor (video.html de Pages, en un marc) va per sobre de la targeta i no es mou quan l'inici es torna a pintar.
    Només sona amb l'inici a la vista: en obrir qualsevol altra cosa s'atura i es recorda per on anava. */
-function iniciAmbVideos(){ return PROVES && NOU && VID_ON && localStorage.getItem("inici-mostra") === "videos"; }
+function iniciAmbVideos(){ return NOU && VID_ON && localStorage.getItem("inici-mostra") === "videos"; }
 var VI = {i:0, t:0, id:"", err:0, vigila:null};
 function videoInici(){ var ll = []; try { ll = llistaVideos(); } catch(e){} return ll.length ? ll[VI.i % ll.length] : null; }
 function targetaVideosInici(){
@@ -3444,13 +3444,13 @@ function diesFins(iso){ if (!iso) return null; var d = new Date(iso + "T12:00:00
 function quanTanca(o, d){ var surt = /^anada/i.test(o.data || ""); return d === 0 ? (surt ? "Surt avui" : "Tanca avui") : (surt ? "Surt en " : "Tanca en ") + d + (d === 1 ? " dia" : " dies"); }
 function esNova(o){ var d = diesFins(o.deteccio); return d !== null && d >= -7; }
 /* Proves: un viatge recollit fa 2 dies o més és històric (el preu pot haver canviat): no passa al davant */
-function esHistoric(o){ if (!PROVES || !o || o.modul !== "Viatges") return false; var d = diesFins(o.deteccio); return d !== null && d <= -2; }
+function esHistoric(o){ if (!NOU || !o || o.modul !== "Viatges") return false; var d = diesFins(o.deteccio); return d !== null && d <= -2; }
 function dataDia(t){ var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(t || ""); return m ? m[3] + "/" + m[2] + "/" + m[1].slice(2) : String(t || ""); }
 // La línia de sota de cada oferta a l'inici. Proves: el que no se sap («sense termini», «no indicat») no hi surt;
 // als cotxes, viatges i la resta que no són feines, el dia que es va recollir.
 function liniaRadarInici(o){
   var xs = xifresOferta(o);
-  if (!PROVES) return xs[0] ? xs[0].e + ": " + xs[0].v : "";
+  if (!NOU) return xs[0] ? xs[0].e + ": " + xs[0].v : "";
   xs = xs.filter(function(f){ return f.v && !/^sense |no indicat|no indicad/.test(f.v); });
   var out = []; if (xs[0]) out.push(xs[0].e + ": " + xs[0].v);
   if (!/^(Feines|ONG|Hackatons|Formació)$/.test(o.modul) && o.deteccio) out.push("Recollit el " + dataDia(o.deteccio));
@@ -3667,7 +3667,7 @@ function elementsConfig(){
     {clau:"cf:skin:2", fila:"skin", nom:"Skin 2", ic:"llista", c: sk === 2 ? SESSIO.c : "#4a5470", gr:"Aspecte de l'inici de " + SESSIO.nom, estat: sk === 2 ? "Triat" : "", off: sk !== 2,
       desc:"El darrer canal amb la darrera web i la darrera aplicació a sota, més petites; «Important al Radar» estret al mig i els botons a la dreta, amb la lletra més petita." + (sk === 2 ? " És el que tens ara." : " Prem OK per triar-lo."), xips:[sk === 2 ? "Triat" : "OK el tria"]}
   ];
-  var mv = iniciAmbVideos(), mostra = !(PROVES && NOU && VID_ON && NOTI_ON) ? [] : [
+  var mv = iniciAmbVideos(), mostra = !(NOU && VID_ON && NOTI_ON) ? [] : [
     {clau:"cf:imostra:noticies", fila:"imostra", nom:"Notícies", ic:"noticies", c: !mv ? "#0e8a7e" : "#4a5470", gr:"Què passa a l'inici de " + SESSIO.nom, estat: !mv ? "Triat" : "",
       desc:"A l'inici (Skin 2) van passant les notícies dels teus temes, sense so. OK en mira una en gran." + (!mv ? " És el que tens ara." : " Prem OK per triar-ho."), xips:[!mv ? "Triat" : "OK ho tria"]},
     {clau:"cf:imostra:videos", fila:"imostra", nom:"Vídeos", ic:"video", c: mv ? "#c2410c" : "#4a5470", gr:"Què passa a l'inici de " + SESSIO.nom, estat: mv ? "Triat" : "",
@@ -3704,7 +3704,7 @@ function filesConfig(tots){
   return [
     NOU ? {id:"sessio", ic:"persona", c:SESSIO.c, tit:"Qui fa servir maite TV", el: de("sessio")} : null,
     NOU ? {id:"skin", ic:"llista", c:SESSIO.c, tit:"Aspecte de l'inici de " + SESSIO.nom, sub:"OK tria Skin 1 o Skin 2", el: de("skin")} : null,
-    PROVES && NOU && VID_ON && NOTI_ON ? {id:"imostra", ic:"video", c:SESSIO.c, tit:"Què passa a l'inici de " + SESSIO.nom, sub:"OK tria notícies o vídeos", el: de("imostra")} : null,
+    NOU && VID_ON && NOTI_ON ? {id:"imostra", ic:"video", c:SESSIO.c, tit:"Què passa a l'inici de " + SESSIO.nom, sub:"OK tria notícies o vídeos", el: de("imostra")} : null,
     NOU ? {id:"botons", ic:"llista", c:SESSIO.c, tit:"Botons de l'inici de " + SESSIO.nom, sub:"OK amaga o mostra cada botó", el: de("botons")} : null,
     NOTI_ON ? {id:"temes", ic:"noticies", c:"#0e8a7e", tit:"Temes de notícies de " + SESSIO.nom, sub:"OK tria o treu cada tema", el: de("temes")} : null,
     VID_ON ? {id:"vtemes", ic:"video", c:"#c2410c", tit:"Temes i canals de vídeos de " + SESSIO.nom, sub:"OK tria o treu cada tema", el: de("vtemes")} : null,
@@ -5504,7 +5504,7 @@ if (NOU) (function(){
   if (L.modeRatoli) try { L.modeRatoli(true); } catch(e){}
   if (L.casetaRatoli) try { L.casetaRatoli(NOU); } catch(e){}
   // Proves: la fletxa, la caseta i el cor fan una botonera que es desplega en posar-hi el ratolí a sobre
-  if (L.botoneraRatoli) try { L.botoneraRatoli(PROVES); } catch(e){}
+  if (L.botoneraRatoli) try { L.botoneraRatoli(NOU); } catch(e){}
   if (L.corReceptes) try { L.corReceptes(SESSIO.id === "maite"); } catch(e){}
   var lx = -1, ly = -1, tFoc = 0, FILA = null;
   // Botó Enrere del ratolí: surt a qualsevol pantalla oberta (panells, finestres, mode cuina, carrusel, antena...)
@@ -5517,7 +5517,7 @@ if (NOU) (function(){
   bi.innerHTML = IC_R.inici;
   bi.addEventListener("click", function(ev){ ev.stopPropagation(); ev.preventDefault(); anaInici(); setTimeout(posaEnrere, 50); });
   document.body.appendChild(bi);
-  if (PROVES) (function(){
+  if (NOU) (function(){
     var tPl = 0;
     function obre(){ clearTimeout(tPl); document.body.classList.add("rt-desp"); }
     function tanca(){ clearTimeout(tPl); tPl = setTimeout(function(){ document.body.classList.remove("rt-desp"); }, 700); }
@@ -5564,13 +5564,13 @@ if (NOU) (function(){
     var ara = Date.now(); if (ara - tFoc < 60) return; tFoc = ara;
     var els = focusables(), e = t;
     while (e && e !== document.body) {
-      if (els.indexOf(e) >= 0) { if (PROVES) document.body.classList.remove("sense-foc"); if (e !== ACT && e.tagName !== "INPUT") { RATOLI_FOC = Date.now(); posa(e); } return; }
+      if (els.indexOf(e) >= 0) { if (NOU) document.body.classList.remove("sense-foc"); if (e !== ACT && e.tagName !== "INPUT") { RATOLI_FOC = Date.now(); posa(e); } return; }
       e = e.parentNode;
     }
-    if (PROVES) { document.body.classList.add("sense-foc"); TECLA_FOC = false; }   // el ratolí no és sobre cap botó: no es veu cap selecció
+    if (NOU) { document.body.classList.add("sense-foc"); TECLA_FOC = false; }   // el ratolí no és sobre cap botó: no es veu cap selecció
   }, true);
-  document.addEventListener("mouseout", function(ev){ if (PROVES && !ev.relatedTarget && document.body.classList.contains("ratoli")) { document.body.classList.add("sense-foc"); TECLA_FOC = false; } }, true);
-  document.addEventListener("keydown", function(){ if (PROVES) { document.body.classList.remove("sense-foc"); TECLA_FOC = true; } if (document.body.classList.contains("ratoli")) { document.body.classList.remove("ratoli"); FILA = null; posaFletxes(); } }, true);
+  document.addEventListener("mouseout", function(ev){ if (NOU && !ev.relatedTarget && document.body.classList.contains("ratoli")) { document.body.classList.add("sense-foc"); TECLA_FOC = false; } }, true);
+  document.addEventListener("keydown", function(){ if (NOU) { document.body.classList.remove("sense-foc"); TECLA_FOC = true; } if (document.body.classList.contains("ratoli")) { document.body.classList.remove("ratoli"); FILA = null; posaFletxes(); } }, true);
   document.addEventListener("scroll", function(){ if (FILA) posaFletxes(); }, true);
   // Mode cuina: clics als botons, al cronòmetre i a «Enrere per sortir»; la rodeta passa els passos
   $("mcu").addEventListener("click", function(ev){
