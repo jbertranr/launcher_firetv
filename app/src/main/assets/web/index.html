@@ -522,6 +522,32 @@ body.nou .i2-baix:empty{display:none}
 #graella.i2.skin2 .i2-mini .k{font-size:.85vw;letter-spacing:.1em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #graella.i2.skin2 .i2-mini .i2-pet h4{font-size:1.4vw;margin:.2vw 0 .1vw}
 #graella.i2.skin2 .i2-mini .i2-pet p{font-size:.95vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* Proves, Skin 2: notícies a dalt i les darreres coses a sota, totes iguals */
+#graella.i2.skin2 .i2-noti{flex:1 1 auto;min-height:0;border-radius:1.4vw;overflow:hidden;position:relative;display:block;background:#1d2c4e;text-align:left;transition:transform .15s,box-shadow .15s}
+.i2-noti > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.i2-noti > .ac{position:absolute;right:3vw;top:40%;transform:translateY(-50%)}.i2-noti > .ac svg{width:7vw;height:7vw;fill:rgba(255,255,255,.2)}
+.i2-noti::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(0deg,rgba(0,0,0,.88),rgba(0,0,0,.35) 60%,rgba(0,0,0,.1))}
+#graella.i2 .i2-noti .t{position:absolute;z-index:2;left:1.8vw;right:1.8vw;bottom:1.6vw;width:auto;max-width:none;white-space:normal}
+.i2-noti .t .k{display:flex;align-items:center;gap:.7vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.06em!important;text-transform:none!important;font-size:1vw!important}
+.ni-tema{flex:none;background:var(--c);color:#fff;font-weight:700;border-radius:1vw;padding:.15vw .7vw;text-transform:uppercase;letter-spacing:.08em}
+.i2-noti h3{font-size:2.1vw;line-height:1.15;margin:.5vw 0 .5vw;font-weight:700;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.i2-noti p{margin:0;font-size:1.05vw;color:rgba(255,255,255,.8)}.i2-noti p b{color:#fff}
+.ni-bar{position:absolute;z-index:3;left:0;right:0;bottom:0;height:.3vw;background:rgba(255,255,255,.12)}.ni-bar i{display:block;height:100%;width:0;background:rgba(255,255,255,.7)}
+.i2-noti.ni-va .ni-bar i{animation:niBar 9s linear forwards}.i2-noti.ni-va .t{animation:niEntra .5s ease-out}
+@keyframes niBar{from{width:0}to{width:100%}}@keyframes niEntra{from{opacity:0;transform:translateY(.6vw)}to{opacity:1;transform:none}}
+.ni-buit{position:absolute;inset:0;z-index:2;display:flex;align-items:center;gap:1.4vw;padding:0 2vw}.i2-noti:has(.ni-buit)::before{display:none}
+.ni-buit .im{flex:none;width:6vw;height:6vw;border-radius:1vw;background:var(--f);display:flex;align-items:center;justify-content:center}.ni-buit .im svg{width:3vw;height:3vw;fill:#fff}
+.ni-buit h4{margin:.3vw 0 .2vw;font-size:1.7vw}.ni-buit p{margin:0;font-size:1.1vw;color:var(--suau)}
+#graella.i2 .i2-noti.focus{transform:scale(1.02)}
+#graella.i2.skin2 .i2-mini.tres{height:9.6vw;gap:1vw}
+#graella.i2.skin2 .i2-mini.tres .i2-pet{flex-direction:column;align-items:flex-start;justify-content:center;gap:.45vw;padding:.7vw 1vw}
+#graella.i2.skin2 .i2-mini.tres .i2-pet .im{width:2.6vw;height:2.6vw;border-radius:.55vw}
+#graella.i2.skin2 .i2-mini.tres .i2-pet .im svg{width:1.5vw;height:1.5vw}#graella.i2.skin2 .i2-mini.tres .i2-pet .im b{font-size:.75vw}#graella.i2.skin2 .i2-mini.tres .i2-pet .im .lt{font-size:1.4vw}
+#graella.i2.skin2 .i2-mini.tres .i2-pet .im img.ple{max-width:none;max-height:none;width:100%;height:100%;object-fit:cover}
+#graella.i2.skin2 .i2-mini.tres .i2-pet > div:not(.ic){width:100%;padding-right:0}
+#graella.i2.skin2 .i2-mini.tres .i2-pet .k{letter-spacing:.06em}
+#graella.i2.skin2 .i2-mini.tres .i2-pet h4{font-size:1.3vw;margin:.15vw 0 .05vw}
+#graella.i2.skin2 .i2-mini.tres .i2-pet{position:relative}
 .i2-rad3{flex:1;min-width:0;display:flex;flex-direction:column;gap:.8vw;overflow:hidden;padding:.3vw .7vw}
 .i2-rad3 .i2-rad-t{display:flex;align-items:center;gap:.7vw;font-size:1.4vw;color:var(--text);margin-bottom:.1vw}.i2-rad3 .i2-rad-t svg{width:1.5vw;height:1.5vw;fill:#e5484d}.i2-rad3 .i2-rad-t b{margin-left:auto;font-size:1.1vw;font-weight:500;padding:.15vw .7vw;border-radius:1vw;background:rgba(255,255,255,.12)}
 #graella.i2 .i2-rad3 .i2-rb{display:flex;flex-direction:row;justify-content:flex-start;align-items:center;gap:.9vw;padding:.65vw 1vw;border-radius:1vw;background:rgba(255,255,255,.08);border-left:.4vw solid var(--c);text-align:left;transition:transform .15s,box-shadow .15s;min-width:0;flex:none}
@@ -1425,7 +1451,12 @@ function pintaInici2(cfg){
   var SK2 = skinInici() === 2; g.classList.toggle("skin2", SK2);
   if (SK2) {   // Skin 2: a l'esquerra la targeta gran i, a sota, les dues petites; al mig el Radar; a la dreta els botons
     var esq = document.createElement("div"); esq.className = "i2-esq"; up.appendChild(esq); col.className = "i2-mini";
-    if (teSeccio("receptes")) { esq.appendChild(targetaDarreraRecepta()); esq.appendChild(col); col.appendChild(targetaDarrerCanal()); col.appendChild(targetaDarreraWeb()); }
+    if (PROVES && NOTI_ON) {   // Proves: a dalt el carrusel de notícies de la persona; a sota, les darreres coses, totes de la mateixa mida
+      esq.appendChild(targetaNoticiesInici()); esq.appendChild(col); col.classList.add("tres");
+      if (teSeccio("receptes")) col.appendChild(targetaDarreraRecepta(true));
+      col.appendChild(targetaDarrerCanal()); col.appendChild(targetaDarreraWeb()); if (!teSeccio("receptes")) col.appendChild(targetaDarreraApp());
+    }
+    else if (teSeccio("receptes")) { esq.appendChild(targetaDarreraRecepta()); esq.appendChild(col); col.appendChild(targetaDarrerCanal()); col.appendChild(targetaDarreraWeb()); }
     else { esq.appendChild(targetaDarrerCanalGran()); esq.appendChild(col); col.appendChild(targetaDarreraWeb()); col.appendChild(targetaDarreraApp()); }
   }
   else if (teSeccio("receptes")) { up.appendChild(targetaDarreraRecepta()); up.appendChild(col); col.appendChild(targetaDarrerCanal()); col.appendChild(targetaDarreraWeb()); }
@@ -1482,8 +1513,9 @@ function columnaRadarInici(g){
   im.slice(0, max).forEach(function(o){
     var el = document.createElement("div"); el.className = "raj i2-rb"; el.tabIndex = 0; el.style.setProperty("--c", PERS_MODULS[o.modul] || "#3e9bf0");
     var xf = xifresOferta(o)[0], d = diesFins(o.limit);
-    el.innerHTML = '<span class="rb-ic">' + (IC_MOD[o.modul] || IC.grafic) + '</span><span class="rb-tx"><small>' + esc(o.modul) + (d !== null && d >= 0 ? ' · ' + esc(quanTanca(o, d)) : d !== null ? ' · Ja ha tancat' : '') + '</small><b>' + esc(o.titol) + '</b>' +
-      (xf ? '<i>' + esc(xf.e) + ': ' + esc(xf.v) + '</i>' : '') + '</span>';
+    var ln = liniaRadarInici(o);
+    el.innerHTML = '<span class="rb-ic">' + (IC_MOD[o.modul] || IC.grafic) + '</span><span class="rb-tx"><small>' + esc(o.modul) + (esHistoric(o) ? ' · Històric' : '') + (d !== null && d >= 0 ? ' · ' + esc(quanTanca(o, d)) : d !== null ? ' · Ja ha tancat' : '') + '</small><b>' + esc(o.titol) + '</b>' +
+      (ln ? '<i>' + esc(ln) + '</i>' : '') + '</span>';
     el.addEventListener("click", function(){ posa(el); CRR_TORNA = null; CRR_OF = o; obreOferta(o); });
     c.appendChild(el);
   });
@@ -1512,8 +1544,9 @@ function columnaRadarSkin2(g){
     im.slice(0, max).forEach(function(o){
       var el = document.createElement("div"); el.className = "raj i2-rb"; el.tabIndex = 0; el.style.setProperty("--c", PERS_MODULS[o.modul] || "#3e9bf0");
       var xf = xifresOferta(o)[0], d = diesFins(o.limit);
-      el.innerHTML = '<span class="rb-ic">' + (IC_MOD[o.modul] || IC.grafic) + '</span><span class="rb-tx"><small>' + esc(o.modul) + (d !== null && d >= 0 ? ' · ' + esc(quanTanca(o, d)) : d !== null ? ' · Ja ha tancat' : '') + '</small><b>' + esc(o.titol) + '</b>' +
-        (xf ? '<i>' + esc(xf.e) + ': ' + esc(xf.v) + '</i>' : '') + '</span>';
+      var ln = liniaRadarInici(o);
+      el.innerHTML = '<span class="rb-ic">' + (IC_MOD[o.modul] || IC.grafic) + '</span><span class="rb-tx"><small>' + esc(o.modul) + (esHistoric(o) ? ' · Històric' : '') + (d !== null && d >= 0 ? ' · ' + esc(quanTanca(o, d)) : d !== null ? ' · Ja ha tancat' : '') + '</small><b>' + esc(o.titol) + '</b>' +
+        (ln ? '<i>' + esc(ln) + '</i>' : '') + '</span>';
       el.addEventListener("click", function(){ posa(el); CRR_TORNA = null; CRR_OF = o; obreOferta(o); });
       c.appendChild(el);
     });
@@ -1536,9 +1569,15 @@ function targetaInici(cls, html, fer){
   el.addEventListener("click", function(){ posa(el); localStorage.setItem(PROVES ? "ultima-proves" : "ultima", indexInici(el)); fer(); });
   return el;
 }
-function targetaDarreraRecepta(){
+function targetaDarreraRecepta(petita){
   var tots = REC ? elementsReceptes() : [], per = {}; tots.forEach(function(x){ per[x.clau] = x; });
   var d = darrer("receptes").filter(function(o){ return per[o.clau]; })[0];
+  if (petita) {   // Proves, Skin 2: de la mateixa mida que el darrer canal i la darrera web
+    if (!d) return targetaInici("i2-pet", '<span class="im" style="--f:#e5484d">' + IC.receptes + '</span><div><div class="k">Darrera recepta</div><h4>Encara cap</h4><p>OK obre Receptes</p></div>', function(){ obreCar("receptes"); });
+    var xp = per[d.clau], rp = xp.r || {};
+    var imp = rp.foto ? '<span class="im" style="--f:#2b3a5a"><img class="ple" alt="" src="' + esc(rp.foto) + '"></span>' : '<span class="im" style="--f:#e5484d">' + IC.receptes + '</span>';
+    return targetaInici("i2-pet", imp + '<div><div class="k">Darrera recepta</div><h4>' + esc(xp.nom) + '</h4><p>' + esc(quanFa(d.u.t)) + ' · OK la torna a obrir</p></div>', function(){ targetaRecepta(xp, "inici").click(); });
+  }
   if (!d) return targetaInici("i2-gran i2-buida", '<div class="t"><div class="k">Darrera recepta oberta</div><h3>Encara cap</h3><p>Quan obris una recepta, sortirà aquí. Prem OK per anar a Receptes.</p></div>', function(){ obreCar("receptes"); });
   var x = per[d.clau], r = x.r || {}, w = (REC._webs && REC._webs[r.web]) || {nom: r.web || domini(r.url || "")};
   var fav = agrada ? agrada(x.clau) : false;
@@ -1547,6 +1586,29 @@ function targetaDarreraRecepta(){
     '<div class="t"><div class="k">Darrera recepta oberta · ' + esc(quanFa(d.u.t)) + '</div><h3>' + esc(x.nom) + '</h3><p>' + esc(det.join(" · ")) +
     (fav ? ' · <span class="cor">' + IC.cor + 'T\'agrada</span>' : '') + '</p><span class="ok"><b>OK</b> la torna a obrir</span></div>';
   return targetaInici("i2-gran", html, function(){ targetaRecepta(x, "inici").click(); posa(document.querySelector("#graella .i2-gran")); });
+}
+/* Proves, Skin 2: el carrusel de notícies de la persona a l'inici. Va passant sol; OK l'obre en gran a la mateixa notícia. */
+var NI = {i:0, t:null};
+function targetaNoticiesInici(){
+  var el = targetaInici("i2-noti", "", function(){ var ll = llistaNoticies(); obreCarruselNoticies(ll.length ? NI.i % ll.length : 0); });
+  pintaNotiInici(el);
+  clearInterval(NI.t);
+  NI.t = setInterval(function(){
+    var e = document.querySelector("#graella .i2-noti"); if (!e) { clearInterval(NI.t); return; }
+    if (document.hidden || (CRR && CRR.obert)) return;
+    NI.i++; pintaNotiInici(e);
+  }, 9000);
+  return el;
+}
+function pintaNotiInici(el){
+  var ll = [], tm = []; try { tm = temesMeus(); ll = llistaNoticies(); } catch(e){}
+  if (!tm.length) { el.innerHTML = '<div class="ni-buit"><span class="im" style="--f:#0e8a7e">' + IC.noticies + '</span><div><div class="k">Notícies de ' + esc(SESSIO.nom) + '</div><h4>Encara no has triat cap tema</h4><p>OK per triar-los a Configuració</p></div></div>'; return; }
+  if (!ll.length) { el.innerHTML = '<div class="ni-buit"><span class="im" style="--f:#0e8a7e">' + IC.noticies + '</span><div><div class="k">Notícies de ' + esc(SESSIO.nom) + '</div><h4>Busco les teves notícies...</h4><p>Surten aquí en un moment</p></div></div>'; try { refrescaNoticies(); } catch(e){} return; }
+  var n = NI.i % ll.length, x = ll[n];
+  el.innerHTML = (x.im ? '<img alt="" src="' + esc(x.im) + '" onerror="this.remove()">' : '<span class="ac">' + IC.noticies + '</span>') +
+    '<div class="t"><div class="k"><span class="ni-tema" style="--c:' + x.c + '">' + esc(x.tema) + '</span>' + esc(x.f || "") + (x.p ? ' · ' + esc(quanFa(x.p)) : '') + '</div>' +
+    '<h3>' + esc(x.t) + '</h3><p><b>OK</b> la llegeixes en gran · ' + (n + 1) + ' de ' + ll.length + '</p></div><span class="ni-bar"><i></i></span>';
+  el.classList.remove("ni-va"); void el.offsetWidth; el.classList.add("ni-va");
 }
 function targetaDarrerCanal(){
   var tots = [], per = {}; try { tots = elementsCanals(); } catch(e){} tots.forEach(function(x){ per[x.clau] = x; });
@@ -3305,7 +3367,21 @@ function rebRadar(clau, text){
 function diesFins(iso){ if (!iso) return null; var d = new Date(iso + "T12:00:00"); if (isNaN(d)) return null; var a = new Date(); a.setHours(12, 0, 0, 0); return Math.round((d - a) / 86400000); }
 function quanTanca(o, d){ var surt = /^anada/i.test(o.data || ""); return d === 0 ? (surt ? "Surt avui" : "Tanca avui") : (surt ? "Surt en " : "Tanca en ") + d + (d === 1 ? " dia" : " dies"); }
 function esNova(o){ var d = diesFins(o.deteccio); return d !== null && d >= -7; }
+/* Proves: un viatge recollit fa 2 dies o més és històric (el preu pot haver canviat): no passa al davant */
+function esHistoric(o){ if (!PROVES || !o || o.modul !== "Viatges") return false; var d = diesFins(o.deteccio); return d !== null && d <= -2; }
+function dataDia(t){ var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(t || ""); return m ? m[3] + "/" + m[2] + "/" + m[1].slice(2) : String(t || ""); }
+// La línia de sota de cada oferta a l'inici. Proves: el que no se sap («sense termini», «no indicat») no hi surt;
+// als cotxes, viatges i la resta que no són feines, el dia que es va recollir.
+function liniaRadarInici(o){
+  var xs = xifresOferta(o);
+  if (!PROVES) return xs[0] ? xs[0].e + ": " + xs[0].v : "";
+  xs = xs.filter(function(f){ return f.v && !/^sense |no indicat|no indicad/.test(f.v); });
+  var out = []; if (xs[0]) out.push(xs[0].e + ": " + xs[0].v);
+  if (!/^(Feines|ONG|Hackatons|Formació)$/.test(o.modul) && o.deteccio) out.push("Recollit el " + dataDia(o.deteccio));
+  return out.join(" · ");
+}
 function ordreOfertes(a, b){
+  var ha = esHistoric(a) ? 1 : 0, hb = esHistoric(b) ? 1 : 0; if (ha !== hb) return ha - hb;
   var na = esNova(a) ? 1 : 0, nb = esNova(b) ? 1 : 0; if (na !== nb) return nb - na;
   var la = diesFins(a.limit), lb = diesFins(b.limit); la = la === null || la < 0 ? 9999 : la; lb = lb === null || lb < 0 ? 9999 : lb;
   if (la !== lb) return la - lb;
@@ -4891,6 +4967,7 @@ var IC_MOD = {
 };
 function ordreInteres(a, b){
   var ia = a.estat === "INTERESSA" ? 1 : 0, ib = b.estat === "INTERESSA" ? 1 : 0; if (ia !== ib) return ib - ia;
+  var ha = esHistoric(a) ? 1 : 0, hb = esHistoric(b) ? 1 : 0; if (ha !== hb) return ha - hb;
   var pa = a.punts || 0, pb = b.punts || 0; if (pa !== pb) return pb - pa;
   return ordreOfertes(a, b);
 }
@@ -5500,6 +5577,7 @@ function rebNoticies(k, text){
   if (it.length) NOTI_CAU[k] = {t: Date.now(), items: it};
   else NOTI_CAU[k] = {t: Date.now() - NOTI_CADA + 20*60000, items: c && c.items || []};   // ha fallat: es torna a provar d'aquí a 20 minuts
   desaCauNoticies();
+  var ni = document.querySelector("#graella .i2-noti"); if (ni) pintaNotiInici(ni);
   if (CRR.espera === "noti" && llistaNoticies().length) { CRR.espera = false; obreCarruselNoticies(); }
   if (CAR === "config" && $("pcar").classList.contains("obert") && ACT && ACT.dataset && /^cf:tema/.test(ACT.dataset.clau || "")) { HEROI = null; alFocusConfig(ACT); }
   setTimeout(seguentNoticies, 1500);
