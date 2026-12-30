@@ -966,6 +966,10 @@ body.ratoli #rt-enrere.vist{display:flex}
 #rt-inici svg{width:1.4vw;height:1.4vw;fill:#dfe5ef;display:block}
 #rt-inici:hover{background:rgba(255,255,255,.22)}#rt-inici:hover svg{fill:#fff}
 body.ratoli #rt-inici.vist{display:flex}
+/* Proves: botonera plegable, la caseta surt en posar el ratolí sobre la fletxa */
+body.proves.ratoli #rt-inici.vist{display:none}
+body.proves.ratoli.rt-desp #rt-inici.vist{display:flex;animation:rtSurt .15s ease-out}
+@keyframes rtSurt{from{opacity:0;transform:translateX(-.6vw)}to{opacity:1;transform:none}}
 #crr .cr-bts{display:none;gap:.9vw;margin-left:auto}
 body.ratoli #crr .cr-bts{display:flex}
 body.ratoli #crr .cr-peu > span:first-child{display:none}
@@ -5332,6 +5336,9 @@ if (!NOU && L.modeRatoli) try { L.modeRatoli(false); } catch(e){}
 if (NOU) (function(){
   if (L.modeRatoli) try { L.modeRatoli(true); } catch(e){}
   if (L.casetaRatoli) try { L.casetaRatoli(NOU); } catch(e){}
+  // Proves: la fletxa, la caseta i el cor fan una botonera que es desplega en posar-hi el ratolí a sobre
+  if (L.botoneraRatoli) try { L.botoneraRatoli(PROVES); } catch(e){}
+  if (L.corReceptes) try { L.corReceptes(SESSIO.id === "maite"); } catch(e){}
   var lx = -1, ly = -1, tFoc = 0, FILA = null;
   // Botó Enrere del ratolí: surt a qualsevol pantalla oberta (panells, finestres, mode cuina, carrusel, antena...)
   var be = document.createElement("div"); be.id = "rt-enrere"; be.title = "Enrere";
@@ -5343,6 +5350,12 @@ if (NOU) (function(){
   bi.innerHTML = IC_R.inici;
   bi.addEventListener("click", function(ev){ ev.stopPropagation(); ev.preventDefault(); anaInici(); setTimeout(posaEnrere, 50); });
   document.body.appendChild(bi);
+  if (PROVES) (function(){
+    var tPl = 0;
+    function obre(){ clearTimeout(tPl); document.body.classList.add("rt-desp"); }
+    function tanca(){ clearTimeout(tPl); tPl = setTimeout(function(){ document.body.classList.remove("rt-desp"); }, 700); }
+    [be, bi].forEach(function(e){ e.addEventListener("mouseenter", obre); e.addEventListener("mouseleave", tanca); });
+  })();
   function posaEnrere(){
     var obert = MCU.obert || CRR.obert || FIN.obert || !!document.querySelector(".panell.obert, #cmob.obert, #ant-activa.vist, #nja.obert");
     be.classList.toggle("vist", obert); bi.classList.toggle("vist", obert);

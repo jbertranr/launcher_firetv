@@ -24,6 +24,10 @@ object Ratoli {
     @Volatile var actiu = false
     /** Proves: al costat de l'Enrere surt la caseta per tornar a l'inici (ho diu la pàgina). */
     @Volatile var caseta = false
+    /** Proves: el cor de la botonera del navegador desa la pàgina com a recepta (sessió de la Maite) o a les webs (la resta). */
+    @Volatile var corRecepta = true
+    /** Proves: botonera plegable (la principal té la fletxa i la caseta sempre a la vista, sense cor). */
+    @Volatile var botonera = false
     @Volatile private var ultim = 0L
 
     private fun esRatoli(ev: MotionEvent) = ev.isFromSource(InputDevice.SOURCE_MOUSE)
@@ -142,45 +146,108 @@ object Ratoli {
         act.finish()
     }
 
-    /** Botó Enrere flotant a dalt a l'esquerra: rodó, només la fletxa, una mica transparent; al costat, la caseta
-     *  per tornar de cop a l'inici. Surten en moure el ratolí i s'amaguen sols al cap de 3 segons. */
-    class BotoEnrere(ctx: Context, private val arrel: FrameLayout, enrere: () -> Unit, inici: (() -> Unit)? = null) {
+    /** Cor (m'agrada), dibuixat amb el mateix traç; ple quan la pàgina ja està desada. */
+    class Cor(ctx: Context) : View(ctx) {
+        private val p = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            color = Color.WHITE; strokeCap = Paint.Cap.ROUND; strokeJoin = Paint.Join.ROUND
+        }
+        private val c = Path()
+        var ple = false
+            set(v) { field = v; invalidate() }
+        override fun onSizeChanged(w: Int, h: Int, ow: Int, oh: Int) {
+            p.strokeWidth = w * 0.11f
+            c.reset()
+            c.moveTo(w * 0.5f, h * 0.86f)
+            c.cubicTo(w * 0.1f, h * 0.6f, w * 0.02f, h * 0.36f, w * 0.18f, h * 0.22f)
+            c.cubicTo(w * 0.32f, h * 0.1f, w * 0.46f, h * 0.18f, w * 0.5f, h * 0.32f)
+            c.cubicTo(w * 0.54f, h * 0.18f, w * 0.68f, h * 0.1f, w * 0.82f, h * 0.22f)
+            c.cubicTo(w * 0.98f, h * 0.36f, w * 0.9f, h * 0.6f, w * 0.5f, h * 0.86f)
+            c.close()
+        }
+        override fun onDraw(cv: Canvas) {
+            if (ple) { p.style = Paint.Style.FILL; p.color = Color.parseColor("#FF5A6E"); cv.drawPath(c, p) }
+            p.style = Paint.Style.STROKE; p.color = if (ple) Color.parseColor("#FF5A6E") else Color.WHITE; cv.drawPath(c, p)
+        }
+    }
+
+    /** Botonera flotant a dalt a l'esquerra. Plegada només es veu la fletxa d'enrere (rodona, una mica transparent);
+     *  en posar-hi el ratolí a sobre es desplega cap a la dreta amb la caseta (tornar a l'inici) i el cor (desar la pàgina).
+     *  Surt en moure el ratolí i s'amaga sola al cap de 3 segons, si el punter no hi és a sobre. */
+    class BotoEnrere(ctx: Context, private val arrel: FrameLayout, enrere: () -> Unit, inici: (() -> Unit)? = null,
+                     private val cor: (() -> Unit)? = null, private val corVisible: () -> Boolean = { true },
+                     private val corPle: () -> Boolean = { false }) {
         private val dens = ctx.resources.displayMetrics.density
         private fun dp(v: Int) = (v * dens).toInt()
-        private val vistes = mutableListOf<View>()
-        private fun boto(ctx: Context, dibuix: View, esquerra: Int, fer: () -> Unit) {
+        private val fila = android.widget.LinearLayout(ctx).apply { orientation = android.widget.LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
+        private val fonsFila = GradientDrawable().apply { cornerRadius = 999f; setColor(Color.TRANSPARENT) }
+        private val extres = mutableListOf<View>()
+        private var botoCor: View? = null
+        private var dibuixCor: Cor? = null
+        private var desplegada = false
+        private fun boto(ctx: Context, dibuix: View, primer: Boolean, fer: () -> Unit): View {
             val vista = FrameLayout(ctx)
             val fons = GradientDrawable().apply { shape = GradientDrawable.OVAL; setColor(Color.parseColor("#B816234A")) }
             vista.background = fons
             vista.addView(dibuix, FrameLayout.LayoutParams(dp(16), dp(16), Gravity.CENTER))
-            vista.visibility = View.GONE
             vista.isFocusable = false
             vista.setOnClickListener { fer() }
-            vista.setOnHoverListener { v, e ->
+            vista.setOnHoverListener { _, e ->
                 val dins = e.actionMasked != MotionEvent.ACTION_HOVER_EXIT
                 fons.setColor(Color.parseColor(if (dins) "#FF3A4A72" else "#B816234A"))
-                v.alpha = if (dins) 1f else 0.85f
                 false
             }
-            arrel.addView(vista, FrameLayout.LayoutParams(dp(30), dp(30), Gravity.TOP or Gravity.START).apply { setMargins(dp(esquerra), dp(18), 0, 0) })
-            vistes.add(vista)
+            fila.addView(vista, android.widget.LinearLayout.LayoutParams(dp(30), dp(30)).apply { if (!primer) leftMargin = dp(10) })
+            if (!primer) { vista.visibility = View.GONE; extres.add(vista) }
+            return vista
         }
         private val amaga = Runnable {
-            for (v in vistes) v.animate().alpha(0f).setDuration(400).withEndAction { v.visibility = View.GONE }
+            fila.animate().alpha(0f).setDuration(400).withEndAction { fila.visibility = View.GONE; plega() }
         }
         init {
-            boto(ctx, Fletxa(ctx), 18, enrere)
-            if (inici != null && caseta) boto(ctx, Caseta(ctx), 58, inici)
+            fila.background = fonsFila
+            fila.setPadding(dp(4), dp(4), dp(4), dp(4))
+            fila.visibility = View.GONE
+            boto(ctx, Fletxa(ctx), true, enrere)
+            if (inici != null && caseta) boto(ctx, Caseta(ctx), false, inici)
+            if (cor != null && botonera) {
+                val d = Cor(ctx); dibuixCor = d
+                botoCor = boto(ctx, d, false) { cor?.invoke(); refrescaCor() }
+            }
+            arrel.addView(fila, FrameLayout.LayoutParams(-2, -2, Gravity.TOP or Gravity.START).apply { setMargins(dp(14), dp(14), 0, 0) })
+            // A la principal no es plega: la fletxa i la caseta sempre juntes, com a la 1.38
+            if (!botonera) for (v in extres) v.visibility = View.VISIBLE
         }
+        private fun desplega() {
+            if (!botonera || desplegada || extres.isEmpty()) return
+            desplegada = true
+            for (v in extres) { v.visibility = View.VISIBLE; v.alpha = 0f; v.animate().alpha(1f).setDuration(150) }
+            botoCor?.visibility = if (corVisible()) View.VISIBLE else View.GONE
+            dibuixCor?.ple = corPle()
+            fonsFila.setColor(Color.parseColor("#9910162E"))
+        }
+        private fun plega() {
+            if (!botonera || !desplegada) return
+            desplegada = false
+            for (v in extres) v.visibility = View.GONE
+            fonsFila.setColor(Color.TRANSPARENT)
+        }
+        /** El cor es torna a pintar (ple o buit) segons si la pàgina ja està desada. */
+        fun refrescaCor() { dibuixCor?.ple = corPle() }
         /** Cridar-ho amb cada moviment del ratolí. */
         fun mou(ev: MotionEvent) {
             if (!actiu || !esRatoli(ev)) return
-            for (v in vistes) {
-                if (v.visibility != View.VISIBLE) { v.alpha = 0f; v.visibility = View.VISIBLE; v.animate().alpha(0.85f).setDuration(150) }
-                v.bringToFront()
-            }
-            val p = vistes[0]
-            p.removeCallbacks(amaga); p.postDelayed(amaga, 3000)
+            fila.animate().cancel()
+            if (fila.visibility != View.VISIBLE) { fila.alpha = 0f; fila.visibility = View.VISIBLE }
+            fila.alpha = 0.9f
+            fila.bringToFront()
+            // Punter a sobre de la botonera (amb una mica de marge): es desplega i no s'amaga
+            val loc = IntArray(2); fila.getLocationOnScreen(loc)
+            val m = dp(12)
+            val dins = fila.width > 0 && ev.rawX >= loc[0] - m && ev.rawX <= loc[0] + fila.width + m &&
+                ev.rawY >= loc[1] - m && ev.rawY <= loc[1] + fila.height + m
+            if (dins) desplega() else plega()
+            fila.removeCallbacks(amaga)
+            if (!dins) fila.postDelayed(amaga, 3000)
         }
     }
 }

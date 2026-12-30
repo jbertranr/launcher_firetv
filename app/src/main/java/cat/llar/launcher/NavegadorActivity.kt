@@ -308,7 +308,8 @@ class NavegadorActivity : Activity() {
     override fun dispatchGenericMotionEvent(ev: MotionEvent): Boolean {
         if (ratoli.tracta(ev)) return true
         if (ev.actionMasked == MotionEvent.ACTION_HOVER_MOVE) {
-            if (botoEnrere == null && Ratoli.actiu) botoEnrere = Ratoli.BotoEnrere(this, arrel, { enrere() }, { Ratoli.anaInici(this) })
+            if (botoEnrere == null && Ratoli.actiu) botoEnrere = Ratoli.BotoEnrere(this, arrel, { enrere() }, { Ratoli.anaInici(this) },
+                { corDeLaBotonera() }, { (web.url ?: "").startsWith("http") && !modeTv && !modeVideo }, { corPle() })
             botoEnrere?.mou(ev)
         }
         return super.dispatchGenericMotionEvent(ev)
@@ -517,6 +518,31 @@ class NavegadorActivity : Activity() {
             .show()
     }
 
+    // Cor de la botonera del ratolí (Proves): la Maite desa la pàgina a les receptes (o la treu, si ja hi era);
+    // les altres sessions la desen a les seves webs. maite TV ho recull en tornar (cua «pendents»).
+    private val websDesades = mutableSetOf<String>()
+    private fun corPle(): Boolean {
+        val url = web.url ?: return false
+        return if (Ratoli.corRecepta) agrada(url) else websDesades.contains(netaUrl(url))
+    }
+    private fun corDeLaBotonera() {
+        val url = web.url ?: return
+        if (!url.startsWith("http")) return
+        val titol = (web.title ?: "").ifBlank { android.net.Uri.parse(url).host ?: url }
+        if (Ratoli.corRecepta) {
+            web.evaluateJavascript(JS_RECEPTA) { res ->
+                var o = JSONObject()
+                try { o = JSONObject(JSONArray("[$res]").getString(0)) } catch (e: Exception) {}
+                canviaCor(titol, url, o, false)
+                botoEnrere?.refrescaCor()
+            }
+        } else if (websDesades.contains(netaUrl(url))) {
+            Toast.makeText(this, "Ja és a «Les meves webs»", Toast.LENGTH_SHORT).show()
+        } else {
+            desaWeb(titol, url); websDesades.add(netaUrl(url))
+        }
+    }
+
     private fun netaUrl(u: String) = u.replace(Regex("^https?://(www\\.)?"), "").replace(Regex("[?#].*$"), "").trimEnd('/')
     private fun agradades(): JSONArray = try { JSONArray(getSharedPreferences("webs", Context.MODE_PRIVATE).getString("agradades", "[]")) } catch (e: Exception) { JSONArray() }
     private fun agrada(url: String): Boolean {
@@ -526,7 +552,7 @@ class NavegadorActivity : Activity() {
     }
 
     // Omple o buida el cor de la pàgina; Cuina ho recull en tornar (cua «pendents»)
-    private fun canviaCor(titol: String, url: String, o: JSONObject) {
+    private fun canviaCor(titol: String, url: String, o: JSONObject, ambMenu: Boolean = true) {
         val prefs = getSharedPreferences("webs", Context.MODE_PRIVATE)
         val treu = agrada(url)
         val a = agradades(); val n = netaUrl(url); val nova = JSONArray()
@@ -537,7 +563,8 @@ class NavegadorActivity : Activity() {
         llista.put(JSONObject().put("nom", nom.take(90)).put("url", url).put("foto", o.optString("foto", ""))
             .put("tipus", "recepta").put("accio", if (treu) "treu" else "posa"))
         prefs.edit().putString("pendents", llista.toString()).putString("agradades", nova.toString()).apply()
-        Toast.makeText(this, if (treu) "Ja no t'agrada. Torna a prémer ☰ per a més opcions." else "T'agrada: és a «Receptes que m'agraden». Torna a prémer ☰ per a més opcions.", Toast.LENGTH_LONG).show()
+        val mes = if (ambMenu) " Torna a prémer ☰ per a més opcions." else ""
+        Toast.makeText(this, (if (treu) "Ja no t'agrada." else "T'agrada: és a «Receptes que m'agraden».") + mes, Toast.LENGTH_LONG).show()
     }
 
     // Mira si la pàgina és una recepta (dades schema.org Recipe) i en treu el nom i la foto

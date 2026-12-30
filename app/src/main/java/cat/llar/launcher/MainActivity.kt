@@ -213,6 +213,14 @@ class MainActivity : Activity() {
         @JavascriptInterface
         fun casetaRatoli(si: Boolean) { Ratoli.caseta = si }
 
+        /** Proves: amb la sessió de la Maite, el cor del navegador desa la pàgina a les receptes; amb les altres, a les webs. */
+        @JavascriptInterface
+        fun corReceptes(si: Boolean) { Ratoli.corRecepta = si }
+
+        /** Proves: la fletxa, la caseta i el cor del navegador fan una botonera que es desplega amb el ratolí a sobre. */
+        @JavascriptInterface
+        fun botoneraRatoli(si: Boolean) { Ratoli.botonera = si }
+
         /** Còpia al mòbil: engega el servidor de casa amb les dades i torna l'adreça i el codi QR. */
         @JavascriptInterface
         fun copiaEngega(json: String): String {
