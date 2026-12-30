@@ -62,6 +62,13 @@ body{display:flex;flex-direction:column;padding:4.2vw 5vw 3vw;position:relative}
 .raj:focus,.raj.focus{transform:scale(1.07);border-color:var(--focus);background:rgba(255,255,255,.18);
   box-shadow:0 1.4vw 3vw rgba(0,0,0,.45)}
 .raj.falta{opacity:.45}
+/* Proves: a l'inici, la selecció només es veu amb el comandament o amb el ratolí a sobre (body.sense-foc l'amaga) */
+body.sense-foc #graella .raj.focus,body.sense-foc #graella .raj:focus{transform:none!important;box-shadow:none!important;outline:none!important}
+body.sense-foc #graella.i2 .i2-b.focus{--c:#24407e!important}
+body.sense-foc #graella.i2 .i2-pet.focus,body.sense-foc #graella.i2 .i2-rb.focus{background:rgba(255,255,255,.08)!important}
+body.sense-foc #graella.i2 .i2-eina.focus{background:rgba(255,255,255,.1)!important;color:var(--suau)!important}
+body.sense-foc .raj.peu-cfg.focus,body.sense-foc .raj.peu-cfg:focus{background:rgba(255,255,255,.1)!important;box-shadow:none!important;transform:none!important}
+body.sense-foc .raj.peu-cfg.focus svg,body.sense-foc .raj.peu-cfg:focus svg,body.sense-foc .raj.peu-cfg.focus svg *,body.sense-foc .raj.peu-cfg:focus svg *{fill:var(--suau)!important}
 /* Proves: l'engranatge de Configuració, petit, al peu, després de la versió */
 .raj.peu-cfg{display:inline-flex;align-items:center;justify-content:center;width:2.4vw;height:2.4vw;min-height:0;padding:0;margin:0 0 0 .9vw;border:0;border-radius:50%;background:rgba(255,255,255,.1);vertical-align:middle;box-shadow:none;transform:none}
 .raj.peu-cfg svg{width:1.4vw;height:1.4vw;fill:var(--suau);display:block}
@@ -1421,7 +1428,9 @@ function darrer(tipus){
   var u = llegeix("us-" + tipus, {}), k = Object.keys(u).sort(function(a, b){ return (u[b].t||0) - (u[a].t||0); });
   return k.map(function(c){ return {clau:c, u:u[c]}; });
 }
+var TECLA_FOC = false;   // Proves: s'ha fet servir el comandament (la selecció es veu)
 function pintaInici2(cfg){
+  if (PROVES && !TECLA_FOC) document.body.classList.add("sense-foc");
   var g = $("graella"); g.className = "graella i2"; g.innerHTML = "";
   var per = {}; (cfg.rajoles || []).forEach(function(r){ per[r.id] = r; });
   if (BATUTS_ON) per.batuts = {id:"batuts", nom:"Batuts", tipus:"batuts", icona:"batut", color:"#d6409f", descripcio:"De les webs de receptes"};
@@ -5474,11 +5483,13 @@ if (NOU) (function(){
     var ara = Date.now(); if (ara - tFoc < 60) return; tFoc = ara;
     var els = focusables(), e = t;
     while (e && e !== document.body) {
-      if (els.indexOf(e) >= 0) { if (e !== ACT && e.tagName !== "INPUT") { RATOLI_FOC = Date.now(); posa(e); } return; }
+      if (els.indexOf(e) >= 0) { if (PROVES) document.body.classList.remove("sense-foc"); if (e !== ACT && e.tagName !== "INPUT") { RATOLI_FOC = Date.now(); posa(e); } return; }
       e = e.parentNode;
     }
+    if (PROVES) { document.body.classList.add("sense-foc"); TECLA_FOC = false; }   // el ratolí no és sobre cap botó: no es veu cap selecció
   }, true);
-  document.addEventListener("keydown", function(){ if (document.body.classList.contains("ratoli")) { document.body.classList.remove("ratoli"); FILA = null; posaFletxes(); } }, true);
+  document.addEventListener("mouseout", function(ev){ if (PROVES && !ev.relatedTarget && document.body.classList.contains("ratoli")) { document.body.classList.add("sense-foc"); TECLA_FOC = false; } }, true);
+  document.addEventListener("keydown", function(){ if (PROVES) { document.body.classList.remove("sense-foc"); TECLA_FOC = true; } if (document.body.classList.contains("ratoli")) { document.body.classList.remove("ratoli"); FILA = null; posaFletxes(); } }, true);
   document.addEventListener("scroll", function(){ if (FILA) posaFletxes(); }, true);
   // Mode cuina: clics als botons, al cronòmetre i a «Enrere per sortir»; la rodeta passa els passos
   $("mcu").addEventListener("click", function(ev){
