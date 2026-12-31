@@ -393,6 +393,14 @@ body.nou #pcar #car-cerca-lloc{display:none}
 .ct.tv .im .ac.lgm svg,.ac.lgm svg{width:4.6vw!important;height:auto!important;fill:none!important;display:block}
 .tv-pant .ac.lgm{left:1.4vw;top:1.2vw}.tv-pant .ac.lgm svg{width:8vw!important}
 #fin .fin-foto .ac.lgm svg{width:7vw!important}
+/* Proves: Música (portades de Spotify) */
+.ct.tv.mus .im{background:#121212}
+.ct.tv.mus .im .ac svg{fill:#1db954}
+.ct.tv.mus.car-lupa2 .im{background:#1db954}
+.mus-fons{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(1vw) brightness(.5);transform:scale(1.25)}
+.mus-port{position:absolute;top:8%;bottom:8%;left:50%;height:84%;width:auto;aspect-ratio:1/1;transform:translateX(-50%);border-radius:.4vw;box-shadow:0 .4vw 1.2vw rgba(0,0,0,.55);object-fit:cover}
+.tv-pant.mus-pant{background:#121212;display:flex;align-items:center;justify-content:center}
+.tv-pant.mus-pant .ac svg{width:6vw;height:6vw;fill:#1db954}
 /* Proves: botó de Spotify sota l'hora */
 .cap-inici{position:relative}body.nou .pc-cap.cap-inici{z-index:3} /* per damunt de la graella: el botó de Spotify ha de rebre el clic del ratolí */
 .spot{display:none;position:absolute;right:0;top:calc(100% + .7vw);align-items:center;gap:.45vw;height:2.3vw;padding:0 .95vw 0 .7vw;border-radius:1.15vw;background:#1db954;color:#fff;font-size:1.05vw;font-weight:600;border:.18vw solid transparent;z-index:2;white-space:nowrap}
@@ -1355,7 +1363,7 @@ var L = REAL ? window.Llancador : {
     {nom:"Silk",paquet:"g"},{nom:"Spotify",paquet:"h"},{nom:"3Cat",paquet:"i"},{nom:"YouTube",paquet:"j"}]); },
   estaInstallat: function(){ return true; },
   codiVersio: function(){ return 1; },
-  mostraTeclat: function(){}, amagaTeclat: function(){}, spotify: function(){ return "com.spotify.tv.android"; }, musicaSona: function(){ return false; },
+  mostraTeclat: function(){}, amagaTeclat: function(){}, spotify: function(){ return "com.spotify.tv.android"; }, spotifyEngega: function(u){ console.log("spotifyEngega " + u); return true; }, musicaSona: function(){ return false; },
   baixaTextUA: function(u, clau){ fetch(u).then(function(r){ if (!r.ok) throw 0; return r.text(); }).then(function(t){ window.textRemot(clau, t); }).catch(function(){ window.textRemot(clau, null); }); },
   baixaText: function(u, clau){
     function prova(url, seg){ fetch(url).then(function(r){ if(!r.ok) throw 0; return r.text(); })
@@ -1395,7 +1403,7 @@ var SESSIONS = [
   {id:"arnau", nom:"Arnau", c:"#46a758", sense:[]}
 ];
 var CLAUS_PERSONALS = ["fons", "webs", "ultima", "ultima-proves", "us-apps", "us-webs", "fav-apps", "fav-webs", "us-canals", "fav-canals",
-  "us-receptes", "fav-receptes", "rec-extres", "cerques", "cerques-rec", "cerques-web", "personal-tria", "botons-amagats", "noticies-temes", "videos-temes", "skin-inici", "inici-mostra", "consells-vistos", "inici-video-mut"];
+  "us-receptes", "fav-receptes", "rec-extres", "cerques", "cerques-rec", "cerques-web", "personal-tria", "botons-amagats", "noticies-temes", "videos-temes", "skin-inici", "inici-mostra", "consells-vistos", "inici-video-mut", "musica", "us-musica"];
 var LS = (function(){
   var g = Storage.prototype.getItem, s = Storage.prototype.setItem, r = Storage.prototype.removeItem;
   return {get: function(k){ return g.call(localStorage, k); }, set: function(k, v){ s.call(localStorage, k, v); }, treu: function(k){ r.call(localStorage, k); }};
@@ -1410,6 +1418,8 @@ var SESSIO = (function(){
   return x;
 })();
 function prefixSessio(id){ return id === "maite" ? "" : "s." + id + "."; }
+// Proves: pantalla «Música» (triar llistes de Spotify sense veure l'aplicació de Spotify)
+var MUS_ON = (function(){ try { return PROVES && !!(L.spotify && L.spotify()); } catch(e){ return false; } })();
 function teSeccio(nom){ return SESSIO.sense.indexOf(nom) < 0; }
 function canviaSessio(id){ try { LS.set("sessio", id); sessionStorage.setItem("sessio", id); } catch(e){} location.reload(); }
 // En encendre la tele, maite TV torna a la Maite (ho diu la part nativa)
@@ -1427,7 +1437,7 @@ window.alEncendre = function(){ if (SESSIO.id !== "maite") canviaSessio("maite")
 
 /* ---------- Preferències: còpia a la memòria del Fire TV (no es perden si es desinstal·la Cuina) ---------- */
 (function(){
-  var CLAUS = ["fons", "webs", "ultima", "tele-hdmi", "canals", "us-apps", "us-webs", "fav-apps", "fav-webs", "us-canals", "fav-canals", "us-receptes", "fav-receptes", "rec-extres", "cerques-rec", "cerques-web"], tDesa = null, desant = false;
+  var CLAUS = ["fons", "webs", "ultima", "tele-hdmi", "canals", "us-apps", "us-webs", "fav-apps", "fav-webs", "us-canals", "fav-canals", "us-receptes", "fav-receptes", "rec-extres", "cerques-rec", "cerques-web", "musica", "us-musica", "musica-casa"], tDesa = null, desant = false;
   // Totes les claus de totes les sessions, tal com són guardades (la còpia porta les dades de tothom)
   var TOTES = CLAUS.slice();
   SESSIONS.forEach(function(o){ var px = prefixSessio(o.id); if (px) CLAUS_PERSONALS.forEach(function(k){ TOTES.push(px + k); }); });
@@ -1578,6 +1588,7 @@ function botonsInici(){
     {id:"personal", nom:SESSIO.nom, ic:"persona", c:SESSIO.c, on:"Les teves coses i el Radar"},
     NOTI_ON ? {id:"noticies", nom:"Notícies", ic:"noticies", c:"#0e8a7e", on:"Les dels teus temes, en carrusel"} : null,
     VID_ON ? {id:"videos", nom:"Vídeos", ic:"video", c:"#c2410c", on:"Els dels teus temes i canals, en carrusel"} : null,
+    MUS_ON ? {id:"musica", nom:"Música", ic:"musica", c:"#1db954", on:"Les vostres llistes de Spotify"} : null,
     {id:"apps", nom:"Aplicacions", ic:"apps", c:"#46a758", on:"El botó petit del peu, al costat de la configuració"},
     {id:"carrusel", nom:"Carrusel", ic:"diapos", c:"#f2a93b", on:"El botó petit del peu que passa receptes o el Radar"});
   return b.filter(Boolean);
@@ -1603,6 +1614,7 @@ function pintaInici2(cfg){
   if (NOU) RAJ.push({id:"personal", nom:SESSIO.nom, tipus:"personal", icona:"persona", color:SESSIO.c, descripcio:"Les teves coses i el Radar"});
   if (NOTI_ON) RAJ.push({id:"noticies", nom:"Notícies", tipus:"noticies", icona:"noticies", color:"#0e8a7e", descripcio:"Les dels teus temes"});
   if (VID_ON) RAJ.push({id:"videos", nom:"Vídeos", tipus:"videos", icona:"video", color:"#c2410c", descripcio:"Dels teus temes i canals"});
+  if (MUS_ON) RAJ.push({id:"musica", nom:"Música", tipus:"musica", icona:"musica", color:"#1db954", descripcio:"Les vostres llistes de Spotify"});
   // Proves: cada usuari tria quins botons de l'inici es veuen (Configuració > Botons de l'inici). Les funcions hi continuen sent.
   RAJ = RAJ.filter(function(r){ return !botoAmagat(r.id); });
   var cfgI = (cfg.rajoles || []).filter(function(r){ return r.tipus === "ajustos"; })[0] || {id:"configuracio", nom:"Configuració", tipus:"ajustos"};
@@ -1928,6 +1940,7 @@ function obre(i){
   if (r.tipus==="personal") { obrePersonal(); return; }
   if (r.tipus==="noticies") { obreCarruselNoticies(); return; }
   if (r.tipus==="videos") { obreCarruselVideos(); return; }
+  if (r.tipus==="musica") { obreCar("musica"); return; }
   if (NOU && r.tipus==="tele") { obreCar("canals"); return; }
   if (NOU && r.tipus==="webs") { recullPendents(); obreCar("webs"); return; }
   if (r.tipus==="app") { if (r.paquets && r.paquets[0]) anota("apps", r.paquets[0], r.nom); L.obreApp(JSON.stringify(r.paquets||[])); }
@@ -2757,7 +2770,7 @@ function pintaMevesWebs(focusIdx){
 }
 function obreWebs(){ recullPendents(); MOU = -1; $("pwebs").classList.add("obert"); pintaMevesWebs(0); }
 function tancaWebs(){
-  if ($("pwebs2").classList.contains("obert") && CAR === "receptes") { $("pwebs2").classList.remove("obert"); HEROI = null; pintaCar(); return true; }
+  if ($("pwebs2").classList.contains("obert") && (CAR === "receptes" || CAR === "musica")) { $("pwebs2").classList.remove("obert"); HEROI = null; pintaCar(); return true; }
   if ($("pwebs2").classList.contains("obert")) {
     if (L.amagaTeclat) L.amagaTeclat();
     $("pwebs2").classList.remove("obert"); pintaMevesWebs(9999); return true;
@@ -2860,6 +2873,13 @@ function recullPendents(){
     if (NOU) setTimeout(completaFotos, 500);
     if (CAR === "receptes" && $("pcar").classList.contains("obert")) { HEROI = null; pintaCar(); }
   }
+  var mus = p.filter(function(x){ return !!musicaDeUrl(x.url); }); p = p.filter(function(x){ return !musicaDeUrl(x.url); });
+  if (mus.length) {
+    var mm = llistaMusica("musica");
+    mus.forEach(function(x){ var m = musicaDeUrl(x.url); if (!mm.some(function(y){ return y.uri === m.uri; })) mm.unshift({uri:m.uri, nom:netaNomSpotify(x.nom)}); });
+    desaMusica("musica", mm);
+    if (CAR === "musica" && $("pcar").classList.contains("obert")) { HEROI = null; pintaCar(); }
+  }
   if (!p.length) return;
   var w = mevesWebs(), urls = w.map(function(x){ return x.url; });
   p.forEach(function(x){ if (x.url && urls.indexOf(x.url) < 0) { w.push({nom: x.nom || domini(x.url), url: x.url}); urls.push(x.url); } });
@@ -2902,6 +2922,7 @@ function alFocus(el){
   if (el && cf3Actiu() && $("pcar").classList.contains("obert")) { alFocusCfg3(el); return; }
   if (el && CAR === "config" && $("pcar").classList.contains("obert")) { alFocusConfig(el); return; }
   if (el && CAR === "personal" && $("pcar").classList.contains("obert")) { alFocusPersonal(el); return; }
+  if (el && CAR === "musica" && $("pcar").classList.contains("obert")) { alFocusMusica(el); return; }
   if (!el || !el.classList.contains("ct") || CAR !== "webs" || !$("pcar").classList.contains("obert")) return;
   var clau = el.dataset.clau || ""; if (clau === HEROI) return; HEROI = clau;
   var h = $("car-heroi"), aj = '<div class="hr-aj"><b>OK</b> obre · <b>☰</b> preferides i opcions</div>';
@@ -2927,6 +2948,7 @@ function elementsCar(){
   if (CAR === "receptes") return elementsReceptes();
   if (CAR === "config") return elementsConfig();
   if (CAR === "personal") return elementsPersonal();
+  if (CAR === "musica") return elementsMusica();
   if (CAR === "apps") {
     var a = []; try { a = JSON.parse(L.apps()); } catch(e){}
     return a.map(function(x){ return {clau:x.paquet, nom:x.nom}; });
@@ -2940,6 +2962,7 @@ function targetaCar(x, fila){
   if (CAR === "receptes") return targetaRecepta(x, fila);
   if (CAR === "config") return targetaConfig(x, fila);
   if (CAR === "personal") return targetaPersonal(x, fila);
+  if (CAR === "musica") return targetaMusica(x, fila);
   var el = document.createElement("div"); el.className = "ct"; el.tabIndex = 0; el.dataset.clau = x.clau; el.dataset.fila = fila;
   if (preferides(CAR).indexOf(x.clau) >= 0) el.classList.add("fav");
   if (CAR === "apps") {
@@ -2971,7 +2994,7 @@ function pintaCar(){
   var fav = preferides(CAR).filter(function(k){ return per[k]; }).map(function(k){ return per[k]; });
   var darreres = amb.slice().sort(function(a, b){ return (us[b].t||0) - (us[a].t||0); }).slice(0, 12).map(function(k){ return per[k]; });
   var mes = amb.slice().sort(function(a, b){ return (us[b].n||0) - (us[a].n||0) || (us[b].t||0) - (us[a].t||0); }).slice(0, 12).map(function(k){ return per[k]; });
-  var files = CAR === "canals" ? filesCanals(tots, fav, darreres, mes) : CAR === "fons" ? filesFons(tots) : CAR === "receptes" ? filesReceptes(tots, fav, darreres) : CAR === "config" ? filesConfig(tots) : CAR === "personal" ? filesPersonal(tots) : [
+  var files = CAR === "canals" ? filesCanals(tots, fav, darreres, mes) : CAR === "fons" ? filesFons(tots) : CAR === "receptes" ? filesReceptes(tots, fav, darreres) : CAR === "config" ? filesConfig(tots) : CAR === "personal" ? filesPersonal(tots) : CAR === "musica" ? filesMusica(tots) : [
     {id:"fav", ic: NOU ? "cor" : "estrella", c: NOU ? "var(--cor)" : "#f2a93b", tit: CAR === "webs" && NOU ? "Webs favorites" : "Preferides", sub: fav.length ? "les que tries tu" : "", el: fav,
      buit: "Encara no n'hi ha. Ves a qualsevol " + (CAR === "apps" ? "aplicació" : "web") + " d'aquí sota i prem ☰ (el botó de les tres ratlles) per posar-la aquí."},
     {id:"dar", ic:"rellotge", c:"#3e9bf0", tit: CAR === "webs" && NOU ? "Consultades darrerament" : "Fetes servir darrerament", el: darreres, buit: "Quan n'obris alguna des de maite TV, sortirà aquí."},
@@ -3052,11 +3075,12 @@ function obreCar(tipus, bat){
   if (tipus === "config" && PROVES) $("car-cos").innerHTML = "";
   if (PROVES) setTimeout(function(){ if (CAR === tipus && $("pcar").classList.contains("obert")) consell(tipus === "receptes" && MODE_BAT ? "batuts" : tipus); }, 1200);
   CAR = tipus; ACT = null; CAR_ACT = null; HEROI = null; ENTRADA = true;
-  $("car-titol").textContent = tipus === "apps" ? "Aplicacions" : tipus === "canals" ? "TeleMaite" : tipus === "fons" ? "Fons de pantalla" : tipus === "receptes" ? "Receptes" : tipus === "config" ? "Configuració" : tipus === "personal" ? "Les coses de " + SESSIO.nom : NOU ? "Internet" : "Les meves webs";
+  $("car-titol").textContent = tipus === "apps" ? "Aplicacions" : tipus === "canals" ? "TeleMaite" : tipus === "fons" ? "Fons de pantalla" : tipus === "receptes" ? "Receptes" : tipus === "config" ? "Configuració" : tipus === "personal" ? "Les coses de " + SESSIO.nom : tipus === "musica" ? "Música" : NOU ? "Internet" : "Les meves webs";
   if (tipus === "canals") obreCanalsProves();
+  if (tipus === "musica") recullPendents();
   if (tipus === "receptes" && NOU) setTimeout(completaFotos, 1500);
   var pp = $("pcar").querySelector(".pc-peu span");
-  if (pp) pp.innerHTML = '<b>Fletxes</b> per moure\'t · <b>OK</b> per obrir · <b>☰</b> ' + (tipus === "receptes" && NOU ? "m'agrada" : tipus === "personal" ? "m'interessa" : "opcions") + ' · <b>Enrere</b> per tornar';
+  if (pp) pp.innerHTML = '<b>Fletxes</b> per moure\'t · <b>OK</b> per obrir · <b>☰</b> ' + (tipus === "receptes" && NOU ? "m'agrada" : tipus === "personal" ? "m'interessa" : tipus === "musica" ? "desa-la o treu-la" : "opcions") + ' · <b>Enrere</b> per tornar';
   var bo = $("pcar").querySelector('.pc-bt[data-r="menu"] span'); if (bo) bo.textContent = tipus === "receptes" && NOU ? "M'agrada" : tipus === "personal" ? "M'interessa" : "Opcions";
   $("car-ajuda").innerHTML = 'OK obre. Prem <b>☰</b> (el botó de les tres ratlles) per posar-la o treure-la de les preferides' + (tipus === "webs" ? ", o per canviar-li el nom o esborrar-la." : ".");
   if (tipus === "receptes" && NOU) $("car-ajuda").innerHTML = 'OK obre la recepta. Prem <b>☰</b> (el botó de les tres ratlles) per omplir o buidar-ne el cor.';
@@ -3089,6 +3113,7 @@ function menuCar(el){
   CAR_ACT = el;
   var clau = el.dataset.clau; if (!clau || clau === "+afegeix") return;
   if (CAR === "personal") { menuPersonal(el); return; }
+  if (CAR === "musica") { menuMusica(el); return; }
   if (CAR === "fons" || CAR === "config") return;
   if (CAR === "receptes" && NOU) {
     if (clau.indexOf("acc:") === 0) return;
@@ -4277,9 +4302,9 @@ function guiaLlista(){
     {id:"personal", nom:"El meu espai", ic:"persona", c:SESSIO.c, curt:"El Radar i el que t'envies des del mòbil", obre:function(){ obrePersonal(); },
      per:"Les coses de cada persona: el que ha trobat el Radar (feines, viatges, ofertes) i el que t'envies des del mòbil.",
      passos:["Obre el botó amb el teu nom des de l'inici.", "Amb les fletxes passes les ofertes del Radar.", "<b>☰</b> marca una oferta com a «m'interessa».", "La primera vegada, el mòbil s'aparella amb el codi que surt a la pantalla."]},
-    {id:"musica", nom:"Música", ic:"musica", c:"#1db954", curt:"Spotify i com s'atura sola", obre:null,
-     per:"Escoltar Spotify a la tele. maite TV ho sap i atura els vídeos amb so mentre sona.",
-     passos:["Posa música des de l'aplicació Spotify (o des del mòbil, amb Spotify Connect).", "A dalt de l'inici surt el botó verd de Spotify.", "<b>OK</b> sobre aquest botó posa la música en pausa o la torna a engegar."]},
+    {id:"musica", nom:"Música", ic:"musica", c:"#1db954", curt:"Les vostres llistes de Spotify, sense obrir Spotify", obre: MUS_ON ? function(){ obreCar("musica"); } : null,
+     per:"Triar què sona a Spotify des de maite TV: llistes, àlbums i cançons amb la portada. La música sona de fons i maite TV es queda al davant.",
+     passos:["Obre el botó <b>Música</b> de l'inici i tria una llista: <b>OK</b> la fa sonar.", "Per afegir-ne: «Busca a Spotify», troba la llista o l'àlbum i prem el cor (o <b>☰</b> i «Desa»). Surt a «Les meves».", "<b>☰</b> sobre una llista la desa a les teves o a les de casa, o la treu.", "A dalt de l'inici, el botó verd posa la música en pausa o la torna a engegar."]},
     {id:"apps", nom:"Aplicacions", ic:"apps", c:"#46a758", curt:"Totes les aplicacions del Fire TV", obre:function(){ obreCar("apps"); },
      per:"Obrir qualsevol aplicació instal·lada al Fire TV.", passos:["Prem la icona petita de les aplicacions, al peu de l'inici.", "Tria l'aplicació i <b>OK</b>.", "<b>☰</b> la posa a les preferides, que surten primer."]},
     {id:"comandament", nom:"El comandament", ic:"comand", c:"#8b95a1", curt:"Què fa cada botó del comandament", obre:null,
@@ -6073,6 +6098,133 @@ function obreTeclat(el){
   el.focus();
   if (!NOU && L.mostraTeclat) L.mostraTeclat();
 }
+/* ---------- Proves: «Música», les llistes de Spotify triades des de maite TV ----------
+   La música sona a l'aplicació de Spotify del Fire TV, de fons; aquí només es tria què sona.
+   Portada i nom: el servei públic d'enllaços de Spotify (oEmbed), sense compte ni clau. */
+var MUS_TIPUS = {playlist:"Llista", album:"Àlbum", track:"Cançó", artist:"Artista", show:"Pòdcast", episode:"Episodi"};
+var MUS_META = null, MUS_DEMANA = {};
+function musicaDeUrl(u){
+  var m = /^https?:\/\/open\.spotify\.com\/(?:intl-[a-z-]+\/)?(?:embed\/)?(playlist|album|track|artist|show|episode)\/([A-Za-z0-9]{10,})/.exec(u || "");
+  if (m) return {tipus:m[1], id:m[2], uri:"spotify:" + m[1] + ":" + m[2]};
+  m = /^spotify:(playlist|album|track|artist|show|episode):([A-Za-z0-9]{10,})$/.exec((u || "").trim());
+  return m ? {tipus:m[1], id:m[2], uri:m[0]} : null;
+}
+function netaNomSpotify(n){ return String(n || "").replace(/\s*[|\-–]\s*Spotify\s*$/i, "").replace(/\s*-\s*(playlist|album|song|single|EP)\s+(by|de|per)\s.*$/i, "").trim().slice(0, 60); }
+function llistaMusica(k){ var a = llegeix(k, []); return Array.isArray(a) ? a.filter(function(x){ return x && musicaDeUrl(x.uri); }) : []; }
+function desaMusica(k, a){ try { localStorage.setItem(k, JSON.stringify(a)); } catch(e){} }
+function metaMusica(){ if (!MUS_META) MUS_META = llegeix("musica-meta", {}); return MUS_META; }
+function demanaMeta(uri){
+  var m = musicaDeUrl(uri); if (!m || MUS_DEMANA[uri]) return;
+  var c = metaMusica()[uri]; if (c && c.img && Date.now() - (c.t || 0) < 14 * 86400000) return;
+  if (!window.fetch) return;
+  MUS_DEMANA[uri] = 1;
+  fetch("https://open.spotify.com/oembed?url=" + encodeURIComponent("https://open.spotify.com/" + m.tipus + "/" + m.id)).then(function(r){ return r.ok ? r.json() : null; }).then(function(j){
+    if (!j) return;
+    var mm = metaMusica(); mm[uri] = {nom: netaNomSpotify(j.title), img: j.thumbnail_url || "", t: Date.now()};
+    try { localStorage.setItem("musica-meta", JSON.stringify(mm)); } catch(e){}
+    if (CAR !== "musica" || !$("pcar").classList.contains("obert")) return;
+    Array.prototype.forEach.call(document.querySelectorAll('#car-cos .ct.mus[data-clau="' + uri + '"]'), function(e){ omplePortada(e, uri); });
+    if (HEROI === uri && ACT) { HEROI = null; alFocusMusica(ACT); }
+  }).catch(function(){}).then(function(){ delete MUS_DEMANA[uri]; });
+}
+function dadesMusica(x){
+  var m = musicaDeUrl(x.uri) || {}, me = metaMusica()[x.uri] || {};
+  return {nom: me.nom || x.nom || (MUS_TIPUS[m.tipus] || "Música") + " de Spotify", img: me.img || "", tipus: MUS_TIPUS[m.tipus] || "Música", t: m.tipus};
+}
+function elementsMusica(){
+  var e = [], vist = {};
+  function afegeix(x, on){ var k = on + "|" + x.uri; if (vist[k]) return; vist[k] = 1; e.push({clau:x.uri, uri:x.uri, nom:x.nom || "", on:on}); }
+  llistaMusica("musica").forEach(function(x){ afegeix(x, "meves"); });
+  llistaMusica("musica-casa").forEach(function(x){ afegeix(x, "casa"); });
+  LLISTES_SPOTIFY.forEach(function(id){ afegeix({uri:"spotify:playlist:" + id}, "cuina"); });
+  return e;
+}
+function filesMusica(tots){
+  var per = {}; tots.forEach(function(x){ if (!per[x.clau]) per[x.clau] = x; });
+  var us = llegeix("us-musica", {}), dar = Object.keys(us).filter(function(k){ return musicaDeUrl(k); })
+    .sort(function(a, b){ return (us[b].t || 0) - (us[a].t || 0); }).slice(0, 12)
+    .map(function(k){ return per[k] || {clau:k, uri:k, nom:us[k].nom || "", on:"dar"}; });
+  var cerca = targetaMusica({clau:"acc:cerca-mus", nom:"Busca a Spotify", acc:true}, "dar");
+  var de = function(on){ return tots.filter(function(x){ return x.on === on; }); };
+  return [
+    {id:"dar", ic:"rellotge", c:"#1db954", tit:"Escoltades darrerament", el: dar, extra: cerca, primer: true},
+    {id:"meves", ic:"cor", c:"var(--cor)", tit:"Les de " + SESSIO.nom, sub: de("meves").length ? "les que has desat tu" : "", el: de("meves"),
+     buit:"Encara cap. Prem «Busca a Spotify», troba una llista o un àlbum i prem el cor: sortirà aquí."},
+    {id:"casa", ic:"casa", c:"#3e9bf0", tit:"Les de casa", sub: de("casa").length ? "les veu tothom" : "", el: de("casa"),
+     buit:"Les que poseu aquí les veu tothom. Prem ☰ sobre qualsevol llista per posar-la a «Les de casa»."},
+    {id:"cuina", ic:"musica", c:"#f2a93b", tit:"Per cuinar i per estar tranquils", sub:"llistes de Spotify", el: de("cuina")}
+  ];
+}
+function omplePortada(el, uri){
+  var g = dadesMusica({uri:uri, nom:""}), im = el.querySelector(".im"); if (!im || !g.img) return;
+  im.innerHTML = '<img class="mus-fons" alt="" src="' + esc(g.img) + '"><img class="mus-port" alt="" src="' + esc(g.img) + '">';
+  im.classList.add("amb");
+  var nm = el.querySelector(".tx .nm"); if (nm) nm.textContent = g.nom;
+}
+function targetaMusica(x, fila){
+  var el = document.createElement("div"); el.className = "ct tv mus"; el.tabIndex = 0; el.dataset.clau = x.clau; el.dataset.fila = fila;
+  if (x.acc) {
+    el.classList.add("car-lupa2"); el.id = "mus-lupa";
+    el.innerHTML = '<div class="im">' + IC.cerca + '<span>' + esc(x.nom) + '</span></div>';
+    el.addEventListener("click", function(){ avisa("Busca la llista o l'àlbum i prem el cor per desar-lo a Música", 5000); obreUrl("https://open.spotify.com/search"); });
+    return el;
+  }
+  var g = dadesMusica(x), meva = llistaMusica("musica").some(function(y){ return y.uri === x.uri; });
+  el.innerHTML = '<div class="im"><span class="ac">' + IC.musica + '</span></div><div class="tx"><div class="nm">' + esc(g.nom) + '</div></div>' +
+    (meva ? '<span class="es">' + IC.cor + '</span>' : '');
+  if (meva) el.classList.add("fav", "amb-cor");
+  if (g.img) omplePortada(el, x.uri); else demanaMeta(x.uri);
+  el.addEventListener("click", function(){ posa(el); fesSonar(x.uri, g.nom); });
+  return el;
+}
+function fesSonar(uri, nom){
+  var g = dadesMusica({uri:uri, nom:nom});
+  if (!L.spotifyEngega) { avisa("Aquesta versió no pot posar música"); return; }
+  if (L.spotifyEngega(uri)) { anota("musica", uri, g.nom); avisa("Posant «" + g.nom + "»: tornaràs aquí sol", 4000); }
+  if ($("pcar").classList.contains("obert")) setTimeout(function(){ if (CAR === "musica") { HEROI = null; pintaCar(); } }, 900);
+}
+function alFocusMusica(el){
+  setTimeout(function(){
+    var fila = el.parentNode, tit = fila && fila.previousElementSibling, cos = $("car-cos");
+    if (tit && tit.classList.contains("car-tit") && cos.contains(tit) && !ratoliRecent()) cos.scrollTo({top: Math.max(0, tit.offsetTop - 4), behavior: "smooth"});
+  }, 0);
+  var clau = el.dataset ? el.dataset.clau || "" : ""; if (clau === HEROI) return; HEROI = clau;
+  var h = $("car-heroi");
+  if (!clau || clau.indexOf("acc:") === 0) {
+    $("car-llum").style.setProperty("--lc", "#1db954");
+    h.innerHTML = '<div class="tv-hr hr-anim"><div class="hr-tx"><div class="tv-gr">Música</div><div class="hr-nm">' + (clau ? 'Busca a Spotify' : 'Música de Spotify') + '</div>' +
+      '<div class="hr-dm">' + (clau ? 'S\'obre el cercador de Spotify al navegador. Quan trobis la llista, l\'àlbum o la cançó, prem el cor (o <b>☰</b> i «Desa») i sortirà a «Les de ' + esc(SESSIO.nom) + '».' : 'Tria una llista i prem OK: sona de fons i maite TV es queda al davant.') + '</div>' +
+      '<div class="hr-xips"><span>' + IC.cor + llistaMusica("musica").length + ' desades</span><span>' + IC.casa + llistaMusica("musica-casa").length + ' de casa</span></div></div>' +
+      '<div class="tv-pant rec-pant" style="--c:#1db954"><span class="ac">' + (clau ? IC.cerca : IC.musica) + '</span></div></div>';
+    return;
+  }
+  var x = {uri:clau, nom:""}; elementsMusica().forEach(function(e){ if (e.clau === clau && !x.on) x = e; });
+  var g = dadesMusica(x), u = llegeix("us-musica", {})[clau] || {};
+  var meva = llistaMusica("musica").some(function(y){ return y.uri === clau; }), casa = llistaMusica("musica-casa").some(function(y){ return y.uri === clau; });
+  $("car-llum").style.setProperty("--lc", "#1db954");
+  var xips = (u.t ? '<span>' + IC.rellotge + 'Posada ' + esc(quanFa(u.t)) + '</span>' : '') +
+    (u.n ? '<span>' + IC.grafic + u.n + (u.n === 1 ? ' vegada' : ' vegades') + '</span>' : '') +
+    (meva ? '<span class="cor-si">' + IC.cor + 'A les teves</span>' : '') + (casa ? '<span>' + IC.casa + 'De casa</span>' : '') +
+    '<span>Contingut de Spotify</span>';
+  h.innerHTML = '<div class="tv-hr hr-anim"><div class="hr-tx"><div class="tv-gr">Spotify · ' + esc(g.tipus) + '</div><div class="hr-nm">' + esc(g.nom) + '</div>' +
+    '<div class="hr-dm"><b>OK</b> la fa sonar de fons · <b>☰</b> ' + (meva ? 'la treu de les teves' : 'la desa') + ' o la posa a les de casa</div><div class="hr-xips">' + xips + '</div></div>' +
+    '<div class="tv-pant mus-pant">' + (g.img ? '<img class="mus-fons" alt="" src="' + esc(g.img) + '"><img class="mus-port" alt="" src="' + esc(g.img) + '">' : '<span class="ac">' + IC.musica + '</span>') + '</div></div>';
+  if (!g.img) demanaMeta(clau);
+}
+function menuMusica(el){
+  var clau = el.dataset.clau; if (!clau || clau.indexOf("acc:") === 0) return;
+  var g = dadesMusica({uri:clau, nom:""});
+  var meva = llistaMusica("musica").some(function(y){ return y.uri === clau; }), casa = llistaMusica("musica-casa").some(function(y){ return y.uri === clau; });
+  function canvia(k, si){ var a = llistaMusica(k).filter(function(y){ return y.uri !== clau; }); if (si) a.unshift({uri:clau, nom:g.nom}); desaMusica(k, a); }
+  var d = segona(g.nom, "Spotify · " + g.tipus);
+  d.appendChild(rajolaAccio("Fes-la sonar", "musica", "#1db954", function(){ tancaWebs(); fesSonar(clau, g.nom); }));
+  d.appendChild(rajolaAccio(meva ? "Treu-la de les teves" : "Desa-la", "cor", "var(--cor)", function(){
+    canvia("musica", !meva); avisa(meva ? "Treta de les teves" : "Desada a les teves"); tancaWebs(); }));
+  d.appendChild(rajolaAccio(casa ? "Treu-la de casa" : "Posa-la a casa", "casa", "#3e9bf0", function(){
+    canvia("musica-casa", !casa); avisa(casa ? "Treta de les de casa" : "Posada a les de casa: la veu tothom"); tancaWebs(); }));
+  posa(d.querySelector(".mw"));
+}
+
 /* ---------- Proves: Spotify, un botó petit sota l'hora ---------- */
 // Llistes de Spotify per sonar mentre cuines: se'n tria una a l'atzar
 var LLISTES_SPOTIFY = ["37i9dQZF1DX4sWSpwq3LiO","37i9dQZF1DWWQRwui0ExPn","37i9dQZF1DX4WYpdgoIcn6","37i9dQZF1DXbITWG1ZJKYt",

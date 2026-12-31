@@ -505,7 +505,7 @@ class NavegadorActivity : Activity() {
         val cor = if (agrada(url)) "Ja no m'agrada aquesta recepta" else "M'agrada aquesta recepta"
         AlertDialog.Builder(this)
             .setTitle(titol)
-            .setItems(arrayOf(cor, "Desa a les meves webs", "Mida de la lletra (ara ${lletra()} %)", "Marge a les vores (ara ${marge()} %)", "Torna a maite TV")) { _, quin ->
+            .setItems(arrayOf(cor, if (esMusica(url)) "Desa a «Música» de maite TV" else "Desa a les meves webs", "Mida de la lletra (ara ${lletra()} %)", "Marge a les vores (ara ${marge()} %)", "Torna a maite TV")) { _, quin ->
                 when (quin) {
                     0 -> web.evaluateJavascript(JS_RECEPTA) { res ->
                         var o = JSONObject()
@@ -529,7 +529,11 @@ class NavegadorActivity : Activity() {
         val url = web.url ?: return
         if (!url.startsWith("http")) return
         val titol = (web.title ?: "").ifBlank { android.net.Uri.parse(url).host ?: url }
-        if (Ratoli.corRecepta) {
+        if (esMusica(url)) {
+            // Una llista, un àlbum o una cançó de Spotify: va a «Música» (de qualsevol sessió), mai a les receptes
+            if (websDesades.contains(netaUrl(url))) Toast.makeText(this, "Ja és a «Música»", Toast.LENGTH_SHORT).show()
+            else { desaWeb(titol, url); websDesades.add(netaUrl(url)) }
+        } else if (Ratoli.corRecepta) {
             web.evaluateJavascript(JS_RECEPTA) { res ->
                 var o = JSONObject()
                 try { o = JSONObject(JSONArray("[$res]").getString(0)) } catch (e: Exception) {}
@@ -577,12 +581,15 @@ class NavegadorActivity : Activity() {
             "var t=document.querySelector('meta[property=\"og:title\"]');" +
             "return JSON.stringify({recepta:r,foto:f,nom:t?t.content:''});})()"
 
+    private fun esMusica(url: String) =
+        Regex("^https?://open\\.spotify\\.com/(intl-[a-z-]+/)?(playlist|album|track|artist|show|episode)/").containsMatchIn(url)
+
     private fun desaWeb(titol: String, url: String) {
         val prefs = getSharedPreferences("webs", Context.MODE_PRIVATE)
         val llista = try { JSONArray(prefs.getString("pendents", "[]")) } catch (e: Exception) { JSONArray() }
         llista.put(JSONObject().put("nom", titol.take(40)).put("url", url))
         prefs.edit().putString("pendents", llista.toString()).apply()
-        Toast.makeText(this, "Desada a «Les meves webs»", Toast.LENGTH_SHORT).show()
+        Toast.makeText(this, if (esMusica(url)) "Desada a «Música» de maite TV" else "Desada a «Les meves webs»", Toast.LENGTH_SHORT).show()
     }
 
     @Deprecated("Deprecated in Java")
