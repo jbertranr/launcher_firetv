@@ -940,6 +940,9 @@ body.nou.amb-foto .pc-cap{text-shadow:0 .12vw .5vw rgba(0,0,0,.55)}
 /* 1.52: la llista es mou amb la rodeta del ratolí (abans no es movia); barra fina perquè es vegi on ets */
 #prad .rd-llista{overflow-y:auto;overflow-x:hidden;gap:.55vw;scroll-behavior:smooth;padding-right:.6vw;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.3) transparent}
 #prad .rd-llista::-webkit-scrollbar{width:.45vw}#prad .rd-llista::-webkit-scrollbar-thumb{background:rgba(255,255,255,.3);border-radius:.3vw}#prad .rd-llista::-webkit-scrollbar-track{background:transparent}
+#prad .rd-dia{flex:none;display:flex;align-items:baseline;gap:1vw;padding:.7vw .3vw .1vw;font-size:1.15vw;font-weight:700;color:#fff}
+#prad .rd-dia:first-child{padding-top:0}
+#prad .rd-dia span{font-size:.95vw;font-weight:400;color:#9aa6bf}
 #prad .rd-it{flex:none;display:flex;gap:1vw;align-items:flex-start;padding:.9vw 1.2vw;border-radius:1vw;background:rgba(255,255,255,.045);border:.15vw solid transparent;cursor:pointer}
 #prad .rd-it .bar{width:.32vw;align-self:stretch;border-radius:.2vw;background:var(--c);flex:none}
 #prad .rd-it .tx{flex:1;min-width:0}
@@ -1798,7 +1801,7 @@ function columnaRadarSkin2(g){
     var tots = (RADAR.dades && RADAR.dades.items || []).filter(function(o){ return o && o.estat !== "DESCARTADA"; });
     var ints = im.slice(0, 2);
     var noves = tots.filter(function(o){ return ints.indexOf(o) < 0; }).sort(function(a, b){
-      return String(b.deteccio || "").localeCompare(String(a.deteccio || "")); }).slice(0, 8 - ints.length);
+      return dataOrdre(b).localeCompare(dataOrdre(a)); }).slice(0, 8 - ints.length);
     llista = noves.concat(ints); nInt = ints.length;
   }
   if (llista.length) {
@@ -3753,16 +3756,24 @@ function esNova(o){ var d = diesFins(o.deteccio); return d !== null && d >= -7; 
 /* Proves: un viatge recollit fa 2 dies o més és històric (el preu pot haver canviat): no passa al davant */
 function esHistoric(o){ if (!NOU || !o || o.modul !== "Viatges") return false; var d = diesFins(o.deteccio); return d !== null && d <= -2; }
 // Quant fa que el Radar ho va detectar per primera vegada (el Radar només en guarda el dia, no l'hora)
-function faDetectat(o){ var d = diesFins(o && o.deteccio); if (d === null) return ""; d = -d; return d <= 0 ? "avui" : d === 1 ? "ahir" : "fa " + d + " dies"; }
+function faDetectat(o){ return faDies(o && o.deteccio); }
+function faDies(iso){ var d = diesFins(iso); if (d === null) return ""; d = -d; return d <= 0 ? "avui" : d === 1 ? "ahir" : "fa " + d + " dies"; }
+// 1.53: els cotxes, les furgonetes i la formació no tenen data de detecció al Radar (els seus fulls no en tenen la columna);
+// en aquests casos es fa servir el dia que el Radar va revisar l'anunci per darrera vegada (camp «Verificada»).
+function isoDe(t){ t = String(t || ""); var m = /(\d{2})\/(\d{2})\/(\d{4})/.exec(t); if (m) return m[3] + "-" + m[2] + "-" + m[1]; m = /^(\d{4}-\d{2}-\d{2})/.exec(t); return m ? m[1] : ""; }
+function revisatIso(o){ return o && !o.deteccio ? isoDe(campOf(o, ["Verificada"])) : ""; }
+function faRevisat(o){ return faDies(revisatIso(o)); }
+function dataOrdre(o){ return (o && o.deteccio) || revisatIso(o) || ""; }
+function quanRadar(o){ var fd = faDetectat(o); if (fd) return "Detectat " + fd; var fr = faRevisat(o); return fr ? "Revisat " + fr : ""; }
 function dataDia(t){ var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(t || ""); return m ? m[3] + "/" + m[2] + "/" + m[1].slice(2) : String(t || ""); }
 // La línia de sota de cada oferta a l'inici. Proves: el que no se sap («sense termini», «no indicat») no hi surt;
 // als cotxes, viatges i la resta que no són feines, el dia que es va recollir.
 function liniaRadarInici(o){
   var xs = xifresOferta(o);
   if (!NOU) return xs[0] ? xs[0].e + ": " + xs[0].v : "";
-  xs = xs.filter(function(f){ return f.e !== "Detectat" && f.v && !/^sense |no indicat|no indicad/.test(f.v); });
+  xs = xs.filter(function(f){ return f.e !== "Detectat" && f.e !== "Revisat" && f.v && !/^sense |no indicat|no indicad/.test(f.v); });
   var out = []; if (xs[0]) out.push(xs[0].e + ": " + xs[0].v);
-  if (PROVES) { var fd = faDetectat(o); if (fd) out.push("Detectat " + fd); }
+  if (PROVES) { var fd = quanRadar(o); if (fd) out.push(fd); }
   else if (!/^(Feines|ONG|Hackatons|Formació)$/.test(o.modul) && o.deteccio) out.push("Recollit el " + dataDia(o.deteccio));
   return out.join(" · ");
 }
@@ -3898,7 +3909,8 @@ function xifresOferta(o){
     x.push({e:"Preu", v: campOf(o, ["Preu"]) || "preu no indicat"});
     var km = campOf(o, ["Km"]); x.push({e:"Km", v: km ? km + " km" : "km no indicats"});
   }
-  if (PROVES && o.deteccio) x.push({e:"Detectat", v: faDetectat(o)});   // Proves: a tot el que ve del Radar, quant fa que es va detectar
+  if (PROVES && o.deteccio) x.push({e:"Detectat", v: faDetectat(o)});
+  else if (PROVES && faRevisat(o)) x.push({e:"Revisat", v: faRevisat(o)});   // Proves: a tot el que ve del Radar, quant fa que es va detectar
   return x;
 }
 function textOferta(o){
@@ -3958,7 +3970,7 @@ function pradItems(){
   return (RADAR.dades && RADAR.dades.items || []).filter(function(o){
     if (!o || !o.titol || o.estat === "DESCARTADA") return false;
     var d = diesFins(o.limit); return d === null || d >= 0;   // les que ja han tancat no hi surten
-  }).sort(function(a, b){ var c = String(b.deteccio || "").localeCompare(String(a.deteccio || "")); return c || ordreOfertes(a, b); });
+  }).sort(function(a, b){ var c = dataOrdre(b).localeCompare(dataOrdre(a)); return c || ordreOfertes(a, b); });
 }
 function pradTemes(tots){
   var n = {}, nv = {}, ordre = PRAD_TEMES.slice();
@@ -4015,17 +4027,26 @@ function pintaRadar(){
   if (!ll.length) h += '<div class="rd-buit"><b>' + (RADAR.carregant ? 'Baixo el Radar...' : 'No hi ha res') + '</b>' + (RADAR.carregant ? '' : RADAR.error ? esc(RADAR.error) : 'Quan el Radar trobi alguna cosa, sortirà aquí.') + '</div>';
   ll.forEach(function(o, k){
     var c = PERS_MODULS[o.modul] || "#3e9bf0", dl = diesFins(o.limit), fd = faDetectat(o);
-    var xf = xifresOferta(o).filter(function(f){ return f.e !== "Detectat" && f.v && !/^sense |no indicat|no indicad/.test(f.v); });
+    var xf = xifresOferta(o).filter(function(f){ return f.e !== "Detectat" && f.e !== "Revisat" && f.v && !/^sense |no indicat|no indicad/.test(f.v); });
     var on = [o.entitat, o.lloc].filter(Boolean).join(" · ") || (xf[0] ? xf[0].v : "");
+    var fr = fd ? "" : faRevisat(o);
+    // 1.53: a «Tot», un títol per dia (avui, ahir, fa N dies) perquè es vegi que va per ordre de detecció
+    if (PRAD.tema === "Tot") { var dia = dataOrdre(o); if (k === 0 || dia !== dataOrdre(ll[k - 1])) h += '<div class="rd-dia">' + esc(dia ? (faDies(dia).charAt(0).toUpperCase() + faDies(dia).slice(1)) + ' · ' + dataDia(dia) : 'Sense data') + '<span>' + diaResum(ll, dia) + '</span></div>'; }
     h += '<div class="rd-it' + (k === PRAD.i ? ' triat' : '') + '" data-i="' + k + '" style="--c:' + c + '"><span class="bar"></span><div class="tx">' +
       '<div class="k">' + (o.estat === "INTERESSA" ? '<span class="cor">' + IC.cor + '</span>' : '') + esc(o.modul) + (fd === "avui" || fd === "ahir" ? '<span class="rd-nv">Nova</span>' : '') + '</div>' +
       '<h4>' + esc(o.titol) + '</h4><div class="on">' + esc(on) + (on && xf[0] && on !== xf[0].v ? ' · ' + esc(xf[0].v) : '') + '</div></div>' +
-      '<div class="dt">' + (fd ? 'Detectat<b>' + esc(fd) + '</b>' : '') + (dl !== null && dl >= 0 ? '<span class="' + (dl <= 7 ? 'urg' : '') + '" style="display:block">' + esc(quanTanca(o, dl)) + '</span>' : '') + '</div></div>';
+      '<div class="dt">' + (fd ? 'Detectat<b>' + esc(fd) + '</b>' : fr ? 'Revisat<b>' + esc(fr) + '</b>' : '') + (dl !== null && dl >= 0 ? '<span class="' + (dl <= 7 ? 'urg' : '') + '" style="display:block">' + esc(quanTanca(o, dl)) + '</span>' : '') + '</div></div>';
   });
   h += '</div><div class="rd-col rd-fitxa" id="rd-fx"></div></div>' +
     '<div class="rd-peu"><b>Amunt i avall</b> per triar · <b>Esquerra i dreta</b> entre els temes i la llista · <b>OK</b> l\'obre a la tele · <b>Enrere</b> per tornar</div>';
   el.innerHTML = h;
   estatRadar(); fitxaRadar(); centraRadar();
+}
+// Quantes n'hi ha d'aquell dia, per tema (p. ex. «3 Feines · 1 Viatges»)
+function diaResum(ll, dia){
+  var n = {}, ordre = [];
+  ll.forEach(function(o){ if (dataOrdre(o) !== dia) return; var m = pradModul(o); if (!n[m]) { n[m] = 0; ordre.push(m); } n[m]++; });
+  return ordre.map(function(m){ return n[m] + " " + esc(m); }).join(" · ");
 }
 function estatRadar(){
   var e = $("rd-est"); if (!e) return;
