@@ -96,6 +96,8 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;font-family:Robot
           $("tt").textContent = d.title || ""; $("cn").textContent = d.author || "";
           if (MUT) e.target.mute();
           if (PAUSA) { $("msg").style.display = "none"; avisa({llest: true}); } else e.target.playVideo();
+          // A l'inici, si la tele no deixa arrencar el vídeo amb so, arrenca sense so (sempre es permet) i ho diu
+          if (MINI && !PAUSA) setTimeout(function(){ if (!engegat && pl && pl.getPlayerState && pl.getPlayerState() !== 1) { pl.mute(); pl.playVideo(); avisa({mutAuto: true}); } }, 2500);
           pinta(); mostra();
         },
         onStateChange: function(e){

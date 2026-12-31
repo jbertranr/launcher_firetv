@@ -399,6 +399,7 @@ body.nou #pcar #car-cerca-lloc{display:none}
 .spot.vist{display:flex}.spot svg{width:1.2vw;height:1.2vw;fill:#fff;display:block}
 .spot-fila{position:absolute;right:0;top:calc(100% + .7vw);display:flex;gap:.6vw;z-index:2}
 .spot-fila .spot{position:static}
+body.proves .cap-inici .spot-fila{position:static;flex:none;margin-left:1.2vw;align-items:center}
 .spot.spot2{background:rgba(255,255,255,.12)}.spot.spot2.amaga{display:none}
 .spot.focus{border-color:#fff;transform:scale(1.08);box-shadow:0 .5vw 1.2vw rgba(0,0,0,.35)}
 /* El cor de les receptes que m'agraden: sempre visible, buit o vermell */
@@ -518,6 +519,7 @@ body.nou .i2-baix:empty{display:none}
 .i2-rad2 .i2-rb b{font-size:1.25vw;line-height:1.2;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.i2-rad2 .i2-rb i{font-style:normal;font-size:1.05vw;color:var(--suau);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .i2-rad-m{font-size:1.05vw;color:var(--suau);padding-left:.4vw}
 /* Proves, Skin 2 */
+.i2-tit.amagat{display:none}
 #graella.i2.skin2 .i2-up{flex:1;height:auto;min-height:0;margin-bottom:0;gap:1.4vw}
 .i2-esq{flex:0 0 37vw;display:flex;flex-direction:column;gap:1.2vw;min-width:0}
 #graella.i2.skin2.sense-rad .i2-esq{flex:1}
@@ -1609,7 +1611,7 @@ function pintaInici2(cfg){
   // Proves: el canvi entre Proves i la principal és dins de Configuració
   if (!PROVES) RAJ.push({id:"proves", nom:"Proves", tipus:"proves", icona:"proves", i2:"surt"});
   Array.prototype.forEach.call(document.querySelectorAll(".peu-cfg"), function(e){ e.remove(); });
-  var t = document.createElement("div"); t.className = "i2-tit"; g.appendChild(t);
+  var t = document.createElement("div"); t.className = "i2-tit" + (PROVES ? " amagat" : ""); g.appendChild(t);   // Proves: sense «L'últim que has fet»
   if (NOU) { t.innerHTML = '<span class="ses-xip" style="--c:' + SESSIO.c + '">' + esc(SESSIO.nom.charAt(0)) + '</span>' + esc(SESSIO.nom) + ' · L\'últim que has fet'; enviaAgradades(); }
   else t.textContent = "L'últim que has fet";
   var up = document.createElement("div"); up.className = "i2-up"; g.appendChild(up);
@@ -1871,6 +1873,7 @@ window.addEventListener("message", function(ev){
   if (d.fi) { VI.err = 0; seguentVideoInici(); }
   if (d.error) { if (++VI.err < 6) seguentVideoInici(); else aturaVideoInici(); }
   if (d["comença"]) VI.err = 0;
+  if (d.mutAuto) { VI.so = false; if (document.getElementById("vid-bt-s")) botonsVideoInici(); }
 });
 function pintaNotiInici(el){
   var ll = [], tm = []; try { tm = temesMeus(); ll = llistaNoticies(); } catch(e){}
@@ -5370,6 +5373,8 @@ function vesteixPanells(){
   ci.innerHTML = '<span class="pc-logo">' + LOGO_NOU + '</span><span class="pc-sep"></span><span class="pc-tit" id="data-nou"></span>' +
     (PROVES ? '<span class="etiq-proves">Proves</span>' : '') + '<span class="pc-temps"></span><span class="pc-sep2"></span>' + xipUsuari(true) + '<span class="pc-hora"></span>';
   if (NOU) ci.insertAdjacentHTML("beforeend", '<span class="spot-fila"><span class="spot spot2" id="spot2" tabindex="0"><span class="sp-ic">' + IC.atzar + '</span><span class="sp-tx">A l\'atzar</span></span><span class="spot" id="spot" tabindex="0"><span class="sp-ic">' + IC.nota + '</span><span class="sp-tx">Spotify</span></span></span>');
+  // Proves: sense la fila «L'últim que has fet», A l'atzar i Spotify van dins la capçalera, abans del nom
+  if (NOU && PROVES) { var sf = ci.querySelector(".spot-fila"), s2 = ci.querySelector(".pc-sep2"); if (sf && s2) ci.insertBefore(sf, s2); }
   $("graella").parentNode.insertBefore(ci, $("graella"));
   // Es pot canviar d'usuari des de la capçalera de qualsevol pantalla (no només a l'inici)
   document.addEventListener("click", function(ev){
