@@ -1712,7 +1712,6 @@ function columnaRadarSkin2(g){
     var tots = (RADAR.dades && RADAR.dades.items || []).filter(function(o){ return o && o.estat !== "DESCARTADA"; });
     var ints = im.slice(0, 2);
     var noves = tots.filter(function(o){ return ints.indexOf(o) < 0; }).sort(function(a, b){
-      var ha = esHistoric(a) ? 1 : 0, hb = esHistoric(b) ? 1 : 0; if (ha !== hb) return ha - hb;
       return String(b.deteccio || "").localeCompare(String(a.deteccio || "")); }).slice(0, 8 - ints.length);
     llista = noves.concat(ints); nInt = ints.length;
   }
@@ -3652,19 +3651,22 @@ function quanTanca(o, d){ var surt = /^anada/i.test(o.data || ""); return d === 
 function esNova(o){ var d = diesFins(o.deteccio); return d !== null && d >= -7; }
 /* Proves: un viatge recollit fa 2 dies o més és històric (el preu pot haver canviat): no passa al davant */
 function esHistoric(o){ if (!NOU || !o || o.modul !== "Viatges") return false; var d = diesFins(o.deteccio); return d !== null && d <= -2; }
+// Quant fa que el Radar ho va detectar per primera vegada (el Radar només en guarda el dia, no l'hora)
+function faDetectat(o){ var d = diesFins(o && o.deteccio); if (d === null) return ""; d = -d; return d <= 0 ? "avui" : d === 1 ? "ahir" : "fa " + d + " dies"; }
 function dataDia(t){ var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(t || ""); return m ? m[3] + "/" + m[2] + "/" + m[1].slice(2) : String(t || ""); }
 // La línia de sota de cada oferta a l'inici. Proves: el que no se sap («sense termini», «no indicat») no hi surt;
 // als cotxes, viatges i la resta que no són feines, el dia que es va recollir.
 function liniaRadarInici(o){
   var xs = xifresOferta(o);
   if (!NOU) return xs[0] ? xs[0].e + ": " + xs[0].v : "";
-  xs = xs.filter(function(f){ return f.v && !/^sense |no indicat|no indicad/.test(f.v); });
+  xs = xs.filter(function(f){ return f.e !== "Detectat" && f.v && !/^sense |no indicat|no indicad/.test(f.v); });
   var out = []; if (xs[0]) out.push(xs[0].e + ": " + xs[0].v);
-  if (!/^(Feines|ONG|Hackatons|Formació)$/.test(o.modul) && o.deteccio) out.push("Recollit el " + dataDia(o.deteccio));
+  if (PROVES) { var fd = faDetectat(o); if (fd) out.push("Detectat " + fd); }
+  else if (!/^(Feines|ONG|Hackatons|Formació)$/.test(o.modul) && o.deteccio) out.push("Recollit el " + dataDia(o.deteccio));
   return out.join(" · ");
 }
 function ordreOfertes(a, b){
-  var ha = esHistoric(a) ? 1 : 0, hb = esHistoric(b) ? 1 : 0; if (ha !== hb) return ha - hb;
+  var ha = !PROVES && esHistoric(a) ? 1 : 0, hb = !PROVES && esHistoric(b) ? 1 : 0; if (ha !== hb) return ha - hb;
   var na = esNova(a) ? 1 : 0, nb = esNova(b) ? 1 : 0; if (na !== nb) return nb - na;
   var la = diesFins(a.limit), lb = diesFins(b.limit); la = la === null || la < 0 ? 9999 : la; lb = lb === null || lb < 0 ? 9999 : lb;
   if (la !== lb) return la - lb;
@@ -3795,6 +3797,7 @@ function xifresOferta(o){
     x.push({e:"Preu", v: campOf(o, ["Preu"]) || "preu no indicat"});
     var km = campOf(o, ["Km"]); x.push({e:"Km", v: km ? km + " km" : "km no indicats"});
   }
+  if (PROVES && o.deteccio) x.push({e:"Detectat", v: faDetectat(o)});   // Proves: a tot el que ve del Radar, quant fa que es va detectar
   return x;
 }
 function textOferta(o){
@@ -5713,7 +5716,7 @@ var IC_MOD = {
 };
 function ordreInteres(a, b){
   var ia = a.estat === "INTERESSA" ? 1 : 0, ib = b.estat === "INTERESSA" ? 1 : 0; if (ia !== ib) return ib - ia;
-  var ha = esHistoric(a) ? 1 : 0, hb = esHistoric(b) ? 1 : 0; if (ha !== hb) return ha - hb;
+  var ha = !PROVES && esHistoric(a) ? 1 : 0, hb = !PROVES && esHistoric(b) ? 1 : 0; if (ha !== hb) return ha - hb;
   var pa = a.punts || 0, pb = b.punts || 0; if (pa !== pb) return pb - pa;
   return ordreOfertes(a, b);
 }
