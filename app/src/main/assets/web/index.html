@@ -937,7 +937,9 @@ body.nou.amb-foto .pc-cap{text-shadow:0 .12vw .5vw rgba(0,0,0,.55)}
 #prad .rd-tm.triat{background:rgba(255,255,255,.07);color:#fff}
 #prad .rd-tm.triat::before{content:"";width:.3vw;align-self:stretch;margin:-.2vw 0 -.2vw -.6vw;border-radius:.2vw;background:var(--c)}
 #prad.c-t .rd-tm.triat{border-color:var(--c);background:rgba(255,255,255,.12);background:color-mix(in srgb,var(--c) 18%,#0b1226)}
-#prad .rd-llista{overflow:hidden;gap:.55vw;scroll-behavior:smooth}
+/* 1.52: la llista es mou amb la rodeta del ratolí (abans no es movia); barra fina perquè es vegi on ets */
+#prad .rd-llista{overflow-y:auto;overflow-x:hidden;gap:.55vw;scroll-behavior:smooth;padding-right:.6vw;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.3) transparent}
+#prad .rd-llista::-webkit-scrollbar{width:.45vw}#prad .rd-llista::-webkit-scrollbar-thumb{background:rgba(255,255,255,.3);border-radius:.3vw}#prad .rd-llista::-webkit-scrollbar-track{background:transparent}
 #prad .rd-it{flex:none;display:flex;gap:1vw;align-items:flex-start;padding:.9vw 1.2vw;border-radius:1vw;background:rgba(255,255,255,.045);border:.15vw solid transparent;cursor:pointer}
 #prad .rd-it .bar{width:.32vw;align-self:stretch;border-radius:.2vw;background:var(--c);flex:none}
 #prad .rd-it .tx{flex:1;min-width:0}
