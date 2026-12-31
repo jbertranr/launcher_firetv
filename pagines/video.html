@@ -37,7 +37,7 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;font-family:Robot
 (function(){
   var q = new URLSearchParams(location.search), id = q.get("v") || "", pl = null, fet = false, amagaT = null, saltT = null, engegat = false;
   // mini=1: dins de l'inici de maite TV (Proves). Sense rètols ni tecles; avisa la pàgina de l'inici quan acaba o falla.
-  var MINI = q.get("mini") === "1", INICI = Math.max(0, parseInt(q.get("t") || "0", 10) || 0), MUT = q.get("so") === "0";
+  var MINI = q.get("mini") === "1", INICI = Math.max(0, parseInt(q.get("t") || "0", 10) || 0), MUT = q.get("so") === "0", PAUSA = MINI && q.get("pausa") === "1";
   function avisa(m){ try { parent.postMessage(Object.assign({maitetv: true}, m), "*"); } catch(e){} }
   if (MINI) {
     document.documentElement.style.cursor = "none";
@@ -85,17 +85,18 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;font-family:Robot
   if (!MINI) { setInterval(function(){ var a = document.activeElement; if (a && a.tagName === "IFRAME") { a.blur(); document.body.focus(); } }, 700);
   document.body.focus(); }
   // Si en 25 segons no ha començat (bloquejat, sense xarxa...), a YouTube per a teles
-  var vigila = setTimeout(function(){ if (!engegat) aYoutube(); }, 25000);
+  var vigila = PAUSA ? null : setTimeout(function(){ if (!engegat) aYoutube(); }, 25000);
   window.onYouTubeIframeAPIReady = function(){
     pl = new YT.Player("p", {
       videoId: id, host: "https://www.youtube-nocookie.com",
-      playerVars: {autoplay: 1, controls: 0, rel: 0, fs: 0, disablekb: 1, iv_load_policy: 3, playsinline: 1, modestbranding: 1, hl: "ca", cc_lang_pref: "ca", origin: location.origin, start: INICI},
+      playerVars: {autoplay: PAUSA ? 0 : 1, controls: 0, rel: 0, fs: 0, disablekb: 1, iv_load_policy: 3, playsinline: 1, modestbranding: 1, hl: "ca", cc_lang_pref: "ca", origin: location.origin, start: INICI},
       events: {
         onReady: function(e){
           var d = e.target.getVideoData ? e.target.getVideoData() : {};
           $("tt").textContent = d.title || ""; $("cn").textContent = d.author || "";
           if (MUT) e.target.mute();
-          e.target.playVideo(); pinta(); mostra();
+          if (PAUSA) { $("msg").style.display = "none"; avisa({llest: true}); } else e.target.playVideo();
+          pinta(); mostra();
         },
         onStateChange: function(e){
           if (e.data === 1 && !engegat) { engegat = true; if (MINI) avisa({comença: true}); clearTimeout(vigila); $("msg").style.display = "none"; var d = pl.getVideoData ? pl.getVideoData() : {}; if (d.title) $("tt").textContent = d.title; if (d.author) $("cn").textContent = d.author; mostra(); }

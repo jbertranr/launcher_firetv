@@ -554,6 +554,8 @@ body.nou .i2-baix:empty{display:none}
 #vid-ini .vi-tx p{margin:0;font-size:1vw;color:rgba(255,255,255,.8)}#vid-ini .vi-tx p b{color:#fff}
 #vid-ini .vi-tx{animation:viAmaga .8s ease 7s forwards}#vid-ini.foc .vi-tx{animation:none;opacity:1}
 @keyframes viAmaga{to{opacity:0}}
+.raj.peu-cfg.vid-bt{position:fixed;z-index:4;margin:0;width:3vw;height:3vw;background:rgba(0,0,0,.55);box-shadow:0 0 0 .12vw rgba(255,255,255,.35)}
+.raj.peu-cfg.vid-bt svg{width:1.7vw;height:1.7vw;fill:#fff}
 #vid-ini.foc{box-shadow:0 0 0 .3vw #fff,0 1vw 2.4vw rgba(0,0,0,.5);transform:scale(1.02)}
 #graella.i2.skin2 .i2-mini.tres{height:9.6vw;gap:1vw}
 #graella.i2.skin2 .i2-mini.tres .i2-pet{flex-direction:column;align-items:flex-start;justify-content:center;gap:.45vw;padding:.7vw 1vw}
@@ -571,6 +573,11 @@ body.nou .i2-baix:empty{display:none}
 .i2-rad3 .i2-rb .rb-tx{min-width:0;display:flex;flex-direction:column;gap:.1vw}.i2-rad3 .i2-rb small{font-size:.85vw;letter-spacing:.08em;text-transform:uppercase;color:var(--suau);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .i2-rad3 .i2-rb b{font-size:1.15vw;line-height:1.2;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.i2-rad3 .i2-rb i{font-style:normal;font-size:.95vw;color:var(--suau);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #graella.i2 .i2-rad3 .raj.i2-rb.focus{transform:scale(1.03)}
+#graella.i2 .i2-rad3.sense-tit{gap:.55vw}
+#graella.i2 .i2-rad3.sense-tit .i2-rb{flex:1 1 0;min-height:0;max-height:5.4vw;padding:.4vw 1vw}
+#graella.i2 .i2-rad3.sense-tit .i2-rb.rb-sep{margin-top:.9vw}
+#graella.i2 .i2-rad3.sense-tit .i2-rb.rb-int{background:rgba(229,72,77,.14)}
+.i2-rad3 .rb-cor svg{width:.95vw;height:.95vw;fill:#e5484d;vertical-align:-.12vw;margin-right:.35vw}
 .i2-dre2{flex:0 0 19.6vw;min-width:0;display:flex;padding:.3vw}
 #graella.i2.skin2 .i2-dre2 .i2-sec{flex:1;display:flex;flex-direction:column;gap:.9vw;min-height:0}
 #graella.i2.skin2 .i2-dre2 .i2-sec.molts{gap:.6vw}
@@ -1386,7 +1393,7 @@ var SESSIONS = [
   {id:"arnau", nom:"Arnau", c:"#46a758", sense:[]}
 ];
 var CLAUS_PERSONALS = ["fons", "webs", "ultima", "ultima-proves", "us-apps", "us-webs", "fav-apps", "fav-webs", "us-canals", "fav-canals",
-  "us-receptes", "fav-receptes", "rec-extres", "cerques", "cerques-rec", "cerques-web", "personal-tria", "botons-amagats", "noticies-temes", "videos-temes", "skin-inici", "inici-mostra", "consells-vistos"];
+  "us-receptes", "fav-receptes", "rec-extres", "cerques", "cerques-rec", "cerques-web", "personal-tria", "botons-amagats", "noticies-temes", "videos-temes", "skin-inici", "inici-mostra", "consells-vistos", "inici-video-mut"];
 var LS = (function(){
   var g = Storage.prototype.getItem, s = Storage.prototype.setItem, r = Storage.prototype.removeItem;
   return {get: function(k){ return g.call(localStorage, k); }, set: function(k, v){ s.call(localStorage, k, v); }, treu: function(k){ r.call(localStorage, k); }};
@@ -1697,20 +1704,33 @@ function columnaRadarSkin2(g){
     if (!RADAR.dades || Date.now() - RADAR_DEMANAT > 10 * 60000) { RADAR_DEMANAT = Date.now(); carregaRadar(false); }
     im = (RADAR.dades && RADAR.dades.items || []).filter(function(o){ return o && o.estat === "INTERESSA"; }).sort(ordreOfertes);
   }
-  if (im.length) {
-    var c = document.createElement("div"); c.className = "i2-rad3"; up.appendChild(c);
-    c.innerHTML = '<div class="i2-rad-t">' + IC.cor + '<span>Important al Radar</span><b>' + im.length + '</b></div>';
-    var max = 5;
-    im.slice(0, max).forEach(function(o){
+  // Proves: sense títol; a dalt les últimes que han entrat al Radar (fins a 6) i a baix de tot 2 de les que t'interessen
+  var llista = im, nInt = 0;
+  if (PROVES && persEstat().radar) {
+    var tots = (RADAR.dades && RADAR.dades.items || []).filter(function(o){ return o && o.estat !== "DESCARTADA"; });
+    var ints = im.slice(0, 2);
+    var noves = tots.filter(function(o){ return ints.indexOf(o) < 0; }).sort(function(a, b){
+      var ha = esHistoric(a) ? 1 : 0, hb = esHistoric(b) ? 1 : 0; if (ha !== hb) return ha - hb;
+      return String(b.deteccio || "").localeCompare(String(a.deteccio || "")); }).slice(0, 8 - ints.length);
+    llista = noves.concat(ints); nInt = ints.length;
+  }
+  if (llista.length) {
+    var c = document.createElement("div"); c.className = "i2-rad3" + (PROVES ? " sense-tit" : ""); up.appendChild(c);
+    if (!PROVES) c.innerHTML = '<div class="i2-rad-t">' + IC.cor + '<span>Important al Radar</span><b>' + im.length + '</b></div>';
+    var max = PROVES ? llista.length : 5;
+    llista.slice(0, max).forEach(function(o, k){
       var el = document.createElement("div"); el.className = "raj i2-rb"; el.tabIndex = 0; el.style.setProperty("--c", PERS_MODULS[o.modul] || "#3e9bf0");
       var xf = xifresOferta(o)[0], d = diesFins(o.limit);
       var ln = liniaRadarInici(o);
-      el.innerHTML = '<span class="rb-ic">' + (IC_MOD[o.modul] || IC.grafic) + '</span><span class="rb-tx"><small>' + esc(o.modul) + (esHistoric(o) ? ' · Històric' : '') + (d !== null && d >= 0 ? ' · ' + esc(quanTanca(o, d)) : d !== null ? ' · Ja ha tancat' : '') + '</small><b>' + esc(o.titol) + '</b>' +
+      var esInt = PROVES && o.estat === "INTERESSA";
+      if (PROVES && nInt && k === llista.length - nInt) el.classList.add("rb-sep");
+      if (esInt) el.classList.add("rb-int");
+      el.innerHTML = '<span class="rb-ic">' + (IC_MOD[o.modul] || IC.grafic) + '</span><span class="rb-tx"><small>' + (esInt ? '<span class="rb-cor">' + IC.cor + '</span>' : '') + esc(o.modul) + (esHistoric(o) ? ' · Històric' : '') + (PROVES && !esInt && esNova(o) && diesFins(o.deteccio) >= -1 ? ' · Nova' : '') + (d !== null && d >= 0 ? ' · ' + esc(quanTanca(o, d)) : d !== null ? ' · Ja ha tancat' : '') + '</small><b>' + esc(o.titol) + '</b>' +
         (ln ? '<i>' + esc(ln) + '</i>' : '') + '</span>';
       el.addEventListener("click", function(){ posa(el); CRR_TORNA = null; CRR_OF = o; obreOferta(o); });
       c.appendChild(el);
     });
-    if (im.length > max) { var m = document.createElement("div"); m.className = "i2-rad-m"; m.textContent = "i " + (im.length - max) + " més al teu espai"; c.appendChild(m); }
+    if (!PROVES && im.length > max) { var m = document.createElement("div"); m.className = "i2-rad-m"; m.textContent = "i " + (im.length - max) + " més al teu espai"; c.appendChild(m); }
   } else g.classList.add("sense-rad");
   up.appendChild(dre);
 }
@@ -1764,7 +1784,8 @@ function targetaNoticiesInici(){
    El reproductor (video.html de Pages, en un marc) va per sobre de la targeta i no es mou quan l'inici es torna a pintar.
    Només sona amb l'inici a la vista: en obrir qualsevol altra cosa s'atura i es recorda per on anava. */
 function iniciAmbVideos(){ return NOU && VID_ON && localStorage.getItem("inici-mostra") === "videos"; }
-var VI = {i:0, t:0, id:"", err:0, vigila:null};
+var VI = {i:0, t:0, id:"", err:0, vigila:null, pausa:false, so:true, mut:false, paraMusica:false};
+try { VI.mut = localStorage.getItem("inici-video-mut") === "1"; } catch(e){}
 function videoInici(){ var ll = []; try { ll = llistaVideos(); } catch(e){} return ll.length ? ll[VI.i % ll.length] : null; }
 function targetaVideosInici(){
   var el = targetaInici("i2-noti i2-vid", "", function(){
@@ -1798,17 +1819,50 @@ function vigilaVideoInici(){
   if (!m) {
     m = document.createElement("div"); m.id = "vid-ini";
     var t = VI.id === x.id ? VI.t : 0; VI.id = x.id; VI.t = t;
-    var so = true; try { if (L.musicaSona && L.musicaSona()) so = false; } catch(e){}
-    m.innerHTML = '<iframe allow="autoplay; encrypted-media" src="https://jbertranr.github.io/launcher_firetv/video.html?mini=1&v=' + encodeURIComponent(x.id) + '&t=' + t + (so ? '' : '&so=0') + '"></iframe>' +
+    var so = !VI.mut; try { if (so && L.musicaSona && L.musicaSona()) so = false; } catch(e){}
+    VI.so = so;
+    m.innerHTML = '<iframe allow="autoplay; encrypted-media" src="https://jbertranr.github.io/launcher_firetv/video.html?mini=1&v=' + encodeURIComponent(x.id) + '&t=' + t + (so ? '' : '&so=0') + (PROVES && VI.pausa ? '&pausa=1' : '') + '"></iframe>' +
       '<div class="vi-tx"><div class="k"><span class="ni-tema" style="--c:' + x.c2 + '">' + esc(x.tema) + '</span>' + esc(x.c || "") + '</div><h3>' + esc(x.t || "") + '</h3><p><b>OK</b> el mires en gran' + (so ? '' : ' · sense so perquè sona música') + '</p></div>';
     document.body.appendChild(m);
   }
   var r = el.getBoundingClientRect();
   m.style.left = r.left + "px"; m.style.top = r.top + "px"; m.style.width = r.width + "px"; m.style.height = r.height + "px";
+  if (PROVES) botonsVideoInici(r);
   m.classList.toggle("foc", el.classList.contains("focus") && !document.body.classList.contains("sense-foc"));
 }
-function aturaVideoInici(){ var m = marcVideoInici(); if (m) m.remove(); }
+function aturaVideoInici(){ var m = marcVideoInici(); if (m) m.remove(); Array.prototype.forEach.call(document.querySelectorAll(".vid-bt"), function(b){ b.remove(); }); }
+/* Proves: dos botons rodons a sobre del vídeo de l'inici (ratolí o comandament): aturar o continuar, i treure o posar el so.
+   Amb el so tret es pot escoltar la música; si es posa el so mentre sona la música, la música s'atura (i torna en treure'l). */
+var IC_VI = {
+  pausa: '<svg viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zm6.5 0H17v14h-3.5z"/></svg>',
+  play: '<svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg>',
+  so: '<svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>',
+  mut: '<svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9zm13.6 3 2.7-2.7-1.4-1.4-2.7 2.7-2.7-2.7-1.4 1.4 2.7 2.7-2.7 2.7 1.4 1.4 2.7-2.7 2.7 2.7 1.4-1.4z"/></svg>'
+};
+function ordreVideoInici(o){ var m = marcVideoInici(), f = m && m.querySelector("iframe"); if (f && f.contentWindow) try { f.contentWindow.postMessage({ordre:o}, "*"); } catch(e){} }
+function botonsVideoInici(r){
+  var bp = document.getElementById("vid-bt-p"), bs = document.getElementById("vid-bt-s");
+  if (!bp) {
+    var peu = document.body;   // per sobre del vídeo (el peu té la seva pròpia capa)
+    bp = document.createElement("div"); bp.id = "vid-bt-p"; bp.className = "raj peu-cfg vid-bt"; bp.tabIndex = 0; peu.appendChild(bp);
+    bs = document.createElement("div"); bs.id = "vid-bt-s"; bs.className = "raj peu-cfg vid-bt"; bs.tabIndex = 0; peu.appendChild(bs);
+    bp.addEventListener("click", function(ev){ ev.stopPropagation(); posa(bp);
+      VI.pausa = !VI.pausa; ordreVideoInici(VI.pausa ? "atura" : "segueix"); avisa(VI.pausa ? "Vídeo aturat" : "El vídeo continua"); botonsVideoInici(); });
+    bs.addEventListener("click", function(ev){ ev.stopPropagation(); posa(bs);
+      VI.so = !VI.so; VI.mut = !VI.so; try { localStorage.setItem("inici-video-mut", VI.mut ? "1" : ""); } catch(e){}
+      ordreVideoInici(VI.so ? "so" : "mut");
+      if (VI.so) { var sona = false; try { sona = L.musicaSona && L.musicaSona(); } catch(e){} if (sona && L.musicaPausa) { L.musicaPausa(); VI.paraMusica = true; } avisa("Vídeo amb so"); }
+      else { if (VI.paraMusica && L.musicaPlay) L.musicaPlay(); VI.paraMusica = false; avisa("Vídeo sense so: pots escoltar la música"); }
+      botonsVideoInici(); });
+  }
+  bp.innerHTML = VI.pausa ? IC_VI.play : IC_VI.pausa; bp.title = VI.pausa ? "Continua el vídeo" : "Atura el vídeo";
+  bs.innerHTML = VI.so ? IC_VI.so : IC_VI.mut; bs.title = VI.so ? "Treu el so" : "Posa el so";
+  if (r) { var mida = bp.offsetWidth || 40;
+    bs.style.left = (r.right - mida - 14) + "px"; bs.style.top = (r.top + 14) + "px";
+    bp.style.left = (r.right - 2 * mida - 26) + "px"; bp.style.top = (r.top + 14) + "px"; }
+}
 function seguentVideoInici(){
+  if (VI.pausa) return;
   VI.i++; VI.t = 0; VI.id = ""; aturaVideoInici(); vigilaVideoInici();
 }
 window.addEventListener("message", function(ev){
