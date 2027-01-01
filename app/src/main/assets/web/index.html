@@ -776,7 +776,11 @@ body.nou .pc-cap .pc-temps small{min-width:0;overflow:hidden;text-overflow:ellip
 body.proves .pc-cap .pc-tit{white-space:nowrap;font-size:2.6vw;flex:none}
 body.proves .pc-cap .pc-temps{font-size:2vw}
 body.proves .pc-cap .pc-temps small{font-size:1.1vw}
-body.proves .pc-cap:not(.cap-inici) .pc-temps .lloc{display:none}   /* a les pantalles, el poble no cal i feia tallar el temps */
+body.proves .pc-temps .lloc{display:none}
+/* 1.58 (Proves): a l'inici la capçalera és plena (data, Proves, A l'atzar, Spotify, persona, hora) i el temps quedava esclafat: s'hi veu la icona i els graus, sempre sencers */
+body.nou.proves .cap-inici .pc-temps{flex:none;overflow:visible}
+body.proves .cap-inici .pc-temps small{display:none}
+body.nou.proves .cap-inici .pc-tit{font-size:2.1vw;flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}   /* si encara no hi cap, la data cedeix amb «...» i l'hora no surt mai de la pantalla */   /* el poble no cal i feia tallar el temps (també a l inici de persones amb el nom llarg) */
 body.nou .pc-cap .pc-temps svg{flex:none}
 body.nou .cap-inici .pc-tit,body.nou .pc-cap .pc-logo,body.nou .pc-cap .etiq-proves{flex:none}
 /* A Proves, la capçalera té un fons de color propi, per saber d'un cop d'ull que no és la principal */
@@ -1642,8 +1646,16 @@ function rellotge(){
   $("hora").textContent=h+":"+(m<10?"0":"")+m;
   var dia=DIES[d.getDay()]; $("data").textContent=dia.charAt(0).toUpperCase()+dia.slice(1)+", "+d.getDate()+" "+MESOS[d.getMonth()]
     + (CFG && CFG.nota ? " · " + CFG.nota : "");
-  if ($("data-nou")) $("data-nou").textContent = $("data").textContent;
+  ajustaData();
 }
+// 1.58 (Proves): si la data no hi cap sencera a la capçalera de l'inici, el dia de la setmana va abreujat («Dv., 1 de gener»).
+// Es torna a mirar quan arriba el temps i un moment després d'obrir, perquè la resta de la capçalera pot créixer.
+function ajustaData(){
+  var dn = $("data-nou"); if (!dn || !$("data")) return;
+  dn.textContent = $("data").textContent;
+  if (PROVES && dn.scrollWidth > dn.clientWidth + 1) { var d = new Date(), ab = ["Dg.","Dl.","Dt.","Dc.","Dj.","Dv.","Ds."]; dn.textContent = ab[d.getDay()] + ", " + d.getDate() + " " + MESOS[d.getMonth()]; }
+}
+setTimeout(ajustaData, 1500); setTimeout(ajustaData, 5000);
 
 /* ---------- Configuració ---------- */
 function carregaConfig(cb){
@@ -5827,6 +5839,7 @@ function pintaTemps(){
   var max = d.temperature_2m_max ? Math.round(d.temperature_2m_max[0]) : null, min = d.temperature_2m_min ? Math.round(d.temperature_2m_min[0]) : null;
   var h = CEL[cel[0]] + Math.round(c.temperature_2m) + '°<small>' + esc(cel[1]) + (max != null ? ' · ' + min + '° / ' + max + '°' : '') + '<span class="lloc"> · Vilassar</span></small>';
   Array.prototype.forEach.call(document.querySelectorAll(".pc-temps"), function(e){ e.innerHTML = h; });
+  ajustaData();
 }
 function carregaTemps(){
   if (!NOU) return;
