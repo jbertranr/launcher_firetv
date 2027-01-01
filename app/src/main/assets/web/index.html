@@ -278,6 +278,11 @@ body.nou .marca-inici{position:fixed;right:-2vw;bottom:-3vw;z-index:0}
 .ct.tv.pr2 .pr-cor svg{width:.85vw;height:.85vw;fill:var(--cor)}
 .ct.tv.pr2 .im .rn.pr-xf{font-size:.95vw;line-height:1.25;color:#fff;background:rgba(0,0,0,.24);padding:.35vw .8vw .4vw;white-space:normal}
 .ct.tv.pr2 .im .rn.pr-xf b{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* 1.57 (Proves): la revisió automàtica va veure que, amb títols de dues línies, les dades de sota (data, preu, quan) tapaven el títol.
+   Ara les dades van en una sola línia («fins 12/01 · 30.000 € · avui») i el títol hi cap sencer. */
+body.proves .ct.tv.pr2 .im .rn.pr-xf{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.proves .ct.tv.pr2 .im .rn.pr-xf b{display:inline;overflow:visible}
+body.proves .ct.tv.pr2 .im .rn.pr-xf b + b::before{content:" · ";font-weight:400;color:rgba(255,255,255,.7)}
 .hr-xips .pr-x b{font-weight:400;opacity:.7;margin-right:.3vw}
 #cmob .pr-fitxa{display:grid;grid-template-columns:repeat(3,1fr);gap:.6vw 1.6vw;margin:0 0 1.2vw;font-size:1.15vw}
 #cmob .pr-fitxa div{min-width:0}#cmob .pr-fitxa span{display:block;color:var(--suau);font-size:.95vw}
@@ -764,6 +769,11 @@ body.nou .pc-cap .pc-sep,body.nou .pc-cap .pc-hora,body.nou .pc-cap .pc-temps{fl
 /* Si la capçalera no hi cap (data, temps, usuari i hora), s'encongeix el text del temps i no la data ni l'hora */
 body.nou .pc-cap .pc-temps{flex:0 1 auto;min-width:0;overflow:hidden}
 body.nou .pc-cap .pc-temps small{min-width:0;overflow:hidden;text-overflow:ellipsis}
+/* 1.57 (Proves): el títol de la capçalera no es parteix en dues línies i el temps té lloc sencer (abans sortia tallat) */
+body.proves .pc-cap .pc-tit{white-space:nowrap;font-size:2.6vw;flex:none}
+body.proves .pc-cap .pc-temps{font-size:2vw}
+body.proves .pc-cap .pc-temps small{font-size:1.1vw}
+body.proves .pc-cap:not(.cap-inici) .pc-temps .lloc{display:none}   /* a les pantalles, el poble no cal i feia tallar el temps */
 body.nou .pc-cap .pc-temps svg{flex:none}
 body.nou .cap-inici .pc-tit,body.nou .pc-cap .pc-logo,body.nou .pc-cap .etiq-proves{flex:none}
 /* A Proves, la capçalera té un fons de color propi, per saber d'un cop d'ull que no és la principal */
@@ -5803,7 +5813,7 @@ function pintaTemps(){
   if (!TEMPS || !TEMPS.current) return;
   var c = TEMPS.current, d = TEMPS.daily || {}, cel = celDe(c.weather_code, c.is_day);
   var max = d.temperature_2m_max ? Math.round(d.temperature_2m_max[0]) : null, min = d.temperature_2m_min ? Math.round(d.temperature_2m_min[0]) : null;
-  var h = CEL[cel[0]] + Math.round(c.temperature_2m) + '°<small>' + esc(cel[1]) + (max != null ? ' · ' + min + '° / ' + max + '°' : '') + ' · Vilassar</small>';
+  var h = CEL[cel[0]] + Math.round(c.temperature_2m) + '°<small>' + esc(cel[1]) + (max != null ? ' · ' + min + '° / ' + max + '°' : '') + '<span class="lloc"> · Vilassar</span></small>';
   Array.prototype.forEach.call(document.querySelectorAll(".pc-temps"), function(e){ e.innerHTML = h; });
 }
 function carregaTemps(){
