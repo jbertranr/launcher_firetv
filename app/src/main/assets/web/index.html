@@ -4544,6 +4544,10 @@ function enrereCfg3(){
 
 /* ---------- Proves: guia de maite TV (Configuració > Ajuda) ---------- */
 function obreRaj(id){ var i = -1; RAJ.forEach(function(r, j){ if (r.id === id) i = j; }); if (i >= 0) obre(i); else avisa("Aquest botó està amagat a l'inici: el pots tornar a mostrar a Configuració > Inici"); }
+// Revisió automàtica (eines/comprova): només amb ?prova=1 a l'adreça. Deixa que la revisió obri cada botó de l'inici.
+if (/[?&]prova=1/.test(location.search)) window.PROVA_MAITE = {
+  botons: function(){ return RAJ.map(function(r, i){ return {i:i, id:r.id || r.tipus, nom:r.nom, tipus:r.tipus}; }); },
+  obre: function(i){ obre(i); }, sessio: function(){ return SESSIO.id; }, proves: PROVES };
 function guiaLlista(){
   var g = [
     {id:"tele", nom:"Tele", ic:"antena", c:"#ea5b2a", curt:"Els canals de l'antena i de TeleMaite", obre:function(){ obreCar("canals"); },

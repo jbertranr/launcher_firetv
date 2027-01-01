@@ -1,0 +1,35 @@
+name: Revisió automàtica de les pantalles
+
+# A cada pujada a una branca de treball (no a main: allà ja la fa «Compila l'APK i publica» abans de publicar).
+# Serveix perquè cada fil sàpiga, abans de publicar, si la seva versió passa la revisió.
+on:
+  push:
+    branches-ignore: [main]
+    paths: ["app/src/main/assets/web/**", "eines/comprova/**", "eines/vista_previa.py", ".github/workflows/comprova.yml"]
+  workflow_dispatch:
+
+jobs:
+  comprova:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Vista prèvia amb les receptes i els canals publicats
+        run: |
+          python3 eines/vista_previa.py sortida
+          for f in receptes.json canals.json; do curl -fsSL "https://jbertranr.github.io/launcher_firetv/$f" -o "sortida/$f" || true; done
+      - name: Revisió
+        run: |
+          npm install --no-save --silent playwright@1.49.1
+          npx playwright install --with-deps chromium
+          node eines/comprova/comprova.js sortida comprova-resultat || ERR=$?
+          cat comprova-resultat/informe.md >> "$GITHUB_STEP_SUMMARY" || true
+          exit ${ERR:-0}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: comprova-resultat
+          path: comprova-resultat
+          retention-days: 14

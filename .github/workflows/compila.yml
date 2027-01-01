@@ -85,6 +85,27 @@ jobs:
           python3 eines/vista_previa.py sortida
           # Reproductor net dels vídeos triats (Proves): ha de tenir una adreça web perquè YouTube el deixi incrustar
           cp pagines/video.html sortida/video.html
+      # Revisió automàtica de les pantalles (eines/comprova): si troba un ERROR, la versió no es publica.
+      # Els avisos i les captures queden a «comprova-resultat» (a la pàgina de la compilació) perquè la IA els miri.
+      - uses: actions/setup-node@v4
+        if: env.NOMES_RECEPTES != 'true'
+        with:
+          node-version: "20"
+      - name: Revisió automàtica de les pantalles
+        if: env.NOMES_RECEPTES != 'true'
+        run: |
+          npm install --no-save --silent playwright@1.49.1
+          npx playwright install --with-deps chromium
+          node eines/comprova/comprova.js sortida "$RUNNER_TEMP/comprova-resultat" || ERR=$?
+          cat "$RUNNER_TEMP/comprova-resultat/informe.md" >> "$GITHUB_STEP_SUMMARY" || true
+          rm -rf node_modules
+          exit ${ERR:-0}
+      - uses: actions/upload-artifact@v4
+        if: always() && env.NOMES_RECEPTES != 'true'
+        with:
+          name: comprova-resultat
+          path: ${{ runner.temp }}/comprova-resultat
+          retention-days: 14
       - name: Versió a Releases
         if: env.NOMES_RECEPTES != 'true'
         # Si GitHub no deixa crear la versió, l'APK es publica igualment a Pages.
