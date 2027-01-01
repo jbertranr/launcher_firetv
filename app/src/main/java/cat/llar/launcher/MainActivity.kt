@@ -79,6 +79,7 @@ class MainActivity : Activity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        Informe.engega(this)
         web = object : WebView(this) {
             // Proves: el punter del ratolí és el modern de maite TV
             override fun onResolvePointerIcon(event: android.view.MotionEvent, pointerIndex: Int): android.view.PointerIcon? =
@@ -94,8 +95,19 @@ class MainActivity : Activity() {
         web.settings.allowUniversalAccessFromFileURLs = true // hls.js baixa els canals des de la pàgina local
         web.isFocusable = true
         web.isFocusableInTouchMode = true
-        web.webViewClient = WebViewClient()
-        web.webChromeClient = WebChromeClient()
+        web.webViewClient = object : WebViewClient() {
+            override fun onReceivedError(view: WebView, req: android.webkit.WebResourceRequest, err: android.webkit.WebResourceError) {
+                if (req.isForMainFrame) Informe.apunta("pantalla", "La pantalla de maite TV no ha carregat: " + err.description)
+            }
+        }
+        // Informe de la tele: els errors de la pantalla (els mateixos que veuria la consola del navegador)
+        web.webChromeClient = object : WebChromeClient() {
+            override fun onConsoleMessage(m: android.webkit.ConsoleMessage): Boolean {
+                if (m.messageLevel() == android.webkit.ConsoleMessage.MessageLevel.ERROR)
+                    Informe.apunta("pantalla", m.message().take(300) + " (línia " + m.lineNumber() + ")")
+                return super.onConsoleMessage(m)
+            }
+        }
         web.addJavascriptInterface(Pont(), "Llancador")
         setContentView(web)
         amagaBarres()
@@ -124,6 +136,7 @@ class MainActivity : Activity() {
             if (vistos.isNotEmpty()) web.evaluateJavascript("window.canalsVistos && window.canalsVistos(" + org.json.JSONArray(vistos) + ")", null)
             web.evaluateJavascript("window.enTornar && window.enTornar()", null)
         }
+        Informe.enviaSiToca(personal.enllacosRadar())
     }
 
     // Quan s'obre una altra pantalla (el canal a pantalla completa, una aplicació...), Cuina para el seu vídeo:
@@ -205,6 +218,10 @@ class MainActivity : Activity() {
     }
 
     inner class Pont {
+        /** Informe de la tele: la pàgina apunta un error que ha vist ella (un canal, la música...). */
+        @JavascriptInterface
+        fun informe(lloc: String, text: String) { Informe.apunta(lloc.take(20), text.take(400)) }
+
         /** La pàgina diu si és a Proves: aleshores el ratolí té el botó dret com a Enrere a totes les pantalles. */
         @JavascriptInterface
         fun modeRatoli(si: Boolean) { Ratoli.actiu = si }
@@ -775,6 +792,7 @@ class MainActivity : Activity() {
                 }
                 }
                 if (!fet) {
+                    Informe.apunta("actualitzacio", "No s'ha pogut baixar la versió nova (3 intents)")
                     val msg = JSONObject.quote("No s'ha pogut baixar la versió nova")
                     runOnUiThread { web.evaluateJavascript("window.errorActualitzacio && window.errorActualitzacio($msg)", null) }
                 }
@@ -790,6 +808,7 @@ class MainActivity : Activity() {
         try {
             startActivity(i)
         } catch (e: Exception) {
+            Informe.apunta("actualitzacio", "No s'ha pogut obrir l'instal·lador: " + e.javaClass.simpleName)
             avisa("No puc obrir l'instal·lador")
         }
     }

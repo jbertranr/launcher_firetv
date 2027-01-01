@@ -44,6 +44,8 @@ class Personal(context: Context, private val avis: (String, String) -> Unit) {
     fun registrat(s: String) = prefs.getString(k(s, "mobil"), null) != null
     fun obert(s: String) = registrat(s) && prefs.getBoolean(k(s, "obert"), false)
     fun teRadar(s: String) = prefs.getString(k(s, "radar"), null) != null
+    /** Els enllaços del Radar de totes les persones (l'informe de la tele va pel primer que hi hagi). */
+    fun enllacosRadar(): List<String> = prefs.all.filter { it.key.endsWith(".radar") }.values.mapNotNull { it as? String }
 
     fun estat(s: String): String = JSONObject().put("registrat", registrat(s)).put("obert", obert(s)).put("radar", teRadar(s)).toString()
 

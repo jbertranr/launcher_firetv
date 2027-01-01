@@ -1,16 +1,17 @@
-name: Revisió automàtica de les pantalles
+name: Revisió automàtica (branques de treball)
 
-# A cada pujada a una branca de treball (no a main: allà ja la fa «Compila l'APK i publica» abans de publicar).
-# Serveix perquè cada fil sàpiga, abans de publicar, si la seva versió passa la revisió.
+# A cada pujada a una branca de treball (no a main: allà ja ho fa «Compila l'APK i publica» abans de publicar).
+# Serveix perquè cada fil sàpiga, abans de publicar, si la seva versió passa la revisió i si l'APK compila.
 on:
   push:
     branches-ignore: [main]
-    paths: ["app/src/main/assets/web/**", "eines/comprova/**", "eines/vista_previa.py", ".github/workflows/comprova.yml"]
+    paths: ["app/**", "eines/comprova/**", "eines/vista_previa.py", ".github/workflows/comprova.yml"]
   workflow_dispatch:
 
 jobs:
-  comprova:
+  pantalles:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -20,7 +21,7 @@ jobs:
         run: |
           python3 eines/vista_previa.py sortida
           for f in receptes.json canals.json; do curl -fsSL "https://jbertranr.github.io/launcher_firetv/$f" -o "sortida/$f" || true; done
-      - name: Revisió
+      - name: Revisió de les pantalles
         run: |
           npm install --no-save --silent playwright@1.49.1
           npx playwright install --with-deps chromium
@@ -33,3 +34,19 @@ jobs:
           name: comprova-resultat
           path: comprova-resultat
           retention-days: 14
+
+  apk:
+    # Només mira que l'APK compili (no es publica res)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Compila l'APK
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon assembleRelease

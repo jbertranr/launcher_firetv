@@ -192,6 +192,14 @@ class NavegadorActivity : Activity() {
         web.isFocusable = true
         web.isFocusableInTouchMode = true
         clientCrom = object : WebChromeClient() {
+            // Informe de la tele: errors de les pàgines pròpies (tele.html, el reproductor de vídeos), no de les webs de fora
+            override fun onConsoleMessage(m: android.webkit.ConsoleMessage): Boolean {
+                val font = m.sourceId() ?: ""
+                if (m.messageLevel() == android.webkit.ConsoleMessage.MessageLevel.ERROR &&
+                    (font.startsWith("file:///android_asset/") || font.startsWith("https://jbertranr.github.io/launcher_firetv/")))
+                    Informe.apunta("pantalla", font.substringAfterLast('/').substringBefore('?') + ": " + m.message().take(300) + " (línia " + m.lineNumber() + ")")
+                return super.onConsoleMessage(m)
+            }
             // Vídeo a pantalla completa
             override fun onShowCustomView(view: View, callback: CustomViewCallback) {
                 pantallaCompleta = view
@@ -235,6 +243,10 @@ class NavegadorActivity : Activity() {
                 }
                 if (modeVideo && req.isForMainFrame) return true   // dins del reproductor net no s'obre cap altra pàgina (ni el logo de YouTube)
                 return !(esquema == "http" || esquema == "https")
+            }
+            // Informe de la tele: una pàgina que no carrega (només el domini, no l'adreça sencera)
+            override fun onReceivedError(view: WebView, req: WebResourceRequest, err: android.webkit.WebResourceError) {
+                if (req.isForMainFrame) Informe.apunta("web", "No carrega " + Informe.domini(req.url.toString()) + ": " + err.description)
             }
             override fun onPageFinished(view: WebView, url: String) {
                 barra.visibility = if (modeTv || modeVideo || url.startsWith("file:")) View.GONE else View.VISIBLE

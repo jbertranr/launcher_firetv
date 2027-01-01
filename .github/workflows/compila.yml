@@ -93,6 +93,7 @@ jobs:
           node-version: "20"
       - name: Revisió automàtica de les pantalles
         if: env.NOMES_RECEPTES != 'true'
+        timeout-minutes: 15
         run: |
           npm install --no-save --silent playwright@1.49.1
           npx playwright install --with-deps chromium

@@ -120,7 +120,10 @@ async function prova(navegador, base, modeProves, sessio) {
   pg.on('pageerror', e => errorsPagina.push(String(e.message).slice(0, 200)));
   const url = base + '/tv.html?prova=1' + (modeProves ? '&proves=1' : '');
   const etiqueta = (modeProves ? 'Proves' : 'Principal') + ' · ' + sessio;
-  await pg.goto(url); await pg.waitForTimeout(2500);
+  // No s'espera que acabin de baixar les fotos i els vídeos de fora: només que la pàgina hi sigui
+  const obre = () => pg.goto(url, { waitUntil: 'domcontentloaded', timeout: 20000 }).catch(() => {});
+  pg.setDefaultTimeout(15000);
+  await obre(); await pg.waitForTimeout(2500);
   const botons = await pg.evaluate(() => window.PROVA_MAITE ? window.PROVA_MAITE.botons() : null);
   if (!botons) { res.push({ pantalla: etiqueta, err: ['La revisió no troba maite TV (falta PROVA_MAITE)'], avis: [] }); await ctx.close(); return res; }
   const ini = revisaPantalla.toString();
@@ -140,7 +143,7 @@ async function prova(navegador, base, modeProves, sessio) {
   await revisa(etiqueta + ' · inici', (modeProves ? 'proves' : 'principal') + '-' + sessio + '-00-inici');
   for (const b of botons) {
     if (b.tipus === 'app' || b.tipus === 'proves') continue;   // obre una aplicació de fora, o només canvia de mode
-    await pg.goto(url); await pg.waitForTimeout(2000); errorsPagina = [];
+    await obre(); await pg.waitForTimeout(2000); errorsPagina = [];
     const nomP = etiqueta + ' · ' + (b.nom || b.id);
     const fitxer = (modeProves ? 'proves' : 'principal') + '-' + sessio + '-' + String(b.i + 1).padStart(2, '0') + '-' + String(b.id).replace(/[^a-z0-9]+/gi, '-');
     await pg.evaluate(i => window.PROVA_MAITE.obre(i), b.i); await pg.waitForTimeout(1800);

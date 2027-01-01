@@ -106,6 +106,8 @@ class ReproductorActivity : Activity() {
             }
             override fun onPlayerError(e: PlaybackException) {
                 et.removeCallbacks(vigila)
+                if (e.errorCode != PlaybackException.ERROR_CODE_BEHIND_LIVE_WINDOW)
+                    Informe.apunta("canal", "Un canal no arrenca al reproductor: " + e.errorCodeName + " (" + (llista.getOrNull(idx)?.nom ?: "") + ")")
                 // El directe s'ha avançat massa: es torna al punt en viu sense canviar de canal
                 if (e.errorCode == PlaybackException.ERROR_CODE_BEHIND_LIVE_WINDOW) {
                     player?.seekToDefaultPosition(); player?.prepare(); return
@@ -137,6 +139,7 @@ class ReproductorActivity : Activity() {
         if (!provatVell) { provatVell = true; passaAlVell(); return }
         et.animate().cancel(); et.alpha = 1f
         et.text = "Ara no es pot veure " + c.nom + ". Prova un altre canal amb amunt o avall."
+        Informe.apunta("canal", "Canal que no es pot veure (ha provat totes les adreces): " + c.nom)
     }
 
     private fun posa() {
