@@ -282,7 +282,14 @@ body.nou .marca-inici{position:fixed;right:-2vw;bottom:-3vw;z-index:0}
 #cmob .pr-fitxa{display:grid;grid-template-columns:repeat(3,1fr);gap:.6vw 1.6vw;margin:0 0 1.2vw;font-size:1.15vw}
 #cmob .pr-fitxa div{min-width:0}#cmob .pr-fitxa span{display:block;color:var(--suau);font-size:.95vw}
 #cmob .pr-fitxa b{display:block;color:#fff;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#cmob .pr-of .cm-tx{max-height:80vh;overflow:hidden}
+/* 1.54: la fitxa d'una oferta es llegeix sencera (amunt i avall o la rodeta) i el codi QR sempre es veu al costat */
+#cmob .cm-caixa.pr-of{max-height:90vh;box-sizing:border-box;align-items:stretch}
+#cmob .pr-of .cm-tx{display:flex;flex-direction:column;max-height:none;min-height:0;overflow:hidden}
+#cmob .pr-of .pr-cos{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding-right:.8vw;scroll-behavior:smooth;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.35) transparent}
+#cmob .pr-of .pr-cos::-webkit-scrollbar{width:.45vw}#cmob .pr-of .pr-cos::-webkit-scrollbar-thumb{background:rgba(255,255,255,.35);border-radius:.3vw}
+#cmob .pr-of .pr-rs{max-height:none;overflow:visible}
+#cmob .pr-of .cm-pista{flex:none;margin-top:.8vw}
+#cmob .pr-of .cm-qr{align-self:center;width:min(20vw,62vh);height:min(20vw,62vh)}
 .rec-pant .ac svg{fill:rgba(255,255,255,.85)}
 
 /* Proves: Receptes amb la lupa i la vista gran més petita, perquè hi càpiguen tres files */
@@ -958,6 +965,10 @@ body.nou.amb-foto .pc-cap{text-shadow:0 .12vw .5vw rgba(0,0,0,.55)}
 #prad.c-l .rd-it.triat{border-color:var(--c);background:rgba(255,255,255,.12);background:color-mix(in srgb,var(--c) 16%,#101a36);transform:scale(1.01)}
 #prad .rd-buit{margin:auto;max-width:40vw;text-align:center;color:#c7cfdd;font-size:1.4vw;line-height:1.5}
 #prad .rd-buit b{display:block;color:#fff;font-size:2vw;margin-bottom:.6vw}
+#prad .rd-fx-cos{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding-right:.6vw;scroll-behavior:smooth;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.3) transparent}
+#prad .rd-fx-cos::-webkit-scrollbar{width:.45vw}#prad .rd-fx-cos::-webkit-scrollbar-thumb{background:rgba(255,255,255,.3);border-radius:.3vw}
+#prad.c-f .rd-fitxa{box-shadow:0 0 0 .18vw var(--c)}
+#prad .rd-qr{flex:none;padding-top:.8vw}
 #prad .rd-fitxa{background:rgba(255,255,255,.05);border-radius:1.4vw;padding:1.6vw 1.8vw;overflow:hidden;border-top:.35vw solid var(--c)}
 #prad .rd-fitxa .gr{font-size:1.05vw;letter-spacing:.18vw;text-transform:uppercase;color:var(--c);font-weight:700}
 #prad .rd-fitxa h3{margin:.4vw 0 .3vw;font-size:1.9vw;line-height:1.2;font-weight:700}
@@ -966,7 +977,7 @@ body.nou.amb-foto .pc-cap{text-shadow:0 .12vw .5vw rgba(0,0,0,.55)}
 #prad .rd-xf div{background:rgba(255,255,255,.06);border-radius:.8vw;padding:.6vw .9vw}
 #prad .rd-xf span{display:block;font-size:.95vw;color:#9aa6bf;text-transform:uppercase;letter-spacing:.1vw}
 #prad .rd-xf b{font-size:1.25vw;font-weight:600}
-#prad .rd-rs{font-size:1.15vw;line-height:1.5;color:#c7cfdd;margin:0 0 1vw;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+#prad .rd-rs{font-size:1.15vw;line-height:1.5;color:#c7cfdd;margin:0 0 1vw}
 #prad .rd-ft{display:grid;grid-template-columns:auto 1fr;gap:.25vw 1vw;font-size:1.05vw;margin-bottom:1vw}
 #prad .rd-ft span{color:#9aa6bf}#prad .rd-ft b{font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #prad .rd-qr{display:flex;align-items:center;gap:1vw;font-size:1.05vw;color:#9aa6bf;margin-top:auto}
@@ -1420,7 +1431,7 @@ var L = REAL ? window.Llancador : {
   personalBloqueja: function(){ if (window.PERS_PREVIA) window.PERS_PREVIA.obert = false; },
   personalTreuRadar: function(){},
   personalRadar: function(s){ setTimeout(function(){ window.textRemot("radar:" + s, window.RADAR_PREVIA ? JSON.stringify(window.RADAR_PREVIA) : null); }, 300); },
-  codiQr: function(){ return ""; },
+  codiQr: function(){ return window.QR_PREVIA || ""; },
   personalMarca: function(s, m, c){ setTimeout(function(){ window.textRemot("radarm:" + s, JSON.stringify({ok:true, modul:m, codi:c})); }, 300); },
   config: function(){ return window.CONFIG_PREVIA ? JSON.stringify(window.CONFIG_PREVIA) : null; },
   origenConfig: function(){ return JSON.stringify({ruta:"(vista prèvia)", existeix:false, versio: window.VERSIO_PREVIA || "vista prèvia"}); },
@@ -3949,11 +3960,11 @@ function obreOferta(o){
   var el = $("cmob");
   if (!el) { el = document.createElement("div"); el.id = "cmob"; document.body.appendChild(el); }
   var qr = ""; try { qr = o.url && L.codiQr ? L.codiQr(o.url) : ""; } catch(e){}
-  el.innerHTML = '<div class="cm-caixa pr-of"><div class="cm-tx"><div class="tv-gr">Radar · ' + esc(o.modul) + (o.codi ? ' · ' + esc(o.codi) : '') + '</div><div class="cm-tit">' + esc(o.titol) + '</div>' +
+  el.innerHTML = '<div class="cm-caixa pr-of"><div class="cm-tx"><div class="pr-cos" id="pr-cos"><div class="tv-gr">Radar · ' + esc(o.modul) + (o.codi ? ' · ' + esc(o.codi) : '') + '</div><div class="cm-tit">' + esc(o.titol) + '</div>' +
     '<p class="pr-dm">' + esc(textOferta(o)) + '</p><div class="hr-xips">' + xipsOferta(o) + '</div>' +
     (o.resum ? '<p class="pr-rs">' + esc(o.resum) + '</p>' : '') +
     ((o.camps || []).length ? '<div class="pr-fitxa">' + o.camps.slice(0, 12).map(function(c){ return '<div><span>' + esc(c[0]) + '</span><b>' + esc(c[1]) + '</b></div>'; }).join("") + '</div>' : '') +
-    '<div class="cm-pista">' + (qr ? 'Escaneja el codi per obrir-la al mòbil. ' : '') + '<b>OK</b> l\'obre a la tele · <b>☰</b> ' + (o.estat === "INTERESSA" ? 'ja no m\'interessa' : 'm\'interessa') + ' · <b>Enrere</b> per tornar</div></div>' +
+    '</div><div class="cm-pista">' + (qr ? 'Escaneja el codi per obrir-la al mòbil. ' : '') + '<b>Amunt i avall</b> per llegir-ho tot · <b>OK</b> l\'obre a la tele · <b>☰</b> ' + (o.estat === "INTERESSA" ? 'ja no m\'interessa' : 'm\'interessa') + ' · <b>Enrere</b> per tornar</div></div>' +
     (qr ? '<img class="cm-qr" alt="" src="' + qr + '">' : '') + '</div>';
   el.dataset.mode = "oferta"; el.dataset.url = o.url || "";
   el.classList.add("obert");
@@ -4038,7 +4049,7 @@ function pintaRadar(){
       '<div class="dt">' + (fd ? 'Detectat<b>' + esc(fd) + '</b>' : fr ? 'Revisat<b>' + esc(fr) + '</b>' : '') + (dl !== null && dl >= 0 ? '<span class="' + (dl <= 7 ? 'urg' : '') + '" style="display:block">' + esc(quanTanca(o, dl)) + '</span>' : '') + '</div></div>';
   });
   h += '</div><div class="rd-col rd-fitxa" id="rd-fx"></div></div>' +
-    '<div class="rd-peu"><b>Amunt i avall</b> per triar · <b>Esquerra i dreta</b> entre els temes i la llista · <b>OK</b> l\'obre a la tele · <b>Enrere</b> per tornar</div>';
+    '<div class="rd-peu"><b>Amunt i avall</b> per triar · <b>Esquerra i dreta</b> entre els temes, la llista i la fitxa (a la fitxa, amunt i avall per llegir-la tota) · <b>OK</b> l\'obre a la tele · <b>Enrere</b> per tornar</div>';
   el.innerHTML = h;
   estatRadar(); fitxaRadar(); centraRadar();
 }
@@ -4067,12 +4078,12 @@ function fitxaRadar(){
   var ft = (o.camps || []).filter(function(k){ return k[1] && !/^(Data límit|Sou|Preu|Km|Matrícula fins|Inici|Modalitat)$/.test(k[0]); }).slice(0, 6);
   var qr = PRAD.qr[o.url]; if (qr === undefined && o.url) { try { qr = L.codiQr ? L.codiQr(o.url) : ""; } catch(x){ qr = ""; } PRAD.qr[o.url] = qr; }
   fx.style.setProperty("--c", c);
-  fx.innerHTML = '<div class="gr">' + esc(o.modul) + (o.estat === "INTERESSA" ? ' · T\'interessa' : '') + '</div><h3>' + esc(o.titol) + '</h3>' +
+  fx.innerHTML = '<div class="rd-fx-cos" id="rd-fx-cos"><div class="gr">' + esc(o.modul) + (o.estat === "INTERESSA" ? ' · T\'interessa' : '') + '</div><h3>' + esc(o.titol) + '</h3>' +
     '<div class="on">' + esc(textOferta(o)) + '</div>' +
     '<div class="rd-xf">' + xf.slice(0, 6).map(function(f){ return '<div><span>' + esc(f.e) + '</span><b>' + esc(f.v) + '</b></div>'; }).join("") + '</div>' +
-    (o.resum ? '<p class="rd-rs">' + esc(netejaResum(o.resum)) + '</p>' : '') +
+    (o.resum ? '<p class="rd-rs">' + esc(o.resum) + '</p>' : '') +
     (ft.length ? '<div class="rd-ft">' + ft.map(function(k){ return '<span>' + esc(k[0]) + '</span><b>' + esc(k[1]) + '</b>'; }).join("") + '</div>' : '') +
-    (qr ? '<div class="rd-qr"><img alt="" src="' + qr + '"><span>Escaneja el codi per obrir-la al mòbil</span></div>' : '');
+    '</div>' + (qr ? '<div class="rd-qr"><img alt="" src="' + qr + '"><span>Escaneja el codi per obrir-la al mòbil</span></div>' : '');
 }
 function centraRadar(){
   var ll = $("rd-ll"); if (!ll) return;
@@ -4113,15 +4124,17 @@ document.addEventListener("keydown", function(ev){
   if (!PRAD.obert) return;
   var k = ev.key || "", c = ev.keyCode;
   ev.preventDefault(); ev.stopImmediatePropagation();
-  if (k === "Escape" || k === "Backspace") { if (PRAD.col === "l" && !PRAD.buit) columnaRadarPanell("t"); else tancaRadar(); return; }
+  if (k === "Escape" || k === "Backspace") { if (PRAD.col === "f") columnaRadarPanell("l"); else if (PRAD.col === "l" && !PRAD.buit) columnaRadarPanell("t"); else tancaRadar(); return; }
   if (k === "Enter" || c === 13 || c === 23 || c === 66) { okRadar(); return; }
   if (PRAD.buit) return;
+  var fc = $("rd-fx-cos");
+  if (PRAD.col === "f" && fc && (k === "ArrowUp" || c === 38 || k === "ArrowDown" || c === 40)) { fc.scrollBy({top: (k === "ArrowUp" || c === 38 ? -1 : 1) * fc.clientHeight * 0.45, behavior: "smooth"}); return; }
   if (k === "ArrowUp" || c === 38) { if (PRAD.col === "t") temaRadar(-1); else triaRadar(PRAD.i - 1); }
   else if (k === "ArrowDown" || c === 40) { if (PRAD.col === "t") temaRadar(1); else triaRadar(PRAD.i + 1); }
-  else if (k === "ArrowRight" || c === 39) { if (PRAD.col === "t" && PRAD.llista.length) columnaRadarPanell("l"); }
-  else if (k === "ArrowLeft" || c === 37) { if (PRAD.col === "l") columnaRadarPanell("t"); }
+  else if (k === "ArrowRight" || c === 39) { if (PRAD.col === "t" && PRAD.llista.length) columnaRadarPanell("l"); else if (PRAD.col === "l" && PRAD.llista.length) columnaRadarPanell("f"); }
+  else if (k === "ArrowLeft" || c === 37) { if (PRAD.col === "f") columnaRadarPanell("l"); else if (PRAD.col === "l") columnaRadarPanell("t"); }
 }, true);
-if (!REAL) window.PREVIA_RADAR = obrePanellRadar;   // vista prèvia: per provar el panell des de fora
+if (!REAL) { window.PREVIA_RADAR = obrePanellRadar; window.PREVIA_OFERTA = function(i){ var o = RADAR.dades && RADAR.dades.items[i || 0]; if (o) obreOferta(o); }; }   // vista prèvia: per provar el panell des de fora
 setInterval(function(){ if (PRAD.obert) { var h = document.querySelector("#prad .rd-h"), d = new Date(); if (h) h.textContent = d.getHours() + ":" + (d.getMinutes() < 10 ? "0" : "") + d.getMinutes(); } }, 20000);
 
 /* ---------- Proves: Configuració amb el disseny de la Tele ---------- */
@@ -6271,6 +6284,7 @@ document.addEventListener("keydown",function(ev){
   var cmo = $("cmob");
   if (cmo && cmo.classList.contains("obert") && (cmo.dataset.mode === "oferta" || cmo.dataset.mode === "personal")) {
     if (k==="Enter"||c===13||c===23) { ev.preventDefault(); if (cmo.dataset.mode === "oferta" && cmo.dataset.url) { var u = cmo.dataset.url; CRR_TORNA = null; tancaCopiaMobil(); obreUrl(u); } return; }
+    if (cmo.dataset.mode === "oferta" && (k==="ArrowDown"||c===40||k==="ArrowUp"||c===38)) { ev.preventDefault(); var pc = $("pr-cos"); if (pc) pc.scrollBy({top: (k==="ArrowUp"||c===38 ? -1 : 1) * pc.clientHeight * 0.45, behavior:"smooth"}); return; }
     if (/^Arrow/.test(k) || (c >= 37 && c <= 40)) { ev.preventDefault(); return; }
     if (k==="Escape"||k==="Backspace") { ev.preventDefault(); tancaCopiaMobil(); return; }
   }
