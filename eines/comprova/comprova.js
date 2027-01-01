@@ -114,6 +114,9 @@ async function prova(navegador, base, modeProves, sessio) {
   const res = [];
   const ctx = await navegador.newContext({ viewport: { width: 960, height: 540 } });
   await ctx.addInitScript(dadesExemple);
+  // El temps sempre igual (i llarg: «Mig ennuvolat»), perquè la revisió doni el mateix amb xarxa o sense
+  await ctx.route(/api\.open-meteo\.com/, r => r.fulfill({ contentType: 'application/json', body: JSON.stringify({
+    current: { temperature_2m: 10.4, weather_code: 2, is_day: 1 }, daily: { temperature_2m_max: [13.2], temperature_2m_min: [4.8] } }) }));
   await ctx.addInitScript(s => { try { sessionStorage.setItem('sessio', s); } catch (e) {} }, sessio);
   const pg = await ctx.newPage();
   let errorsPagina = [];
