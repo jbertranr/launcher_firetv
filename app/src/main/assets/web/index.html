@@ -306,6 +306,9 @@ body.proves .ct.tv.pr2 .im .rn.pr-xf b + b::before{content:" · ";font-weight:40
 .gp-i.ult i{opacity:1;box-shadow:0 0 .8vw var(--c,#3e9bf0)}
 .gp-i .v{font-size:.85vw;color:#dfe6f3;white-space:nowrap;margin-bottom:.25vw;min-height:1.1vw}
 .gp-d{display:flex;gap:.45vw;margin-top:.3vw}.gp-d span{flex:1;min-width:0;text-align:center;font-size:.8vw;color:#8b95a8;white-space:nowrap;overflow:visible;min-height:1vw}
+.gp-q{font-size:1vw;color:#fff;font-weight:600;margin:-.2vw 0 .2vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gp-e{font-size:.8vw;color:#8b95a8;margin-top:.35vw;text-align:right}
+.gp.molts .gp-d{height:2.6vw}.gp.molts .gp-d span{font-size:.72vw;transform:rotate(-55deg);transform-origin:50% 50%;margin-top:.9vw}
 .ha-bx{display:inline-block;color:#0b1226;background:#7ee2a8;border-radius:.4vw;padding:.05vw .45vw;font-weight:700;letter-spacing:.03vw}
 .pr-x.bx, .hr-xips .bx{background:rgba(126,226,168,.18);color:#7ee2a8}
 .rec-pant .ac svg{fill:rgba(255,255,255,.85)}
@@ -3926,7 +3929,11 @@ function eur(n){ return n ? Math.round(n).toLocaleString("es-ES") + " EUR" : "";
 /* 1.55 (Proves): evolució del preu que envia el Radar (o.preus = [[aaaa-mm-dd, EUR], ...]).
    Cotxes: el mateix cotxe des que el Radar el va trobar. Viatges: el preu més baix de cada lectura de la mateixa ruta,
    amb l'anada dins de les dates del viatge. «Ha baixat» = el darrer canvi de preu ha estat una baixada (d'un 1% o més). */
-function preusOf(o){ return PROVES && o && Array.isArray(o.preus) && o.preus.length > 1 ? o.preus : null; }
+function preusOf(o){
+  if (!PROVES || !o || !Array.isArray(o.preus) || o.preus.length < 2) return null;
+  if (!o._preusOrd) { o.preus = o.preus.filter(function(x){ return x && x[0] && +x[1] > 0; }).sort(function(a, b){ return String(a[0]).localeCompare(String(b[0])); }); o._preusOrd = 1; }   // sempre de la data més antiga a la més nova
+  return o.preus.length > 1 ? o.preus : null;
+}
 // El darrer canvi de preu: {d: euros (negatiu = baixada), dia: quan}
 function darrerCanvi(o){
   var p = preusOf(o); if (!p) return null;
@@ -3945,18 +3952,23 @@ function graficPreus(o){
   var ini = vs[0], ara = vs[vs.length - 1], dif = Math.round(ara - ini), n = p.length, dc = darrerCanvi(o);
   var iMin = vs.indexOf(mn), iMax = vs.indexOf(mx);
   var mostra = function(i){ return n <= 10 || i === 0 || i === n - 1 || i === iMin || i === iMax; };
-  var c = PERS_MODULS[o.modul] || "#3e9bf0";
-  var sub = o.modul === "Viatges" ? "El preu més baix de cada dia que el Radar ho ha mirat" + (o.viatge && o.viatge.anada ? ", mateixa ruta i anades dins de les dates del viatge" : "") :
+  var c = PERS_MODULS[o.modul] || "#3e9bf0", vg = o.viatge || {};
+  // 1.58: de quina oferta és (el gràfic és sempre el d'aquesta oferta) i d'on surten els preus
+  var qui = o.modul === "Viatges" ? o.titol + (vg.anada ? " · anada " + dataCurta(vg.anada).slice(0, 5) + (vg.tornada ? " i tornada " + dataCurta(vg.tornada).slice(0, 5) : "") : "") :
+    o.titol + (o.entitat ? " · " + o.entitat : "");
+  var sub = o.modul === "Viatges" ? (o.preusTipus === "ruta" ? "Encara no hi ha prou lectures d'aquestes dates: és el preu més baix de la mateixa ruta de cada dia que el Radar ho ha mirat, amb l'anada dins de les dates del viatge" :
+      "El preu d'aquestes mateixes dates d'anada i tornada, cada dia que el Radar ho ha mirat") :
     (o.modul === "Cotxes" || o.modul === "Furgonetes") ? "El mateix cotxe, des que el Radar el va trobar fins avui" : "Des que el Radar la va trobar";
-  var h = '<div class="gp" style="--c:' + c + '"><div class="gp-t"><b>Evolució del preu</b>' +
+  var h = '<div class="gp' + (n > 10 ? ' molts' : '') + '" style="--c:' + c + '"><div class="gp-t"><b>Evolució del preu</b>' +
     (dc ? '<em class="' + (dc.d < 0 ? 'bx' : 'px') + '">' + (dc.d < 0 ? 'Ha baixat ' : 'Ha pujat ') + Math.abs(dc.d).toLocaleString("es-ES") + ' EUR el ' + esc(dataDia(dc.dia).slice(0, 5)) + '</em>' : '<em>Sense canvis</em>') +
     (dc && dif !== dc.d ? '<span>' + (dif ? 'Des del ' + esc(dataDia(p[0][0]).slice(0, 5)) + ', ' + (dif < 0 ? 'en total ha baixat ' : 'en total ha pujat ') + Math.abs(dif).toLocaleString("es-ES") + ' EUR' : 'Torna a estar com el ' + esc(dataDia(p[0][0]).slice(0, 5))) + '</span>' : '') +
-    '</div><div class="gp-s">' + esc(sub) + '</div><div class="gp-b">';
+    '</div><div class="gp-q">' + esc(qui) + '</div><div class="gp-s">' + esc(sub) + '</div><div class="gp-b">';
   p.forEach(function(x, i){
     var ht = mx === mn ? 60 : 22 + 78 * (x[1] - mn) / (mx - mn);
     h += '<div class="gp-i' + (i === n - 1 ? ' ult' : '') + '"><span class="v">' + (mostra(i) ? Math.round(x[1]).toLocaleString("es-ES") : '') + '</span><i style="height:' + ht.toFixed(0) + '%"></i></div>';
   });
-  h += '</div><div class="gp-d">' + p.map(function(x, i){ return '<span>' + (mostra(i) ? (i === n - 1 && x[0] === avuiIso() ? 'Avui' : esc(dataDia(x[0]).slice(0, 5))) : '') + '</span>'; }).join("") + '</div></div>';
+  h += '</div><div class="gp-d">' + p.map(function(x, i){ return '<span>' + (i === n - 1 && x[0] === avuiIso() ? 'Avui' : esc(dataDia(x[0]).slice(0, 5))) + '</span>'; }).join("") + '</div>' +
+    '<div class="gp-e">Dia que el Radar ho ha mirat, del més antic (a l\'esquerra) al més nou (a la dreta)</div></div>';
   return h;
 }
 function avuiIso(){ var d = new Date(); return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
