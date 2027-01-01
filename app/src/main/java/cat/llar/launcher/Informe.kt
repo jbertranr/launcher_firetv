@@ -85,10 +85,10 @@ object Informe {
                 val linies = if (fitxer.exists()) fitxer.readLines().filter { it.isNotBlank() } else emptyList()
                 if (ara - darrer < (if (linies.isEmpty()) VIDA_MS else CADA_MS)) return@Thread
                 val enllac = enllacosRadar.firstOrNull { it.startsWith("https://script.google.com/") } ?: return@Thread
-                // Com a molt 25 errors per enviament (els més nous) i uns 5.000 caràcters, perquè càpiga a l'adreça
+                // Com a molt 15 errors per enviament (els més nous) i uns 2.500 caràcters, perquè càpiga a l'adreça
                 val errors = JSONArray()
                 var mida = 0
-                for (l in linies.takeLast(25)) { if (mida + l.length > 5000) break; errors.put(JSONObject(l)); mida += l.length }
+                for (l in linies.takeLast(15)) { if (mida + l.length > 2500) break; errors.put(JSONObject(l)); mida += l.length }
                 val cos = JSONObject().put("dispositiu", dispositiu(c)).put("errors", errors).put("pendents", linies.size).toString()
                 val resposta = baixa(enllac + "&accio=informe&dades=" + URLEncoder.encode(cos, "UTF-8"))
                 val ok = resposta != null && try { JSONObject(resposta).optBoolean("ok") } catch (e: Exception) { false }
